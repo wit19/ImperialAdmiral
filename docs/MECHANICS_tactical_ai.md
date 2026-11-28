@@ -868,9 +868,12 @@ Two distinct printed economies, both in ThreatEconomy.cs:
   after long idling. The ledger is private data — its entries never reach
   the public log (ThreatEconomy.cs header).
 - **Printed strength as the planner's currency**: the strength-efficiency
-  matrix multiplies printed damage EV x remaining vitality (attrition) x
-  posture-fit of the pattern x proximity of known rebels (the zone bands
-  of point 3 above — fed by `PlanZones` since S-D).
+  matrix multiplies printed damage EV x posture-fit of the pattern x
+  proximity of known rebels (the zone bands of point 3 above — fed by
+  `PlanZones` since S-D). P55 (T. Nov 28, Regelfakt): wounds NEVER reduce
+  firepower — imperial and rebel alike — so the old attrition term
+  (remaining vitality) is gone; the dice pool of a wounded group stays
+  whole until it falls.
 
 ### From matrix to order: hard slots and laws
 
@@ -929,10 +932,12 @@ vitality <= 1/4 AND printed damage EV in the field's top half
 — outranks the healthy field, because activations interleave with the heroes
 and its damage is perishable: the window closes with the heroes' next
 activation (same ground as the P50 attack-window law). Fairness-clean: own
-wounds are own-card state (the attrition law 3.3.3 Nr.2b already reads the
-same VitalityFrac) and printed EV is printed strength — no hero information.
-The sign is the deliberate second axis: attrition DISCOUNTS the Einsatzwert,
-the Sterbefenster LIFTS the turn. Inert by construction where it cannot
+wounds are own-card state (the wound tracker the imperial player reads
+anyway) and printed EV is printed strength — no hero information.
+P55 (T. Nov 28, Regelfakt) settled the sign question: wounds NEVER discount
+firepower, so the Sterbefenster is the ONE lawful vitality effect on order —
+it LIFTS the turn of a dying group whose damage is perishable; the old
+attrition discount that once shared the VitalityFrac reading is removed. Inert by construction where it cannot
 apply: full-vitality fields (every pre-P54 vector), no-catalog candidates
 (unknown is never better), zero-EV fields, and BOTH-flagged fields (shared
 key falls through to the untouched seq/basis law — total order intact).

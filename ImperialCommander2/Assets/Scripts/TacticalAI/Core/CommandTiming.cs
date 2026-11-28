@@ -32,8 +32,9 @@ namespace TacticalAI.Core
     //      review 2, T. 04.11): a command is given to ONE named
     //      figure - the ordered stormtrooper attacks with ITS dice, not
     //      with the whole group's pool - so the ranking key is the card's
-    //      PRINTED PER-FIGURE attack EV x VitalityFrac, never the group
-    //      sum (WithEv.PrintedEvTotal would overrate crowds).
+    //      PRINTED PER-FIGURE attack EV (P55: unweighed - wounds never
+    //      shrink the payload), never the group sum (WithEv.PrintedEvTotal
+    //      would overrate crowds).
     //    engaged (a hero carries a FRESH same-round fact anchor inside the
     //      receiver's zone) -> the supporter acts AFTER the receiver:
     //      the troop activates (moves, shoots), the interrupt pays the
@@ -199,7 +200,12 @@ namespace TacticalAI.Core
         /// for the ordered figure). Never multiply by NAlive here.
         static Rational FigurePayloadKey(GroupFacts r, DeploymentCard card)
         {
-            return Dice.PrintedEv(card) * r.VitalityFrac;
+            // P55 (T. 28.11. Regelfakt): UNWEIGHED printed per-figure EV -
+            // wounds never shrink the payload a command buys. (The true core
+            // of the old "running-on-fumes" weigh - a buff spent on a group
+            // that may not survive to act - is lawed separately: the P54
+            // chain anchors the supporter BEHIND a Sterbefenster receiver.)
+            return Dice.PrintedEv(card);
         }
 
         /// A hero with a FRESH (this-round) fact anchor inside the zone.

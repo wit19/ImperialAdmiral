@@ -371,6 +371,11 @@ namespace TacticalAiHarness
             var catalog = Catalog();
             var pats = Patterns.PatternsList;
             int ci = 0;
+            // P55 record support (T. 28.11. Regelfakt hop): --record re-measures
+            // the golden plans into order_plan_record.json; the reviewed values
+            // are then embedded into order_plan.json by hand (same discipline
+            // as reaction_record: EVERY changed expect gets an individual read).
+            var recorded = new Dictionary<string, object>();
             foreach (var posture in new[] { "eliminate", "stall", "protect", "deny" })
                 foreach (var skill in new string[] { null, "S1", "S2", "S3", "S4", "S5" })
                     foreach (var seed in new[] { 7, 13 })
@@ -395,6 +400,16 @@ namespace TacticalAiHarness
                             new[] { "Z2" }, "Z1", "woundAll");
                         OrderPlanner.AssertPermutation(plan, groups.Select(g => g.GroupId));
                         var names = groups.ToDictionary(g => g.GroupId, g => g.Name);
+                        if (Record)
+                        {
+                            var rec = new Dictionary<string, object>
+                            {
+                                { "plan", plan.AsDict() },
+                                { "public", plan.PublicLine(names) },
+                            };
+                            recorded["cases[" + (ci - 1) + "]"] = rec;
+                            continue;
+                        }
                         Check("order_plan.cases[" + (ci - 1) + "].plan", exp["plan"], plan.AsDict());
                         Check("order_plan.cases[" + (ci - 1) + "].public", exp["public"],
                               plan.PublicLine(names));
@@ -415,7 +430,21 @@ namespace TacticalAiHarness
                 var rng = new ScriptedRandom(Json.AsList(t["below"]), Json.AsList(t["u_stream"]));
                 var plan = OrderPlanner.PlanRound(3, groups, catalog, posture,
                     SkillProfile.For(skill), rng, 1, new string[0], null, null);
+                if (Record)
+                {
+                    recorded["trace[" + i + "]"] = new Dictionary<string, object>
+                    {
+                        { "plan", plan.AsDict() },
+                    };
+                    continue;
+                }
                 Check("order_plan.trace[" + i + "].plan", t["plan"], plan.AsDict());
+            }
+            if (Record)
+            {
+                var path = System.IO.Path.Combine(FIX, "order_plan_record.json");
+                System.IO.File.WriteAllText(path, DumpJson(recorded));
+                Console.WriteLine("   (record) wrote " + path + " for " + recorded.Count + " cases");
             }
 
             // Player-20 law (T. 04.11, playtest Player-20.log): the PRINTED
@@ -499,6 +528,48 @@ namespace TacticalAiHarness
                         twinChained = tRank["O"] < tRank[firstRecv.GroupId];
                     }
                     Check("order_plan.p54.healthy_twin_chained", true, twinChained);
+
+                    // P55 A (T. 28.11. Regelfakt): Wunden senken NIEMALS die
+                    // Feuerkraft. Zwei identische Angreifer, einer fast tot -
+                    // der Einsatzwert kennt kein Vitalitaets-Gewicht mehr,
+                    // das Gleichgewicht faellt auf den Index zurueck (der
+                    // gesunde darf nicht mehr kraft Rabatt vorziehen).
+                    // S3: volle Staerke-Effizienz OHNE finisher_last-Pull,
+                    // sonst maskiert der Nachzug des Finishers den Rabatt.
+                    var p55pair = new List<GroupFacts>
+                    {
+                        new GroupFacts("W", 0, "DG046", "AT-DP", "aggressive", 1,
+                            new Rational(1, 16)),
+                        new GroupFacts("F", 1, "DG046", "AT-DP", "aggressive", 1,
+                            Rational.One),
+                    };
+                    var p55plan = OrderPlanner.PlanRound(3, p55pair, catalog, "eliminate",
+                        SkillProfile.For("S3"), new DeterministicRandom(7), 1,
+                        new string[0], null, null);
+                    var r55 = p55plan.Slots.ToDictionary(z => z.GroupId, z => z.Rank);
+                    Check("order_plan.p55.wounded_not_demoted", true,
+                          r55["W"] < r55["F"]);
+                    // P55 B (finisher identification, T. 28.11. Regelfakt):
+                    // the strongest PRINTED shooter is the finisher even when
+                    // it is nearly dead - wounds never dethrone the gun. Old
+                    // key (EV x VitalityFrac) crowned the healthy medium.
+                    {
+                        var p55fin = new List<GroupFacts>
+                        {
+                            new GroupFacts("H", 0, "DG046", "AT-DP", "aggressive", 2,
+                                new Rational(1, 8)),
+                            new GroupFacts("M", 1, "DG021", "Tuskenduo", "aggressive", 2,
+                                Rational.One),
+                        };
+                        var fp55 = OrderPlanner.PlanRound(3, p55fin, catalog, "eliminate",
+                            SkillProfile.For("S5"), new DeterministicRandom(7), 1,
+                            new string[0], null, null);
+                        var fTag = fp55.Slots.ToDictionary(z => z.GroupId, z => z.Tags);
+                        var fRank = fp55.Slots.ToDictionary(z => z.GroupId, z => z.Rank);
+                        Check("order_plan.p55.finisher_printed_strength", true,
+                              fTag["H"].Contains("finisher_last") &&
+                              fRank["H"] == fp55.Slots.Count - 1);
+                    }
                 }
 
                 // Player-21 head-slot law (T. 05.11 log r1): the plain

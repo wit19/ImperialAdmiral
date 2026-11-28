@@ -284,12 +284,12 @@ namespace TacticalAI.Core
         // supporter jump ahead of a receiver with a closing window; behind
         // stands = law already satisfied, quiet).
         // Fairness-clean: own wound state is own-card state (public to the
-        // imperial player - the same VitalityFrac the attrition law 3.3.3
-        // Nr.2b already reads) and printed EV is printed strength. NO hero
-        // information involved. The sign question is answered lawfully here:
-        // attrition DISCOUNTS the Einsatzwert (a wounded group is worth less
-        // overall), the Sterbefenster LIFTS its turn (a dying group's damage
-        // is perishable) - two different axes, both exact.
+        // imperial player - the damage wheels the tracker already shows) and
+        // printed EV is printed strength. NO hero information involved. The
+        // sign question is answered lawfully here: P55 (T. 28.11. Regelfakt)
+        // removed the old attrition discount - wounds never reduce firepower
+        // - so the Sterbefenster is the ONE lawful vitality effect on order:
+        // it LIFTS the turn of a dying group whose damage is perishable.
         // Unknown-card candidates have no EV -> never lifted ("unknown is
         // never better" law). Degenerate fields (max EV zero = nobody can
         // damage) never lift: the law speaks of Schadens-EV only.
@@ -312,9 +312,11 @@ namespace TacticalAI.Core
 
         /// Staerke-Effizienz-Matrix: printed value x Einsatzwert.
         ///
-        /// printed damage EV x posture-fit x attrition weight
+        /// printed damage EV x posture-fit
         /// (+ ring proximity x1.25, + contested-zone x1.15,
         ///  tempo law: heavy bonus / swarm discount).
+        /// P55: NO vitality term - wounds never reduce firepower (Regelfakt,
+        /// T. 28.11.); timing of dying-but-dangerous groups is DyingWindow.
         public static Rational Efficiency(GroupFactsWithEv w, string posture,
                                          HashSet<string> ringZones, string contestZone,
                                          Dictionary<string, int> threatDist = null)
@@ -327,9 +329,13 @@ namespace TacticalAI.Core
                 Rational v;
                 if (row.TryGetValue(f.Pattern, out v)) fit = v;
             }
-            // attrition weight: printed strength x remaining vitality (3.3.3 Nr.2b)
-            var body = Rational.One / 2 + Rational.One / 2 * f.VitalityFrac;
-            var eff = w.PrintedEvTotal * fit * body;
+            // P55 (T. 28.11. Regelfakt): wounds NEVER reduce firepower -
+            // imperial AND rebel. Vitality is durability and the Sterbefenster
+            // signal (P54), never a damage scaler; the old attrition weight
+            // (1/2 + 1/2 x VitalityFrac, 3.3.3 Nr.2b) delayed a group's own
+            // turn while its dice pool stayed whole - the "watch the heavy
+            // die waiting" law it imitated does not exist in the rules.
+            var eff = w.PrintedEvTotal * fit;
             if (ringZones != null && ringZones.Count > 0 &&
                 f.Zone != null && ringZones.Contains(f.Zone))
             {
@@ -819,8 +825,11 @@ namespace TacticalAI.Core
             {
                 var w = order[i];
                 if (!IsAttackPattern(w.Facts.Pattern) || !(w.Facts.VitalityFrac > Rational.Zero))
-                    continue;
-                var key = w.PrintedEvTotal * w.Facts.VitalityFrac;
+                    continue;  // standing figures only - liveness, not strength
+                // P55 (T. 28.11. Regelfakt): the strongest PRINTED shooter is
+                // the finisher even when nearly dead - wounds never dethrone
+                // the gun (the old x VitalityFrac crowned healthy mediums).
+                var key = w.PrintedEvTotal;
                 // max(key, -index): ties keep the EARLIER index (Python max
                 // keeps the first maximum; -index breaks ties to lower index).
                 bool better = !haveBest || key > best ||

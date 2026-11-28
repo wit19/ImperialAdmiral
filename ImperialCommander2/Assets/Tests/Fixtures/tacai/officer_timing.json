@@ -409,8 +409,8 @@
    }
   },
   {
-   "name": "receiver_yields_to_vitality",
-   "comment": "same cards, different wounds: the key carries VitalityFrac - the command pays the unit that will experience the payout (finisher analogy).",
+   "name": "receiver_vitality_inert",
+   "comment": "P55 (T. 28.11. Regelfakt): wounds NEVER shrink the payload - the same-card tie no longer yields to vitality; it falls to the lower Index (card order), never to the wound state. (Old pin 'receiver_yields_to_vitality' encoded the removed firepower discount.)",
    "round": 2,
    "events": [
     {
@@ -457,15 +457,7 @@
      "zone": "s-ramp"
     }
    ],
-   "expect": {
-    "OF": {
-     "present": 1,
-     "receiver": "TR2",
-     "before": 1,
-     "ring": 1,
-     "why": "Befehlszeitpunkt: kein Held im Bereich von Frische Kompanie - der Vollstreckungsbefehl geht vor, die Bewegungshilfe verdoppelt die Reichweite der Truppe. || Befehlsring: beide in Andruck."
-    }
-   }
+   "expect": {}
   },
   {
    "name": "dead_elite_silent",
@@ -744,6 +736,57 @@
      "why": "Befehlszeitpunkt: im Bereich von Sturmtruppe-1 steht ein frischer Helden-Anker - erst rückt die Truppe ein und schießt, dann zahlt der Vollstreckungsbefehl den zweiten Angriff. || Befehlsring: beide in Kantine."
     }
    }
+  },
+  {
+   "name": "p55_wounded_heavy_receiver",
+   "comment": "P55 flip pin: E-Web-Schuetze at 1/8 vitality vs fresh Sturmtruppe - the OLD key (EV x VitalityFrac) handed the command to the weaker fresh troop; the UNWEIGHED printed key keeps it with the heavy gun whose dice pool is whole until it falls.",
+   "round": 2,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Hold the canteen.",
+      "priorityTarget": "",
+      "roundLimit": 6,
+      "mission": "timing"
+     }
+    },
+    {
+     "kind": "SectionActivated",
+     "round": 1,
+     "payload": {
+      "section": "s-canteen",
+      "name": "Kantine"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "OF",
+     "card": "DG006",
+     "name": "Elite-Offizier",
+     "pattern": "support",
+     "supporter": 1,
+     "zone": "s-canteen"
+    },
+    {
+     "id": "TR",
+     "card": "DG021",
+     "name": "Sturmtruppe",
+     "pattern": "aggressive",
+     "zone": "s-canteen"
+    },
+    {
+     "id": "EW",
+     "card": "DG007",
+     "name": "E-Web-Schütze",
+     "pattern": "aggressive",
+     "zone": "s-canteen",
+     "vitality": "1/8"
+    }
+   ],
+   "expect": {}
   }
  ],
  "plan_cases": [

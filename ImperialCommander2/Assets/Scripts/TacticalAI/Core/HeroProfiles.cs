@@ -120,8 +120,12 @@ namespace TacticalAI.Core
                 healerPin ? 3 : Role == "healer" ? 0 : (Role == "support" || supporterPin) ? 2 : 1,
                 RunnerValue,
                 // P44 (T. ruling 21.11.): printed-health deviations lower
-                // the damage term by the kill-cost factor H/(H+delta) —
-                // hits to wound scale linearly with the printed capacity.
+                // the woundAll CHIP PRIORITY by the kill-cost factor
+                // H/(H+delta) — a bigger printed pool costs more hits per
+                // wound, so one chip spent on him yields less wound progress.
+                // This is a spend-priority factor ONLY: it never judges the
+                // hero's firepower (the printed threat stays projected; P55
+                // Regelfakt - wounds never reduce anyone's damage output).
                 // The chip CLASSES and the healthy-first law above are
                 // untouched; factor null = exactly 1 (all canon vectors
                 // and the AsDict golden stay bit-identical).

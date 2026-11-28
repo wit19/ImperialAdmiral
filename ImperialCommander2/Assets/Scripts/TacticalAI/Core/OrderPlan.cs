@@ -273,6 +273,43 @@ namespace TacticalAI.Core
             return new GroupFactsWithEv(facts, ev * facts.NAlive);
         }
 
+        // -- P54 Sterbefenster-Gesetz (T. 28.11., Player-42.log r3 JABBA16) ----
+        // A group whose own remaining vitality has fallen to a quarter or
+        // below AND whose printed damage EV still sits in the field's top
+        // half (2 x ev >= field max) loses its strike window with the heroes'
+        // NEXT activation (activations interleave - P50 law ground). It must
+        // therefore come to action BEFORE the candidates that can wait, both
+        // in the reaction overlay (ReactionOrder comparator, between class
+        // and seq) and in the basis buff chain (ApplySlotBuff never lets a
+        // supporter jump ahead of a receiver with a closing window; behind
+        // stands = law already satisfied, quiet).
+        // Fairness-clean: own wound state is own-card state (public to the
+        // imperial player - the same VitalityFrac the attrition law 3.3.3
+        // Nr.2b already reads) and printed EV is printed strength. NO hero
+        // information involved. The sign question is answered lawfully here:
+        // attrition DISCOUNTS the Einsatzwert (a wounded group is worth less
+        // overall), the Sterbefenster LIFTS its turn (a dying group's damage
+        // is perishable) - two different axes, both exact.
+        // Unknown-card candidates have no EV -> never lifted ("unknown is
+        // never better" law). Degenerate fields (max EV zero = nobody can
+        // damage) never lift: the law speaks of Schadens-EV only.
+        public static readonly Rational DyingVitalityMax = new Rational(1, 4);
+
+        public static bool DyingWindow(GroupFacts f, Rational ev, Rational fieldMaxEv)
+        {
+            if (f == null || fieldMaxEv <= Rational.Zero) return false;
+            if (f.VitalityFrac > DyingVitalityMax) return false;
+            return ev + ev >= fieldMaxEv;
+        }
+
+        public static Rational FieldMaxEv(IEnumerable<GroupFactsWithEv> ws)
+        {
+            var max = Rational.Zero;
+            foreach (var w in ws)
+                if (w.PrintedEvTotal > max) max = w.PrintedEvTotal;
+            return max;
+        }
+
         /// Staerke-Effizienz-Matrix: printed value x Einsatzwert.
         ///
         /// printed damage EV x posture-fit x attrition weight
@@ -655,6 +692,16 @@ namespace TacticalAI.Core
             if (receivers.Count == 0)
                 return;
             var firstReceiver = receivers[0];
+            // P54 Sterbefenster anchor (T. 28.11., Player-42.log r3): the
+            // first receiver whose own window is closing (DyingWindow on the
+            // SAME field-max yardstick the overlay comparator uses). While
+            // one exists, no supporter may sit AHEAD of it - support a group
+            // that may not survive to its turn is wasted, and the receiver's
+            // perishable damage outranks the buff either way.
+            var maxEv = FieldMaxEv(order);
+            GroupFactsWithEv dyingReceiver = null;
+            foreach (var r in receivers)
+                if (DyingWindow(r.Facts, r.PrintedEvTotal, maxEv)) { dyingReceiver = r; break; }
             foreach (var w in Filter(order, x => x.Facts.Pattern == "support" &&
                                                  !x.Facts.MovementBuffOnly))
             {
@@ -669,12 +716,42 @@ namespace TacticalAI.Core
                 }
                 if (d == null || rec == null)
                 {
+                    // P54: dying receiver present -> the chain re-anchors
+                    // BEHIND it instead of jumping ahead of the field. A
+                    // supporter that already sits behind stands quiet
+                    // (no tag, no move - same table discipline as the
+                    // satisfied MoveBefore).
+                    if (dyingReceiver != null)
+                    {
+                        if (IdentityIndexOf(order, w) < IdentityIndexOf(order, dyingReceiver))
+                            MoveAfter(order, w, dyingReceiver, tags, why,
+                                      "sterbefenster_receiver_first",
+                                      "Sterbefenster-Gesetz: der Empfaenger mit dem " +
+                                      "schliessenden Fenster schlaegt zuerst - " +
+                                      "der Support tritt hinter ihn zurueck");
+                        continue;
+                    }
                     MoveBefore(order, w, firstReceiver, tags, why, "buff_before_receiver",
                                "Buff zuerst: Staerkt die Angreifer dieser Runde");
                     continue;
                 }
                 if (d.Before)
-                    MoveBefore(order, w, rec, tags, why, "buff_before_receiver", d.Why);
+                {
+                    // P54 on the named-receiver branch: the Befehlszeitpunkt
+                    // decision says "before", but the named receiver is the
+                    // one dying -> the window outranks the timing wish.
+                    if (DyingWindow(rec.Facts, rec.PrintedEvTotal, maxEv))
+                    {
+                        if (IdentityIndexOf(order, w) < IdentityIndexOf(order, rec))
+                            MoveAfter(order, w, rec, tags, why,
+                                      "sterbefenster_receiver_first",
+                                      "Sterbefenster-Gesetz: der benannte Empfaenger " +
+                                      "mit dem schliessenden Fenster schlaegt zuerst - " +
+                                      "der Support tritt hinter ihn zurueck");
+                    }
+                    else
+                        MoveBefore(order, w, rec, tags, why, "buff_before_receiver", d.Why);
+                }
                 else
                     MoveAfter(order, w, rec, tags, why, "receiver_before_buff", d.Why);
             }

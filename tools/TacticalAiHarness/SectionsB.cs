@@ -446,6 +446,61 @@ namespace TacticalAiHarness
                 Check("order_plan.player20.plain_support_chained", true,
                       tagOf["S"].Contains("buff_before_receiver"));
 
+                // P54 Sterbefenster Anlassgrenze (T. 28.11., Player-42.log r3,
+                // zweite Halfte): the blind buff chain must never pull the
+                // supporter AHEAD of a receiver whose own window is closing -
+                // support for a group that may not survive to its turn is
+                // wasted, and the receiver's perishable damage outranks the
+                // buff. Rebuilds the r3 shape: supporter + wounded AT-DP
+                // (3/16, field-top printed EV 7/2) + healthy Tusken attacker.
+                // Twin pins inertness: same roster, AT-DP at full vitality ->
+                // the old chain law moves bit-identically.
+                {
+                    var p54roster = new List<GroupFacts>
+                    {
+                        new GroupFacts("O", 0, "DG021", "Offizier", "support", 2,
+                            Rational.One, supporter: true),
+                        new GroupFacts("D", 1, "DG046", "AT-DP", "aggressive", 1,
+                            new Rational(3, 16)),
+                        new GroupFacts("H", 2, "DG021", "Tuskenduo", "aggressive", 2,
+                            Rational.One),
+                    };
+                    var p54 = OrderPlanner.PlanRound(3, p54roster, catalog, "eliminate",
+                        SkillProfile.For("S5"), new DeterministicRandom(7), 1,
+                        new string[0], null, null);
+                    OrderPlanner.AssertPermutation(p54, p54roster.Select(g => g.GroupId));
+                    var rank54 = p54.Slots.ToDictionary(s => s.GroupId, s => s.Rank);
+                    var tag54 = p54.Slots.ToDictionary(s => s.GroupId, s => s.Tags);
+                    Check("order_plan.p54.dying_receiver_first", true,
+                          rank54["D"] < rank54["O"]);
+                    Check("order_plan.p54.chain_not_ahead", false,
+                          tag54["O"].Contains("buff_before_receiver"));
+                    // healthy twin: receiver at full vitality -> canon chain
+                    var twin = new List<GroupFacts>
+                    {
+                        new GroupFacts("O", 0, "DG021", "Offizier", "support", 2,
+                            Rational.One, supporter: true),
+                        new GroupFacts("D", 1, "DG046", "AT-DP", "aggressive", 1,
+                            Rational.One),
+                        new GroupFacts("H", 2, "DG021", "Tuskenduo", "aggressive", 2,
+                            Rational.One),
+                    };
+                    var tp = OrderPlanner.PlanRound(3, twin, catalog, "eliminate",
+                        SkillProfile.For("S5"), new DeterministicRandom(7), 1,
+                        new string[0], null, null);
+                    var tTags = tp.Slots.ToDictionary(z => z.GroupId, z => z.Tags);
+                    var tRank = tp.Slots.ToDictionary(z => z.GroupId, z => z.Rank);
+                    // canon: supporter chained ahead of the first receiver
+                    bool twinChained = tTags["O"].Contains("buff_before_receiver");
+                    if (twinChained)
+                    {
+                        var firstRecv = tp.Slots.OrderBy(z => z.Rank).First(
+                            z => z.GroupId == "D" || z.GroupId == "H");
+                        twinChained = tRank["O"] < tRank[firstRecv.GroupId];
+                    }
+                    Check("order_plan.p54.healthy_twin_chained", true, twinChained);
+                }
+
                 // Player-21 head-slot law (T. 05.11 log r1): the plain
                 // officer won PlanPos 0 on RAW guard-fit score (the chain
                 // exemption had already fired) — so the head slot itself is

@@ -1678,6 +1678,442 @@
         "pick": "ALPHA",
         "why": "TACTICAL next r3 -> Stormtrooper |Basis:0|basis:0| ; vor Stormtrooper |Basis:0|basis:1| — Geplante Reihenfolge"
       }
+    },
+    {
+      "name": "p54_dying_lift",
+      "comment": "Player-42.log r3 JABBA16 reproduced on the CLOSER channel (T. 28.11.): Diala shoots the AT-DP first (older seq, vitality 3/16 of its printed 16), then the healthy officer (newer seq). Pre-P54 the pure recency line picked the officer - the playtest complaint. P54 Sterbefenster: the AT-DP is dying AND field-top on printed EV (7/2), so it wins the R1 class despite the OLDER seq; the why-line shows the forensic tell - winner |R1:2000| beats runner-up |R1:2001|.",
+      "round": 3,
+      "skill": 4,
+      "seed": 4711,
+      "posture": "eliminate",
+      "counter": null,
+      "events": [
+        {
+          "kind": "MissionStart",
+          "round": 1,
+          "payload": {
+            "objective": "Defeat the rebels.",
+            "priorityTarget": "Rebel",
+            "roundLimit": -1,
+            "mission": "p54",
+            "missionType": "Story"
+          }
+        },
+        {
+          "kind": "Spawn",
+          "round": 1,
+          "payload": {
+            "group": "ATDP",
+            "size": 1,
+            "name": "AT-DP"
+          }
+        },
+        {
+          "kind": "Spawn",
+          "round": 1,
+          "payload": {
+            "group": "OFF",
+            "size": 1,
+            "name": "Offizier"
+          }
+        },
+        {
+          "kind": "GroupDamage",
+          "round": 3,
+          "payload": {
+            "group": "ATDP",
+            "figure": 0,
+            "wheel": 6,
+            "health": 16
+          }
+        },
+        {
+          "kind": "HeroActivated",
+          "round": 3,
+          "payload": {
+            "hero": "Diala Passil"
+          }
+        },
+        {
+          "kind": "GroupDamage",
+          "round": 3,
+          "payload": {
+            "group": "OFF",
+            "figure": 0,
+            "wheel": 1,
+            "health": 4
+          }
+        },
+        {
+          "kind": "HeroActivated",
+          "round": 3,
+          "payload": {
+            "hero": "Diala Passil"
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "ATDP",
+          "card": "DG046",
+          "index": 0,
+          "name": "AT-DP",
+          "pattern": "blocker",
+          "n_alive": 1,
+          "vitality": "3/16"
+        },
+        {
+          "id": "OFF",
+          "card": "DG021",
+          "index": 1,
+          "name": "Offizier",
+          "pattern": "support",
+          "n_alive": 1,
+          "vitality": "1"
+        }
+      ],
+      "pending": [
+        "OFF",
+        "ATDP"
+      ],
+      "expect": {
+        "basis": {
+          "miss": "",
+          "order": [
+            "OFF",
+            "ATDP"
+          ]
+        },
+        "pick": "ATDP",
+        "why": "TACTICAL next r3 -> AT-DP |R1:2000(seq 4)|basis:1| ; vor Offizier |R1:2001(seq 6)|basis:0| — Reaktion auf Beschuss durch Diala Passil"
+      }
+    },
+    {
+      "name": "p54_healthy_twin",
+      "comment": "Twin of p54_dying_lift with the AT-DP at FULL vitality: the lift must be inert and the canon recency law stands - the officer (shot last, ordinal 2001) wins. The ONLY difference between the two cases is the dying group's own wounds.",
+      "round": 3,
+      "skill": 4,
+      "seed": 4711,
+      "posture": "eliminate",
+      "counter": null,
+      "events": [
+        {
+          "kind": "MissionStart",
+          "round": 1,
+          "payload": {
+            "objective": "Defeat the rebels.",
+            "priorityTarget": "Rebel",
+            "roundLimit": -1,
+            "mission": "p54t",
+            "missionType": "Story"
+          }
+        },
+        {
+          "kind": "Spawn",
+          "round": 1,
+          "payload": {
+            "group": "ATDP",
+            "size": 1,
+            "name": "AT-DP"
+          }
+        },
+        {
+          "kind": "Spawn",
+          "round": 1,
+          "payload": {
+            "group": "OFF",
+            "size": 1,
+            "name": "Offizier"
+          }
+        },
+        {
+          "kind": "GroupDamage",
+          "round": 3,
+          "payload": {
+            "group": "ATDP",
+            "figure": 0,
+            "wheel": 6,
+            "health": 16
+          }
+        },
+        {
+          "kind": "HeroActivated",
+          "round": 3,
+          "payload": {
+            "hero": "Diala Passil"
+          }
+        },
+        {
+          "kind": "GroupDamage",
+          "round": 3,
+          "payload": {
+            "group": "OFF",
+            "figure": 0,
+            "wheel": 1,
+            "health": 4
+          }
+        },
+        {
+          "kind": "HeroActivated",
+          "round": 3,
+          "payload": {
+            "hero": "Diala Passil"
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "ATDP",
+          "card": "DG046",
+          "index": 0,
+          "name": "AT-DP",
+          "pattern": "blocker",
+          "n_alive": 1,
+          "vitality": "1"
+        },
+        {
+          "id": "OFF",
+          "card": "DG021",
+          "index": 1,
+          "name": "Offizier",
+          "pattern": "support",
+          "n_alive": 1,
+          "vitality": "1"
+        }
+      ],
+      "pending": [
+        "OFF",
+        "ATDP"
+      ],
+      "expect": {
+        "basis": {
+          "miss": "",
+          "order": [
+            "OFF",
+            "ATDP"
+          ]
+        },
+        "pick": "OFF",
+        "why": "TACTICAL next r3 -> Offizier |R1:2001(seq 6)|basis:0| ; vor AT-DP |R1:2000(seq 4)|basis:1| — Reaktion auf Beschuss durch Diala Passil"
+      }
+    },
+    {
+      "name": "p54_low_ev_no_lift",
+      "comment": "Field-top clause pin (T. 28.11.): the stormtrooper (printed EV 13/6) is wounded at 1/4 but 2 x 13/6 = 13/3 < the AT-ST's 29/6 - NOT field-top, so the lift stays off and the healthy AT-ST wins on the newer seq (recency canon). A vitality-only misimplementation would lift the stormtrooper here; the law speaks of Schadens-EV in combination with wounds, never wounds alone.",
+      "round": 3,
+      "skill": 4,
+      "seed": 4711,
+      "posture": "eliminate",
+      "counter": null,
+      "events": [
+        {
+          "kind": "MissionStart",
+          "round": 1,
+          "payload": {
+            "objective": "Defeat the rebels.",
+            "priorityTarget": "Rebel",
+            "roundLimit": -1,
+            "mission": "p54l",
+            "missionType": "Story"
+          }
+        },
+        {
+          "kind": "Spawn",
+          "round": 1,
+          "payload": {
+            "group": "W",
+            "size": 1,
+            "name": "Sturmtruppen"
+          }
+        },
+        {
+          "kind": "Spawn",
+          "round": 1,
+          "payload": {
+            "group": "S",
+            "size": 1,
+            "name": "AT-ST"
+          }
+        },
+        {
+          "kind": "GroupDamage",
+          "round": 3,
+          "payload": {
+            "group": "W",
+            "figure": 0,
+            "wheel": 1,
+            "health": 3
+          }
+        },
+        {
+          "kind": "HeroActivated",
+          "round": 3,
+          "payload": {
+            "hero": "Diala Passil"
+          }
+        },
+        {
+          "kind": "GroupDamage",
+          "round": 3,
+          "payload": {
+            "group": "S",
+            "figure": 0,
+            "wheel": 1,
+            "health": 15
+          }
+        },
+        {
+          "kind": "HeroActivated",
+          "round": 3,
+          "payload": {
+            "hero": "Diala Passil"
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "W",
+          "card": "DG001",
+          "index": 0,
+          "name": "Sturmtruppen",
+          "pattern": "blocker",
+          "n_alive": 1,
+          "vitality": "1/4"
+        },
+        {
+          "id": "S",
+          "card": "DG014",
+          "index": 1,
+          "name": "AT-ST",
+          "pattern": "aggressive",
+          "n_alive": 1,
+          "vitality": "1"
+        }
+      ],
+      "pending": [
+        "W",
+        "S"
+      ],
+      "expect": {
+        "basis": {
+          "miss": "",
+          "order": [
+            "W",
+            "S"
+          ]
+        },
+        "pick": "S",
+        "why": "TACTICAL next r3 -> AT-ST |R1:2001(seq 6)|basis:1| ; vor Sturmtruppen |R1:2000(seq 4)|basis:0| — Reaktion auf Beschuss durch Diala Passil"
+      }
+    },
+    {
+      "name": "p54_both_dying_seq_canon",
+      "comment": "Total-order guard (T. 28.11.): BOTH R1 candidates are dying (DG021 x1 = 10/3 doubled = 20/3 >= field max 7/2), so the shared key falls through and the untouched seq-descending law picks the officer (shot last). The lift never invents a new tiebreak - it only separates dying from healthy.",
+      "round": 3,
+      "skill": 4,
+      "seed": 4711,
+      "posture": "eliminate",
+      "counter": null,
+      "events": [
+        {
+          "kind": "MissionStart",
+          "round": 1,
+          "payload": {
+            "objective": "Defeat the rebels.",
+            "priorityTarget": "Rebel",
+            "roundLimit": -1,
+            "mission": "p54b",
+            "missionType": "Story"
+          }
+        },
+        {
+          "kind": "Spawn",
+          "round": 1,
+          "payload": {
+            "group": "ATDP",
+            "size": 1,
+            "name": "AT-DP"
+          }
+        },
+        {
+          "kind": "Spawn",
+          "round": 1,
+          "payload": {
+            "group": "OFF",
+            "size": 1,
+            "name": "Offizier"
+          }
+        },
+        {
+          "kind": "GroupDamage",
+          "round": 3,
+          "payload": {
+            "group": "ATDP",
+            "figure": 0,
+            "wheel": 6,
+            "health": 16
+          }
+        },
+        {
+          "kind": "HeroActivated",
+          "round": 3,
+          "payload": {
+            "hero": "Diala Passil"
+          }
+        },
+        {
+          "kind": "GroupDamage",
+          "round": 3,
+          "payload": {
+            "group": "OFF",
+            "figure": 0,
+            "wheel": 1,
+            "health": 4
+          }
+        },
+        {
+          "kind": "HeroActivated",
+          "round": 3,
+          "payload": {
+            "hero": "Diala Passil"
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "ATDP",
+          "card": "DG046",
+          "index": 0,
+          "name": "AT-DP",
+          "pattern": "blocker",
+          "n_alive": 1,
+          "vitality": "3/16"
+        },
+        {
+          "id": "OFF",
+          "card": "DG021",
+          "index": 1,
+          "name": "Offizier",
+          "pattern": "support",
+          "n_alive": 1,
+          "vitality": "1/4"
+        }
+      ],
+      "pending": [
+        "OFF",
+        "ATDP"
+      ],
+      "expect": {
+        "basis": {
+          "miss": "",
+          "order": [
+            "OFF",
+            "ATDP"
+          ]
+        },
+        "pick": "OFF",
+        "why": "TACTICAL next r3 -> Offizier |R1:2001(seq 6)|basis:0| ; vor AT-DP |R1:2000(seq 4)|basis:1| — Reaktion auf Beschuss durch Diala Passil"
+      }
     }
   ]
 }

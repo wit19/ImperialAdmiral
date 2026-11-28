@@ -34,6 +34,11 @@
 //         outclasses the bare basis (class*1000 dominates any basis rank),
 //         and the highest push of a figure is the one shown - stacking
 //         would let R1+R3 imitate R2 and dissolve the class order.
+//         P54 (T. 28.11., Player-42.log r3) inserts ONE key inside a class,
+//         before the seq line: the Sterbefenster candidate (own vitality
+//         <= 1/4, printed EV in the field's top half - see
+//         OrderPlanner.DyingWindow) outranks the healthy field WITHIN its
+//         class. Class order itself is untouched law.
 //
 // S1 reads the basis only (honest handicap, disclosed). Unknown cards
 // without a catalog entry (fan imports, M6s-B8 law) keep the legacy popup
@@ -88,6 +93,15 @@ namespace TacticalAI.Core
             // with Push=="WZ"; untouched by every pre-S-D path.
             public Rational Threat;
             public bool ThreatKnown;
+            // P54 Sterbefenster (T. 28.11., Player-42.log r3): own vitality
+            // <= 1/4 AND printed EV in the field's top half - see
+            // OrderPlanner.DyingWindow. EvKnown=false (no catalog record)
+            // never lifts. Comparator slot BETWEEN class and seq: within one
+            // reaction class the perishable striker outranks the recency
+            // line; the healthy field keeps seq/basis order untouched.
+            public bool Dying;
+            public bool EvKnown;
+            public Rational Ev;
         }
 
         /// <summary>The basis the overlay ranks on: PlanRound over the
@@ -376,6 +390,25 @@ namespace TacticalAI.Core
             foreach (var c in cands)
                 c.Ordinal = c.Cls > 0 && c.SeqKnown ? seqs.IndexOf(c.Seq) : 0;
 
+            // -- P54 Sterbefenster flag (T. 28.11., Player-42.log r3) ----------
+            // Printed EV on the SAME yardstick the Wachzone threat uses
+            // (OrderPlanner.WithEv: printed dice EV x alive figures); field
+            // max over the known candidates of THIS pick. No catalog record
+            // -> no EV -> never lifted. Own wounds are own-card public state.
+            Rational p54FieldMaxEv = Rational.Zero;
+            foreach (var c in cands)
+            {
+                DeploymentCard card = null;
+                if (c.Fact.CardId != null) catalog.TryGetValue(c.Fact.CardId, out card);
+                if (card == null) continue;
+                c.EvKnown = true;
+                c.Ev = OrderPlanner.WithEv(c.Fact, card).PrintedEvTotal;
+                if (c.Ev > p54FieldMaxEv) p54FieldMaxEv = c.Ev;
+            }
+            foreach (var c in cands)
+                if (c.EvKnown)
+                    c.Dying = OrderPlanner.DyingWindow(c.Fact, c.Ev, p54FieldMaxEv);
+
             // -- collision: class desc, seq desc, basis position asc ----------
             //    planPos is unique (plan slots + unknown block ranks), so the
             //    comparison is a total order - fully deterministic.
@@ -383,6 +416,14 @@ namespace TacticalAI.Core
             {
                 int c = b.Cls.CompareTo(a.Cls);
                 if (c != 0) return c;
+                // P54 Sterbefenster (see OrderPlanner.DyingWindow): within one
+                // class, the candidate whose own window closes with the
+                // heroes' next activation strikes before the healthy field -
+                // its damage is perishable, the other one can wait. Pre-P54
+                // vectors run full vitality, so the branch is inert there by
+                // construction; both flag states fall through to the old law
+                // (total order via seq/basis stays intact).
+                if (a.Dying != b.Dying) return a.Dying ? -1 : 1;
                 // S-D Bedrohungsordnung (concept 13.3, card t_c52dd34b):
                 // among Wachzone candidates only - higher printed damage EV
                 // first, no-catalog candidates last (unknown is never

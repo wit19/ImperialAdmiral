@@ -878,7 +878,11 @@ On top of the efficiency order, named synergy chains move pairs
 (OrderPlan.cs:241): `buff_before_receiver` and `receiver_before_buff`
 (the Player-24 Befehlszeitpunkt law made them ONE payload decision —
 `CommandTiming` names which side the elite supporter earns: Bewegung vor
-dem Empfänger, Angriff direkt nach ihm),
+dem Empfänger, Angriff direkt nach ihm; P54 occasion limit, T. Nov 28:
+while ANY receiver sits in its Sterbefenster, the chain re-anchors BEHIND
+that receiver instead of jumping ahead — support for a group that may not
+survive to its turn is wasted, tag `sterbefenster_receiver_first`, and the
+named-receiver "before" wish loses to the closing window too),
 `blocker_before_attached_attack`, `deploy_before_intercept`,
 `finisher_last` (highest damage potential activates last — CONDITIONAL since
 the P50 attack-window law, T. Nov 25: activations interleave with the heroes,
@@ -917,6 +921,27 @@ same seed + same event stream -> identical pick AND identical account
 (:130). The permutation invariant of the walk is checked as
 `walk_multiset` (:95). No interruption, no skipping: every pending figure
 stays pickable until it acted.
+
+P54 (T. Nov 28, Player-42.log r3) inserts ONE key INSIDE a reaction class,
+before the event-seq line: the **Sterbefenster** candidate — own remaining
+vitality <= 1/4 AND printed damage EV in the field's top half
+(2 x ev >= field max over the known candidates; `OrderPlanner.DyingWindow`)
+— outranks the healthy field, because activations interleave with the heroes
+and its damage is perishable: the window closes with the heroes' next
+activation (same ground as the P50 attack-window law). Fairness-clean: own
+wounds are own-card state (the attrition law 3.3.3 Nr.2b already reads the
+same VitalityFrac) and printed EV is printed strength — no hero information.
+The sign is the deliberate second axis: attrition DISCOUNTS the Einsatzwert,
+the Sterbefenster LIFTS the turn. Inert by construction where it cannot
+apply: full-vitality fields (every pre-P54 vector), no-catalog candidates
+(unknown is never better), zero-EV fields, and BOTH-flagged fields (shared
+key falls through to the untouched seq/basis law — total order intact).
+The same predicate anchors the buff chain (see hard slots above): a
+supporter never jumps ahead of a receiver with a closing window
+(tag `sterbefenster_receiver_first`; already-behind stands quiet, no tag).
+Vectors: `reaction_order.json` p54_* (lift, healthy twin, field-top-clause
+twin, both-dying seq twin) + hand-pinned chain checks in
+`SectionsB.cs` (`order_plan.p54.*`).
 
 ### Precise attribution of the fairness pins
 

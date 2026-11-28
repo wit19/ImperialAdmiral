@@ -254,7 +254,7 @@ namespace TacticalAI.Core
                     return DecidePress(f, "rho 1: nur extreme Verwundung bricht den Angriff");
                 return DecideDisengage(f, "rho 1: nur extreme Verwundung bricht den Angriff");
             }
-            if (!hurt) return DecidePress(f, "Vitalität voll: voller Angriff");
+            if (!hurt) return DecidePress(f, "Keine Verwundung: kein Grund zur Vorsicht — Angriff");
 
             // FINAL-QA audit #3: the break requires the posture to FORBID the
             // loss (loss-permissive doctrines press at every rho >= 2).

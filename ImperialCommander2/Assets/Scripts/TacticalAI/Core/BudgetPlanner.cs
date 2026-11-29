@@ -63,6 +63,14 @@ namespace TacticalAI.Core
         public int Size;              // reinforce: currentSize; buy: card.size
         public int Firepower;         // printed attack dice (row fact; the
                                       // score itself does NOT weigh it)
+        public int Speed;             // P57 buy fact: printed card speed
+                                      // (0/unknown => the arrival stage is
+                                      // inert for this row, Loch-Gesetz)
+        public int ArrivalDist = -1;  // P57 buy fact: caller-measured hop
+                                      // lower bound from the row's Sections
+                                      // (fresh DPs) to the fight anchor;
+                                      // -1 = no claim (then axis/zone
+                                      // distances serve as the yardstick)
         public readonly List<string> Sections = new List<string>();
 
         // ---- filled by Rank ------------------------------------------------
@@ -70,6 +78,9 @@ namespace TacticalAI.Core
         public int ZoneDist = -1;
         public bool Leash;
         public bool Spared;
+        public bool ArrivalBlocked;   // P57: could not reach the fight in
+                                      // the remaining rounds at printed
+                                      // speed - demoted, see Anfahrt law
         public int Score;
 
         public string Dump()
@@ -82,6 +93,11 @@ namespace TacticalAI.Core
                    + " losses=" + Losses
                    + " size=" + Size
                    + " spare=" + (Spared ? "1" : "0")
+                   // P57 forensics markers, conditional so every pre-P57
+                   // line stays byte-identical (playtest-log continuity):
+                   + (Speed > 0 ? " spd=" + Speed : "")
+                   + (ArrivalDist >= 0 ? " arr=" + ArrivalDist : "")
+                   + (ArrivalBlocked ? " blocked=1" : "")
                    + " score=" + Score;
         }
     }
@@ -138,6 +154,9 @@ namespace TacticalAI.Core
         /// NOT affordable now - the bigger card the saving would reach.
         /// friendlySections: sections holding own located groups (entry
         /// ledger). null/empty => leash stage inert.
+        /// roundsLeft (P57): the rounds still to be played AFTER this
+        /// popup (roundLimit - currentRound; 0/unknown => the Anfahrt law
+        /// stays inert - a mission without a clock claims no deadline).
         /// actions: junk rows fail CLOSED (null entries, unknown kinds,
         /// empty ids are skipped).</summary>
         public static List<BudgetAction> Rank(SectionGraph graph,
@@ -148,7 +167,8 @@ namespace TacticalAI.Core
                                               long threat, long projectedGain,
                                               bool dumpWindow,
                                               IList<BudgetAction> actions,
-                                              IList<long> futureHandCosts)
+                                              IList<long> futureHandCosts,
+                                              int roundsLeft = 0)
         {
             // ------------------------------------------------- Null-Law gate
             if (graph == null) return null;
@@ -213,6 +233,62 @@ namespace TacticalAI.Core
                     a.Spared = true;
                     a.Score -= SparePenalty;
                 }
+            }
+
+            // ---------------------------------------- P57 Anfahrtsgesetz
+            // (T. 29.11., Player-43 CORE16: a speed-2 purchase landed with
+            // two rounds left at hop-distance 9 from the fight anchor -
+            // it could never act on the objective, while a fast card in
+            // the same hand would have.) A purchase that can no longer
+            // REACH the fight this mission is worse than one that can:
+            // printed speed x roundsLeft vs. the best measured hop lower
+            // bound (the caller's arrival fact, else the axis/zone
+            // proximity distances). Blocked rows sink below every
+            // REACHABLE non-spared buy - but never to or below the hold
+            // row: a body on the board still pressures; the law orders,
+            // it never starves the board. No claim = inert: unknown
+            // speed, no measured route, no clock (roundsLeft 0) or the
+            // dump window (threat MUST be spent) - Loch-Gesetz holds, an
+            // unmeasured route is never "far". If nothing reachable
+            // stands un-spared the floor is undefined and the law stays
+            // inert too (all-blocked = buy with what you have). The seat
+            // floor-1 must be a real slot above hold: floor < 2 leaves
+            // no room -> inert (a reachable zero-score row already sits
+            // at hold level; the buy-before-hold kind law keeps it
+            // first). Known interaction, documented: a SPARED reachable
+            // buy sits below hold and can therefore rank behind a
+            // blocked buy - spending on a body then beats saving for a
+            // bigger unit that is even further from the fight next
+            // round. Runs after the Spar-Regel so the floor reads the
+            // Spared flags; Rank recomputes scores from facts on every
+            // call, so re-ranking stays deterministic.
+            if (!dumpWindow && roundsLeft > 0)
+            {
+                var blocked57 = new List<BudgetAction>();
+                int floor57 = -1;
+                foreach (var a in list)
+                {
+                    if (a.Kind != KindBuy) continue;
+                    // The anchor fact measures the fight the purchase is
+                    // supposed to reach - when it exists it IS the
+                    // yardstick (a merely close battle zone does not make
+                    // a far objective reachable). Only without it the
+                    // axis/zone proximity claims serve.
+                    int d = a.ArrivalDist;
+                    if (d < 0 && a.AxisDist >= 0) d = a.AxisDist;
+                    if (d < 0 && a.ZoneDist >= 0) d = a.ZoneDist;
+                    if (d < 0 || a.Speed <= 0) continue;    // no claim: never blocks
+                    if ((long)roundsLeft * a.Speed < d) blocked57.Add(a);
+                    else if (!a.Spared && (floor57 < 0 || a.Score < floor57))
+                        floor57 = a.Score;
+                }
+                if (floor57 >= 2)
+                    foreach (var a in blocked57)
+                    {
+                        a.ArrivalBlocked = true;
+                        int dem = a.Score < floor57 ? a.Score : floor57 - 1;
+                        a.Score = dem > 0 ? dem : 1;
+                    }
             }
 
             // ------------------------------------------------------ total law

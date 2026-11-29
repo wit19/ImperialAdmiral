@@ -201,6 +201,515 @@
     "order": [ "reinforce:DG901", "hold" ],
     "reinforce:DG901": { "axis": -1, "zone": 2, "leash": false, "spare": false, "score": 9 }
   }
+},
+{
+  "name": "p57_arrival_reorders_player43",
+  "_law": "P57 Anfahrt (T. 29.11., Player-43 CORE16 replay): rounds_left 2, arrival fact 9 from the fresh DP. The speed-2 card reaches 4 at most, the speed-6 card reaches 12 - only the fast one is REACHABLE. It floors the blocked row to floor-1 (9 -> 8): the canon name tie (E-Web < Nexu) flips. Anchor fact outranks the nearby zone claim (zone hop 2 stays scored but is NOT the arrival yardstick).",
+  "zones": [
+    "S-D"
+  ],
+  "axis": [],
+  "friendly": [],
+  "posture": "",
+  "threat": 14,
+  "gain": 5,
+  "dump": false,
+  "future": [],
+  "rounds_left": 2,
+  "actions": [
+    {
+      "kind": "buy",
+      "id": "DG007",
+      "name": "E-Web",
+      "cost": 5,
+      "size": 1,
+      "sections": [
+        "S-A"
+      ],
+      "speed": 2,
+      "arrival": 9
+    },
+    {
+      "kind": "buy",
+      "id": "DG017",
+      "name": "Nexu",
+      "cost": 6,
+      "size": 1,
+      "sections": [
+        "S-A"
+      ],
+      "speed": 6,
+      "arrival": 9
+    }
+  ],
+  "expect": {
+    "order": [
+      "buy:DG017",
+      "buy:DG007",
+      "hold"
+    ],
+    "buy:DG017": {
+      "axis": -1,
+      "zone": 2,
+      "leash": false,
+      "spare": false,
+      "blocked": false,
+      "score": 9
+    },
+    "buy:DG007": {
+      "axis": -1,
+      "zone": 2,
+      "leash": false,
+      "spare": false,
+      "blocked": true,
+      "score": 8
+    }
+  }
+},
+{
+  "name": "p57_no_claim_inert_canon",
+  "_law": "P57 Null-Law pair: same rows WITHOUT the arrival fact - the fallback yardstick is the zone hop 2, which BOTH cards reach (2 x 2 = 4 >= 2). Nothing blocks, order is the untouched canon name tie (E-Web first). Byte-parity with the pre-P57 planner for fact-free rows.",
+  "zones": [
+    "S-D"
+  ],
+  "axis": [],
+  "friendly": [],
+  "posture": "",
+  "threat": 14,
+  "gain": 5,
+  "dump": false,
+  "future": [],
+  "rounds_left": 2,
+  "actions": [
+    {
+      "kind": "buy",
+      "id": "DG007",
+      "name": "E-Web",
+      "cost": 5,
+      "size": 1,
+      "sections": [
+        "S-A"
+      ],
+      "speed": 2
+    },
+    {
+      "kind": "buy",
+      "id": "DG017",
+      "name": "Nexu",
+      "cost": 6,
+      "size": 1,
+      "sections": [
+        "S-A"
+      ],
+      "speed": 6
+    }
+  ],
+  "expect": {
+    "order": [
+      "buy:DG007",
+      "buy:DG017",
+      "hold"
+    ],
+    "buy:DG007": {
+      "axis": -1,
+      "zone": 2,
+      "leash": false,
+      "spare": false,
+      "blocked": false,
+      "score": 9
+    },
+    "buy:DG017": {
+      "axis": -1,
+      "zone": 2,
+      "leash": false,
+      "spare": false,
+      "blocked": false,
+      "score": 9
+    }
+  }
+},
+{
+  "name": "p57_speed_unknown_inert",
+  "_law": "P57 Loch-Gesetz: arrival 20 measured everywhere, rounds 2 - but the slow row's speed is UNKNOWN (0): it claims nothing, neither blocking itself nor serving as a floor. The fast row is factually too slow (2x2=4 < 20) yet without a REACHABLE row there is no floor -> inert, canon name tie (Crawler first), flags false, scores untouched. A missing fact demotes nobody.",
+  "zones": [
+    "S-D"
+  ],
+  "axis": [],
+  "friendly": [],
+  "posture": "",
+  "threat": 14,
+  "gain": 5,
+  "dump": false,
+  "future": [],
+  "rounds_left": 2,
+  "actions": [
+    {
+      "kind": "buy",
+      "id": "DG090",
+      "name": "Crawler",
+      "cost": 3,
+      "size": 1,
+      "sections": [
+        "S-A"
+      ],
+      "arrival": 20
+    },
+    {
+      "kind": "buy",
+      "id": "DG091",
+      "name": "Runner",
+      "cost": 3,
+      "size": 1,
+      "sections": [
+        "S-A"
+      ],
+      "speed": 2,
+      "arrival": 20
+    }
+  ],
+  "expect": {
+    "order": [
+      "buy:DG090",
+      "buy:DG091",
+      "hold"
+    ],
+    "buy:DG090": {
+      "axis": -1,
+      "zone": 2,
+      "leash": false,
+      "spare": false,
+      "blocked": false,
+      "score": 9
+    },
+    "buy:DG091": {
+      "axis": -1,
+      "zone": 2,
+      "leash": false,
+      "spare": false,
+      "blocked": false,
+      "score": 9
+    }
+  }
+},
+{
+  "name": "p57_zone_yardstick_without_anchor",
+  "_law": "P57 fallback yardstick: no arrival fact, zone hop 2 measured (zone IS the claim then). rounds_left 1: speed 1 reaches 1 < 2 -> blocked; speed 2 reaches exactly 2 -> reachable floor 9, blocked row sits at 8. Deterministic '<', not '<=': reaching exactly in the last round counts. Name canon would seat Crawler first - the law flips it.",
+  "zones": [
+    "S-D"
+  ],
+  "axis": [],
+  "friendly": [],
+  "posture": "",
+  "threat": 14,
+  "gain": 5,
+  "dump": false,
+  "future": [],
+  "rounds_left": 1,
+  "actions": [
+    {
+      "kind": "buy",
+      "id": "DG090",
+      "name": "Crawler",
+      "cost": 3,
+      "size": 1,
+      "sections": [
+        "S-A"
+      ],
+      "speed": 1
+    },
+    {
+      "kind": "buy",
+      "id": "DG091",
+      "name": "Runner",
+      "cost": 3,
+      "size": 1,
+      "sections": [
+        "S-A"
+      ],
+      "speed": 2
+    }
+  ],
+  "expect": {
+    "order": [
+      "buy:DG091",
+      "buy:DG090",
+      "hold"
+    ],
+    "buy:DG091": {
+      "axis": -1,
+      "zone": 2,
+      "leash": false,
+      "spare": false,
+      "blocked": false,
+      "score": 9
+    },
+    "buy:DG090": {
+      "axis": -1,
+      "zone": 2,
+      "leash": false,
+      "spare": false,
+      "blocked": true,
+      "score": 8
+    }
+  }
+},
+{
+  "name": "p57_all_blocked_inert_buy_anyway",
+  "_law": "P57 variant-A guarantee: arrival 20, rounds_left 2 - BOTH rows are factually too slow, but with no reachable row there is no floor and the law stays INERT (blocked flags stay false, flags mark DEMOTION not the fact). The Imperium still buys: bodies pressure the board; only a reachable rival demotes a slow buy.",
+  "zones": [
+    "S-D"
+  ],
+  "axis": [],
+  "friendly": [],
+  "posture": "",
+  "threat": 14,
+  "gain": 5,
+  "dump": false,
+  "future": [],
+  "rounds_left": 2,
+  "actions": [
+    {
+      "kind": "buy",
+      "id": "DG090",
+      "name": "Crawler",
+      "cost": 3,
+      "size": 1,
+      "sections": [
+        "S-A"
+      ],
+      "speed": 1,
+      "arrival": 20
+    },
+    {
+      "kind": "buy",
+      "id": "DG091",
+      "name": "Runner",
+      "cost": 3,
+      "size": 1,
+      "sections": [
+        "S-A"
+      ],
+      "speed": 2,
+      "arrival": 20
+    }
+  ],
+  "expect": {
+    "order": [
+      "buy:DG090",
+      "buy:DG091",
+      "hold"
+    ],
+    "buy:DG090": {
+      "axis": -1,
+      "zone": 2,
+      "leash": false,
+      "spare": false,
+      "blocked": false,
+      "score": 9
+    },
+    "buy:DG091": {
+      "axis": -1,
+      "zone": 2,
+      "leash": false,
+      "spare": false,
+      "blocked": false,
+      "score": 9
+    }
+  }
+},
+{
+  "name": "p57_inert_in_dump_window",
+  "_law": "P57 dump parity with the Spar-Regel: in the dump window threat MUST be spent, the law is inert even with a blocked row present - canon name tie, no flags, scores untouched (cf. p57_arrival_reorders_player43 for the live variant).",
+  "zones": [
+    "S-D"
+  ],
+  "axis": [],
+  "friendly": [],
+  "posture": "",
+  "threat": 14,
+  "gain": 5,
+  "dump": true,
+  "future": [],
+  "rounds_left": 2,
+  "actions": [
+    {
+      "kind": "buy",
+      "id": "DG007",
+      "name": "E-Web",
+      "cost": 5,
+      "size": 1,
+      "sections": [
+        "S-A"
+      ],
+      "speed": 2,
+      "arrival": 9
+    },
+    {
+      "kind": "buy",
+      "id": "DG017",
+      "name": "Nexu",
+      "cost": 6,
+      "size": 1,
+      "sections": [
+        "S-A"
+      ],
+      "speed": 6,
+      "arrival": 9
+    }
+  ],
+  "expect": {
+    "order": [
+      "buy:DG007",
+      "buy:DG017",
+      "hold"
+    ],
+    "buy:DG007": {
+      "axis": -1,
+      "zone": 2,
+      "leash": false,
+      "spare": false,
+      "blocked": false,
+      "score": 9
+    },
+    "buy:DG017": {
+      "axis": -1,
+      "zone": 2,
+      "leash": false,
+      "spare": false,
+      "blocked": false,
+      "score": 9
+    }
+  }
+},
+{
+  "name": "p57_inert_without_clock",
+  "_law": "P57 no-clock Null-Law: rounds_left 0 (mission clock switched off or expired) claims no deadline - inert, canon order (cf. p57_arrival_reorders_player43).",
+  "zones": [
+    "S-D"
+  ],
+  "axis": [],
+  "friendly": [],
+  "posture": "",
+  "threat": 14,
+  "gain": 5,
+  "dump": false,
+  "future": [],
+  "rounds_left": 0,
+  "actions": [
+    {
+      "kind": "buy",
+      "id": "DG007",
+      "name": "E-Web",
+      "cost": 5,
+      "size": 1,
+      "sections": [
+        "S-A"
+      ],
+      "speed": 2,
+      "arrival": 9
+    },
+    {
+      "kind": "buy",
+      "id": "DG017",
+      "name": "Nexu",
+      "cost": 6,
+      "size": 1,
+      "sections": [
+        "S-A"
+      ],
+      "speed": 6,
+      "arrival": 9
+    }
+  ],
+  "expect": {
+    "order": [
+      "buy:DG007",
+      "buy:DG017",
+      "hold"
+    ],
+    "buy:DG007": {
+      "axis": -1,
+      "zone": 2,
+      "leash": false,
+      "spare": false,
+      "blocked": false,
+      "score": 9
+    },
+    "buy:DG017": {
+      "axis": -1,
+      "zone": 2,
+      "leash": false,
+      "spare": false,
+      "blocked": false,
+      "score": 9
+    }
+  }
+},
+{
+  "name": "p57_spared_row_out_of_floor",
+  "_law": "P57 Spar interaction, documented corner: the reachable heavy buy IS spared (5*6=30 >= 3*9=27 heavy, rest 3 < cheapest other 5, bigger goal 10 <= threat 9 + gain 5) so it sits BELOW hold at -391 and leaves the floor undefined - the law is inert, the blocked buy stands above hold and gets bought. Spending on a body beats saving for a unit even further from the fight next round.",
+  "zones": [
+    "S-D"
+  ],
+  "axis": [],
+  "friendly": [],
+  "posture": "",
+  "threat": 9,
+  "gain": 5,
+  "dump": false,
+  "future": [
+    10
+  ],
+  "rounds_left": 2,
+  "actions": [
+    {
+      "kind": "buy",
+      "id": "DG007",
+      "name": "E-Web",
+      "cost": 5,
+      "size": 1,
+      "sections": [
+        "S-A"
+      ],
+      "speed": 2,
+      "arrival": 9
+    },
+    {
+      "kind": "buy",
+      "id": "DG040",
+      "name": "Gamorrean Guard",
+      "cost": 6,
+      "size": 2,
+      "speed": 6,
+      "arrival": 9,
+      "sections": [
+        "S-A"
+      ]
+    }
+  ],
+  "expect": {
+    "order": [
+      "buy:DG007",
+      "hold",
+      "buy:DG040"
+    ],
+    "buy:DG007": {
+      "axis": -1,
+      "zone": 2,
+      "leash": false,
+      "spare": false,
+      "blocked": false,
+      "score": 9
+    },
+    "buy:DG040": {
+      "axis": -1,
+      "zone": 2,
+      "leash": false,
+      "spare": true,
+      "blocked": false,
+      "score": -391
+    }
+  }
 }
 ]
 }

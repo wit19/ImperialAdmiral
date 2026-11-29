@@ -1502,6 +1502,7 @@ never a hex, never a coordinate):**
 | posture defend | +15 + 2 × currentSize to reinforces | Verstärkungs-/Größenpriorität (halten) |
 | friendly leash | +8 to buys landing on a section holding own located groups | entry-ledger Kontaktlage |
 | Spar-Regel | −400 on the deferred buy | see below |
+| P57 Anfahrt | demotion below the weakest reachable buy (never below hold) | see below |
 
 Posture truth is the doctrine-level `_doctrineEffective` (hunt/defend);
 before any doctrine round the descriptive feed posture maps over
@@ -1529,6 +1530,31 @@ nothing would just lose a round of pressure. A fully spared round shows
 NO warning and keeps the threat (the money is held, not wasted); the
 ordinary warning still fires when there truly were no candidates
 (H1 display law stays grifffest).
+
+**Anfahrtsgesetz (P57, T. 29.11., Player-43 CORE16).** A purchase that
+can no longer REACH the fight this mission is worse than one that can.
+Yardstick: `roundsLeft × printed card speed` vs. the best measured hop
+lower bound — the caller's ARRIVAL fact (fresh landing DPs → nearest
+mission anchor section, the same anchor set and `SectionGraph` the DP
+scorer consumes) when present, else the axis/zone proximity distances.
+`roundsLeft = roundLimit − currentRound` (the popup sits at the round's
+end; its buys land next round); `DoctrineRoundLimit()` semantics apply —
+a clock the user switched off claims no deadline. Blocked buys sink to
+`floor − 1`, where floor is the weakest score among REACHABLE non-spared
+buys; never to or below the hold row (a body on the board still
+pressures — the law orders, it never starves the board), and never when
+there is no room between floor and hold (floor < 2). Inert — the
+Loch-Gesetz and the dump window: unknown speed, no measured route, no
+clock, dump window (threat MUST be spent, same exemption as Spar), or no
+reachable un-spared row (all-blocked = buy with what you have). The
+`blocked` flag marks the DEMOTION, not the bare fact. Known documented
+interaction: a spared reachable buy sits below hold and can therefore
+rank behind a blocked buy — spending on a body beats saving for a unit
+even further from the fight next round
+(`budget_rank.p57_spared_row_out_of_floor`). Fairness-clean: printed
+speed is card truth, the anchor is public-board observation — no hero
+information beyond what the DP scorer already reads
+(`budget_rank.p57_*`, replay case `p57_arrival_reorders_player43`).
 
 **Hold row.** "Do nothing this round" participates in the sort at score 0
 — only Spar-penalised actions fall behind it. The consumer STOP LAW: the

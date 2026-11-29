@@ -72,6 +72,10 @@ namespace TacticalAiHarness
                         Losses = a.ContainsKey("losses") && a["losses"] != null ? (int)Json.AsLong(a["losses"]) : 0,
                         Size = a.ContainsKey("size") && a["size"] != null ? (int)Json.AsLong(a["size"]) : 0,
                         Firepower = a.ContainsKey("firepower") && a["firepower"] != null ? (int)Json.AsLong(a["firepower"]) : 0,
+                        // P57 arrival facts (both optional: absent => no
+                        // claim => the Anfahrt law stays inert for the row)
+                        Speed = a.ContainsKey("speed") && a["speed"] != null ? (int)Json.AsLong(a["speed"]) : 0,
+                        ArrivalDist = a.ContainsKey("arrival") && a["arrival"] != null ? (int)Json.AsLong(a["arrival"]) : -1,
                     };
                     foreach (var s in BudgetStrList(a, "sections")) act.Sections.Add(s);
                     actions.Add(act);   // null junk rows are exercised via the null literal below
@@ -89,7 +93,8 @@ namespace TacticalAiHarness
                     Json.AsLong(c["gain"]),
                     c.ContainsKey("dump") && c["dump"] != null && Json.AsBool(c["dump"]),
                     actions,
-                    BudgetLongList(c, "future"));
+                    BudgetLongList(c, "future"),
+                    c.ContainsKey("rounds_left") && c["rounds_left"] != null ? (int)Json.AsLong(c["rounds_left"]) : 0);
 
                 // ------------------------------------------------ Null-Law
                 var expOrder = exp["order"];
@@ -130,6 +135,9 @@ namespace TacticalAiHarness
                         Json.AsBool(e["leash"]), row.Leash);
                     Check("budget[" + name + "]." + key + ".spare",
                         Json.AsBool(e["spare"]), row.Spared);
+                    if (e.ContainsKey("blocked"))
+                        Check("budget[" + name + "]." + key + ".blocked",
+                            Json.AsBool(e["blocked"]), row.ArrivalBlocked);
                     Check("budget[" + name + "]." + key + ".score",
                         (long)Json.AsLong(e["score"]), (long)row.Score);
                 }
@@ -142,7 +150,8 @@ namespace TacticalAiHarness
                     Json.AsStr(c["posture"]), Json.AsLong(c["threat"]), Json.AsLong(c["gain"]),
                     c.ContainsKey("dump") && c["dump"] != null && Json.AsBool(c["dump"]),
                     ranked.Where(x => x.Kind != BudgetPlanner.KindHold).ToList(),
-                    BudgetLongList(c, "future"));
+                    BudgetLongList(c, "future"),
+                    c.ContainsKey("rounds_left") && c["rounds_left"] != null ? (int)Json.AsLong(c["rounds_left"]) : 0);
                 var order2 = again == null ? null : again
                     .Select(x => x.Kind == BudgetPlanner.KindHold ? "hold" : x.Kind + ":" + x.Id)
                     .ToList();

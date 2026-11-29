@@ -2924,6 +2924,34 @@ namespace TacticalAI
             public global::DeploymentCard Card;
         }
 
+        /// P57 arrival fact for one purchase row: the best measured hop
+        /// lower bound from the row's fresh landing sections to ANY
+        /// mission anchor section - the SAME anchor set and the SAME
+        /// SectionGraph the DP scorer consumes (public board facts, the
+        /// anchor is born from observed interactions, no hero mind-
+        /// reading). -1 = no claim (no anchors, no fresh DPs, no recorded
+        /// route): the Loch-Gesetz keeps the Anfahrt law inert for that
+        /// row - an unmeasured route is NEVER counted as far.
+        static int ArrivalDistForBuy(List<string> sections,
+                                     List<Tac.DeployAnchor> anchors,
+                                     Tac.SectionGraph graph)
+        {
+            if (sections == null || anchors == null || graph == null) return -1;
+            int best = -1;
+            foreach (var an in anchors)
+            {
+                if (an == null || string.IsNullOrEmpty(an.SectionGuid)) continue;
+                foreach (var s in sections)
+                {
+                    if (string.IsNullOrEmpty(s)) continue;
+                    int d = graph.DistanceLowerBound(s, an.SectionGuid);
+                    if (d < 0) continue;
+                    if (best < 0 || d < best) best = d;
+                }
+            }
+            return best;
+        }
+
         /// <summary>Rank the popup's legal actions, best first. STOP AT
         /// the hold row: the caller executes only picks BEFORE it - a
         /// Spar-penalised purchase is deliberately left in the reserve.
@@ -3054,14 +3082,31 @@ namespace TacticalAI
                             Size = cd.size,
                             Firepower = cd.attacks != null ? cd.attacks.Length : 0,
                         };
+                        act.Speed = cd.speed;   // P57: printed card speed
+                        // (0/unset => no claim, arrival stage inert)
                         AddLandingSections(cd, map, usedDps, act.Sections);
+                        // AFTER the landing sections are filled: the
+                        // arrival fact is measured FROM the fresh DPs.
+                        act.ArrivalDist = ArrivalDistForBuy(act.Sections, anchors, graph);
                         actions.Add(act);
                         byAction[act] = new ProcurementPick { IsBuy = true, Card = cd };
                     }
 
+                // P57 clock fact: rounds still to be played after this
+                // popup (the popup sits at the END of CurrentRound, its
+                // purchases land NEXT round - at roundLimit 8 a r6 popup
+                // leaves rounds 7 and 8 = 2). DoctrineRoundLimit honors
+                // the user's roundLimitToggle: a clock switched off
+                // claims no deadline => roundsLeft 0 => the Anfahrt law
+                // stays inert (Null-Law shape).
+                long limit57 = DoctrineRoundLimit();
+                int cur57 = CurrentRound();
+                int roundsLeft57 = limit57 >= 0 && cur57 >= 0
+                                 ? (int)Math.Max(0L, limit57 - cur57) : 0;
+
                 var ranked = Tac.BudgetPlanner.Rank(graph, zones, axis, friendly,
                                                     posture, threat, gain, dumpWindow,
-                                                    actions, futureCosts);
+                                                    actions, futureCosts, roundsLeft57);
                 if (ranked == null)
                 {
                     Debug.Log("TacticalAIBridge::BUDGET r" + CurrentRound()

@@ -916,6 +916,15 @@ namespace Saga
 					// reading dep - the REGULAR's printed values (Delta-0).
 					var depDeploy = TacticalAI.PersonaState.SwapDeployCandidate( dep );
 					depDeploy.currentSize = depDeploy.size;
+					//P-landung law, onslaught branch (T. 29.11., Player-43.log
+					//CORE16: Suchtrooper, r1 defeated with [5,0,0], bought
+					//back in the r4 onslaught landed r5 WITH the old damage;
+					//same symptom reported for the JABBA16 re-lands). Every
+					//other landing path (f1/f2, fallback, ranked, legacy
+					//d1/d2, manual) carries this line; the onslaught do-loop
+					//was the only one missing it. A bought-back group lands
+					//at FULL health - the wounds stay with the defeat.
+					depDeploy.ResetWoundTracker();
 					bottomOnslaught.SetActive( true );
 					var go = Instantiate( depPrefab, depGrid.transform );
 					go.GetComponent<ReinforcePrefab>().Init( depDeploy );

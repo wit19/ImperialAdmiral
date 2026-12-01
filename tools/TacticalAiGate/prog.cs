@@ -40,6 +40,7 @@ class P {
         OfficerSupporterGate.Run();
         PatternRowLanguageGate.Run();
         MissionCriticalGate.Run();
+        MissionFileNameGate.Run();   // P58 (Player-44): Nameplate-Gesetz - fileName-Feld == Diskname (OrdinalIgnoreCase, die Keying-Gesetz der Loader) ueber alle 138 Missionen, Plaketten eindeutig; totgesagte Datenbahn (DP-Anker/Hero-Entries/Duty-Truth) kann nie wieder still sterben
         SectionTrustGate.Run();
         SectionTextGate.Run();
         UiCompletenessGate.Run();

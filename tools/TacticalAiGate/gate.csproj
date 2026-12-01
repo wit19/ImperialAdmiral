@@ -22,6 +22,7 @@
     <Compile Include="OfficerSupporterGate.cs" />
     <Compile Include="PatternRowLanguageGate.cs" />
     <Compile Include="MissionCriticalGate.cs" />
+    <Compile Include="MissionFileNameGate.cs" />
     <Compile Include="SectionTrustGate.cs" />
     <Compile Include="SectionTextGate.cs" />
     <Compile Include="UiCompletenessGate.cs" />

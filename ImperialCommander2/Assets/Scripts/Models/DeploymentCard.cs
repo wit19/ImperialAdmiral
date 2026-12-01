@@ -191,10 +191,17 @@ public class DeploymentCard : IEquatable<DeploymentCard>
 		return card;
 	}
 
+	// Damage-only reset (Player-44 law, T. 01.12.: "Beim Respawn darf nur der
+	// Schaden resettet werden, nicht die Nummern"). Every landing / buyback /
+	// reinforcement rail calls THIS method - none of them may touch the
+	// number wheels: the wheels are DM-assigned figure identity, not round
+	// state. A fresh card already carries {1,2,3} via the field default, and
+	// every rail that wants a per-figure heal calls
+	// ResetWoundTrackersForReinforcement instead. SHARED legacy+tactical
+	// rail: pure bugfix, no mode gate (declared; P56's onslaught precedent).
 	public void ResetWoundTracker()
 	{
 		woundTrackerValue = new int[] { 0, 0, 0 };
-		trackerNumbers = new int[] { 1, 2, 3 };
 	}
 
 	/// <summary>

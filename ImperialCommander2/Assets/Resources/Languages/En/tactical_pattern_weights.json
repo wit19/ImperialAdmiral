@@ -12,6 +12,11 @@
    "blocker": 15
   }
  },
+ "skillModifiers": {
+  "diala05": {
+   "blocker": -20
+  }
+ },
  "rows": [
   {
    "id": "DG007",

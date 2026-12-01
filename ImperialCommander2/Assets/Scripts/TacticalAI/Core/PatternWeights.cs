@@ -73,6 +73,21 @@ namespace TacticalAI.Core
         // (Null-Law: no key, no effect).
         public Dictionary<string, Dictionary<string, int>> DutyMods =
             new Dictionary<string, Dictionary<string, int>>();
+        // P62 (T. 01.12., Player-44: Diala Passil's printed "Kunst der
+        // Bewegung" (skill id diala05) lets her walk through figures for
+        // free - a wall of blockers costs her nothing, so the doctrine
+        // dice must stop paying the wall): top-level "skillModifiers",
+        // keyed by SKILL ID (never a hero name - names are localised),
+        // each row a pattern->delta map, same additive-clamp arithmetic
+        // as postureModifiers. Applied in the bridge when a DEPLOYED
+        // campaign hero carries the skill (the app's own campaign skill
+        // list - public board state: the human owns these cards). Soft
+        // by law: a negative mod shrinks the weight, it never deletes a
+        // role - a pure-blocker roster row can still draw blocker.
+        // No key / no carrier / no campaign => empty => bit-identical
+        // (Null-Law).
+        public Dictionary<string, Dictionary<string, int>> SkillMods =
+            new Dictionary<string, Dictionary<string, int>>();
 
         public bool IsActive { get { return Rows.Count > 0; } }
 
@@ -122,6 +137,28 @@ namespace TacticalAI.Core
             Dictionary<string, int> mods;
             if (string.IsNullOrEmpty(posture) || !PostureMods.TryGetValue(posture, out mods))
                 return d;
+            foreach (var kv in mods)
+            {
+                int cur;
+                d.TryGetValue(kv.Key, out cur);
+                int v = cur + kv.Value;
+                if (v <= 0) d.Remove(kv.Key);
+                else d[kv.Key] = v;
+            }
+            return d;
+        }
+
+        /// P62 sibling of the posture shift with the SAME arithmetic
+        /// (additive, clamp at 0, zero rows dropped, no renormalisation):
+        /// the caller hands an already-aggregated pattern->delta map (the
+        /// bridge sums the SkillMods rows of every skill its deployed
+        /// campaign heroes carry). null/empty mods => untouched copy
+        /// (Null-Law, bit-identical).
+        public Dictionary<string, int> Effective(Dictionary<string, int> dist,
+                                                 IDictionary<string, int> mods)
+        {
+            var d = new Dictionary<string, int>(dist ?? new Dictionary<string, int>());
+            if (mods == null || mods.Count == 0) return d;
             foreach (var kv in mods)
             {
                 int cur;
@@ -241,6 +278,26 @@ namespace TacticalAI.Core
                             d[e.Key] = (int)Json.AsLong(e.Value);
                         }
                         t.DutyMods[kv.Key] = d;
+                    }
+                // P62: skillModifiers - the same idiom keyed by SKILL ID.
+                // A pattern token that is not a real pattern is dropped
+                // here at load (Patterns.IsPattern, same filter the rows
+                // use): junk in the asset can never invent a pattern.
+                object skillModsObj;
+                if (_doc.TryGetValue("skillModifiers", out skillModsObj) &&
+                    skillModsObj is Dictionary<string, object>)
+                    foreach (var kv in (Dictionary<string, object>)skillModsObj)
+                    {
+                        var row = kv.Value as Dictionary<string, object>;
+                        if (row == null) continue;
+                        var d = new Dictionary<string, int>();
+                        foreach (var e in row)
+                        {
+                            if (e.Value == null) continue;
+                            if (!Patterns.IsPattern(e.Key)) continue;
+                            d[e.Key] = (int)Json.AsLong(e.Value);
+                        }
+                        if (d.Count > 0) t.SkillMods[kv.Key] = d;
                     }
                 object rowsObj;
                 if (_doc.TryGetValue("rows", out rowsObj) && rowsObj != null)

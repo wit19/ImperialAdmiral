@@ -159,6 +159,15 @@ namespace TacticalAI
         // the Core Figure records; 'aggressive' everywhere until M4 assigns
         // per-mission roles - the renderer is ready for all six patterns).
         static Dictionary<string, string> _patternByCard;
+        // P62 (T. 01.12., Player-44: Diala Passils gedruckte "Kunst der
+        // Bewegung" (Skill-Id diala05) lässt Figuren Felder frei durchqueren
+        // - eine Blocker-Mauer kostet sie nichts): the aggregated
+        // pattern->delta sum of the tactical_pattern_weights.json
+        // skillModifiers rows carried by the DEPLOYED, undefeated campaign
+        // heroes, computed once per round right before BuildGroups (the
+        // roll site). null/empty = no carrier, no campaign, no key - the
+        // dice stay bit-identical (Null-Law).
+        static Dictionary<string, int> _roundSkillMods;
         static int _planRound = -1;
         // P33-H4b midround replan (CONCEPT_missionsachse 2.3, Player-33:
         // "Helden-Zugang mitten in der Runde ist Fakt, aber Fokus/Reihenfolge
@@ -302,6 +311,8 @@ namespace TacticalAI
         {
             _catalog = null;
             _patternByCard = null;
+            _roundSkillMods = null;   // P62: no stale skill carrier crosses
+                                      // the session boundary
             _dutyRound = null;   // P37c: a stale escort cohort never crosses the session boundary
             _preyRound = null;   // P38: same law for the prey-hunt cohort
             _preyThreatSecThis = "";
@@ -810,6 +821,9 @@ namespace TacticalAI
             // into a hunt: Defend bleibt Defend. Public trigger (HUD round
             // display), deterministic, announced once.
             SetDoctrinePhase(roundNo);
+            // P62: the skill carrier set BEFORE the dice (BuildGroups
+            // rolls this round's patterns right below).
+            _roundSkillMods = ComputeSkillMods();
             BuildGroups(out var facts, out var figures, feedView);
             _patternByCard = new Dictionary<string, string>();
             foreach (var f in figures) if (f != null) _patternByCard[f.Id] = f.Pattern;
@@ -5297,6 +5311,59 @@ namespace TacticalAI
             return true;
         }
 
+        // P62 carrier read (T. 01.12., Player-44 CORE12: Diala Passil with
+        // "Kunst der Bewegung" strolled through every blocker wall while
+        // the doctrine dice kept paying blocker draws). Aggregates, per
+        // round, the asset's skillModifiers rows for every skill the
+        // DEPLOYED, undefeated campaign heroes actually carry (bought XP
+        // abilities - the app's own campaign state, public: the human owns
+        // these cards, the same two-input leak invariant the ORD focus
+        // layer pins). Join law: the M15 F1 id/name pattern (display name
+        // first, live card id as exact fallback). Fail-closed everywhere:
+        // no table, no skillModifiers key, no heroes, no carrier skill, any
+        // exception => null and the dice stay bit-identical (Null-Law).
+        static Dictionary<string, int> ComputeSkillMods()
+        {
+            try
+            {
+                var tbl = PatternWeightTable();
+                if (tbl == null || !tbl.IsActive || tbl.SkillMods.Count == 0) return null;
+                var heroes = DataStore.deployedHeroes;
+                if (heroes == null || heroes.Count == 0) return null;
+                Dictionary<string, int> agg = null;
+                foreach (var h in heroes)
+                {
+                    if (h == null) continue;
+                    if (h.heroState != null && h.heroState.isDefeated) continue;
+                    var id = h.name ?? h.id;
+                    var ch = CampaignHeroFor(id);
+                    if (ch == null) ch = CampaignHeroFor(h.id);
+                    var prof = TacticalAIAssets.ProfileFor(id, ch);
+                    var skills = prof != null ? prof.LoadoutSkills : null;
+                    if (skills == null || skills.Count == 0) continue;
+                    foreach (var sid in skills)
+                    {
+                        Dictionary<string, int> mods;
+                        if (sid == null || !tbl.SkillMods.TryGetValue(sid, out mods)) continue;
+                        if (agg == null) agg = new Dictionary<string, int>(StringComparer.Ordinal);
+                        foreach (var kv in mods)
+                        {
+                            int cur; agg.TryGetValue(kv.Key, out cur);
+                            agg[kv.Key] = cur + kv.Value;
+                        }
+                        Debug.Log("TacticalAIBridge::skill-mods carrier=\"" + (id ?? "") +
+                                  "\" skill=" + sid + " mod=" +
+                                  string.Join(" ", System.Linq.Enumerable.Select(
+                                    System.Linq.Enumerable.OrderBy(mods.Keys, k => k,
+                                        StringComparer.Ordinal),
+                                    k => k + ":" + mods[k])));
+                    }
+                }
+                return agg;
+            }
+            catch { return null; }   // a hiccup never bends the dice
+        }
+
         /// M4 printed-trait x posture classification (fairness whitelist only:
         /// Id/Speed/AttackType/MiniSize/Keywords - all printed, all public).
         /// defend: immobile AND melee figures hold the objective zone (several
@@ -5352,8 +5419,17 @@ namespace TacticalAI
                                           " (objective names " + g.DisplayName + ")");
                                 break;
                             }
+                    // P62 (T. 01.12., Player-44): the deployed heroes' bought
+                    // skill ids shift the SAME distribution through the
+                    // asset's skillModifiers rows (diala05 drosselt blocker,
+                    // see the law there) - one additive pass between the
+                    // posture row and the printed-law filter. Null-Law: no
+                    // carrier, no campaign, no asset key => the map is null
+                    // and Effective hands back an untouched copy: the dice
+                    // are bit-identical to every pre-P62 vector.
                     var dist = Tac.PatternWeightTable.FilterIllegal(
-                        tbl.Effective(dist0, effPosture), c.IsMassive);
+                        tbl.Effective(tbl.Effective(dist0, effPosture), _roundSkillMods),
+                        c.IsMassive);
                     int draw;
                     var pat = tbl.Roll(dist, SessionSeed(), CurrentRound(), c.Id, out draw);
                     if (pat != null)

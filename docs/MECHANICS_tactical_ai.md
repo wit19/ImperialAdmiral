@@ -1697,6 +1697,34 @@ generic top-level key of the pattern-weight loader (PatternWeights.cs:226–231,
 per-pattern table field :68) — free data-row space, no code branch per
 mission.
 
+**Skill modifiers — P62 (T., 01.12., Player-44: Diala Passil).** The same
+loader slot exists a third time as `skillModifiers`, keyed by SKILL ID (never
+a hero name — names are localised across 12 languages, skill ids are not;
+`CampaignData/skills.json` carries `diala05` "Art of Movement" in every one
+of them). One shipped row, `diala05: { blocker: -20 }`: the printed card lets
+its bearer walk through figures for free, so a wall of blockers costs her
+nothing, and the doctrine dice must stop paying blocker draws for a wall she
+ignores. Carrier read (bridge `ComputeSkillMods`, right after
+`SetDoctrinePhase`, BEFORE this round's BuildGroups dice): for every DEPLOYED,
+undefeated campaign hero, `TacticalAIAssets.ProfileFor` merges the LIVE
+`hero.campaignSkills` (bought XP abilities) into `LoadoutSkills`; every
+carried skill id with a table row sums its deltas into one round map
+(`_roundSkillMods`, reset by ResetSession — no stale carrier crosses the
+session boundary). Application: one extra `Effective` pass between the
+posture row and the printed-law filter — SAME arithmetic as posture/duty
+mods (additive, clamp at 0, zero rows dropped, no renormalisation). Soft by
+law: a negative mod thins a row, it never deletes a role option-space
+entirely. Public-truth law: bought skills are the human's own cards, the
+same two-input leak invariant the ORD focus layer pins. Fail-closed
+everywhere (no table, no key, no heroes, exception ⇒ null map ⇒ untouched
+copy) — a hero-less or skill-less game is bit-identical to every pre-P62
+golden vector (the existing roll goldens still pin it). Forensic line per
+carrier: `TacticalAIBridge::skill-mods carrier=… skill=… mod=…`; the roll's
+`_patternRoll` disclosure prints the shifted weights, so EXPLAIN stays
+honest. Harness: `pattern_weights.json` section `p62_*` vectors (intake,
+arithmetic, copy law, clamp-softness, Null-Law, 64-seed determinism sweep
+where the carrier removes the blocker row).
+
 **Quota dice — why fmix64 (Hop C).** `Core/DutyQuota.Compute`
 (DutyQuota.cs:117) is a pure function of public inputs. The house
 Seeded-draw-Gesetz (DutyQuota.cs:22–26, same law as `PatternWeights.Roll`)

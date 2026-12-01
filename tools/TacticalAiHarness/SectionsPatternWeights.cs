@@ -181,6 +181,67 @@ namespace TacticalAiHarness
                   roleless == null || !roleless.TryGetValue("guard", out var gRoleless) ||
                   gRoleless != officerRow["guard"]);
 
+            // ---------------- P62 skill modifiers (T. 01.12., Player-44) ----
+            // The asset's carrier rows: diala05 ("Kunst der Bewegung" - walk
+            // through figures for free) drosselt the blocker draw by 20.
+            // Intake gate + arithmetic + soft law + determinism sweep.
+            Dictionary<string, int> sm;
+            Check("p62_shipped_diala05_row", true, t.SkillMods.TryGetValue("diala05", out sm));
+            Check("p62_shipped_diala05_blocker", -20L, (long)sm["blocker"]);
+            Check("p62_shipped_row_count", 1L, (long)t.SkillMods.Count);
+            Check("p62_no_junk_pattern_keys", true,
+                  t.SkillMods.Values.All(d => d.Keys.All(Patterns.IsPattern)));
+            // Arithmetic: additive, clamp at 0, zero rows dropped, no key
+            // invented, the INPUT dictionary never mutated (copy law).
+            var baseDist = new Dictionary<string, int>
+                { { "blocker", 50 }, { "aggressive", 20 }, { "guard", 30 } };
+            var shifted = t.Effective(baseDist, sm);
+            Check("p62_arith_blocker", 30L, shifted["blocker"]);
+            Check("p62_arith_untouched_a", 20L, shifted["aggressive"]);
+            Check("p62_arith_untouched_g", 30L, shifted["guard"]);
+            Check("p62_arith_no_new_key", 3L, shifted.Count);
+            Check("p62_arith_base_untouched", 50L, baseDist["blocker"]);
+            // Softness: blocker 10 + (-20) drops the ROW; the remaining
+            // weights stay > 0 - a carrier never deletes a whole roster's
+            // option space, only thins the drawn row.
+            var thin = new Dictionary<string, int> { { "blocker", 10 }, { "hunter", 90 } };
+            var clamped = t.Effective(thin, sm);
+            Check("p62_clamp_row_dropped", false, clamped.ContainsKey("blocker"));
+            Check("p62_clamp_rest_alive", 90L, clamped.Sum(kv => kv.Value));
+            // Null-Law: null and empty mods hand back an untouched copy.
+            Func<Dictionary<string, int>, string> flat =
+                d => string.Join(",", d.OrderBy(kv => kv.Key).Select(kv => kv.Key + ":" + kv.Value));
+            Check("p62_null_mods_copy", flat(baseDist),
+                  flat(t.Effective(baseDist, (System.Collections.Generic.IDictionary<string, int>)null)));
+            Check("p62_empty_mods_copy", flat(baseDist),
+                  flat(t.Effective(baseDist, new Dictionary<string, int>())));
+            // Determinism sweep: with and without the mod shift the SAME
+            // seed must reproduce the SAME pattern (the shift is part of the
+            // input, never a second dice).
+            var sweep = new Dictionary<string, int>
+                { { "blocker", 20 }, { "aggressive", 30 }, { "guard", 50 } };
+            int flipped = 0, blockerDraws = 0, blockerDrawsMod = 0;
+            for (int i = 0; i < 64; i++)
+            {
+                ulong seed = TestSeed(i);
+                int d1, d2;
+                var patNo = t.Roll(sweep, seed, 1, "P62SWEEP", out d1);
+                var patMod = t.Roll(t.Effective(sweep, sm), seed, 1, "P62SWEEP", out d2);
+                if (patNo == "blocker") blockerDraws++;
+                if (patMod == "blocker") blockerDrawsMod++;
+                if (patNo != "blocker" && patNo != null && patNo == patMod) { }
+                // a seed that drew blocker WITHOUT the carrier must not draw
+                // blocker WITH it (the row is gone in this sweep: 10-20 <= 0)
+                if (patNo == "blocker")
+                    Check("p62_sweep_row_gone[" + i + "]", false, patMod == "blocker");
+                // determinism: replay the exact same input, same verdict
+                int d3;
+                Check("p62_sweep_replay[" + i + "]", patMod,
+                      t.Roll(t.Effective(sweep, sm), seed, 1, "P62SWEEP", out d3));
+            }
+            Check("p62_sweep_mod_never_blocker", 0L, blockerDrawsMod);
+            Check("p62_sweep_blocker_existed_before", true, blockerDraws > 0);
+
             // --------------------------------------- no-asset fallback law
             PatternWeights.PrimeDoc(null);
             var empty = PatternWeights.Load();

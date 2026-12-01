@@ -128,7 +128,7 @@
       ],
       "expect": {
         "pick": "PALP",
-        "why": "TACTICAL next r3 -> Palpatine |R2:3000(seq 7)|basis:3| ; vor Officer |Basis:0|basis:0| — Ziel-Interaktion durch Lokaku",
+        "why": "TACTICAL next r3 -> Palpatine |WS:4000(seq 7)|basis:3| ; vor Officer |Basis:0|basis:0| — Verwundet und schlagstark: Sprung an die Spitze",
         "basis": {
           "order": [
             "MEDIC",
@@ -248,7 +248,7 @@
       ],
       "expect": {
         "pick": "STORM",
-        "why": "TACTICAL next r3 -> Stormtrooper |R1:2000(seq 6)|basis:1| ; vor Biker |Basis:0|basis:0| — Reaktion auf Beschuss durch Han",
+        "why": "TACTICAL next r3 -> Stormtrooper |WS:4000(seq 6)|basis:1| ; vor Biker |Basis:0|basis:0| — Verwundet und schlagstark: Sprung an die Spitze",
         "basis": {
           "order": [
             "BIKER",
@@ -1031,8 +1031,8 @@
         "T1"
       ],
       "expect": {
-        "pick": "T1",
-        "why": "TACTICAL next r4 -> TIE |Basis:0|basis:0| ; vor Stormtrooper |Basis:0|basis:1| — Geplante Reihenfolge",
+        "pick": "S3",
+        "why": "TACTICAL next r4 -> Stormtrooper |WS:4000|basis:1| ; vor TIE |Basis:0|basis:0| — Verwundet und schlagstark: Sprung an die Spitze",
         "basis": {
           "order": [
             "T1",
@@ -1785,7 +1785,7 @@
           ]
         },
         "pick": "ATDP",
-        "why": "TACTICAL next r3 -> AT-DP |R1:2000(seq 4)|basis:1| ; vor Offizier |R1:2001(seq 6)|basis:0| — Reaktion auf Beschuss durch Diala Passil"
+        "why": "TACTICAL next r3 -> AT-DP |WS:4000(seq 4)|basis:1| ; vor Offizier |R1:2001(seq 6)|basis:0| — Verwundet und schlagstark: Sprung an die Spitze"
       }
     },
     {
@@ -2111,8 +2111,8 @@
             "ATDP"
           ]
         },
-        "pick": "OFF",
-        "why": "TACTICAL next r3 -> Offizier |R1:2001(seq 6)|basis:0| ; vor AT-DP |R1:2000(seq 4)|basis:1| — Reaktion auf Beschuss durch Diala Passil"
+        "pick": "ATDP",
+        "why": "TACTICAL next r3 -> AT-DP |WS:4000(seq 4)|basis:1| ; vor Offizier |WS:4001(seq 6)|basis:0| — Verwundet und schlagstark: Sprung an die Spitze"
       }
     }
   ]

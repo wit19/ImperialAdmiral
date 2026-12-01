@@ -39,6 +39,21 @@
 //         <= 1/4, printed EV in the field's top half - see
 //         OrderPlanner.DyingWindow) outranks the healthy field WITHIN its
 //         class. Class order itself is untouched law.
+//   VERWUNDETEN-SPRUNG (P59, T. 01.12., Player-44.log DG016, skill >= S2):
+//            a wounded group (own vitality < full) whose printed damage EV
+//            sits in the field's top half (same 2 x ev >= field max gate as
+//            DyingWindow) rides class 4 - ABOVE Schutzpflicht, even above a
+//            waiting Wachzone guard. A wounded heavy hitter queuing behind
+//            the watchful units gets hunted down before it ever acts
+//            ("sonst werden sie eliminiert, bevor sie dran sind"). Two
+//            guards keep the weak out of the front (T.: "es müssen schon
+//            starke verwundete Gruppen sein"): a printed SUPPORTER never
+//            jumps ("mit Abstand die schwächste Gruppe" - the officer), and
+//            a wound alone lifts nothing - the top-half damage gate is the
+//            strength floor. Within class 4 the most wounded strikes first,
+//            then printed EV descends. Fairness-clean: own wounds are own
+//            card state (the damage wheel is public), printed EV is printed
+//            strength - no hero information anywhere.
 //
 // S1 reads the basis only (honest handicap, disclosed). Unknown cards
 // without a catalog entry (fan imports, M6s-B8 law) keep the legacy popup
@@ -66,7 +81,9 @@ namespace TacticalAI.Core
             => sessionSeed ^ (ulong)roundNo * 0x9E3779B97F4A7C15UL;
 
         // Punktklassen (collision order T. 04.11. #4: Schutzpflicht >
-        // Vergeltung > Eindringling; class descending).
+        // Vergeltung > Eindringling; class descending). P59 (T. 01.12.):
+        // the wounded field-top-half striker rides class 4 above them all.
+        public const int ClassWoundedStrike = 4; // P59 Verwundeten-Sprung
         public const int ClassProtect = 3;    // R2
         public const int ClassRetaliate = 2;  // R1
         public const int ClassIntruder = 1;   // R3
@@ -409,6 +426,28 @@ namespace TacticalAI.Core
                 if (c.EvKnown)
                     c.Dying = OrderPlanner.DyingWindow(c.Fact, c.Ev, p54FieldMaxEv);
 
+            // -- P59 Verwundeten-Sprung (T. 01.12., Player-44.log DG016) ------
+            // Own wounds (vitality < full - the damage wheel is public own-
+            // card state) PLUS top-half printed damage EV (the SAME 2*ev >=
+            // field max gate as DyingWindow: "es müssen schon starke
+            // verwundete Gruppen sein") ride class 4 above every reaction
+            // class - the wounded heavy hitter must act BEFORE it can be
+            // hunted down in the queue. S2+ (a reaction push, like R1).
+            // A printed supporter never jumps (T.: officers are by far the
+            // weakest group); unknown cards never jump (EvKnown - "unknown
+            // is never better"); a degenerate all-zero-damage field never
+            // jumps (nothing to spend before dying).
+            if (rung >= 2 && p54FieldMaxEv > Rational.Zero)
+                foreach (var c in cands)
+                    if (c.EvKnown && c.Fact != null && !c.Fact.Supporter
+                        && c.Fact.VitalityFrac < Rational.One
+                        && c.Ev + c.Ev >= p54FieldMaxEv)
+                    {
+                        c.Cls = ClassWoundedStrike;
+                        c.Push = "WS";
+                        c.Reason = "Verwundet und schlagstark: Sprung an die Spitze";
+                    }
+
             // -- collision: class desc, seq desc, basis position asc ----------
             //    planPos is unique (plan slots + unknown block ranks), so the
             //    comparison is a total order - fully deterministic.
@@ -416,6 +455,19 @@ namespace TacticalAI.Core
             {
                 int c = b.Cls.CompareTo(a.Cls);
                 if (c != 0) return c;
+                // P59 Verwundeten-Sprung (inside class 4 ONLY): the most
+                // wounded group acts first - its window closes under fire -
+                // then printed damage EV descends. Non-WS pairs never enter
+                // the branch (Push guard), the old Dying/seq/basis lines
+                // stay a total order exactly as before.
+                if (a.Push == "WS" && b.Push == "WS")
+                {
+                    int w = a.Fact.VitalityFrac.CompareTo(b.Fact.VitalityFrac);
+                    if (w != 0) return w;
+                    if (a.EvKnown != b.EvKnown) return a.EvKnown ? -1 : 1;
+                    int e = b.Ev.CompareTo(a.Ev);
+                    if (e != 0) return e;
+                }
                 // P54 Sterbefenster (see OrderPlanner.DyingWindow): within one
                 // class, the candidate whose own window closes with the
                 // heroes' next activation strikes before the healthy field -

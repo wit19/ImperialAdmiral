@@ -288,7 +288,8 @@ namespace TacticalAI.Core
         // printed EV is printed strength. NO hero information involved. The
         // sign question is answered lawfully here: P55 (T. 28.11. Regelfakt)
         // removed the old attrition discount - wounds never reduce firepower
-        // - so the Sterbefenster is the ONE lawful vitality effect on order:
+        // - so the Sterbefenster is the ONE lawful vitality effect on the
+        // basis order:
         // it LIFTS the turn of a dying group whose damage is perishable.
         // Unknown-card candidates have no EV -> never lifted ("unknown is
         // never better" law). Degenerate fields (max EV zero = nobody can

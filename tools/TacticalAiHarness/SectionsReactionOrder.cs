@@ -360,6 +360,114 @@ namespace TacticalAiHarness
             // Vacuity tripwire (M14f): zero matching cases = the loop ran no
             // iteration and LAW-9 would be silently gone - loud RED instead.
             Check("law.p25_closer_cases_present", true, p25Cases >= 1);
+
+            // LAW 10 - P59 Verwundeten-Sprung (T. 01.12., Player-44.log
+            // DG016): a wounded striker with printed EV in the field's top
+            // half rides class 4 ABOVE every reaction class - the waiting
+            // R2 guard must not hog slot one while it gets hunted down.
+            // Printed damage EV x2 figures (exact, DieExpectations): DG014
+            // 29/6*2 = 58/6 field max; DG001 13/6*2 = 26/6, half gate
+            // 2*26/6 = 52/6 < 58/6 -> NOT top half; DG009 16/6*2 = 32/6,
+            // 2*32/6 = 64/6 >= 58/6 -> top half (but healthy: no jump).
+            // Class 4 decides the pick seed-free (basis only orders the
+            // runners-up).
+            var fW = ReactionLawVector();   // GUARD holds the R2 (anchor)
+            var vW = WorldEventVector.Project(fW.Events, "law", fW.Hash());
+            var gW1 = new List<GroupFacts>
+            {
+                new GroupFacts("GUARD", 0, "DG001", "Guard", "guard", 2, Rational.One),
+                new GroupFacts("WOUND", 1, "DG014", "Wounded walker", "aggressive",
+                               2, new Rational(1, 2)),
+                new GroupFacts("FRESH", 2, "DG009", "Fresh field", "aggressive",
+                               2, Rational.One),
+            };
+            var pW1 = new List<string> { "GUARD", "WOUND", "FRESH" };
+            string wW1;
+            var pickW1 = ReactionOrder.SelectNext(2, pW1, gW1, cat, "eliminate", 4, 42UL,
+                                                  vW, null, out wW1);
+            Check("law.p59_jump_over_guard_pick", "WOUND", pickW1);
+            var segW1 = wW1.Split(new[] { " ; vor " }, StringSplitOptions.None)[0];
+            Check("law.p59_jump_push_token", true, segW1.Contains("|WS:4"));
+
+            // LAW 10b - the printed supporter NEVER jumps (T.: officers are
+            // by far the weakest group). Same vector, supporter flag on the
+            // wounded heavy card: the R2 guard keeps the head.
+            var gW2 = new List<GroupFacts>
+            {
+                new GroupFacts("GUARD", 0, "DG001", "Guard", "guard", 2, Rational.One),
+                new GroupFacts("WOUND", 1, "DG014", "Wounded commander", "aggressive",
+                               2, new Rational(1, 2), null, null, false, false, false, true),
+                new GroupFacts("FRESH", 2, "DG009", "Fresh field", "aggressive",
+                               2, Rational.One),
+            };
+            string wW2;
+            var pickW2 = ReactionOrder.SelectNext(2, pW1, gW2, cat, "eliminate", 4, 42UL,
+                                                  vW, null, out wW2);
+            Check("law.p59_supporter_never_jumps", "GUARD", pickW2);
+            Check("law.p59_supporter_no_ws_row", false, wW2.Contains("|WS:"));
+
+            // LAW 10c - a wound alone lifts nothing: the wounded DG001 guard
+            // (13/6 printed, below the field's top half next to the healthy
+            // DG014) stays in the old order - no WS row anywhere.
+            var gW3 = new List<GroupFacts>
+            {
+                new GroupFacts("GUARD", 0, "DG001", "Guard", "guard", 2, new Rational(1, 2)),
+                new GroupFacts("FRESH", 1, "DG014", "Fresh walker", "aggressive",
+                               2, Rational.One),
+            };
+            string wW3;
+            ReactionOrder.SelectNext(2, new List<string> { "GUARD", "FRESH" }, gW3, cat,
+                                     "eliminate", 4, 42UL, vW, null, out wW3);
+            Check("law.p59_weak_wound_no_jump", false, wW3.Contains("|WS:"));
+
+            // LAW 10d - inside class 4 the MOST wounded strikes first
+            // (equal printed EV: the wound depth orders, seed-free).
+            var gW4 = new List<GroupFacts>
+            {
+                new GroupFacts("NEARLY_DEAD", 0, "DG014", "Crashing walker", "aggressive",
+                               2, new Rational(1, 4)),
+                new GroupFacts("SCRATCHED", 1, "DG014", "Limping walker", "aggressive",
+                               2, new Rational(3, 4)),
+            };
+            string wW4;
+            var pickW4 = ReactionOrder.SelectNext(2, new List<string> { "NEARLY_DEAD", "SCRATCHED" },
+                                                  gW4, cat, "eliminate", 4, 42UL, null, null, out wW4);
+            Check("law.p59_wound_depth_orders_class4", "NEARLY_DEAD", pickW4);
+
+            // LAW 10e - skill gate: S1 reads the basis only (honest
+            // handicap, no push row); S2+ sees the jump.
+            string wW5a, wW5b;
+            ReactionOrder.SelectNext(2, pW1, gW1, cat, "eliminate", 1, 42UL, vW, null, out wW5a);
+            Check("law.p59_s1_no_ws", false, wW5a.Contains("|WS:"));
+            var pickW5b = ReactionOrder.SelectNext(2, pW1, gW1, cat, "eliminate", 2, 42UL,
+                                                   vW, null, out wW5b);
+            Check("law.p59_s2_jump_pick", "WOUND", pickW5b);
+            Check("law.p59_s2_ws_row", true, wW5b.Contains("|WS:4"));
+
+            // LAW 11 - the P54 Sterbefenster stays alive for the ONE class of
+            // wounded strikers P59 keeps OUT of class 4: a dying printed
+            // supporter (top-half EV, vitality <= 1/4) still lifts WITHIN
+            // its class over a healthy same-class rival - here even with the
+            // NEWER event seq (dying key sits before the seq line).
+            // (Non-supporter dying groups are always class 4 by P59 - the
+            // in-class branch only serves the supporter lane now.)
+            var f11 = ReactionLawVector();   // SHOT already holds R1 (seq 6)
+            f11.Append("HeroActivationStart", 2, P("hero", "Leia"));
+            f11.Append("GroupDamage", 2, new Dictionary<string, object> {
+                { "group", "OFFD" }, { "figure", 0L }, { "wheel", 1L }, { "health", 4L } });
+            f11.Append("HeroActivated", 2, P("hero", "Leia"));  // OFFD: NEWER R1 seq
+            var v11 = WorldEventVector.Project(f11.Events, "law", f11.Hash());
+            var g11 = new List<GroupFacts>
+            {
+                new GroupFacts("OFFD", 0, "DG021", "Dying officer", "support",
+                               1, new Rational(1, 4), null, null, false, false, false, true),
+                new GroupFacts("SHOT", 1, "DG021", "Shooter", "aggressive", 2, Rational.One),
+            };
+            string w11;
+            var pick11 = ReactionOrder.SelectNext(2, new List<string> { "OFFD", "SHOT" }, g11,
+                                                  cat, "eliminate", 4, 42UL, v11, null, out w11);
+            Check("law.p54_dying_supporter_in_class_lift", "OFFD", pick11);
+            Check("law.p54_dying_supporter_no_ws", false, w11.Contains("|WS:"));
         }
 
         // ---- helpers ---------------------------------------------------------

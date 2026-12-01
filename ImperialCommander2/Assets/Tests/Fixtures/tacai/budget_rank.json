@@ -306,8 +306,8 @@
   ],
   "expect": {
     "order": [
-      "buy:DG007",
       "buy:DG017",
+      "buy:DG007",
       "hold"
     ],
     "buy:DG007": {
@@ -559,8 +559,8 @@
   ],
   "expect": {
     "order": [
-      "buy:DG007",
       "buy:DG017",
+      "buy:DG007",
       "hold"
     ],
     "buy:DG007": {
@@ -623,8 +623,8 @@
   ],
   "expect": {
     "order": [
-      "buy:DG007",
       "buy:DG017",
+      "buy:DG007",
       "hold"
     ],
     "buy:DG007": {
@@ -709,6 +709,64 @@
       "blocked": false,
       "score": -391
     }
+  }
+}
+,
+{
+  "name": "lone_supporter_fails_closed",
+  "_law": "P60 (T. 01.12., Player-44 CORE12 r4: threat=5, only the 2-cost officer was affordable and it was bought to lead nobody): a Leader-trait purchase whose landing sections hold no own group is REMOVED before Spar/P57 - the real card re-ranks untouched and the purse stays home.",
+  "zones": [ "S-D" ], "axis": [], "friendly": [],
+  "posture": "defend", "threat": 5, "gain": 1, "dump": false, "future": [],
+  "actions": [
+    { "kind": "buy", "id": "DG004", "name": "Imperialer Offizier", "cost": 2, "size": 1, "supporter": true, "sections": [ "S-C" ] },
+    { "kind": "buy", "id": "DG021", "name": "Sturmtruppen", "cost": 6, "size": 3, "sections": [ "S-C" ] }
+  ],
+  "expect": {
+    "order": [ "buy:DG021", "hold" ],
+    "buy:DG021": { "axis": -1, "zone": 1, "leash": false, "spare": false, "score": 21 }
+  }
+},
+{
+  "name": "supporter_with_leash_survives",
+  "_law": "P60 fail-open half: the SAME officer lands where own located groups stand (friendly [S-A] = leash) - leading something is a real job: 9 + leash 8 = 17, the row runs.",
+  "zones": [ "S-D" ], "axis": [], "friendly": [ "S-A" ],
+  "posture": "defend", "threat": 5, "gain": 1, "dump": false, "future": [],
+  "actions": [
+    { "kind": "buy", "id": "DG004", "name": "Imperialer Offizier", "cost": 2, "size": 1, "supporter": true, "sections": [ "S-A" ] }
+  ],
+  "expect": {
+    "order": [ "buy:DG004", "hold" ],
+    "buy:DG004": { "axis": -1, "zone": 2, "leash": true, "spare": false, "score": 17 }
+  }
+},
+{
+  "name": "supporter_gate_inert_in_dump",
+  "_law": "P60 dump half: in the dump window the threat MUST be spent - the leaderless officer stays a candidate (score 21) and the cost law seats the bigger card first (DG021 6 > DG004 2 on equal facts).",
+  "zones": [ "S-D" ], "axis": [], "friendly": [],
+  "posture": "defend", "threat": 5, "gain": 1, "dump": true, "future": [],
+  "actions": [
+    { "kind": "buy", "id": "DG004", "name": "Imperialer Offizier", "cost": 2, "size": 1, "supporter": true, "sections": [ "S-C" ] },
+    { "kind": "buy", "id": "DG021", "name": "Sturmtruppen", "cost": 6, "size": 3, "sections": [ "S-C" ] }
+  ],
+  "expect": {
+    "order": [ "buy:DG021", "buy:DG004", "hold" ],
+    "buy:DG021": { "axis": -1, "zone": 1, "leash": false, "spare": false, "score": 21 },
+    "buy:DG004": { "axis": -1, "zone": 1, "leash": false, "spare": false, "score": 21 }
+  }
+},
+{
+  "name": "cost_desc_tiebreak_p60",
+  "_law": "P60 tie law (Player-44 r6: nine rows all score 58): equal score and kind - the bigger card claims first (the threat must not rot). The names here would order the OTHER way (A before Z), so the pin tests the cost law itself, not the name.",
+  "zones": [ "S-D" ], "axis": [], "friendly": [],
+  "posture": "defend", "threat": 20, "gain": 4, "dump": false, "future": [],
+  "actions": [
+    { "kind": "buy", "id": "DG013", "name": "A Suchdroide", "cost": 5, "size": 1, "sections": [ "S-C" ] },
+    { "kind": "buy", "id": "DG016", "name": "Z Trandoshaner", "cost": 10, "size": 2, "sections": [ "S-C" ] }
+  ],
+  "expect": {
+    "order": [ "buy:DG016", "buy:DG013", "hold" ],
+    "buy:DG016": { "axis": -1, "zone": 1, "leash": false, "spare": false, "score": 21 },
+    "buy:DG013": { "axis": -1, "zone": 1, "leash": false, "spare": false, "score": 21 }
   }
 }
 ]

@@ -28,6 +28,19 @@
 //  * Leash: a purchase landing on a section that holds own located groups
 //    gets the support bonus (Stufe 3 leash law, lifted to the action
 //    layer as the concept's "Friendly-Sektionen" input).
+//  * P60 pointloser Supporter (T. 01.12., Player-44 CORE12 r4/r6: the
+//    purchase law bought a third officer while none of the earlier ones
+//    had anyone to lead): a SUPPORTER purchase (the caller sets
+//    BudgetAction.Supporter from the printed Leader trait - a row fact,
+//    never a name match) whose landing sections hold NO own group (leash
+//    false) fails CLOSED - it is removed BEFORE the Spar/P57 stages, so a
+//    dead candidate can never pull a real card into the Spar-Regel as
+//    "naechste Kaufstufe" either. The card simply stays in the hand: if
+//    the facts later give it something to lead, the next ranking may buy
+//    it again (skip + rerank, the P41e Massive template; the printed
+//    price is never re-priced). Inert in the dump window (the threat MUST
+//    be spent there - then even a leaderless body pressures the board)
+//    and never touches reinforcements.
 //  * Spar-Regel (concept Stufe 2, Player-33 deficit 2 "kein Horizont"):
 //    a HEAVY purchase (>= 3/5 of the account) that would leave the rest
 //    BELOW the cheapest still-buyable card (naechste-Kaufstufe) AND that
@@ -36,9 +49,15 @@
 //    bigger purchase is one round away. Sparen NIE im Dumpfenster
 //    (dumpWindow true => the rule is inert) and NIE for reinforcements
 //    (keeping a fighting group at strength is never "wasting").
-//  * Tie law: score, then kind (reinforce before buy - the proven
-//    sequence - before hold), then name Ordinal, then id Ordinal. Never
-//    a coin flip; the hold action (score 0) can only outrank actions the
+//  * Tie law (P60 extended, T. 01.12., Player-44 r6: nine candidates all
+//    scored 58 - identical section facts - and the name law alone let
+//    "AT-ST" lead and a 2-cost officer slip into slot 2 ahead of a 5-cost
+//    scout that would also have fit the purse): score, then kind
+//    (reinforce before buy - the proven sequence - before hold), then
+//    COST DESCENDING (DataStore's proven "the threat must not rot" law:
+//    on equal facts the bigger card is the bigger claim, and the leftover
+//    stays usable), then name Ordinal, then id Ordinal. Never a coin
+//    flip; the hold action (score 0) can only outrank actions the
 //    Spar-Regel pushed negative.
 using System;
 using System.Collections.Generic;
@@ -66,6 +85,12 @@ namespace TacticalAI.Core
         public int Speed;             // P57 buy fact: printed card speed
                                       // (0/unknown => the arrival stage is
                                       // inert for this row, Loch-Gesetz)
+        public bool Supporter;        // P60 buy fact: caller read the
+                                      // printed Leader trait (data-truth
+                                      // traits lane, never a name match).
+                                      // A supporter WITHOUT leash fails
+                                      // CLOSED - nothing to lead at the
+                                      // landing sections.
         public int ArrivalDist = -1;  // P57 buy fact: caller-measured hop
                                       // lower bound from the row's Sections
                                       // (fresh DPs) to the fight anchor;
@@ -98,6 +123,8 @@ namespace TacticalAI.Core
                    + (Speed > 0 ? " spd=" + Speed : "")
                    + (ArrivalDist >= 0 ? " arr=" + ArrivalDist : "")
                    + (ArrivalBlocked ? " blocked=1" : "")
+                   // P60 marker, same conditional law: absent = pre-P60
+                   + (Supporter ? " sup=1" : "")
                    + " score=" + Score;
         }
     }
@@ -214,6 +241,24 @@ namespace TacticalAI.Core
                 a.Score = s;
             }
 
+            // ------------------------------------------- P60 pointloser
+            // Supporter (T. 01.12., Player-44 CORE12: three officers on
+            // the board, each bought to lead figures that were not near
+            // any landing point). A supporter purchase WITHOUT leash has
+            // nothing to lead where it would land - it fails CLOSED here,
+            // before the Spar-Regel and P57 read the row: a dead candidate
+            // must not become anyone's "naechste Kaufstufe" and must not
+            // occupy a landing slot a fighting card could use. Skip +
+            // rerank exactly as the P41e Massive gate does on the caller
+            // side: no cost math moves, the card stays in the hand, and
+            // when the facts later give it figures to lead the next
+            // ranking buys it again. Inert in the dump window (the threat
+            // MUST be spent - then a body still pressures); reinforcements
+            // never carry the flag's consequence (leading is not the job
+            // of keeping a standing group whole).
+            if (!dumpWindow)
+                list.RemoveAll(a => a.Kind == KindBuy && a.Supporter && !a.Leash);
+
             // ---------------------------------------------------- Spar-Regel
             // Cheapest other buy cost = the "naechste Kaufstufe" the rest
             // must not fall below. Bigger-card reachability uses the SAME
@@ -302,6 +347,12 @@ namespace TacticalAI.Core
                 if (x.Score != y.Score) return x.Score > y.Score ? -1 : 1;
                 int kr = KindRank(x.Kind) - KindRank(y.Kind);
                 if (kr != 0) return kr;
+                // P60 tie law: equal facts, equal posture - the bigger
+                // card claims first ("the threat must not rot", the
+                // proven GetStrictDeployable law): the leftover after the
+                // big card stays spendable at the next rank, while the
+                // cheap-first order used to strand the account on trinkets.
+                if (x.Cost != y.Cost) return x.Cost > y.Cost ? -1 : 1;
                 int n = string.Compare(x.Name ?? "", y.Name ?? "", StringComparison.Ordinal);
                 if (n != 0) return n;
                 return string.Compare(x.Id ?? "", y.Id ?? "", StringComparison.Ordinal);

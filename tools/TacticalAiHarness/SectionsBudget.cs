@@ -76,6 +76,9 @@ namespace TacticalAiHarness
                         // claim => the Anfahrt law stays inert for the row)
                         Speed = a.ContainsKey("speed") && a["speed"] != null ? (int)Json.AsLong(a["speed"]) : 0,
                         ArrivalDist = a.ContainsKey("arrival") && a["arrival"] != null ? (int)Json.AsLong(a["arrival"]) : -1,
+                        // P60 supporter fact (optional: absent => false =>
+                        // the row is an ordinary purchase, gate inert)
+                        Supporter = a.ContainsKey("supporter") && a["supporter"] != null && Json.AsBool(a["supporter"]),
                     };
                     foreach (var s in BudgetStrList(a, "sections")) act.Sections.Add(s);
                     actions.Add(act);   // null junk rows are exercised via the null literal below

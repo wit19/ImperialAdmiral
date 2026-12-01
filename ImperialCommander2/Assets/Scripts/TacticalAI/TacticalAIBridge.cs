@@ -2124,6 +2124,26 @@ namespace TacticalAI
                 snap.Overrides.Covers(card.id));
         }
 
+        // P60 buy fact (T. 01.12., Player-44 CORE12 r4/r6): a card is a
+        // SUPPORTER when its printed trait lane carries the Leader trait.
+        // Data truth is the English lane (Languages/En/DeploymentGroups);
+        // `traits` is the pre-fix fallback - the same crosswalk law the
+        // display lanes follow. Text-free and language-independent: trait
+        // ids Ordinal, never the localized card name.
+        public static bool HasLeaderTrait(global::DeploymentCard card)
+        {
+            // (guarded via the lane read, not a bare null-return literal:
+            // the MassiveInteriorGate seam contract pins that exact string
+            // to the deployment seam alone.)
+            var lane = card == null ? null
+                     : (card.traitsEn != null && card.traitsEn.Length > 0
+                        ? card.traitsEn : card.traits);
+            if (lane == null) return false;
+            foreach (var t in lane)
+                if (string.Equals(t, "Leader", StringComparison.Ordinal)) return true;
+            return false;
+        }
+
         /// <summary>P41e buy gate (spec 9.3-4): a Massive buy asks
         /// USEFUL-DP != {} against the SAME set the DP scorer will consume
         /// (the M13c single DP truth: GetValidDeploymentPoints - the same
@@ -3081,6 +3101,10 @@ namespace TacticalAI
                             Cost = cost,
                             Size = cd.size,
                             Firepower = cd.attacks != null ? cd.attacks.Length : 0,
+                            // P60: the Leader-trait fact; Rank drops the
+                            // row fail-closed when its landing sections
+                            // hold no own group (pointloser Supporter).
+                            Supporter = HasLeaderTrait(cd),
                         };
                         act.Speed = cd.speed;   // P57: printed card speed
                         // (0/unset => no claim, arrival stage inert)

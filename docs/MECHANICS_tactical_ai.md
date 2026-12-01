@@ -1503,6 +1503,7 @@ never a hex, never a coordinate):**
 | friendly leash | +8 to buys landing on a section holding own located groups | entry-ledger Kontaktlage |
 | Spar-Regel | −400 on the deferred buy | see below |
 | P57 Anfahrt | demotion below the weakest reachable buy (never below hold) | see below |
+| P60 pointloser Supporter | FAIL-CLOSED — the row is removed before Spar/P57 | Leader-trait buy (printed trait lane, `traitsEn` data truth) whose landing sections hold no own located group; inert in the dump window (`budget_rank.lone_supporter_fails_closed`, `supporter_with_leash_survives`, `supporter_gate_inert_in_dump`) |
 
 Posture truth is the doctrine-level `_doctrineEffective` (hunt/defend);
 before any doctrine round the descriptive feed posture maps over
@@ -1556,14 +1557,41 @@ speed is card truth, the anchor is public-board observation — no hero
 information beyond what the DP scorer already reads
 (`budget_rank.p57_*`, replay case `p57_arrival_reorders_player43`).
 
+**Pointloser Supporter (P60, T. 01.12., Player-44 CORE12).** In that
+playtest the purchase law landed a THIRD Imperial Officer while none of
+the officers already on the board had any figure near a landing point to
+lead ("warum ein Offizier? da holt man doch keinen Supporter"). The fact
+is public: the card's printed trait lane says Leader, and the friendly
+entry-ledger says whether the landing sections hold anything to lead. So
+a Leader-trait buy WITHOUT leash fails CLOSED — the row is removed before
+Spar-Regel and P57 read it (a dead candidate must not become anyone's
+"nächste Kaufstufe" and must not occupy a landing slot a fighting card
+could use), the rest re-ranks untouched, the card stays in the hand and
+may be bought again once the facts give it figures to lead (skip +
+rerank, the P41e Massive template; no cost math moves). Inert in the dump
+window (threat MUST be spent — then even a leaderless body pressures the
+board, `supporter_gate_inert_in_dump`) and never touches reinforcements
+(keeping a standing group whole is not leading). Fail-open half: the same
+officer landing where own located groups stand scores leash +8 and buys
+normally (`supporter_with_leash_survives`). Fairness-clean: printed trait
++ own entry ledger — nothing the table cannot see
+(`budget_rank.lone_supporter_fails_closed`).
+
 **Hold row.** "Do nothing this round" participates in the sort at score 0
 — only Spar-penalised actions fall behind it. The consumer STOP LAW: the
 bridge returns picks only up to the hold row; everything below it is
 spared by design and never reaches the popup.
 
 **Tie law.** Score → kind (reinforce before buy before hold — the proven
-strict default survives inside the ranking) → name Ordinal → id Ordinal.
-Zero RNG (`budget_rank.tie_law_name_then_id_and_kind_first`).
+strict default survives inside the ranking) → **cost descending** (P60,
+T. 01.12.: nine candidates in one Player-44 round scored identically 58 —
+identical section facts — and the old name law alone handed the AT-ST the
+lead while a 2-cost officer slipped into slot 2 ahead of a 5-cost scout
+that would also have fit the purse; now the bigger card claims first, the
+DataStore's proven "die Bedrohung darf nicht rotten" law) → name Ordinal
+→ id Ordinal. Zero RNG
+(`budget_rank.tie_law_name_then_id_and_kind_first`,
+`budget_rank.cost_desc_tiebreak_p60`).
 
 **Null-Law + Mode-Gate (acceptance (d)).** No section graph OR (no feed
 zone AND no axis zone) ⇒ `Rank` returns null ⇒ both popups run today's

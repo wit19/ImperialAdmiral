@@ -302,7 +302,7 @@ namespace TacticalAiHarness
                             Guid = g, Name = poolName[g], SectionGuid = poolSec[g], X = 0, Y = 0,
                         });
                     var ch = DeploymentAnchors.ChooseScored(
-                        cands, new DeployAnchor[0], null, null, seed, round, null, null, out _);
+                        cands, new DeployAnchor[0], null, null, seed, round, null, null, null, out _);
                     return ch == null ? "" : ch.Candidate.Guid;
                 };
                 Check("interior[dpfilter." + name + "].winner",

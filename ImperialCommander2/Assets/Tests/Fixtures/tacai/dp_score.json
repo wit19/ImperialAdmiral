@@ -9,7 +9,8 @@
   "whose tie falls to the SEED CHAIN (dyn green-vs-green, all-used) were",
   "produced by --record once and reviewed. null_law pins: with NO fact at all",
   "the scored path lands bit-identically on the legacy XOR OrderBy line.",
-  "Rows are DpRow.Dump() in candidate input order."
+  "Rows are DpRow.Dump() in candidate input order.",
+  "P61 (T. 01.12.): SEAL stage between zone and leash - open ground hugging a Banned objective raises its DP (claim only, never a demotion); cases p61_*."
  ],
  "score_cases": [
   {
@@ -243,7 +244,77 @@
     ]
    }
   }
+ 
+,{
+ "name": "p61_seal_beats_far_ground",
+ "_law": "P61 (T. 01.12., Player-44 r6: the Massive AT-ST fell to a far start-section DP because the lab - the fight - is Banned ground for it). DP-PORCH stands on the OPEN section hugging the banned objective (the caller's SealSection fact), DP-FAR on far green ground; no other facts. The SEAL claim (stage 4) alone seats the porch DP - before the seed chain, so this winner is hand-pilled.",
+ "seed": 4, "round": 6,
+ "cands": [
+  { "guid": "dp-far", "name": "DP Green 2", "section": "S-GREEN", "x": 990, "y": 980 },
+  { "guid": "dp-porch", "name": "DP Green 1", "section": "S-PORCH", "x": 920, "y": 1060 }
  ],
+ "seal": [ "S-PORCH" ],
+ "expect": {
+  "winner": "dp-porch",
+  "rows": [
+   "DP Green 2|tier=1|anchor=-|zone=-|own=0|fresh=1",
+   "DP Green 1|tier=1|anchor=-|zone=-|own=0|fresh=1|seal=1"
+  ],
+  "cmp": { "alt": "dp-far", "stage": "seal", "winner_pairwise": true }
+ }
+},
+{
+ "name": "p61_seal_outranks_leash",
+ "_law": "P61 stage order: the seal claim (4) sits BEFORE the friend leash (5) - the open ground hugging the objective outranks ground that merely holds own groups.",
+ "seed": 4, "round": 6,
+ "sections": [ "S-GREEN", "S-PORCH" ],
+ "cands": [
+  { "guid": "dp-leash", "name": "DP Green 2", "section": "S-GREEN", "x": 990, "y": 980 },
+  { "guid": "dp-porch", "name": "DP Green 1", "section": "S-PORCH", "x": 920, "y": 1060 }
+ ],
+ "own": [ "S-GREEN" ],
+ "seal": [ "S-PORCH" ],
+ "expect": {
+  "winner": "dp-porch",
+  "rows": [
+   "DP Green 2|tier=1|anchor=-|zone=-|own=1|fresh=1",
+   "DP Green 1|tier=1|anchor=-|zone=-|own=0|fresh=1|seal=1"
+  ],
+  "cmp": { "alt": "dp-leash", "stage": "seal", "winner_pairwise": true }
+ }
+},
+{
+ "name": "p61_seal_inert_when_unclaimed",
+ "_law": "P61 claim-raiser half: a seal section that NO candidate stands in adds NO claim - nobody is demoted, the rows stay byte-identical to the pre-P61 dumps and the leash (5) decides as always.",
+ "seed": 4, "round": 6,
+ "sections": [ "S-GREEN", "S-PORCH" ],
+ "cands": [
+  { "guid": "dp-leash", "name": "DP Green 2", "section": "S-GREEN", "x": 990, "y": 980 },
+  { "guid": "dp-porch", "name": "DP Green 1", "section": "S-PORCH", "x": 920, "y": 1060 }
+ ],
+ "own": [ "S-GREEN" ],
+ "seal": [ "S-NOPE" ],
+ "expect": {
+  "winner": "dp-leash",
+  "rows": [
+   "DP Green 2|tier=1|anchor=-|zone=-|own=1|fresh=1",
+   "DP Green 1|tier=1|anchor=-|zone=-|own=0|fresh=1"
+  ],
+  "cmp": { "alt": "dp-porch", "stage": "leash", "winner_pairwise": true }
+ }
+},
+{
+ "name": "p61_seal_tie_falls_to_seed",
+ "_law": "P61: seal is a claim, not a coin - when BOTH candidates stand in the seal section the stage calls them equal and the legacy seed chain decides (record-only winner).",
+ "seed": 4, "round": 6,
+ "sections": [ "S-PORCH" ],
+ "cands": [
+  { "guid": "dp-a", "name": "DP Porch 1", "section": "S-PORCH", "x": 900, "y": 1000 },
+  { "guid": "dp-b", "name": "DP Porch 2", "section": "S-PORCH", "x": 910, "y": 1010 }
+ ],
+ "seal": [ "S-PORCH" ]
+}
+],
  "null_law": [
   {
    "name": "hoth12_r4_no_facts",

@@ -102,6 +102,11 @@ namespace TacticalAI.Core
         public int ZoneDist = int.MaxValue;  // graph hops to the nearest battle zone
         public bool Own;                     // friendly-leash fact (own group's section)
         public bool Fresh = true;            // DP not used by the deploy ledger
+        public bool Seal;                    // P61: DP stands in a seal section
+                                             // (nearest OPEN ground around a
+                                             // Banned objective section). The
+                                             // caller's fact; false everywhere
+                                             // the seal lane is inert.
         public ulong Seed;                   // legacy tie key (last resort)
 
         public string Dump()
@@ -113,7 +118,10 @@ namespace TacticalAI.Core
                     : (double.IsNaN(AnchorDist) ? "sec" : AnchorDist.ToString("0.##", ci)))
                 + "|zone=" + (ZoneKnown ? ZoneDist.ToString(ci) : "-")
                 + "|own=" + (Own ? "1" : "0")
-                + "|fresh=" + (Fresh ? "1" : "0");
+                + "|fresh=" + (Fresh ? "1" : "0")
+                // P61 marker, conditional so every pre-P60 row stays
+                // byte-identical (vector canon law): absent = no seal claim.
+                + (Seal ? "|seal=1" : "");
         }
     }
 
@@ -360,6 +368,16 @@ namespace TacticalAI.Core
             return false;
         }
 
+        // P61 seal-section fact (same membership law as the leash hit:
+        // OrdinalIgnoreCase GUID equality; null/empty list = no claim).
+        static bool SectionHit(string sec, IList<string> sections)
+        {
+            if (string.IsNullOrEmpty(sec) || sections == null) return false;
+            for (int i = 0; i < sections.Count; i++)
+                if (SameGuid(sec, sections[i])) return true;
+            return false;
+        }
+
                 /// <summary>Ranked choice over non-empty candidates. Ordering law
         /// (fixplan C2): (a) DP in an anchor section beats every DP outside;
         /// (b) inside one and the same section, the smaller distance to
@@ -397,7 +415,7 @@ namespace TacticalAI.Core
         {
             List<DpRow> ignored;
             return ChooseScored(cands, anchors, null, null,
-                                sessionSeed, round, ownSections, null, out ignored);
+                                sessionSeed, round, ownSections, null, null, out ignored);
         }
 
         /// <summary>P33-H4 (T. 08.11, CONCEPT_drohungsbudget Sec.2 Stufe 3):
@@ -417,14 +435,26 @@ namespace TacticalAI.Core
         ///      unrecorded route is NO CLAIM, never "far" - a candidate with
         ///      a recorded route beats a claimless one, two claimless ones
         ///      stay tied). graph null / zones empty => stage inert.
-        ///   4. FRIEND LEASH (ownSections): now a Vollrecht (see Choose doc).
-        ///   5. DP-DIVERSITAET (usedDps = the deploy-ledger points + the
+        ///   4. SEAL SECTION (P61, T. 01.12., Player-44 r6: the Massive AT-ST
+        ///      was BANNED from the lab section where the fight lived and fell
+        ///      back to a far start-section DP - "am Ende dort spawnen" asked
+        ///      for the exit, and interior RR law forbids exactly that ground):
+        ///      among candidates the earlier stages called equal, one standing
+        ///      in a SEAL section (InteriorLaw.SealSection - the nearest OPEN
+        ///      ground around the Banned objective section) beats one outside.
+        ///      A pure CLAIM-RAISER: sealSections null/empty, or no candidate
+        ///      in a seal section, adds NO claim and the rows stay tied - no
+        ///      DP is ever demoted (rebels can never "enforce quiet" at a DP).
+        ///      The law never spawns into the hole: the seal is open ground by
+        ///      construction (the SealSection BFS).
+        ///   5. FRIEND LEASH (ownSections): now a Vollrecht (see Choose doc).
+        ///   6. DP-DIVERSITAET (usedDps = the deploy-ledger points + the
         ///      points this mission's bridge picks already chose): an UNUSED
         ///      DP beats a used one (letzte Welle nicht auf denselben Punkt),
         ///      but only among candidates every earlier stage called equal -
         ///      it never out-ranks a spatial or leash claim. All used => all
         ///      tied => the law never walls the choice. null/empty => inert.
-        ///   6. the LEGACY seed chain TieKey -> Name -> Guid, bit-identical.
+        ///   7. the LEGACY seed chain TieKey -> Name -> Guid, bit-identical.
         /// Determinism: no RNG anywhere; the same inputs yield the same pick.
         /// rows: every scored candidate in CALLER ORDER for the EXPLAIN line
         /// and the vectors (may be null when the caller needs no parts).</summary>
@@ -435,6 +465,7 @@ namespace TacticalAI.Core
                                                 ulong sessionSeed, int round,
                                                 IList<string> ownSections,
                                                 IList<string> usedDps,
+                                                IList<string> sealSections,
                                                 out List<DpRow> rows)
         {
             rows = null;
@@ -458,6 +489,7 @@ namespace TacticalAI.Core
                                  ? Math.Sqrt(secDistSq) : double.NaN,
                     Own = OwnSectionHit(c.SectionGuid, ownSections),
                     Fresh = !UsedHit(c.Guid, usedDps),
+                    Seal = SectionHit(c.SectionGuid, sealSections),
                     Seed = TieKey(c.Name, sessionSeed, round),
                 };
                 bool zk; int zd;
@@ -508,13 +540,17 @@ namespace TacticalAI.Core
                 if (c.ZoneKnown != b.ZoneKnown) return c.ZoneKnown ? -1 : 1;
                 if (c.ZoneDist != b.ZoneDist) return c.ZoneDist < b.ZoneDist ? -1 : 1;
             }
-            // stage 4: friend leash as Vollrecht (0 when both/neither/no data)
+            // stage 4 (P61): SEAL claim - a candidate standing in a seal
+            // section (open ground hugging the Banned objective) beats one
+            // outside; both inside or both outside: no claim, fall through.
+            if (c.Seal != b.Seal) return c.Seal ? -1 : 1;
+            // stage 5: friend leash as Vollrecht (0 when both/neither/no data)
             int ownCmp = OwnSectionCompare(c.Candidate.SectionGuid, b.Candidate.SectionGuid, ownSections);
             if (ownCmp != 0) return ownCmp;
-            // stage 5: DP diversity - unused beats used (both fresh or both
+            // stage 6: DP diversity - unused beats used (both fresh or both
             // used, or no ledger data: inert, falls through).
             if (c.Fresh != b.Fresh) return c.Fresh ? -1 : 1;
-            // stage 6: the legacy seed chain, bit-identical
+            // stage 7: the legacy seed chain, bit-identical
             if (c.Seed != b.Seed) return c.Seed < b.Seed ? -1 : 1;
             int cmp = string.Compare(c.Candidate.Name ?? "", b.Candidate.Name ?? "",
                                      StringComparison.Ordinal);
@@ -527,11 +563,11 @@ namespace TacticalAI.Core
         /// ladder as a PAIRWISE read-back over already-materialized rows, so
         /// the log can print WHY the winner beat the strongest alternative
         /// instead of leaving the fresh/leash transitions to interpretation.
-        /// DecideScored mirrors CompareScored exactly, except stage 4 reads
+        /// DecideScored mirrors CompareScored exactly, except stage 5 reads
         /// the row's materialized Own fact (OwnSectionCompare over
         /// ownSections is exactly Own=true outranking Own=false, both or
-        /// neither = inert). Returns "tier"|"dist"|"zone"|"leash"|"fresh"|
-        /// "seed"|"name"|"guid"|"equal". Null-safe: "".</summary>
+        /// neither = inert). Returns "tier"|"dist"|"zone"|"seal"|"leash"|
+        /// "fresh"|"seed"|"name"|"guid"|"equal". Null-safe: "".</summary>
         public static int DecideScored(DpRow c, DpRow b)
         {
             if (c == null || b == null) return 0;
@@ -546,6 +582,7 @@ namespace TacticalAI.Core
                 if (c.ZoneKnown != b.ZoneKnown) return c.ZoneKnown ? -1 : 1;
                 if (c.ZoneDist != b.ZoneDist) return c.ZoneDist < b.ZoneDist ? -1 : 1;
             }
+            if (c.Seal != b.Seal) return c.Seal ? -1 : 1;
             if (c.Own != b.Own) return c.Own ? -1 : 1;
             if (c.Fresh != b.Fresh) return c.Fresh ? -1 : 1;
             if (c.Seed != b.Seed) return c.Seed < b.Seed ? -1 : 1;
@@ -572,6 +609,7 @@ namespace TacticalAI.Core
                 if (c.ZoneKnown != b.ZoneKnown) return "zone";
                 if (c.ZoneDist != b.ZoneDist) return "zone";
             }
+            if (c.Seal != b.Seal) return "seal";
             if (c.Own != b.Own) return "leash";
             if (c.Fresh != b.Fresh) return "fresh";
             if (c.Seed != b.Seed) return "seed";

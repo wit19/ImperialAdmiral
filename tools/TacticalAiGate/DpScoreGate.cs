@@ -71,7 +71,7 @@ public static class DpScoreGate
     {
         List<DpRow> rows;
         var pick = DeploymentAnchors.ChooseScored(cands, anchors, graph, zones,
-                                                  seed, round, own, used, out rows);
+                                                  seed, round, own, used, null, out rows);
         return pick == null ? null : pick.Candidate.Guid;
     }
 

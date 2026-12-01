@@ -7,7 +7,9 @@
 // anchor distance -> BATTLE-ZONE graph hop distance (claim beats no claim;
 // Loch-Gesetz: unmeasured = no claim, never "far") -> FRIEND LEASH as a
 // Vollrecht (after all spatial stages, before diversity) -> DP-DIVERSITAET
-// (unused beats used, only inside a tie) -> the LEGACY seed chain,
+// (unused beats used, only inside a tie) -> the LEGACY seed chain; the
+// P61 SEAL stage sits between zone and leash (a DP in the open ground
+// hugging a Banned objective beats one outside - claim-raiser only).
 // bit-identical. Determinism: no RNG, sequential challenge in caller order.
 //
 // VECTOR DISCIPLINE (tacai-harness-fixtures law): RELATIONS are hand-pilled
@@ -96,10 +98,11 @@ namespace TacticalAiHarness
                 var zones = StrList("zones");
                 var own = StrList("own");
                 var used = StrList("used");
+                var seal = StrList("seal");   // P61 seal sections (absent = inert)
 
                 List<DpRow> rows;
                 var pick = DeploymentAnchors.ChooseScored(cands, anchors, graph, zones,
-                                                          seed, round, own, used, out rows);
+                                                          seed, round, own, used, seal, out rows);
                 var rowDumps = rows == null
                     ? new List<string>()
                     : rows.Select(r => r.Dump()).ToList();
@@ -119,7 +122,7 @@ namespace TacticalAiHarness
                 // determinism: the same inputs must yield the same answer.
                 List<DpRow> rows2;
                 var pick2 = DeploymentAnchors.ChooseScored(cands, anchors, graph, zones,
-                                                           seed, round, own, used, out rows2);
+                                                           seed, round, own, used, seal, out rows2);
                 Check(path + "|determinism",
                       pick == null ? "" : pick.Candidate.Guid,
                       pick2 == null ? "" : pick2.Candidate.Guid);
@@ -226,13 +229,13 @@ namespace TacticalAiHarness
                 List<DpRow> rows;
                 var pick = DeploymentAnchors.ChooseScored(cands, new DeployAnchor[0],
                                                           null, null, seed, round,
-                                                          null, null, out rows);
+                                                          null, null, null, out rows);
                 Check(path + "|xor_line_bit_identical", legacy.Guid, pick.Candidate.Guid);
                 var wrap = DeploymentAnchors.Choose(cands, null, seed, round);
                 Check(path + "|wrapper_equals_scored", pick.Candidate.Guid, wrap.Candidate.Guid);
                 Check(path + "|rows_inert", true,
                       rows.All(r => r.Tier == 1 && !r.HasAnchor && !r.ZoneKnown &&
-                                    !r.Own && r.Fresh));
+                                    !r.Own && !r.Seal && r.Fresh));
             }
 
             if (Record)

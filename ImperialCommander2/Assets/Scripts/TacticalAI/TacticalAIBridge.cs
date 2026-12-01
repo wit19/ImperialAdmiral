@@ -2371,6 +2371,50 @@ namespace TacticalAI
                     }
                 }
             }
+            // P61 SEAL LANE (T. 01.12., Player-44 r6: "am Ende dort spawnen"
+            // - the exit/lab section IS the fight, but interior RR law bans
+            // the Massive from exactly that ground, and the old ladder then
+            // dropped the AT-ST to a far start-section DP). When a public
+            // objective section - an anchor section or a battle zone - is a
+            // pure-Banned hole, the Core's existing seal doctrine names the
+            // nearest OPEN section around it; a usable DP standing there
+            // gets a tier-free CLAIM (CompareScored stage 4) and nothing
+            // else changes. Massive-only (non-Massive may enter the hole
+            // directly - they never need a seal), graph/snapshot absent =>
+            // the lane is null and the ladder stays bit-identical.
+            List<string> sealSecs = null;
+            try
+            {
+                var sealGraph = LastSectionSpace != null ? LastSectionSpace.Graph : null;
+                if (sealGraph != null && interior != null && !interior.IsEmpty &&
+                    CatalogCardIsMassive(card.id))
+                {
+                    var objectiveSecs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    foreach (var a in anchors)
+                        if (a != null && !string.IsNullOrEmpty(a.SectionGuid))
+                            objectiveSecs.Add(a.SectionGuid);
+                    foreach (var z in zones)
+                        if (!string.IsNullOrEmpty(z)) objectiveSecs.Add(z);
+                    var dpSecs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    foreach (var x in dps)
+                        if (x != null) dpSecs.Add(x.mapSectionOwner.ToString());
+                    foreach (var bs in objectiveSecs)
+                    {
+                        if (interior.SectionStatusOf(bs) != Tac.SectionStatusT.Banned) continue;
+                        var seal = Tac.InteriorLaw.SealSection(
+                            bs, sealGraph.NeighborsOf, interior.SectionStatusOf);
+                        if (seal != null && dpSecs.Contains(seal) &&
+                            (sealSecs == null || !sealSecs.Contains(seal)))
+                        {
+                            if (sealSecs == null) sealSecs = new List<string>();
+                            sealSecs.Add(seal);
+                            Debug.Log("[dp-seal] card=" + card.id +
+                                      " banned=" + bs + " seal=" + seal);
+                        }
+                    }
+                }
+            }
+            catch { sealSecs = null; }   // a hiccup never blocks a deploy
             if (anchors.Count > 0 || zones.Count > 0 ||
                 ownSecs.Count > 0 || usedDps.Count > 0)
             {
@@ -2389,7 +2433,7 @@ namespace TacticalAI
                     cands, anchors,
                     LastSectionSpace != null ? LastSectionSpace.Graph : null,
                     zones, SessionSeed(), CurrentRound(), ownSecs, usedDps,
-                    out scoreRows);
+                    sealSecs, out scoreRows);
                 if (pick != null && pick.Candidate != null &&
                     Guid.TryParse(pick.Candidate.Guid, out var scoreChosen))
                 {

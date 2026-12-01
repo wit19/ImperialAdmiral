@@ -476,11 +476,23 @@ sequentially): (a) DP section == anchor section first; (b) distance to the neare
 live anchor INSIDE that section (world distance across section borders is still
 never compared); (c) battle-zone distance — `SectionGraph` hop lower bound from the
 DP's section toward the Kampfzone (anchor sections + the S-D threat/contest/ring
-zones; a recorded route beats no recorded route, absence is never a penalty); (d)
-the friend leash as a **Vollrecht** (own group's section wins after all spatial
-stages — concentration instead of splitting the landing); (e) DP-DIVERSITAET — a
+zones; a recorded route beats no recorded route, absence is never a penalty);
+**(d) the P61 SEAL claim (T. 01.12., Player-44 r6)** — when an objective
+section (anchor or zone) is a pure-Banned hole for the Massive card being
+placed, the Core's existing seal doctrine (`InteriorLaw.SealSection`: nearest
+OPEN section over passable ground, fixed tie = BFS layer then ordinal id)
+names the open ground hugging it, and a usable DP standing there gets a
+claim (harness vectors `dp_score.json` `p61_*`). Pure claim-raiser: no seal
+fact, no seal section occupied, or a non-Massive card ⇒ zero rows marked,
+the ladder is bit-identical; no DP is ever demoted, so rebels can never
+"enforce quiet" at a DP, and the seal is open ground by construction — the
+law never spawns into the hole. The forensic line `[dp-seal] card=… banned=…
+seal=…` prints per pass; (e)
+the friend leash as a **Vollrecht** (own group's section wins after all
+spatial stages — concentration instead of splitting the landing); (f)
+DP-DIVERSITAET — a
 point the deploy ledger already recorded loses to an unused one (the Green-1 cluster
-of Player-33 §3; inert when every point is used); (f) every remaining tie falls onto
+of Player-33 §3; inert when every point is used); (g) every remaining tie falls onto
 the PRE-EXISTING seed chain (sessionSeed^round → name → GUID). With NO fact at all
 (no anchor, no zone, no ledger data) the legacy chooser line runs bit-identical
 (harness pin `dp_anchors.json` D1, live law gate `DpScoreGate`, vectors

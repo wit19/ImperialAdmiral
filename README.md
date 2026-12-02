@@ -26,6 +26,18 @@ Star Wars, the Star Wars logo, and all other logos, characters, artwork, stories
 - A section-space picture of where the fight is likely, built with zero new inputs from the players; deterministic seeds: same seed, mission and level give identical orders
 - UI texts in German and English (the other shipped languages currently mirror English); a parity harness of tens of thousands of automated checks plus build gates stands in front of every release
 
+### How to play the doctrines (if you come from Imperial Commander)
+
+This mode has no drawn instruction cards — the original Imperial Commander mode has. The app prints one order per Imperial activation. How you execute it stays governed by the printed game rules, and they leave you room:
+
+- The **doctrine line leads** the order. For Guard, Hunter and Blocker, the zone decides the attack more strongly than the target name does.
+- **Work the if–then tree top-down.** The first line that is true on your board is the order; every line under it is dead.
+- **A target in brackets is a wish** (`Primärziel: (Fenn)`) — a better hero inside the zone may have it. Without brackets the named hero is strict.
+- **"Move up to N" means up to.** Path and ending tile are yours; standing still is often the best execution of a Guard order.
+- **Flip the activation chip at the end of the hero's turn.** Only then does the next order read the board.
+
+The printed rules stay the law: the AI rolls no dice, changes no values, and difficulty changes how well it chooses, never what it may choose. The full walkthrough with all six roles sits in the [Tactical AI guide](docs/WIKI_tactical_ai.md#the-doctrines).
+
 **Why a fork and not a pull request?** It started as one: [PR #194](https://github.com/GlowPuff/ImperialCommander2/pull/194). The upstream maintainers preferred the idea to mature on a fork first, with a standing invitation to return once it is ready - so that is what this repo does, and the door stays open. The base app and its donation link belong to GlowPuff; all credit for it stays with them.
 
 ### Downloads and docs for this fork

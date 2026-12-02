@@ -188,7 +188,7 @@ namespace TacticalAiHarness
             Dictionary<string, int> sm;
             Check("p62_shipped_diala05_row", true, t.SkillMods.TryGetValue("diala05", out sm));
             Check("p62_shipped_diala05_blocker", -20L, (long)sm["blocker"]);
-            Check("p62_shipped_row_count", 1L, (long)t.SkillMods.Count);
+            Check("p62_shipped_row_count", 3L, (long)t.SkillMods.Count); // P64 added fenn rows
             Check("p62_no_junk_pattern_keys", true,
                   t.SkillMods.Values.All(d => d.Keys.All(Patterns.IsPattern)));
             // Arithmetic: additive, clamp at 0, zero rows dropped, no key
@@ -241,6 +241,55 @@ namespace TacticalAiHarness
             }
             Check("p62_sweep_mod_never_blocker", 0L, blockerDrawsMod);
             Check("p62_sweep_blocker_existed_before", true, blockerDraws > 0);
+
+            // ------------------- P64 splash law: Fenn's blast cards (T. 02.12.)
+            // T.'s card table: fenn07 "Elitesoldat der Rebellion" raises the
+            // blast's Explosion 1 -> 2, fenn05 "Unterstützungsfeuer" adds
+            // extra damage/stun to support fire. Blocker doctrine means the
+            // troop STANDS CLUSTERED - against that Fenn every attack splashes
+            // the whole squad: two attacks x area damage 3 can wipe up to 6
+            // life in one round. "Das muss beachtet werden bei der Wahl von
+            // Blockierer" - so the shelf thins the blocker line hard while
+            // the carrier field is deployed and undefeated (same intake,
+            // same arithmetic, same soft law as diala05 - no code at all).
+            Dictionary<string, int> f7, f5;
+            Check("p64_shipped_fenn07_row", true, t.SkillMods.TryGetValue("fenn07", out f7));
+            Check("p64_shipped_fenn07_blocker", -40L, (long)f7["blocker"]);
+            Check("p64_shipped_fenn05_row", true, t.SkillMods.TryGetValue("fenn05", out f5));
+            Check("p64_shipped_fenn05_blocker", -30L, (long)f5["blocker"]);
+            // The beast roster is the blocker-max card of the ship (Wampa/
+            // Rancor row, DG017: blocker 48). ONE blast card already cuts it
+            // to a stub, BOTH cards take the clustered role out of the draw.
+            var wampa = t.WeightsFor("DG017", "");
+            Check("p64_wampa_shipped_blocker", 48L, (long)wampa["blocker"]);
+            var wampaOne = t.Effective(wampa, f7);
+            Check("p64_wampa_fenn07_stub", 8L, (long)wampaOne["blocker"]);
+            var both = new Dictionary<string, int> { { "blocker", -70 } };
+            var wampaBoth = t.Effective(wampa, both);
+            Check("p64_wampa_both_dropped", false, wampaBoth.ContainsKey("blocker"));
+            Check("p64_wampa_rest_alive", true,
+                  wampaBoth.Sum(kv => kv.Value) > 0 && wampaBoth.ContainsKey("guard"));
+            // The everyday roster (default last row, blocker 10): the blast
+            // upgrade alone already ends the clustered draw.
+            var troop = new Dictionary<string, int>
+                { { "aggressive", 55 }, { "hunter", 10 }, { "guard", 25 }, { "blocker", 10 } };
+            var troopOne = t.Effective(troop, f7);
+            Check("p64_default_fenn07_dropped", false, troopOne.ContainsKey("blocker"));
+            Check("p64_default_fenn05_also_dropped", false,
+                  t.Effective(troop, f5).ContainsKey("blocker"));
+            // Determinism: the shifted beast draw replays identically per
+            // seed and never lands on blocker while both cards are live.
+            int bBoth = 0;
+            for (int i = 0; i < 64; i++)
+            {
+                ulong seed = TestSeed(i);
+                int d1, d2;
+                var pat = t.Roll(t.Effective(wampa, both), seed, 1, "P64SWEEP", out d1);
+                if (pat == "blocker") bBoth++;
+                Check("p64_sweep_replay[" + i + "]", pat,
+                      t.Roll(t.Effective(wampa, both), seed, 1, "P64SWEEP", out d2));
+            }
+            Check("p64_sweep_never_blocker", 0L, bBoth);
 
             // --------------------------------------- no-asset fallback law
             PatternWeights.PrimeDoc(null);

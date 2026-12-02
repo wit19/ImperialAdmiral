@@ -2471,3 +2471,29 @@ full harness stayed green over the change. Harness: 16 hand-pinned
 (wide belief at the terminal → waits), the payoff (sharp at the hero →
 leads anyway), the far-guard basis sink + the hero-walks-in promotion back
 to basis, and the P59 override.
+
+## Das Splash-Gesetz der Blockierer-Wahl (December 2, P64, T. card table)
+
+T. at the card table: Fenn carries two campaign skills — „Elitesoldat der
+Rebellion" (fenn07) raises his blast's Explosion 1 → 2, „Unterstützungsfeuer"
+(fenn05) adds extra damage or a stun to support fire. A `blocker` doctrine
+means the troop STANDS CLUSTERED on the lane; against that Fenn every blast
+splashes the whole squad — two attacks with area damage reach up to 6 life
+points and can wipe the entire troop in one round. „Das muss beachtet werden
+bei der Wahl von Blockierer."
+
+The law is pure data on the shelf P62 built: `skillModifiers` rows for
+fenn07 (blocker −40) and fenn05 (blocker −30) in
+`Languages/En/tactical_pattern_weights.json`. Same intake (live, deployed,
+undefeated carrier only), same arithmetic (additive, clamp 0, zero rows
+drop out of the draw), same soft law (thin a row, never delete a roster's
+option space — and against the beast blocker-max card Wampa/Rancor 48 one
+card leaves a stub of 8, both cards take the clustered role out of the
+round). No code changed for the law itself; the harness pins the shipped
+rows, the arithmetic on the real roster rows and a 64-seed sweep that never
+lands on blocker while both cards are live.
+
+Side finding while auditing the skill data across all 12 languages:
+`Languages/Ru/CampaignData/skills.json` carried an illegal trailing comma
+from the upstream import a7bb921 — strict JSON parsers reject the whole
+file; fixed in this hop.

@@ -2476,7 +2476,14 @@ to basis, and the P59 override.
 
 T. at the card table: Fenn carries two campaign skills — „Elitesoldat der
 Rebellion" (fenn07) raises his blast's Explosion 1 → 2, „Unterstützungsfeuer"
-(fenn05) adds extra damage or a stun to support fire. A `blocker` doctrine
+(fenn05) adds extra damage or a stun to support fire. The blast itself is
+his base ABILITY „Chaosschuss" (printed Explosion 1) — and the base level
+stays deliberately unpenalised: „Das ist aber kein Grund gegen einen
+Blocker, der Schaden ist zu gering. Erst die Kombination mit den genannten
+optionalen Skill-Karten macht daraus einen Killer gegen eng beieinander
+stehende Truppen." The shelf trigger is the upgrade cards, never the hero,
+never his rifle (fenn00 carries no explosion — T. 02.12.), never the base
+ability. A `blocker` doctrine
 means the troop STANDS CLUSTERED on the lane; against that Fenn every blast
 splashes the whole squad — two attacks with area damage reach up to 6 life
 points and can wipe the entire troop in one round. „Das muss beachtet werden

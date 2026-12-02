@@ -32,7 +32,7 @@ This mode has no drawn instruction cards — the original Imperial Commander mod
 
 - The **doctrine line leads** the order. For Guard, Hunter and Blocker, the zone decides the attack more strongly than the target name does.
 - **Work the if–then tree top-down.** The first line that is true on your board is the order; every line under it is dead.
-- **A target in brackets is a wish** (`Primärziel: (Fenn)`) — a better hero inside the zone may have it. Without brackets the named hero is strict.
+- **A target in brackets is a wish** (`primary target: (Fenn)`) — a better hero inside the zone may have it. Without brackets the named hero is strict.
 - **"Move up to N" means up to.** Path and ending tile are yours; standing still is often the best execution of a Guard order.
 - **Flip the activation chip at the end of the hero's turn.** Only then does the next order read the board.
 

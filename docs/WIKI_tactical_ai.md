@@ -601,15 +601,16 @@ the app decides what the Empire wants and prints one order per activation. What 
 may do at the table is still decided by the printed game rules — and they leave you
 room. Six habits carry you over:
 
-1. **Read the doctrine line first.** It names the role: Advance (Vorstoß), Guard
-   (Wachschutz), Blocker (Blockierer), Hunter (Jäger), Support, Ambush (Hinterhalt).
-   For the three zone doctrines — Guard, Hunter, Blocker — the zone and the role
-   decide the attack more strongly than the target name does.
+1. **Read the doctrine line first.** It names the role — Advance, Guard, Blocker,
+   Hunter, Support, Ambush — and the name carries its explanation, e.g. "Guard
+   (hold the zone, deny the paths, never be lured out)". For the three zone
+   doctrines (Guard, Hunter, Blocker), the zone and the role decide the attack
+   more strongly than the target name does.
 2. **Work the tree top-down.** The first condition that is true on your real board
    **is** the order. Every line under it is dead.
-3. **A target in brackets is a wish.** `Primärziel: (Fenn)` means: prefer Fenn, but
-   if the zone hands the role a better hero, take that one. Without brackets, the
-   named hero is strict.
+3. **A target in brackets is a wish.** `primary target: (Fenn)` means: prefer
+   Fenn, but if the zone hands the role a better hero, take that one. Without
+   brackets, the named hero is strict.
 4. **"Move up to N" means up to.** You choose the path and the ending tile. A door
    costs one action. For Guard and Blocker, not moving at all is often the order
    followed best.

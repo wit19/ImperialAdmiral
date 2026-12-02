@@ -2497,3 +2497,22 @@ Side finding while auditing the skill data across all 12 languages:
 `Languages/Ru/CampaignData/skills.json` carried an illegal trailing comma
 from the upstream import a7bb921 — strict JSON parsers reject the whole
 file; fixed in this hop.
+
+### The Massive exception (P64b, same day, T.: „Gewaltige Figuren können
+dennoch blockieren")
+
+Printed Massive ignores area damage — Fenn's blast cards are no threat to a
+Massive base standing in the lane, so the penalty must not talk IT out of
+blocking. The exception rides in the shelf itself: the fenn rows carry the
+reserved key `$massiveExempt` (any non-pattern key is already junk-filtered
+by the P62 loader law, so the flag can never invent a pattern; the loader
+lifts it into `SkillModsNoMassive`). The bridge now aggregates the carrier
+rows TWICE — one map for every group, one map with the flagged rows left
+out — and `ClassifyPattern` hands Massive groups the flag-free aggregate.
+The beast base (Wampa/Rancor row, blocker 48) keeps its untouched draw
+while the same Fenn round takes the blocker role from the everyday troop;
+in a mixed diala+Fenn round the Massive base still pays only the diala05
+line (48 → 28, the wall law applies to Massive bodies too — Diala walks
+through them), the normal troops pay all three rows. No flag anywhere in
+the shelf: both aggregates carry identical content, every pre-P64b vector
+draws bit-identical.

@@ -168,6 +168,13 @@ namespace TacticalAI
         // roll site). null/empty = no carrier, no campaign, no key - the
         // dice stay bit-identical (Null-Law).
         static Dictionary<string, int> _roundSkillMods;
+        // P64b (T. 02.12.): the same aggregate MINUS the $massiveExempt rows
+        // - what Massive groups see. Printed Massive ignores area damage,
+        // so a splash hero (Fenn fenn05/fenn07) may not talk a Massive base
+        // out of blocking the lane. No flag anywhere in the shelf => both
+        // maps carry identical content => every group keeps its pre-P64b
+        // draw bit-identically.
+        static Dictionary<string, int> _roundSkillModsNoMassive;
         static int _planRound = -1;
         // P33-H4b midround replan (CONCEPT_missionsachse 2.3, Player-33:
         // "Helden-Zugang mitten in der Runde ist Fakt, aber Fokus/Reihenfolge
@@ -312,6 +319,7 @@ namespace TacticalAI
             _catalog = null;
             _patternByCard = null;
             _roundSkillMods = null;   // P62: no stale skill carrier crosses
+            _roundSkillModsNoMassive = null;  // P64b: same freshness law
                                       // the session boundary
             _dutyRound = null;   // P37c: a stale escort cohort never crosses the session boundary
             _preyRound = null;   // P38: same law for the prey-hunt cohort
@@ -823,7 +831,7 @@ namespace TacticalAI
             SetDoctrinePhase(roundNo);
             // P62: the skill carrier set BEFORE the dice (BuildGroups
             // rolls this round's patterns right below).
-            _roundSkillMods = ComputeSkillMods();
+            _roundSkillMods = ComputeSkillMods(out _roundSkillModsNoMassive);
             BuildGroups(out var facts, out var figures, feedView);
             _patternByCard = new Dictionary<string, string>();
             foreach (var f in figures) if (f != null) _patternByCard[f.Id] = f.Pattern;
@@ -5327,8 +5335,9 @@ namespace TacticalAI
         // first, live card id as exact fallback). Fail-closed everywhere:
         // no table, no skillModifiers key, no heroes, no carrier skill, any
         // exception => null and the dice stay bit-identical (Null-Law).
-        static Dictionary<string, int> ComputeSkillMods()
+        static Dictionary<string, int> ComputeSkillMods(out Dictionary<string, int> aggNoMassive)
         {
+            aggNoMassive = null;
             try
             {
                 var tbl = PatternWeightTable();
@@ -5351,22 +5360,31 @@ namespace TacticalAI
                         Dictionary<string, int> mods;
                         if (sid == null || !tbl.SkillMods.TryGetValue(sid, out mods)) continue;
                         if (agg == null) agg = new Dictionary<string, int>(StringComparer.Ordinal);
+                        bool noMassive = tbl.SkillModsNoMassive.Contains(sid);
                         foreach (var kv in mods)
                         {
                             int cur; agg.TryGetValue(kv.Key, out cur);
                             agg[kv.Key] = cur + kv.Value;
+                            // P64b: flagged rows stay OUT of the Massive
+                            // aggregate - the exempt group never sees them.
+                            if (noMassive) continue;
+                            if (aggNoMassive == null)
+                                aggNoMassive = new Dictionary<string, int>(StringComparer.Ordinal);
+                            int curM; aggNoMassive.TryGetValue(kv.Key, out curM);
+                            aggNoMassive[kv.Key] = curM + kv.Value;
                         }
                         Debug.Log("TacticalAIBridge::skill-mods carrier=\"" + (id ?? "") +
                                   "\" skill=" + sid + " mod=" +
                                   string.Join(" ", System.Linq.Enumerable.Select(
                                     System.Linq.Enumerable.OrderBy(mods.Keys, k => k,
                                         StringComparer.Ordinal),
-                                    k => k + ":" + mods[k])));
+                                    k => k + ":" + mods[k])) +
+                                  (noMassive ? " massiveExempt" : ""));
                     }
                 }
                 return agg;
             }
-            catch { return null; }   // a hiccup never bends the dice
+            catch { aggNoMassive = null; return null; }   // a hiccup never bends the dice
         }
 
         /// M4 printed-trait x posture classification (fairness whitelist only:
@@ -5432,8 +5450,16 @@ namespace TacticalAI
                     // carrier, no campaign, no asset key => the map is null
                     // and Effective hands back an untouched copy: the dice
                     // are bit-identical to every pre-P62 vector.
+                    // P64b (T. 02.12.): Massive groups draw under the
+                    // flag-free aggregate - printed Massive ignores area
+                    // damage, so Fenn's blast cards are no reason for a
+                    // Massive base to leave its lane. diala05 ("walks
+                    // through figures") is NOT flagged: a Massive body is
+                    // no wall against Diala either, so that penalty keeps
+                    // applying to every group.
+                    var skillMods = c.IsMassive ? _roundSkillModsNoMassive : _roundSkillMods;
                     var dist = Tac.PatternWeightTable.FilterIllegal(
-                        tbl.Effective(tbl.Effective(dist0, effPosture), _roundSkillMods),
+                        tbl.Effective(tbl.Effective(dist0, effPosture), skillMods),
                         c.IsMassive);
                     int draw;
                     var pat = tbl.Roll(dist, SessionSeed(), CurrentRound(), c.Id, out draw);

@@ -88,6 +88,14 @@ namespace TacticalAI.Core
         // (Null-Law).
         public Dictionary<string, Dictionary<string, int>> SkillMods =
             new Dictionary<string, Dictionary<string, int>>();
+        // P64b (T. 02.12.): the skill ids whose rows carry the reserved
+        // "$massiveExempt" flag. Printed Massive ignores area damage, so a
+        // splash-hero penalty must not talk a Massive base out of the lane
+        // it may lawfully block. The bridge aggregates the flagged rows OUT
+        // of the map it hands Massive groups; empty set = every row applies
+        // to every group = bit-identical to every pre-P64b vector.
+        public HashSet<string> SkillModsNoMassive =
+            new HashSet<string>(StringComparer.Ordinal);
 
         public bool IsActive { get { return Rows.Count > 0; } }
 
@@ -294,7 +302,21 @@ namespace TacticalAI.Core
                         foreach (var e in row)
                         {
                             if (e.Value == null) continue;
-                            if (!Patterns.IsPattern(e.Key)) continue;
+                            if (!Patterns.IsPattern(e.Key))
+                            {
+                                // P64b reserved flag key: "$massiveExempt"
+                                // (bool or 1) exempts Massive groups from
+                                // THIS row. Any other $ token is junk like
+                                // any other non-pattern key: dropped.
+                                if (e.Key == "$massiveExempt")
+                                {
+                                    object fv;
+                                    if (row.TryGetValue("$massiveExempt", out fv) && fv != null &&
+                                        (fv is bool ? (bool)fv : Json.AsLong(fv) != 0L))
+                                        t.SkillModsNoMassive.Add(kv.Key);
+                                }
+                                continue;
+                            }
                             d[e.Key] = (int)Json.AsLong(e.Value);
                         }
                         if (d.Count > 0) t.SkillMods[kv.Key] = d;

@@ -291,6 +291,61 @@ namespace TacticalAiHarness
             }
             Check("p64_sweep_never_blocker", 0L, bBoth);
 
+            // --------- P64b Massive exemption (T. 02.12.: "Gewaltige Figuren
+            // können dennoch blockieren, da der Flächenschaden von Fenn bei
+            // denen ja keine Auswirkung hat"). Printed Massive ignores area
+            // damage - a Massive base may lawfully keep blocking the lane
+            // against the splash hero. The shelf carries the exception as
+            // the reserved $massiveExempt flag on the fenn rows; the loader
+            // lifts it into SkillModsNoMassive (never into the int rows),
+            // and the bridge hands Massive groups the flag-free aggregate.
+            Check("p64b_fenn07_massive_exempt", true, t.SkillModsNoMassive.Contains("fenn07"));
+            Check("p64b_fenn05_massive_exempt", true, t.SkillModsNoMassive.Contains("fenn05"));
+            // diala05 is NOT splash - a Massive body is no wall against a
+            // figure that walks through figures, so that row keeps applying
+            // to Massive groups too.
+            Check("p64b_diala05_still_applies", false, t.SkillModsNoMassive.Contains("diala05"));
+            // The flag never leaks into the int rows (the p62 junk filter
+            // above already drops it; pinned here for the shipped fenn row).
+            Check("p64b_row_keys_clean", true,
+                  t.SkillMods["fenn07"].Keys.All(Patterns.IsPattern));
+            // The law on the real roster: the beast base (DG017 Wampa row)
+            // under the MASSIVE aggregate (fenn cards only -> nothing left
+            // after dropping the flagged rows) keeps its untouched blocker
+            // 48, while the everyday troop under the full aggregate has
+            // blocker gone (pinned above).
+            Func<Dictionary<string, int>, string> flatP64 =
+                d => string.Join(",", d.OrderBy(kv => kv.Key).Select(kv => kv.Key + ":" + kv.Value));
+            var fennOnlyMassiveMods = new Dictionary<string, int>();
+            foreach (var sid in new[] { "fenn05", "fenn07" })
+                if (!t.SkillModsNoMassive.Contains(sid))
+                    foreach (var kv in t.SkillMods[sid])
+                    {
+                        int curM; fennOnlyMassiveMods.TryGetValue(kv.Key, out curM);
+                        fennOnlyMassiveMods[kv.Key] = curM + kv.Value;
+                    }
+            Check("p64b_massive_agg_empty_for_fenn", 0L, (long)fennOnlyMassiveMods.Count);
+            var wampaMassive = t.Effective(wampa, fennOnlyMassiveMods);
+            Check("p64b_wampa_massive_untouched", flatP64(wampa), flatP64(wampaMassive));
+            // Mixed round (diala + both fenn cards): the MASSIVE aggregate
+            // keeps exactly the diala05 line (blocker -20 -> beast 48 to 28),
+            // the non-massive aggregate pays all three (-90 -> blocker gone).
+            var mixedMassive = new Dictionary<string, int>();
+            var mixedAll = new Dictionary<string, int>();
+            foreach (var sid in new[] { "diala05", "fenn05", "fenn07" })
+                foreach (var kv in t.SkillMods[sid])
+                {
+                    int curA; mixedAll.TryGetValue(kv.Key, out curA);
+                    mixedAll[kv.Key] = curA + kv.Value;
+                    if (!t.SkillModsNoMassive.Contains(sid))
+                    {
+                        int curM; mixedMassive.TryGetValue(kv.Key, out curM);
+                        mixedMassive[kv.Key] = curM + kv.Value;
+                    }
+                }
+            Check("p64b_mixed_massive_stub", 28L, (long)t.Effective(wampa, mixedMassive)["blocker"]);
+            Check("p64b_mixed_normal_gone", false, t.Effective(wampa, mixedAll).ContainsKey("blocker"));
+
             // --------------------------------------- no-asset fallback law
             PatternWeights.PrimeDoc(null);
             var empty = PatternWeights.Load();

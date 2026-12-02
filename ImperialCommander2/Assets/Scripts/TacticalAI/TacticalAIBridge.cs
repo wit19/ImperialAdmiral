@@ -1154,7 +1154,12 @@ namespace TacticalAI
                     // S-D (card t_c52dd34b): the belief rail + the mined
                     // critical set ride ALONG - null on either side keeps
                     // every pre-S-D pick path bit-identical (null law).
-                    LastSectionSpace, LastCriticalSections);
+                    LastSectionSpace, LastCriticalSections,
+                    // P63 (T. 01.12. GIO, Player-44.log r1): Halten ohne
+                    // Helden in Reichweite fuehrt nie und verschenkt nie -
+                    // die Reichweite-Lesung ist AN, wo ein Sektionsraum
+                    // mitfaehrt (null space = Gesetz wirkungslos, alt).
+                    wzReachGate: LastSectionSpace != null);
                 foreach (var cd in candidates)
                     if (cd != null && cd.id == pick) { next = cd; break; }
                 if (next == null)

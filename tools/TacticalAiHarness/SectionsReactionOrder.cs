@@ -468,6 +468,157 @@ namespace TacticalAiHarness
                                                   cat, "eliminate", 4, 42UL, v11, null, out w11);
             Check("law.p54_dying_supporter_in_class_lift", "OFFD", pick11);
             Check("law.p54_dying_supporter_no_ws", false, w11.Contains("|WS:"));
+
+            // ============ P63 LAW (T. 01.12. GIO, Player-44.log r1) =========
+            // "Die Sturmtruppen starten mit Halten ganz vorn, aber weit und
+            //  breit ist kein Rebell in der Naehhe - ein verschenkter Zug."
+            // Halten ohne nachweisbaren Helden in Reichweite fuehrt nie:
+            // Klasse -1 hinter die Basis, pro Tastendruck frisch gelesen.
+            // Board: S_TERM (critical, Terminal t-1) -d1- S_HALL -d2- S_OFF.
+            var cat63 = Catalog();
+            var crit63 = new List<string> { "S_TERM" };
+            var edges63 = new List<string[]>
+            {
+                new[] { "S_TERM", "S_HALL", "d1" },
+                new[] { "S_HALL", "S_OFF",  "d2" },
+            };
+
+            Func<Dictionary<string, string[]>, bool, SectionSpace> space63 =
+                (seeds, heroMovesToOff) =>
+            {
+                var feed = new WorldEventFeed("p63");
+                feed.Append("MissionStart", 1, new Dictionary<string, object> {
+                    { "objective", "Hold the terminal." }, { "priorityTarget", "" },
+                    { "roundLimit", -1L }, { "mission", "p63" } });
+                feed.Append("Spawn", 1, new Dictionary<string, object> { { "group", "GUARD" }, { "size", 1L } });
+                feed.Append("Spawn", 1, new Dictionary<string, object> { { "group", "SHOT" }, { "size", 1L } });
+                feed.Append("HeroActivationStart", 1, P("hero", "Lokaku"));
+                feed.Append("EntityInteract", 1, new Dictionary<string, object> {
+                    { "section", "S_TERM" }, { "entity", "t-1" } });
+                feed.Append("HeroActivated", 1, P("hero", "Lokaku"));
+                if (heroMovesToOff)
+                {
+                    feed.Append("HeroActivationStart", 1, P("hero", "Lokaku"));
+                    feed.Append("EntityInteract", 1, new Dictionary<string, object> {
+                        { "section", "S_OFF" }, { "entity", "console-2" } });
+                    feed.Append("HeroActivated", 1, P("hero", "Lokaku"));
+                }
+                return SectionSpace.Project(feed.Events, null, seeds, edges63,
+                    new SectionOptions { Refine = true });
+            };
+            // --- (a) the playtest case reproduced: WACHZONE push, but the
+            //     guard stands only PROBABLY in the hero's section (wide
+            //     belief over S_TERM+S_HALL). Gate OFF = the old front ride
+            //     (bit-identical law), gate ON = waits at the tail.
+            var seedsWide = new Dictionary<string, string[]>(StringComparer.Ordinal)
+            {
+                { "GUARD", new[] { "S_TERM", "S_HALL" } },
+                { "SHOT",  new[] { "S_OFF" } },
+            };
+            var spA = space63(seedsWide, false);
+            var feedA = new WorldEventFeed("p63a");   // same event rows as spA
+            feedA.Append("MissionStart", 1, new Dictionary<string, object> {
+                { "objective", "Hold the terminal." }, { "priorityTarget", "" },
+                { "roundLimit", -1L }, { "mission", "p63" } });
+            feedA.Append("Spawn", 1, new Dictionary<string, object> { { "group", "GUARD" }, { "size", 1L } });
+            feedA.Append("Spawn", 1, new Dictionary<string, object> { { "group", "SHOT" }, { "size", 1L } });
+            feedA.Append("HeroActivationStart", 1, P("hero", "Lokaku"));
+            feedA.Append("EntityInteract", 1, new Dictionary<string, object> {
+                { "section", "S_TERM" }, { "entity", "t-1" } });
+            feedA.Append("HeroActivated", 1, P("hero", "Lokaku"));
+            var viewA = WorldEventVector.Project(feedA.Events, "p63a", feedA.Hash());
+            var gA = new List<GroupFacts>
+            {
+                new GroupFacts("GUARD", 0, "DG001", "Guard", "guard", 1, Rational.One),
+                new GroupFacts("SHOT", 1, "DG021", "Shooter", "aggressive", 1, Rational.One),
+            };
+            var pA = new List<string> { "GUARD", "SHOT" };
+            string wA63Off, wA63On;
+            var pickAOff = ReactionOrder.SelectNext(1, pA, gA, cat63, "eliminate", 4, 42UL,
+                                                    viewA, null, out wA63Off, spA, crit63);
+            var pickAOn = ReactionOrder.SelectNext(1, pA, gA, cat63, "eliminate", 4, 42UL,
+                                                   viewA, null, out wA63On, spA, crit63, true);
+            Check("law.p63_gate_off_leads_as_always", "GUARD", pickAOff);
+            Check("law.p63_gate_off_line_untouched", true,
+                  wA63Off.Contains("Wachzone") && !wA63Off.Contains("-1000"));
+            Check("law.p63_wide_belief_waits", "SHOT", pickAOn);
+            Check("law.p63_wait_account_shown", true, wA63On.Contains("|WZ:-1000|"));
+            // second press (SHOT exhausted): the waiting guard leads the
+            // rest and must SAY why - the reason line is only carried by
+            // the winner, so the honest-EXPLAIN pin runs on the tail press.
+            string wA63b;
+            var pickA63b = ReactionOrder.SelectNext(1, new List<string> { "GUARD" }, gA, cat63,
+                                                    "eliminate", 4, 42UL, viewA, null,
+                                                    out wA63b, spA, crit63, true);
+            Check("law.p63_wait_press_still_waits", "GUARD", pickA63b);
+            Check("law.p63_wait_reason_honest", true,
+                  wA63b.Contains("nicht in Reichweite: wartet"));
+
+            // --- (b) the reach payoff: the SAME vector, but the belief is
+            //     SHARP on the hero's own section (deploy seed = exactly
+            //     S_TERM) -> InReach known true -> the push rides on.
+            var seedsSharp = new Dictionary<string, string[]>(StringComparer.Ordinal)
+            {
+                { "GUARD", new[] { "S_TERM" } },
+                { "SHOT",  new[] { "S_OFF" } },
+            };
+            var spB = space63(seedsSharp, false);
+            string wB63;
+            var pickB = ReactionOrder.SelectNext(1, pA, gA, cat63, "eliminate", 4, 42UL,
+                                                 viewA, null, out wB63, spB, crit63, true);
+            Check("law.p63_sharp_at_hero_leads", "GUARD", pickB);
+            Check("law.p63_sharp_no_wait_row", false, wB63.Contains("-1000"));
+
+            // --- (c) the general hold lane: a guard with NO Wachzone fact
+            //     at all (sharp belief in S_OFF, hero works S_TERM) burns
+            //     its basis lead on nothing -> WR tail gate on, basis law
+            //     untouched gate off.
+            var seedsFar = new Dictionary<string, string[]>(StringComparer.Ordinal)
+            {
+                { "GUARD", new[] { "S_OFF" } },
+                { "SHOT",  new[] { "S_HALL" } },
+            };
+            var spC = space63(seedsFar, false);
+            string wC63Off, wC63On;
+            ReactionOrder.SelectNext(1, pA, gA, cat63, "eliminate", 4, 42UL,
+                                     viewA, null, out wC63Off, spC, crit63);
+            var pickC = ReactionOrder.SelectNext(1, pA, gA, cat63, "eliminate", 4, 42UL,
+                                                 viewA, null, out wC63On, spC, crit63, true);
+            Check("law.p63_far_guard_waits", "SHOT", pickC);
+            Check("law.p63_far_wait_row", true, wC63On.Contains("|WR:-1000|"));
+            string wC63b;
+            var pickC63b = ReactionOrder.SelectNext(1, new List<string> { "GUARD" }, gA, cat63,
+                                                    "eliminate", 4, 42UL, viewA, null,
+                                                    out wC63b, spC, crit63, true);
+            Check("law.p63_far_wait_press", "GUARD", pickC63b);
+            Check("law.p63_far_wait_reason", true,
+                  wC63b.Contains("kein Held in Reichweite: wartet"));
+            Check("law.p63_far_gate_off_basis", false, wC63Off.Contains("-1000"));
+
+            // --- (d) the hope pays out: hero WALKS to the guard's ground
+            //     (fresh fact anchor S_OFF) -> the same vector promotes
+            //     nothing, but the WR sink is gone: basis law again, the
+            //     guard activates on its plain plan position.
+            var spD = space63(seedsFar, true);
+            string wD63;
+            ReactionOrder.SelectNext(1, pA, gA, cat63, "eliminate", 4, 42UL,
+                                     viewA, null, out wD63, spD, crit63, true);
+            Check("law.p63_hero_arrives_no_wait", false, wD63.Contains("WR:-1000"));
+
+            // --- (e) P59 stays king: a WOUNDED, strong guard (top-half EV,
+            //     DG014) that would wait rides class 4 anyway - it has
+            //     something to do before the queue hunts it down.
+            var gE = new List<GroupFacts>
+            {
+                new GroupFacts("GUARD", 0, "DG014", "Wounded guard", "guard",
+                               2, new Rational(1, 2)),
+                new GroupFacts("SHOT", 1, "DG021", "Shooter", "aggressive", 1, Rational.One),
+            };
+            string wE63;
+            var pickE = ReactionOrder.SelectNext(1, pA, gE, cat63, "eliminate", 4, 42UL,
+                                                 viewA, null, out wE63, spA, crit63, true);
+            Check("law.p63_wounded_strong_overrides_wait", "GUARD", pickE);
+            Check("law.p63_wounded_strong_ws_row", true, wE63.Contains("|WS:4"));
         }
 
         // ---- helpers ---------------------------------------------------------

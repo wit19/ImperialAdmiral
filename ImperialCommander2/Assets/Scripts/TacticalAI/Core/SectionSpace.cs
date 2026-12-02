@@ -240,6 +240,54 @@ namespace TacticalAI.Core
             return l;
         }
 
+        /// P63 scharfer Standort (T. 01.12. GIO, Player-44 r1: eine Wache
+        /// ohne Helden-Nähe verschenkt ihren Zug): the group stands EXACTLY
+        /// in one single section iff EVERY figure mask has narrowed its
+        /// candidate set to exactly one section and all figures share it.
+        /// "" otherwise - no belief, null mask, split or wide candidate sets
+        /// all read as NOT-EXACTLY-KNOWN (unknown is never better, and
+        /// never assumed in reach either). Round-scoped like every mask
+        /// read (roundNow + SectionsPerWindow, no hidden dilation).
+        public string GroupSharpSection(string group, int round)
+        {
+            var b = BeliefOf(group);
+            if (b == null) return "";
+            string sec = null;
+            bool any = false;
+            foreach (var idx in b.FigureIndexes())
+            {
+                var m = b.MaskOf(idx);
+                if (m == null) return "";
+                var c = m.Candidates(Graph, round, SectionsPerWindow);
+                if (c == null || c.Count != 1) return "";
+                if (sec == null) sec = c[0];
+                else if (!string.Equals(sec, c[0], StringComparison.Ordinal)) return "";
+                any = true;
+            }
+            return any ? sec : "";
+        }
+
+        /// P63 sibling: the group stands EXACTLY in THIS section.
+        public bool GroupSharpAt(string group, string section, int round)
+        {
+            return !string.IsNullOrEmpty(section) &&
+                   string.Equals(GroupSharpSection(group, round), section,
+                                 StringComparison.Ordinal);
+        }
+
+        /// P63: some hero's latest FACT anchor section is this section -
+        /// the exact HELD-law filter WachzoneDecisions applies to its own
+        /// fact (the anchor stays a public ledger fact, never a coordinate).
+        public bool HeroSharpAt(string section)
+        {
+            if (string.IsNullOrEmpty(section)) return false;
+            foreach (var f in _interactions)
+                if (string.Equals(f.Section, section, StringComparison.Ordinal) &&
+                    string.Equals(HeroInSection(f.Hero), section, StringComparison.Ordinal))
+                    return true;
+            return false;
+        }
+
         public string HeroInSection(string hero)
         {
             string s;

@@ -53,6 +53,17 @@ namespace TacticalAI.Core
         public Rational Threat;             // printed damage EV x alive
         public bool ThreatKnown;            // false = no catalog card (never better)
         public string Reason;               // names-only EXPLAIN fragment
+        // P63 Reichweite (T. 01.12. GIO, Player-44 r1): with the reachLaw
+        // ON, InReach is KNOWN per decision: true only when the guard group
+        // stands EXACTLY in the hero's own section (GroupSharpAt - the
+        // room-scale reach the app can actually know; a live app never
+        // sees grid coordinates). The Wachzone fact stays either way -
+        // the flag only decides whether the order layer may put this
+        // guard in FRONT (nothing to shoot for = no leading activation).
+        // reachLaw OFF = flags untouched (InReachKnown false) = the
+        // pre-P63 push rides on, bit-identical (Null-Law).
+        public bool InReachKnown;
+        public bool InReach;
 
         /// Deterministic vector row (harness pin): "WZ|group|hero|section|round|threat/threatKnown".
         public string Dump()
@@ -168,7 +179,8 @@ namespace TacticalAI.Core
         public static Dictionary<string, WachzoneDecision> WachzoneDecisions(
             SectionSpace space, IEnumerable<string> criticalSections,
             IEnumerable<GroupFacts> candidateFacts,
-            Dictionary<string, DeploymentCard> catalog)
+            Dictionary<string, DeploymentCard> catalog,
+            bool reachLaw = false)
         {
             var map = new Dictionary<string, WachzoneDecision>(StringComparer.Ordinal);
             if (space == null || candidateFacts == null) return map;
@@ -228,6 +240,14 @@ namespace TacticalAI.Core
                           " (Runde " + wf.Round + ")"
                         : "Wachzone: " + wf.Hero + " am Missionsobjekt (Runde " + wf.Round + ")",
                 };
+                // P63 reach flag (opt-in): KNOWN verdict per decision, the
+                // reading round is the space's own round (same clock the
+                // mask laws use). reachLaw off = untouched = bit-identical.
+                if (reachLaw)
+                {
+                    d.InReachKnown = true;
+                    d.InReach = space.GroupSharpAt(wf.GuardGroup, wf.Section, space.Round);
+                }
                 map[wf.GuardGroup] = d;
             }
             return map;

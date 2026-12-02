@@ -2413,3 +2413,61 @@ unresolvable without the printed source), "Rasten" vs the printed action name
 "Ausruhen", "seed-stabil"/"seeded roll" dev jargon in player popups,
 "Condition-Bedingung", persona-signature " - " vs house " – " dash. Fr is also
 two settings items behind — reported, not touched (not this review's locale).
+
+## Wartepflicht des Haltens — das Reichweite-Gesetz (December 1, P63, Player-44 r1)
+
+Player-44 r1: „in Runde 1 ist das Imperium mit Halten bei den Sturmtruppen
+gestartet. Aufgrund der Startpositionen war dies direkt ein verschenkter
+Zug, da gar kein Rebell in deren Nähe war und die durch Halten auch nicht
+zu den Rebellen gehen sollen." T.'s ruling (GIO): a holding group needs an
+enemy hero IN REACH to lead the activation queue; with no hero in reach it
+activates LAST — „in der Hoffnung, dass bis dahin ein Held in Reichweite
+gelaufen ist."
+
+The law ships as `ClassWaitingWatch = -1` (ReactionOrder.cs:87-99), riding
+BELOW the plain basis block (class 0 is the basis; a negative class is the
+only way under it). Two lanes, both fresh per press (the R-C re-score law,
+line 1068 bridge):
+
+* **Wachzone lane** — the S-D WZ push fires when a hero factually works a
+  critical object inside the guard's mask overlap. That fact says someone
+  WORKS the objective; it never said anyone can SHOOT from the guard's
+  ground. With the reach gate on, the decision additionally carries
+  `InReachKnown/InReach` (SectionConsumers.cs:64-75, computed via
+  `space.GroupSharpAt`, SectionSpace.cs:243-291): true only when EVERY
+  figure of the guard has narrowed its belief to exactly the hero's own
+  section. Not sharp → the WZ candidate sinks to -1 with the honest line
+  „Held in der Wachzone, aber die Wache steht nicht in Reichweite:
+  wartet". The Wachzone FACT stays true either way — only the leading
+  activation is withheld.
+* **General hold lane** — a `guard`-pattern candidate no reaction push
+  claimed: if its belief names EXACTLY one section and no hero fact-anchor
+  sits there (`HeroSharpAt`), it sinks to -1 („Hält Stellung, aber kein
+  Held in Reichweite: wartet"). This lane never promotes — a hero on the
+  guard's ground leaves the plain basis order („wie gehabt").
+
+Reach = what a live app can actually know. The companion never sees grid
+coordinates; the finest public truth is the section-belief ledger
+(S-A deploy seeds + mask refinement + hero fact anchors). Room scale — all
+figures sharp in the hero's own section — is the honest finest reading;
+unknown/split/wide belief is never treated as in-reach AND never punished
+(the sink needs the PROVED-far fact; the WZ lane sinks on fuzzy because
+there the fuzzy state is exactly the „verschenkter Zug" case T. saw).
+
+Interaction law with the pinned ladder: P59's wounded-strike class 4
+overwrites the wait (a wounded strong guard HAS something to do); every R
+push (Palpatine anchor, Vergeltung, Eindringling, 3c) outranks the basis
+and is untouched; within the -1 block the WZ Bedrohung order and the P54
+Sterbefenster lift still run (comparator branches are push-keyed, not
+class-keyed). The account line renders the wait as negative points
+(„|WZ:-1000|", „|WR:-1000|") so the debug EXPLAIN never hides it.
+
+Null-Law: the whole law is opt-in behind `wzReachGate` (SelectNext tail
+parameter, SectionConsumers `reachLaw`): the bridge turns it on only where
+a section space rides along; every pre-P63 call, every recorded vector and
+the whole reaction_order goldens run bit-identical with the gate off — the
+full harness stayed green over the change. Harness: 16 hand-pinned
+`law.p63_*` checks in SectionsReactionOrder.cs reproduce the playtest case
+(wide belief at the terminal → waits), the payoff (sharp at the hero →
+leads anyway), the far-guard basis sink + the hero-walks-in promotion back
+to basis, and the P59 override.

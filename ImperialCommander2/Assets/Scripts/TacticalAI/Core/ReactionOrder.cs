@@ -54,6 +54,29 @@
 //            then printed EV descends. Fairness-clean: own wounds are own
 //            card state (the damage wheel is public), printed EV is printed
 //            strength - no hero information anywhere.
+//   WARTE-PFLICHT DES HALTENS (P63, T. 01.12. GIO, Player-44.log r1: die
+//            Sturmtruppen leaden mit Halten, obwohl weit kein Rebell stand
+//            - "ein verschenkter Zug"): REICHWEITE-Gesetz, opt-in über
+//            wzReachGate (bridge: AN, wo eine Sektionsräume mitfährt; alte
+//            Calls bit-identisch). Ein Halten-Feld ohne nachweisbaren
+//            Helden in Reichweite reitet Klasse -1 - hinter die Basis, als
+//            Allerspäteste, "in der Hoffnung, dass bis dahin ein Held in
+//            Reichweite gelaufen ist". Die Lesung ist pro Tastendruck frisch
+//            (R-C-Gesetz): betritt ein Held nachweisbar das Halt-Gelände,
+//            schiebt dieselbe Spur das Feld beim nächsten Pick wieder nach
+//            vorn ("ist ein Held in Reichweite, dann wie gehabt").
+//            Reichweite = was die App lesen kann: dass die Gruppe SCHARF
+//            (alle Figuren, Ein-Kandidaten-Maske) in DERSELBEN Sektion
+//            steht wie der Fakt-Anker eines Helden - ein Live-Board kennt
+//            nie Koordinaten, Raum-Skala ist die ehrlichste Wahrheit.
+//            Zwei Spuren: (a) ein Wachzone-Push dessen Gruppe nicht scharf
+//            beim Helden steht wird gewartet (der Fakt bleibt, die EXPLAIN-
+//            Zeile bleibt ehrlich); (b) jedes basis-Muster guard ohne
+//            Helden-Anker auf seiner scharfen Sektion wird gewartet.
+//            Glaube unklar/gespleißt/breit => Basis bleibt (unknown never
+//            worse on absence); R-Pushes (Palpatine/R1/R3/3C) und der
+//            P59-Sprung überschreiben nie - ein verwundetes schlagkräftiges
+//            Halten-Feld hat etwas zu tun und reitet Klasse 4.
 //
 // S1 reads the basis only (honest handicap, disclosed). Unknown cards
 // without a catalog entry (fan imports, M6s-B8 law) keep the legacy popup
@@ -87,6 +110,18 @@ namespace TacticalAI.Core
         public const int ClassProtect = 3;    // R2
         public const int ClassRetaliate = 2;  // R1
         public const int ClassIntruder = 1;   // R3
+        // P63 (T. 01.12. GIO, Player-44 r1: Sturmtruppen lead with Halten
+        // although no rebel is anywhere near - a guard that cannot shoot
+        // anyone wastes its activation leading the queue): a HOLDING
+        // candidate with no hero provably in reach rides BELOW the plain
+        // basis - it activates last, in the hope that by then a hero has
+        // walked into reach (the reach read is fresh at every press, so
+        // the moment reach becomes a known fact the same lane pushes it to
+        // the FRONT again - exactly T.'s law). The negative class is the
+        // only way below the basis (class 0 IS the basis block); P59's
+        // wounded strike overwrites it (a strong wounded guard does have
+        // something to do - it acts first).
+        public const int ClassWaitingWatch = -1;  // P63 wartende Halten-Feld
         public const int ClassBasis = 0;      // kein Reaktions-Schub
 
         const int ClassBlock = 1000;          // Punkte = Klasse*1000 + Ordinal
@@ -156,7 +191,13 @@ namespace TacticalAI.Core
                                         FeedWorldView view, string counter,
                                         out string why,
                                         SectionSpace sectionSpace = null,
-                                        IList<string> criticalSections = null)
+                                        IList<string> criticalSections = null,
+                                        // P63 Reichweite-Gesetz (opt-in): the
+                                        // bridge turns it on wherever a
+                                        // section space rides along; every
+                                        // pre-P63 call keeps bit-identical
+                                        // order (Null-Law).
+                                        bool wzReachGate = false)
         {
             if (catalog == null)
                 throw new ArgumentException("ReactionOrder.SelectNext: catalog is null");
@@ -212,7 +253,7 @@ namespace TacticalAI.Core
             {
                 var factList = new List<GroupFacts>(factById.Values);
                 wachMap = SectionConsumers.WachzoneDecisions(
-                    sectionSpace, criticalSections, factList, catalog);
+                    sectionSpace, criticalSections, factList, catalog, wzReachGate);
                 threeMap = SectionConsumers.ThreeCPushes(sectionSpace, pending, roundNo);
                 zones = SectionConsumers.PlanZones(sectionSpace, view, prof, criticalSections);
                 if (zones != null)
@@ -381,6 +422,27 @@ namespace TacticalAI.Core
                         c.Seq = 0; c.SeqKnown = false;
                         c.Threat = wz.Threat; c.ThreatKnown = wz.ThreatKnown;
                         c.Reason = wz.Reason;
+                        // P63 (T. 01.12. GIO, Player-44 r1): the Wachzone
+                        // fact says a hero WORKS the objective - it never
+                        // said anyone can SHOOT from this guard's ground.
+                        // With the reach gate on, the fact stays true and
+                        // the EXPLAIN line stays honest, but a guard whose
+                        // figures are not ALL sharply standing in the hero's
+                        // own section cannot reach him this activation:
+                        // nothing to shoot = no leading activation. It
+                        // waits at the tail instead; the reach read is
+                        // fresh at every press, so a hero walking onto the
+                        // guard's ground pushes it to the FRONT on the very
+                        // next pick. Fuzzy belief = not provably there =
+                        // waits too (unknown is never better). Gate off or
+                        // reach unknown (no law data) = the push rides on,
+                        // bit-identical to every pre-P63 vector.
+                        if (wzReachGate && wz.InReachKnown && !wz.InReach)
+                        {
+                            c.Cls = ClassWaitingWatch;
+                            c.Reason = "Held in der Wachzone, aber die Wache " +
+                                       "steht nicht in Reichweite: wartet";
+                        }
                     }
                     else
                     {
@@ -391,6 +453,27 @@ namespace TacticalAI.Core
                             c.Seq = 0; c.SeqKnown = false;
                             c.Reason = SectionConsumers.ThreeCReason(sectionSpace, tc);
                         }
+                    }
+                }
+                // P63 hold lane, general form (T.: "das ist generell bei
+                // Halten zu beachten"): a guard-pattern candidate that no
+                // reaction push claimed stands or falls with the same
+                // reach question. Its belief names EXACTLY one section and
+                // no hero fact-anchor sits in it -> it would spend the
+                // activation on nothing: tail of the queue, hope included.
+                // Belief unknown/split/wide = the basis stays (never worse
+                // on absence of law data); a hero factually on the guard's
+                // ground = the basis stays too - "wie gehabt" (this lane
+                // never PROMOTES, only the Wachzone push above does).
+                if (wzReachGate && sectionSpace != null && c.Cls == ClassBasis
+                    && c.Fact != null && c.Fact.Pattern == "guard")
+                {
+                    var own = sectionSpace.GroupSharpSection(id, sectionSpace.Round);
+                    if (own != "" && !sectionSpace.HeroSharpAt(own))
+                    {
+                        c.Cls = ClassWaitingWatch; c.Push = "WR";
+                        c.Reason = "Hält Stellung, aber kein Held in " +
+                                   "Reichweite: wartet";
                     }
                 }
                 cands.Add(c);
@@ -539,6 +622,13 @@ namespace TacticalAI.Core
                   .Append((long)c.Cls * ClassBlock + Math.Min(c.Ordinal, ClassBlock - 1));
                 if (c.SeqKnown) sb.Append("(seq ").Append(c.Seq).Append(')');
             }
+            // P63: the waiting lane prints its negative class as points
+            // (same shape as the positive pushes) - an account line that
+            // hides WZ/WR would read like a plain basis candidate. Only
+            // ever rendered for the new Cls < 0 candidates - the classic
+            // "|Basis:0|" output is untouched for every pre-P63 vector.
+            else if (c.Cls < 0)
+                sb.Append(c.Push).Append(':').Append((long)c.Cls * ClassBlock);
             else sb.Append("Basis:0");
             sb.Append("|basis:").Append(c.PlanPos).Append('|');
             return sb.ToString();

@@ -346,6 +346,62 @@ namespace TacticalAiHarness
             Check("p64b_mixed_massive_stub", 28L, (long)t.Effective(wampa, mixedMassive)["blocker"]);
             Check("p64b_mixed_normal_gone", false, t.Effective(wampa, mixedAll).ContainsKey("blocker"));
 
+            // ------------------ P65 loadout combos: Unterlauf HH-4 (T. 02.12.:
+            // "bei Fenn ist auch die Ausrüstung Unterlauf zu beachten, da sich
+            // so sein AoE akkumuliert"). item124 is GENERIC gear - inert on a
+            // hero without an explosion source; the combo row pairs the
+            // printed hero id (H2) with the carried item id so the penalty
+            // fires only where the printed sheet makes it bite. Fenn +
+            // Unterlauf reaches fenn07's killer threshold (Explosion 2) -
+            // same price, same $massiveExempt honour.
+            Check("p65_combo_shipped", 1L, (long)t.LoadoutCombos.Count);
+            var combo = t.LoadoutCombos[0];
+            Check("p65_combo_hero", "H2", combo.Hero);
+            Check("p65_combo_requires", "item124",
+                  string.Join(",", combo.Requires));
+            Check("p65_combo_blocker", -40L, (long)combo.Mods["blocker"]);
+            Check("p65_combo_massive_exempt", true, combo.MassiveExempt);
+            // The predicate: fires ONLY for the printed hero carrying the
+            // printed gear - the same item on any other hero stays inert.
+            var firedFenn = t.CombosFiredFor("H2", new List<string> { "item124" }, null);
+            Check("p65_fires_fenn_with_item", 1L, (long)firedFenn.Count);
+            Check("p65_inert_fenn_without", 0L,
+                  (long)t.CombosFiredFor("H2", new List<string>(), null).Count);
+            Check("p65_inert_other_hero_with_item", 0L,
+                  (long)t.CombosFiredFor("H1", new List<string> { "item124" }, null).Count);
+            Check("p65_inert_wrong_item", 0L,
+                  (long)t.CombosFiredFor("H2", new List<string> { "item101" }, null).Count);
+            Check("p65_inert_no_hero", 0L,
+                  (long)t.CombosFiredFor(null, new List<string> { "item124" }, null).Count);
+            // Multi-channel requires (synthetic row): ALL listed ids must sit
+            // on the SAME hero, item AND skill channels count.
+            var synth = new PatternWeightTable();
+            synth.LoadoutCombos.Add(new PatternWeightTable.HeroComboMod
+            {
+                Hero = "H9",
+                Requires = new List<string> { "skillZ", "itemQ" },
+                Mods = new Dictionary<string, int> { { "blocker", -5 } },
+            });
+            Check("p65_synth_fires_both_channels", 1L,
+                  (long)synth.CombosFiredFor("H9", new List<string> { "itemQ" },
+                                            new List<string> { "skillZ" }).Count);
+            Check("p65_synth_needs_every_id", 0L,
+                  (long)synth.CombosFiredFor("H9", new List<string> { "itemQ" }, null).Count);
+            // Aggregate arithmetic on the real rows: Fenn WITH Unterlauf but
+            // no skill card pays -40 (beast 48->8, default row gone);
+            // Massive sees nothing (both contributors flagged). Fenn card +
+            // gear accumulates to -80 - the whole clustered roster drowns.
+            var gearAll = new Dictionary<string, int> { { "blocker", combo.Mods["blocker"] } };
+            Check("p65_gear_only_wampa_stub", 8L, (long)t.Effective(wampa, gearAll)["blocker"]);
+            Check("p65_gear_only_default_gone", false,
+                  t.Effective(troop, gearAll).ContainsKey("blocker"));
+            var gearMassive = new Dictionary<string, int>();   // combo flagged -> nothing for Massive
+            Check("p65_gear_massive_untouched", flatP64(wampa), flatP64(t.Effective(wampa, gearMassive)));
+            var gearPlusCard = new Dictionary<string, int>
+                { { "blocker", combo.Mods["blocker"] + f7["blocker"] } };
+            Check("p65_accumulated_beast_gone", false,
+                  t.Effective(wampa, gearPlusCard).ContainsKey("blocker"));
+
             // --------------------------------------- no-asset fallback law
             PatternWeights.PrimeDoc(null);
             var empty = PatternWeights.Load();

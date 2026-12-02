@@ -2523,3 +2523,31 @@ line (48 → 28, the wall law applies to Massive bodies too — Diala walks
 through them), the normal troops pay all three rows. No flag anywhere in
 the shelf: both aggregates carry identical content, every pre-P64b vector
 draws bit-identical.
+
+## The gear that completes the blast — loadout combos (December 2, P65, T. card table)
+
+T. at the card table again: „Falls wenn bei einer Waffe Unterlauf ausgerüstet
+hat, dann steigt sein Explosionsschaden auch." The item „Unterlauf HH-4"
+(`item124`, EN „Under-Barrel HH-4", a grenade-launcher bracket in every
+language store) adds to the blast beyond the skill cards — Fenn's AoE
+ACCUMULATES: base Chaosschuss 1 → 2 with the gear, further with fenn07.
+So the blocker choice must weigh the equipment, not just the skills.
+
+An item, unlike a skill id, is GENERIC gear: any hero can buy `item124`, and
+on a hero without an explosion source it produces at most the weak Explosion 1
+that P64c ruled no reason against a blocker. The shelf therefore grows a
+third, HERO-GATED row type: `loadoutCombos`. Each row names a printed hero
+id, the ids the SAME deployed undefeated hero must carry (item channel and
+skill channel count; all of them), and the pattern mods the combo adds. The
+shipped row: H2 + `item124` → blocker −40, `$massiveExempt` — Fenn with the
+gear reaches fenn07's printed Explosion-2 killer threshold, so it pays the
+same price and Massive still walks free. Accumulation is plain addition:
+fenn07 + gear = −80, and even the beast blocker-max row is gone.
+
+Evaluation lives in the testable Core predicate
+`PatternWeightTable.CombosFiredFor(heroId, itemIds, skillIds)` — the bridge
+only wires it into the same per-round aggregate as the skill rows (flagged
+combos stay out of the Massive map). The carrier read is `ProfileFor`'s
+merged `LoadoutItems` — the app already knows every loadout because it
+sells it (v3.11 law). No combo row, no match: bit-identical to every
+pre-P65 golden vector.

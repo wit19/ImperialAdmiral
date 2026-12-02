@@ -97,6 +97,61 @@ namespace TacticalAI.Core
         public HashSet<string> SkillModsNoMassive =
             new HashSet<string>(StringComparer.Ordinal);
 
+        // P65 (T. 02.12.: "bei Fenn ist auch die Ausrüstung Unterlauf zu
+        // beachten, da sich so sein AoE akkumuliert"). An ITEM is generic
+        // gear - on a hero without an explosion source it stays inert; the
+        // combo row pairs the printed hero id with the required carried ids
+        // so the penalty fires only where the printed sheet says the gear
+        // bites (H2 + item124 "Unterlauf HH-4" = Explosion 2 = the fenn07
+        // killer threshold). Rows live in loadoutCombos; evaluation runs in
+        // the harness-testable CombosFiredFor predicate, the bridge only
+        // wires it. No key / no combo => empty list => bit-identical.
+        public List<HeroComboMod> LoadoutCombos = new List<HeroComboMod>();
+
+        /// P65 fired-combo predicate: rows whose hero id matches AND whose
+        /// required ids are ALL carried by the SAME hero (items and skills
+        /// form one candidate pool - both channels may be required). Only
+        /// rows with a usable pattern-mod set can fire.
+        public List<HeroComboMod> CombosFiredFor(
+            string heroId,
+            System.Collections.Generic.IList<string> itemIds,
+            System.Collections.Generic.IList<string> skillIds)
+        {
+            var fired = new List<HeroComboMod>();
+            if (LoadoutCombos.Count == 0 || string.IsNullOrEmpty(heroId)) return fired;
+            foreach (var row in LoadoutCombos)
+            {
+                if (!string.Equals(row.Hero, heroId, StringComparison.Ordinal)) continue;
+                if (row.Mods == null || row.Mods.Count == 0) continue;
+                bool ok = true;
+                foreach (var need in row.Requires)
+                {
+                    bool held = false;
+                    if (itemIds != null)
+                        foreach (var it in itemIds)
+                            if (string.Equals(it, need, StringComparison.Ordinal)) { held = true; break; }
+                    if (!held && skillIds != null)
+                        foreach (var sk in skillIds)
+                            if (string.Equals(sk, need, StringComparison.Ordinal)) { held = true; break; }
+                    if (!held) { ok = false; break; }
+                }
+                if (ok) fired.Add(row);
+            }
+            return fired;
+        }
+
+        /// One loadoutCombos row (P65). Requires = ids the SAME hero must
+        /// carry (item or skill channel); Mods = the pattern deltas added
+        /// when the combo fires; MassiveExempt honors the printed Massive
+        /// area-immunity exactly like a flagged skillModifier row.
+        public class HeroComboMod
+        {
+            public string Hero;
+            public List<string> Requires = new List<string>();
+            public Dictionary<string, int> Mods = new Dictionary<string, int>();
+            public bool MassiveExempt;
+        }
+
         public bool IsActive { get { return Rows.Count > 0; } }
 
         /// First matching row wins (authored order = priority law, same as
@@ -320,6 +375,42 @@ namespace TacticalAI.Core
                             d[e.Key] = (int)Json.AsLong(e.Value);
                         }
                         if (d.Count > 0) t.SkillMods[kv.Key] = d;
+                    }
+                // P65: loadoutCombos - hero-gated gear combos (see the
+                // CombosFiredFor law above). Non-pattern mod keys drop like
+                // everywhere else; $massiveExempt is the same reserved flag.
+                object combosObj;
+                if (_doc.TryGetValue("loadoutCombos", out combosObj) && combosObj is List<object>)
+                    foreach (var rawRow in (List<object>)combosObj)
+                    {
+                        var crow = rawRow as Dictionary<string, object>;
+                        if (crow == null) continue;
+                        var row = new PatternWeightTable.HeroComboMod();
+                        object hv;
+                        if (crow.TryGetValue("hero", out hv)) row.Hero = Json.AsStr(hv);
+                        object rv;
+                        if (crow.TryGetValue("requires", out rv) && rv is List<object>)
+                            foreach (var rid in (List<object>)rv)
+                            {
+                                var ridS = Json.AsStr(rid);
+                                if (!string.IsNullOrEmpty(ridS)) row.Requires.Add(ridS);
+                            }
+                        object mv;
+                        var cModsObj = (crow.TryGetValue("mods", out mv) ? mv : null)
+                            as Dictionary<string, object>;
+                        if (cModsObj != null)
+                            foreach (var e in cModsObj)
+                            {
+                                if (e.Value == null) continue;
+                                if (!Patterns.IsPattern(e.Key)) continue;
+                                row.Mods[e.Key] = (int)Json.AsLong(e.Value);
+                            }
+                        object flag;
+                        if (crow.TryGetValue("$massiveExempt", out flag) && flag != null &&
+                            (flag is bool ? (bool)flag : Json.AsLong(flag) != 0L))
+                            row.MassiveExempt = true;
+                        if (row.Requires.Count > 0 && row.Mods.Count > 0)
+                            t.LoadoutCombos.Add(row);
                     }
                 object rowsObj;
                 if (_doc.TryGetValue("rows", out rowsObj) && rowsObj != null)

@@ -2,7 +2,7 @@
  "_meta": {
   "file": "tactical_pattern_weights.json",
   "schema": "tacai.pattern_weights/1",
-  "note": "PUBLIC data (fairness rule): per-group doctrine weight distributions for the M13u per-round pattern dice. Rolled doctrine = row weights + posture modifier row (defend = terminal/escort in play) + skill modifier rows (skillModifiers: per campaign-skill id carried by a deployed undefeated hero, additive clamp 0; a row flagged $massiveExempt never applies to Massive groups - printed Massive ignores area damage, so a Massive base may still lawfully block the lane against a splash hero) + printed-law filter, drawn with the mission seed. First matching row wins. No hidden modifiers ever Language law (Player-19, 03.11): every shipped card is pinned by ids - group ids are identical in ALL language stores, display names are not, so ids decide for the shipped roster and nameMatch stays only the net for custom imports. A role row without ids that its EN names hit is a bug."
+  "note": "PUBLIC data (fairness rule): per-group doctrine weight distributions for the M13u per-round pattern dice. Rolled doctrine = row weights + posture modifier row (defend = terminal/escort in play) + skill modifier rows (skillModifiers: per campaign-skill id carried by a deployed undefeated hero, additive clamp 0; a row flagged $massiveExempt never applies to Massive groups - printed Massive ignores area damage, so a Massive base may still lawfully block the lane against a splash hero) + loadout combo rows (loadoutCombos: hero id x required item/skill ids carried together by the SAME deployed undefeated hero - an item is generic gear, the combo encodes whose printed sheet makes it bite; $massiveExempt works the same way) + printed-law filter, drawn with the mission seed. First matching row wins. No hidden modifiers ever Language law (Player-19, 03.11): every shipped card is pinned by ids - group ids are identical in ALL language stores, display names are not, so ids decide for the shipped roster and nameMatch stays only the net for custom imports. A role row without ids that its EN names hit is a bug."
  },
  "postureModifiers": {
   "defend": {
@@ -327,6 +327,19 @@
     "guard": 25,
     "blocker": 10
    }
+  }
+ ],
+ "loadoutCombos": [
+  {
+   "hero": "H2",
+   "requires": [
+    "item124"
+   ],
+   "mods": {
+    "blocker": -40
+   },
+   "$massiveExempt": true,
+   "_why": "T. 02.12.: Unterlauf HH-4 raises the blast further - Fenn base Chaosschuss (printed Explosion 1) + Unterlauf reaches the same killer threshold as fenn07 alone (Explosion 2 vs clustered troops), so the same blocker price applies; the base ability alone stays unpenalised and the item alone on a hero WITHOUT an explosion source stays inert (printed knowledge, printed id: the app never sees the sheet)."
   }
  ]
 }

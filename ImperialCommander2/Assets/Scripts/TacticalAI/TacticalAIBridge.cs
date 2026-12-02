@@ -5341,7 +5341,8 @@ namespace TacticalAI
             try
             {
                 var tbl = PatternWeightTable();
-                if (tbl == null || !tbl.IsActive || tbl.SkillMods.Count == 0) return null;
+                if (tbl == null || !tbl.IsActive ||
+                    (tbl.SkillMods.Count == 0 && tbl.LoadoutCombos.Count == 0)) return null;
                 var heroes = DataStore.deployedHeroes;
                 if (heroes == null || heroes.Count == 0) return null;
                 Dictionary<string, int> agg = null;
@@ -5354,6 +5355,36 @@ namespace TacticalAI
                     if (ch == null) ch = CampaignHeroFor(h.id);
                     var prof = TacticalAIAssets.ProfileFor(id, ch);
                     var skills = prof != null ? prof.LoadoutSkills : null;
+                    // P65 (T. 02.12.): loadout combos fire per CARRIER -
+                    // the hero id and the required gear must sit on the SAME
+                    // deployed undefeated hero (Fenn + Unterlauf HH-4 = the
+                    // printed Explosion-2 killer threshold). The evaluation
+                    // is the harness-pinned CombosFiredFor predicate; the
+                    // flagged rows obey the Massive aggregate like skill rows.
+                    if (ch != null && prof != null && tbl.LoadoutCombos.Count > 0)
+                        foreach (var combo in tbl.CombosFiredFor(
+                                     ch.heroID, prof.LoadoutItems, prof.LoadoutSkills))
+                        {
+                            if (agg == null) agg = new Dictionary<string, int>(StringComparer.Ordinal);
+                            foreach (var kv in combo.Mods)
+                            {
+                                int cur; agg.TryGetValue(kv.Key, out cur);
+                                agg[kv.Key] = cur + kv.Value;
+                                if (combo.MassiveExempt) continue;
+                                if (aggNoMassive == null)
+                                    aggNoMassive = new Dictionary<string, int>(StringComparer.Ordinal);
+                                int curM; aggNoMassive.TryGetValue(kv.Key, out curM);
+                                aggNoMassive[kv.Key] = curM + kv.Value;
+                            }
+                            Debug.Log("TacticalAIBridge::combo-mods carrier=\"" + (id ?? "") +
+                                      "\" hero=" + ch.heroID + " requires=" +
+                                      string.Join("+", combo.Requires) + " mod=" +
+                                      string.Join(" ", System.Linq.Enumerable.Select(
+                                        System.Linq.Enumerable.OrderBy(combo.Mods.Keys, k => k,
+                                            StringComparer.Ordinal),
+                                        k => k + ":" + combo.Mods[k])) +
+                                      (combo.MassiveExempt ? " massiveExempt" : ""));
+                        }
                     if (skills == null || skills.Count == 0) continue;
                     foreach (var sid in skills)
                     {

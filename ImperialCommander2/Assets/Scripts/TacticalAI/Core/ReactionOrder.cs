@@ -169,11 +169,23 @@ namespace TacticalAI.Core
                                           string posture, SkillProfile skill,
                                           ulong sessionSeed, string counter,
                                           IEnumerable<string> ringZones = null,
-                                          string contestZone = null)
+                                          string contestZone = null,
+                                          // P66 (Player-45 R4): proven one-
+                                          // hop adjacency for the window
+                                          // law; null = pre-P66 reading,
+                                          // bit-identical.
+                                          Dictionary<string, string[]> zoneAdjacency = null,
+                                          // P67 (T. ruling 03.12.): the hard
+                                          // attack cascade for the remaining
+                                          // field (see OrderPlanner.
+                                          // ApplyAttackCascade); false =
+                                          // canon, bit-identical.
+                                          bool attackCascade = false)
         {
             var rng = new DeterministicRandom(RoundSeed(sessionSeed, roundNo));
             return OrderPlanner.PlanRound(roundNo, knownFacts, catalog, posture,
-                                          skill, rng, roundNo, ringZones, contestZone, counter, null);
+                                          skill, rng, roundNo, ringZones, contestZone, counter,
+                                          null, null, null, zoneAdjacency, attackCascade);
         }
 
         /// <summary>Pick the next group to activate. Returns a member of
@@ -197,7 +209,23 @@ namespace TacticalAI.Core
                                         // section space rides along; every
                                         // pre-P63 call keeps bit-identical
                                         // order (Null-Law).
-                                        bool wzReachGate = false)
+                                        bool wzReachGate = false,
+                                        // P66 (T. 03.12., Player-45 Ruling
+                                        // R1-R4, opt-in Null-Law): the
+                                        // persistent position rail - ring
+                                        // anchors ride until overtaken (no
+                                        // freshness decay), zones read the
+                                        // fact rail first, and the window
+                                        // law widens over the PROVEN one-
+                                        // hop. false = every pre-P66 call
+                                        // bit-identical.
+                                        bool persistentRing = false,
+                                        // P67 (T. ruling 03.12., activation
+                                        // doctrine): the hard attack cascade
+                                        // rides the fresh basis of EVERY
+                                        // press (basis is recomputed per
+                                        // press anyway) - false = canon.
+                                        bool attackCascade = false)
         {
             if (catalog == null)
                 throw new ArgumentException("ReactionOrder.SelectNext: catalog is null");
@@ -255,7 +283,8 @@ namespace TacticalAI.Core
                 wachMap = SectionConsumers.WachzoneDecisions(
                     sectionSpace, criticalSections, factList, catalog, wzReachGate);
                 threeMap = SectionConsumers.ThreeCPushes(sectionSpace, pending, roundNo);
-                zones = SectionConsumers.PlanZones(sectionSpace, view, prof, criticalSections);
+                zones = SectionConsumers.PlanZones(sectionSpace, view, prof, criticalSections,
+                                                   persistentRing);
                 if (zones != null)
                     foreach (var f in factList)
                         if (f.Zone == null)
@@ -273,7 +302,14 @@ namespace TacticalAI.Core
                 var plan = BasisPlan(roundNo, knownFacts, catalog, postureE, prof,
                                      sessionSeed, counter,
                                      zones != null ? zones.RingZones : null,
-                                     zones != null ? zones.ContestZone : null);
+                                     zones != null ? zones.ContestZone : null,
+                                     // P66: the adjacency rides ONLY on the
+                                     // persistent rail (Null-Law: pre-P66
+                                     // callers keep the own-zone-only
+                                     // window reading bit-identical).
+                                     persistentRing && zones != null && zones.ZoneAdjacency.Count > 0
+                                         ? zones.ZoneAdjacency : null,
+                                     attackCascade);
                 var knownIds = new List<string>();
                 foreach (var f in knownFacts) knownIds.Add(f.GroupId);
                 OrderPlanner.AssertPermutation(plan, knownIds);
@@ -529,6 +565,32 @@ namespace TacticalAI.Core
                         c.Cls = ClassWoundedStrike;
                         c.Push = "WS";
                         c.Reason = "Verwundet und schlagstark: Sprung an die Spitze";
+                    }
+
+            // -- P66 Sterbefenster-Sprung der Elite-Offiziere (R6) ------------
+            // T. ruling 03.12. (Player-45, Weiss vor dem ATST): the dying
+            // PULL that P59 denies to supporters is owed to the ONE
+            // supporter class whose board the mission actually turns on -
+            // the PRINTED Elite-Offizier (OfficerExecOrder). Narrow gate,
+            // identity not strength: vitality at or below the Sterbefenster
+            // (P54's 1/4 yardstick) AND a shot landed on it this round or
+            // the last (R-A attribution, public fact). Then it acts BEFORE
+            // the field closes on it - "handelt, bevor die Runde ihn
+            // überrollt". Every OTHER supporter stays exactly as today
+            // (T.: "sonst alle anderen Supporter weiter NICHT vorziehen").
+            // No strength floor: the law keys on the printed command, the
+            // top-half EV gate would silence exactly the officers it saves.
+            if (rung >= 2)
+                foreach (var c in cands)
+                    if (c.Cls == ClassBasis && c.Fact != null
+                        && c.Fact.Supporter && c.Fact.EliteCommander
+                        && c.Fact.VitalityFrac <= OrderPlanner.DyingVitalityMax
+                        && c.Gv != null
+                        && (c.Gv.LastShotRound == vround || c.Gv.LastShotRound == vround - 1))
+                    {
+                        c.Cls = ClassWoundedStrike;
+                        c.Push = "DE";
+                        c.Reason = "Sterbender Elite-Offizier: handelt, bevor die Runde ihn ueberrollt";
                     }
 
             // -- collision: class desc, seq desc, basis position asc ----------

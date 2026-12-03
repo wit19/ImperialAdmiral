@@ -2024,14 +2024,39 @@ namespace TacticalAI
             foreach (var cd in DataStore.deployedEnemies)
             {
                 if (cd == null || cd.isDummy) continue;
-                log.Add(Mk(seq++, "Spawn", round, new Dictionary<string, object>
+                var resyncSpawn = new Dictionary<string, object>
                 {
                     { "group", cd.id },
                     { "size", (long)Math.Max(1, cd.size) },
                     { "name", cd.name ?? "" },   // Player-19 display name
                     { "critical", DeploymentCritical(cd.id) },  // Player-22 fact
                     { "resync", true },
-                }));
+                };
+                // P66 (T. 03.12., Player-45): the re-log owes the SAME
+                // section claim the live poll path makes - the deploy
+                // ledger row (single DP -> its own section). Full-current-
+                // state law: what the poll can read, the re-log must carry,
+                // else a save/load would silently amnesiate the position
+                // rail that never decays.
+                Saga.DeployLedgerRow ledRow;
+                if (sd != null && sd.TryGetDeployEntry(cd.id, out ledRow)
+                    && ledRow.dps.Count == 1)
+                {
+                    resyncSpawn["dp"] = ledRow.dps[0];
+                    var em = EntityManagerOrNull();
+                    Guid gid;
+                    if (em != null && Guid.TryParse(ledRow.dps[0], out gid))
+                    {
+                        var dpe = em.GetEntity(gid);
+                        if (dpe != null)
+                        {
+                            var own = dpe.mapSectionOwner.ToString();
+                            if (own != "00000000-0000-0000-0000-000000000000")
+                                resyncSpawn["section"] = own;
+                        }
+                    }
+                }
+                log.Add(Mk(seq++, "Spawn", round, resyncSpawn));
                 _wheels[cd.id] = (int[])cd.woundTrackerValue.Clone();
                 _seenGroups.Add(cd.id);
                 int n = Math.Min(Math.Max(cd.size, 1), Math.Min(3, cd.woundTrackerValue.Length));

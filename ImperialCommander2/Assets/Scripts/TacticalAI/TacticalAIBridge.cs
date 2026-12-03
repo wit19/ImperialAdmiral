@@ -691,7 +691,15 @@ namespace TacticalAI
                             LastSectionSpace, v,
                             Tac.SkillProfile.For(TacticalAISettings.EffectiveSkill(
                                 CurrentMissionAiMode())),
-                            LastCriticalSections);
+                            LastCriticalSections,
+                            // P66 (Player-45 Ruling): the live game runs the
+                            // persistent position rail - information the
+                            // table already produced never decays, and the
+                            // imperial side (which sees the whole board) is
+                            // never handicapped with self-inflicted
+                            // amnesia. Null-Law keeps old vectors: this
+                            // bridge leg only feeds the live plan.
+                            persistentPositions: true);
                         // Playtest forensics (T. 07.11, M14f Kontrollentwurf):
                         // one greppable snapshot per pull ("SD-ZONES::") so a
                         // playtest session records WHAT the proximity feed saw -
@@ -1053,7 +1061,21 @@ namespace TacticalAI
                                                   // -> null = canon plan).
                                                   LastSdZones != null &&
                                                       LastSdZones.GroupThreatDist.Count > 0
-                                                  ? LastSdZones.GroupThreatDist : null);
+                                                  ? LastSdZones.GroupThreatDist : null,
+                                                  // P66 (Player-45 R4): the
+                                                  // proven one-hop map for
+                                                  // the window law (empty =
+                                                  // canon reading).
+                                                  LastSdZones != null &&
+                                                      LastSdZones.ZoneAdjacency.Count > 0
+                                                  ? LastSdZones.ZoneAdjacency : null,
+                                                  // P67 (T. ruling 03.12.,
+                                                  // activation doctrine): the
+                                                  // hard attack cascade rides
+                                                  // wherever a section space
+                                                  // carries ring knowledge
+                                                  // (null space = canon).
+                                                  LastSectionSpace != null);
             Tac.OrderPlanner.AssertPermutation(plan, facts.Select(f => f.GroupId));
             _slots = plan.Slots;
             var names = facts.ToDictionary(f => f.GroupId, f => f.Name);
@@ -1139,7 +1161,14 @@ namespace TacticalAI
                             // roster) - read the PRINTED lane directly, the
                             // same law ToRecord applies for catalog cards.
                             supporter: PrintedOfficerSupporter(cd),
-                            movementBuffOnly: PrintedPlainOrder(cd));
+                            movementBuffOnly: PrintedPlainOrder(cd),
+                            // P66 (Player-45): the same two facts on the
+                            // synthesized fact (printed ability lane + the
+                            // feed's Player-22 critical marker when seen).
+                            criticalGroup: view != null && view.FindGroup(cd.id) != null &&
+                                           view.FindGroup(cd.id).CriticalKnown &&
+                                           view.FindGroup(cd.id).Critical,
+                            eliteCommander: PrintedEliteCommand(cd));
                     }
                     pending.Add(cd.id);
                     selFacts.Add(f);
@@ -1167,7 +1196,15 @@ namespace TacticalAI
                     // Helden in Reichweite fuehrt nie und verschenkt nie -
                     // die Reichweite-Lesung ist AN, wo ein Sektionsraum
                     // mitfaehrt (null space = Gesetz wirkungslos, alt).
-                    wzReachGate: LastSectionSpace != null);
+                    wzReachGate: LastSectionSpace != null,
+                    // P66 (Player-45 Ruling 03.12.): live play runs the
+                    // persistent position rail (see PlanZones above).
+                    persistentRing: LastSectionSpace != null,
+                    // P67 (T. ruling 03.12.): "bei jeder Aktivierung die
+                    // Reihenfolge neu pruefen" - the cascade rides the fresh
+                    // basis of every press wherever the rail carries ring
+                    // knowledge (null space = canon).
+                    attackCascade: LastSectionSpace != null);
                 foreach (var cd in candidates)
                     if (cd != null && cd.id == pick) { next = cd; break; }
                 if (next == null)
@@ -5594,6 +5631,29 @@ namespace TacticalAI
             return plain && !exec;
         }
 
+        /// P66 (T. 03.12., Player-45 R6): the PRINTED EXECUTIVE command
+        /// (Elite-Offizier - OfficerExecOrder class). Same lane law as
+        /// PrintedPlainOrder, DG-id belt mirrored (DG006 executive;
+        /// DG075/DG078 are the field-commander exception, never supporters
+        /// - R6's dying pull keys on the supporter-with-executive-order
+        /// identity, so they read false here like everywhere else).
+        static bool PrintedEliteCommand(global::DeploymentCard cd)
+        {
+            bool exec = false;
+            var ab = cd.abilities;
+            if (ab != null)
+                foreach (var a in ab)
+                {
+                    if (a == null) continue;
+                    if (a.name == "{A} Executive Order" ||
+                        a.name == "{A} Vollstreckungsbefehl") exec = true;
+                }
+            if (cd.id == "DG006") exec = true;
+            if (cd.id == "DG004" || cd.id == "DG005" ||
+                cd.id == "DG075" || cd.id == "DG078") exec = false;
+            return exec;
+        }
+
         // PlayerFinale 15.11 (see ToRecord): [canonical, ...printed
         // translated forms] - one row per law-consumed keyword whose token
         // the full language overlays (Br/De/Es/Fr/It/Pl/Ru) translate.
@@ -5930,7 +5990,16 @@ namespace TacticalAI
                     // Player-20 law: plain +2-movement order only -> exempt
                     // from the buff chain head (executive order keeps it).
                     movementBuffOnly: core.Keywords.Contains("OfficerOrder") &&
-                                      !core.Keywords.Contains("OfficerExecOrder")));
+                                      !core.Keywords.Contains("OfficerExecOrder"),
+                    // P66 (Player-45 R5): the Player-22 critical fact - the
+                    // group's defeat moves the scenario machinery (the
+                    // mission file wired its defeated-trigger/event).
+                    // CriticalKnown separates "the spawn payload said no"
+                    // from "the feed never carried the flag" (Null-Law).
+                    criticalGroup: gv != null && gv.CriticalKnown && gv.Critical,
+                    // P66 (Player-45 R6): printed executive command identity
+                    // (catalog keyword lane, plan.OfficerElite law).
+                    eliteCommander: core.Keywords.Contains("OfficerExecOrder")));
                 var fig = new Tac.Figure
                 {
                     Id = cd.id, GroupId = cd.id, Card = core, Team = "imperial",

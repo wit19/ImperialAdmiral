@@ -86,6 +86,15 @@ namespace TacticalAI.Core
         public readonly List<string> RingZones = new List<string>();
         public string ContestZone;          // null = nothing contested
 
+        // P66 (T. 03.12., Player-45 R4): section -> RECORDED neighbours
+        // (door + confirmed edge kinds; unknown pairs are permeable by the
+        // Grundgesetz and NEVER enumerated here - the adjacency set is the
+        // PROVEN one-hop, so a reach law that widens by this map widens
+        // only over proven corridors). Only filled when the caller asks
+        // for persistent positions; empty = the law never widens.
+        public readonly Dictionary<string, string[]> ZoneAdjacency =
+            new Dictionary<string, string[]>(StringComparer.Ordinal);
+
         // M14f Stage B - Naehesuch (T. 07.11 R2=b: "der GM zieht
         // benachbarte Truppen in die Schlacht"): the reaction zone the
         // plan looks toward, plus the lower-bound distance from each
@@ -378,12 +387,39 @@ namespace TacticalAI.Core
         //    NOW), else a 3c section live in the reading round, else null.
     //    Ties break ordinal-deterministic. Null sections never enter.
         public static ZoneBelief PlanZones(SectionSpace space, FeedWorldView view,
-                                          SkillProfile profile)
+                                          SkillProfile profile,
+                                          // P66 (T. 03.12., Player-45 Ruling
+                                          // R1+R3+R4): the persistent rail
+                                          // (opt-in, Null-Law: every pre-
+                                          // P66 caller runs bit-identical).
+                                          // persistentPositions=true reads
+                                          //  * zone(group) from the FACT
+                                          //    rail first (no trust gate on
+                                          //    proven positions; belief
+                                          //    stays the fallback), and
+                                          //  * ringZones from ALL carried
+                                          //    hero anchors, not only the
+                                          //    reader-round-fresh ones -
+                                          //    information does not decay,
+                                          //    it is only overtaken (T.:
+                                          //    "Informationen sollen nicht
+                                          //    verfallen"), and
+                                          //  * fills ZoneAdjacency (proven
+                                          //    one-hop) for reach laws.
+                                          bool persistentPositions = false)
         {
             var zb = new ZoneBelief();
             if (space == null) return null;
             var graph = space.Graph;
             int roundNow = space.Round;
+
+            // P66 fact rail first: a proven section claim beats any
+            // belief-mask reading, and it needs no trust row (it is not a
+            // belief). Groups the rail never saw keep today's path; the
+            // belief loop below never overwrites a rail entry (rail wins).
+            if (persistentPositions)
+                foreach (var kv in space.RailSections())
+                    zb.ZoneByGroup[kv.Key] = kv.Value;
 
             Rational threshold;
             bool trustReadable = SectionTrust.TryThresholdFor(profile, out threshold);
@@ -406,7 +442,8 @@ namespace TacticalAI.Core
                         if (zone == null) zone = c[0];
                         else if (!string.Equals(zone, c[0], StringComparison.Ordinal)) { split = true; break; }
                     }
-                    if (!split && zone != null) zb.ZoneByGroup[g] = zone;
+                    if (!split && zone != null && !zb.ZoneByGroup.ContainsKey(g))
+                        zb.ZoneByGroup[g] = zone;
                 }
             }
 
@@ -418,11 +455,38 @@ namespace TacticalAI.Core
                     if (h == null || h.Defeated) continue;
                     var anchor = space.HeroInSection(h.HeroId);
                     if (string.IsNullOrEmpty(anchor)) continue;
-                    if (space.HeroSectionRound(h.HeroId) != roundNow) continue;
+                    // P66 persistent rail: age is not a counter-proof - the
+                    // anchor rides until overtaken (T. ruling: heroes do not
+                    // teleport, and a SILENT activation moves nothing). Pre-
+                    // P66 callers keep the reader-round freshness gate
+                    // bit-identical.
+                    if (!persistentPositions &&
+                        space.HeroSectionRound(h.HeroId) != roundNow) continue;
                     fresh.Add(anchor);
                 }
             foreach (var s in fresh) zb.RingZones.Add(s);
             zb.RingZones.Sort(StringComparer.Ordinal);
+
+            // P66 (R4): the proven one-hop map for reach laws (window law
+            // widens over RECORDED edges only - door + confirmed kinds).
+            // Filled only on the persistent rail; the Grundgesetz keeps
+            // unknown pairs OUT of the enumeration (permeable in the graph
+            // means "not walled", never "adjacent" for a reach proof).
+            if (persistentPositions)
+            {
+                var seenSec = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var s in fresh) seenSec.Add(s);
+                foreach (var kv in zb.ZoneByGroup) seenSec.Add(kv.Value);
+                foreach (var s in seenSec)
+                {
+                    var nb = graph.NeighborsOf(s);
+                    if (nb == null || nb.Count == 0) continue;
+                    // No System.Linq in this file (hand-rolled arrays only).
+                    var arr = new string[nb.Count];
+                    for (int i = 0; i < nb.Count; i++) arr[i] = nb[i];
+                    zb.ZoneAdjacency[s] = arr;
+                }
+            }
 
             // contestZone needs the critical set - it is a consumer input on
             // the decision side, so PlanZones derives the contest from what
@@ -448,9 +512,10 @@ namespace TacticalAI.Core
         /// a fresh hero anchor INSIDE a critical section is the contested
         /// object section and outranks the 3c fallback.
         public static ZoneBelief PlanZones(SectionSpace space, FeedWorldView view,
-                                          SkillProfile profile, IEnumerable<string> criticalSections)
+                                          SkillProfile profile, IEnumerable<string> criticalSections,
+                                          bool persistentPositions = false)
         {
-            var zb = PlanZones(space, view, profile);
+            var zb = PlanZones(space, view, profile, persistentPositions);
             if (zb == null) return null;
             var crit = new HashSet<string>(criticalSections ?? new string[0], StringComparer.Ordinal);
             if (crit.Count > 0)

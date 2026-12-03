@@ -328,6 +328,36 @@ namespace TacticalAI.Core
             return group != null && _lastHitRound.TryGetValue(group, out r) ? r : 0;
         }
 
+        // P66 (T. 03.12., Player-45 Ruling R1+R3, findings_player45): the
+        // persistent group-position rail. A group's LAST KNOWN section is a
+        // fact that never decays - it rides until the next fact (Spawn
+        // section payload, Move, or a later anchor) overwrites it. Silent
+        // activations change nothing: a figure that did not act did not
+        // move. Sources are event facts only (Null-Eingabe law: the
+        // companion app has no board coordinates to read and the human must
+        // never type positions): Spawn with its OWN section payload and the
+        // Move kind {group, zone}. Hypothesis seeds (deploy seed SETS,
+        // kandidatenmenge) NEVER enter the rail - a set is no position
+        // claim (same law as the hero entry-set retraction).
+        private readonly Dictionary<string, string> _groupSection =
+            new Dictionary<string, string>(StringComparer.Ordinal);
+
+        /// The group's last known section ("" = never anchored). Persistent
+        /// law: valid until the next event fact overwrites it - age is not
+        /// a counter-proof (T.: "die Informationen sollen nicht verfallen").
+        public string GroupSection(string group)
+        {
+            string s;
+            return group != null && _groupSection.TryGetValue(group, out s) ? s : "";
+        }
+
+        /// Every rail entry (group -> last known section), live map for
+        /// consumers (P66 PlanZones fact-rail pass). Ordinal-stable dump is
+        /// NOT exposed here on purpose - consumers iterate this read-only
+        /// live view and decide themselves.
+        public IReadOnlyDictionary<string, string> RailSections()
+            => _groupSection;
+
         // ---- projection ---------------------------------------------------
         /// Replay events onto an optional prior state (incremental law).
         /// deploySeeds: group -> sections from the deploy-marker facts (the
@@ -601,6 +631,15 @@ namespace TacticalAI.Core
                             foreach (var sd in seeds)
                                 if (!string.IsNullOrEmpty(sd) && !rec.Seeds.Contains(sd)) rec.Seeds.Add(sd);
                     }
+                    // P66 (T. 03.12., R1): a Spawn's OWN section payload is a
+                    // FACT (the S-C wiring read it from the deployment point)
+                    // -> persistent rail. The deploy-seed sets stay out: a
+                    // kandidatenmenge is no position claim.
+                    if (sec.Length > 0)
+                    {
+                        Graph.AddSection(sec);
+                        _groupSection[group] = sec;
+                    }
                     rec.Seeds.Sort(StringComparer.Ordinal);
                     _spawnsByGroup[group] = rec;
                     if (rec.Seeds.Count > 0)
@@ -611,11 +650,59 @@ namespace TacticalAI.Core
                     break;
                 }
 
+                // P66 (T. 03.12., Player-45 R1+R3): the Move kind is the
+                // documented {group, zone} position rail - a FACT that
+                // persists until the next fact (no freshness, no decay).
+                // The vocabulary existed from day one; the companion never
+                // produced it (no board coordinates) - fixtures and any
+                // future digital-board mode feed it. Section scale only,
+                // Loch-Gesetz intact (no coordinates, no distances).
+                case "Move":
+                {
+                    var group = S(e, "group");
+                    var zone = S(e, "zone");
+                    if (group.Length == 0 || zone.Length == 0) break; // data-exists
+                    Graph.AddSection(zone);
+                    _groupSection[group] = zone;
+                    break;
+                }
+
                 case "GroupDamage":
                 {
                     var group = S(e, "group");
+                    if (group.Length == 0) break; // data-exists
+                    // P66 (T. 03.12., Player-45 Ruling R2): SCHUSS-ANKER.
+                    // A GroupDamage that lands while exactly ONE hero window
+                    // is open names its shooter by the M10b window law - and
+                    // a shot proves the shooter was IN WEAPONS REACH of the
+                    // victim. If the victim's section is known on the rail,
+                    // the shooter is anchored THERE (rule "schuss-fakt").
+                    // This closes the Player-45 hole: heroes shooting the
+                    // AT-ST beside them wrote no position anywhere.
+                    // Fact law -> UNGATED by Refine AND by the belief table
+                    // (baseline groups carry no Spawn - the anchor is still
+                    // owed; same discipline as LastHitRound below). Never
+                    // from absence: no window / unknown victim section ->
+                    // no anchor.
+                    if (_windows.Count == 1)
+                    {
+                        var vsec = GroupSection(group);
+                        if (vsec.Length > 0)
+                            foreach (var kv in _windows)
+                            {
+                                Graph.AddSection(vsec);
+                                _heroInSection[kv.Key] = vsec;
+                                _heroInSectionRound[kv.Key] = e.Round;
+                                _heroInSectionRule[kv.Key] = "schuss-fakt";
+                                kv.Value.Sections.Add(vsec);
+                            }
+                    }
+                    // Belief-table gate for the REFINEMENT reading below -
+                    // restored to its exact pre-P66 position so the
+                    // LastHitRound bookkeeping stays bit-identical for
+                    // baseline groups without a Spawn event (Null-Law).
                     GroupSectionBelief b;
-                    if (group.Length == 0 || !_beliefs.TryGetValue(group, out b)) break; // data-exists
+                    if (!_beliefs.TryGetValue(group, out b)) break; // data-exists
                     // S-D: the raw hit fact is recorded UNGATED (public
                     // event, feeds the Vergeltung trigger at every rung -
                     // see LastHitRound). Only the REFINEMENT below is gated.
@@ -1120,6 +1207,9 @@ namespace TacticalAI.Core
             // deciding whether an anchor came from the entry or from an
             // observation.
             foreach (var kv in _heroEntrySet) s._heroEntrySet[kv.Key] = new List<string>(kv.Value);
+            // P66: the persistent group rail rides the clone too (it is a
+            // fact ledger, not a per-round belief - re-projection keeps it).
+            foreach (var kv in _groupSection) s._groupSection[kv.Key] = kv.Value;
             s._interactions.AddRange(_interactions);
             foreach (var kv in _activatedByRound) s._activatedByRound[kv.Key] = new List<string>(kv.Value);
             foreach (var kv in _spawnsByGroup)

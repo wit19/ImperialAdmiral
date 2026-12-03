@@ -81,20 +81,33 @@ namespace TacticalAI.Core
         // card / printed lane). Default false keeps EVERY pre-O-A vector and
         // caller bit-identical; only OfficerDoctrine reads it.
         public bool Supporter;
-        // Playtest Player-20 (T. 04.11): the PRINTED plain command token
+        // Player-20 (T. 04.11): the PRINTED plain command token
         // (OfficerOrder WITHOUT OfficerExecOrder) grants only +2 movement —
         // real value, but too thin to earn the head of the activation order
         // ("von einem Angriff einer Truppe hat man viel mehr"). The elite
         // command (Executive Order = extra attack) keeps its chain slot.
         // Default false keeps every pinned vector and caller bit-identical.
         public bool MovementBuffOnly;
+        // P66 (T. 03.12., Player-45 Ruling R5): the mission names this group
+        // as CRITICAL ("Besiegt Weiss" class): defeating it moves the
+        // scenario machinery (Player-22 critical fact channel). A VIP is NOT
+        // a finisher - the finisher law assumes its gun survives to the tail
+        // slot; for the enemy's victory objective the tail is an execution.
+        // Default false = every pre-P66 vector bit-identical (Null-Law).
+        public bool CriticalGroup;
+        // P66 (T. 03.12., Player-45 Ruling R6): PRINTED elite command
+        // (OfficerExecOrder). Only the Elite-Offizier earns the dying-
+        // activation jump; every other supporter stays exactly as today.
+        // Default false keeps every pinned vector (Null-Law).
+        public bool EliteCommander;
 
         public GroupFacts(string groupId, int index, string cardId, string name,
                           string pattern, int nAlive, Rational vitalityFrac,
                           string zone = null, int? arrivedRound = null,
                           bool isHeavy = false, bool isSwarm = false,
                           bool priorityOne = false, bool supporter = false,
-                          bool movementBuffOnly = false)
+                          bool movementBuffOnly = false,
+                          bool criticalGroup = false, bool eliteCommander = false)
         {
             GroupId = groupId;
             Index = index;
@@ -110,6 +123,8 @@ namespace TacticalAI.Core
             PriorityOne = priorityOne;
             Supporter = supporter;
             MovementBuffOnly = movementBuffOnly;
+            CriticalGroup = criticalGroup;
+            EliteCommander = eliteCommander;
         }
     }
 
@@ -406,7 +421,25 @@ namespace TacticalAI.Core
                                           // output). Null/empty = the plan is
                                           // bit-identical canon. Appended LAST:
                                           // every existing caller is positional.
-                                          Dictionary<string, int> threatDist = null)
+                                          Dictionary<string, int> threatDist = null,
+                                          // P66 (T. 03.12., Player-45 R4):
+                                          // section -> proven one-hop
+                                          // neighbours (ZoneBelief.
+                                          // ZoneAdjacency, recorded edges
+                                          // only). Given, the P50 attack
+                                          // window widens to WEAPONS reach
+                                          // over that map (a hero shooting
+                                          // from the next section is IN
+                                          // reach); null (every pre-P66
+                                          // caller) keeps the own-zone-only
+                                          // reading bit-identical.
+                                          Dictionary<string, string[]> zoneAdjacency = null,
+                                          // P67 (T. ruling 03.12., activation
+                                          // doctrine): the hard attack cascade
+                                          // (see ApplyAttackCascade). False
+                                          // (every existing caller) = the
+                                          // canon plan, bit-identical.
+                                          bool attackCascade = false)
         {
             var prof = skill;                       // resolve_skill(skill)
             var level = prof != null ? prof.Level : "ref";
@@ -493,7 +526,32 @@ namespace TacticalAI.Core
                 ApplySlotDeploy(order, tags, why, roundNo);
             }
             if (prof != null && (level == "S4" || level == "S5"))
-                ApplySlotFinisher(order, tags, why, counter, ringSet);
+            {
+                // P67 (T. ruling 03.12., activation doctrine): the attack
+                // cascade repartitions the remaining field BEFORE the
+                // finisher/VIP law looks at it: provably attackable groups
+                // (hero ring touches their zone - own section or PROVEN
+                // one-hop, the P66 reach channel) form the hard head block,
+                // ordered by wounds taken descending, then printed EV, then
+                // index; everything else keeps the efficiency order intact.
+                // Hard, not weighted (T.: "jede angriffsfähige Gruppe vor
+                // jeder nicht-angriffsfähigen") - a heavy two sections away
+                // never out-weighs a shooter at the hero's face. Every
+                // special law that must ride above (chain head, deploy
+                // head, blocker) already ran; VIP and finisher run right
+                // behind and stay consistent by construction (the finisher
+                // tail-pull lives in block B, the attackable finisher keeps
+                // its P50 window place inside A, vip_early takes the head
+                // over the whole cascade). Null-Law: flag off, ring
+                // unknown or empty -> bit-identical canon plan.
+                if (attackCascade)
+                    ApplyAttackCascade(order, tags, why, ringSet, zoneAdjacency);
+                ApplySlotFinisher(order, tags, why, counter, ringSet, zoneAdjacency);
+                // P66 (T. 03.12., Player-45 Ruling R5): the VIP law rides
+                // right behind the finisher step (the two are exclusive by
+                // law: a critical group is no finisher candidate).
+                ApplySlotVip(order, tags, why, ringSet, zoneAdjacency);
+            }
 
             // Player-24 after-slot follow law (T. 04.11 Go): the finisher
             // step can PULL the receiver out from under an after-decision
@@ -815,7 +873,8 @@ namespace TacticalAI.Core
                                       Dictionary<string, List<string>> tags,
                                       Dictionary<string, List<string>> why,
                                       string counter = null,
-                                      HashSet<string> ringSet = null)
+                                      HashSet<string> ringSet = null,
+                                      Dictionary<string, string[]> zoneAdjacency = null)
         {
             if (order.Count < 2)
                 return;
@@ -827,6 +886,12 @@ namespace TacticalAI.Core
                 var w = order[i];
                 if (!IsAttackPattern(w.Facts.Pattern) || !(w.Facts.VitalityFrac > Rational.Zero))
                     continue;  // standing figures only - liveness, not strength
+                // P66 (T. 03.12., Player-45 R5): the mission's VIP is NEVER
+                // the finisher - the tail slot presumes the gun survives the
+                // round; the enemy's victory objective does not. The VIP
+                // rides its own law (ApplySlotVip) instead.
+                if (w.Facts.CriticalGroup)
+                    continue;
                 // P55 (T. 28.11. Regelfakt): the strongest PRINTED shooter is
                 // the finisher even when nearly dead - wounds never dethrone
                 // the gun (the old x VitalityFrac crowned healthy mediums).
@@ -844,8 +909,7 @@ namespace TacticalAI.Core
             // not a plan. Same channel the x5/4 matrix lift already prices.
             // P51: NO counter exemption - woundAll counts wounds as they
             // land, so an attackable damage dealer strikes early there too.
-            bool attackWindow = ringSet != null && ringSet.Count > 0 &&
-                                fin.Facts.Zone != null && ringSet.Contains(fin.Facts.Zone);
+            bool attackWindow = RingTouch(ringSet, fin.Facts.Zone, zoneAdjacency);
             if (attackWindow)
             {
                 tags[fin.Facts.GroupId].Add("attack_window");
@@ -859,6 +923,141 @@ namespace TacticalAI.Core
             why[fin.Facts.GroupId].Add(
                 "Finisher zuletzt: sieht die Vorsaeden und stoest zu" +
                 (counter == "woundAll" ? " (Zaehler will frischen Schaden)" : ""));
+        }
+
+        // -- P67 Angriffs-Kaskade (T. ruling 03.12., "Wer kann angreifen?
+        // Wer davon hat relativ den meisten Schaden? Wer davon macht selbst
+        // den meisten Schaden?") --------------------------------------------
+        // The doctrine as a HARD partition of the remaining field (S4/S5):
+        //  Block A - provably attackable NOW: RingTouch (hero anchor in the
+        //    group's own section, or in a PROVEN one-hop neighbour - the
+        //    P66 reach channel; unknown zone is never "attackable"). Inside
+        //    A: wounds taken descending (T.: "jede Wunde zählt"), then the
+        //    group's own printed damage EV descending, then index (stable,
+        //    deterministic).
+        //  Block B - everything else, relative order UNTOUCHED (the
+        //    efficiency matrix with heavy/swarm tempo and M14f Naehesuch
+        //    keeps deciding - non-attackable heavies still walk closer).
+        // Why hard, not weighted: the T. ruling names it a rule, not a
+        // bonus - the shooter at the hero's face never loses the head slot
+        // to a heavy two sections away. No ring knowledge at all (null /
+        // empty) -> nothing is provably attackable -> canon plan,
+        // bit-identical (Null-Law). The cascade re-decides the whole field
+        // fresh, exactly like the table asks at every press.
+        static void ApplyAttackCascade(List<GroupFactsWithEv> order,
+                                       Dictionary<string, List<string>> tags,
+                                       Dictionary<string, List<string>> why,
+                                       HashSet<string> ringSet,
+                                       Dictionary<string, string[]> zoneAdjacency)
+        {
+            if (ringSet == null || ringSet.Count == 0) return; // no attack knowledge
+            var a = new List<GroupFactsWithEv>();
+            var b = new List<GroupFactsWithEv>();
+            foreach (var w in order)
+                if (RingTouch(ringSet, w.Facts.Zone, zoneAdjacency)) a.Add(w);
+                else b.Add(w);
+            if (a.Count == 0) return; // nothing provably attackable: canon
+            SortStable(a, (x, y) =>
+            {
+                // wounds taken desc = vitality frac asc (P55: wounds never
+                // scale firepower - here they only order WHO GOES FIRST).
+                int c = x.Facts.VitalityFrac.CompareTo(y.Facts.VitalityFrac);
+                if (c != 0) return c;
+                c = CompareDescending(x.PrintedEvTotal, y.PrintedEvTotal);
+                if (c != 0) return c;
+                return x.Facts.Index.CompareTo(y.Facts.Index);
+            });
+            order.Clear();
+            order.AddRange(a);
+            order.AddRange(b);
+            foreach (var w in a)
+            {
+                tags[w.Facts.GroupId].Add("attack_first");
+                why[w.Facts.GroupId].Add(
+                    "Angriffs-Kaskade: Helden in Reichweite - zuerst am Zug" +
+                    (w.Facts.VitalityFrac < Rational.One
+                        ? ", der erlittene Schaden entscheidet"
+                        : ""));
+            }
+        }
+
+        /// P66 (T. 03.12., Player-45 R4): does a hero ring touch this zone?
+        /// TRUE when a ring anchor sits IN the zone or in one of its PROVEN
+        /// neighbours (recorded edges: door + confirmed crossings - the
+        /// Grundgesetz permeability is "no wall", never a reach proof).
+        /// Null adjacency (every pre-P66 caller) = own-zone-only, bit-
+        /// identical to P50/P51.
+        static bool RingTouch(HashSet<string> ringSet, string zone,
+                              Dictionary<string, string[]> zoneAdjacency)
+        {
+            if (ringSet == null || ringSet.Count == 0 || zone == null) return false;
+            if (ringSet.Contains(zone)) return true;
+            if (zoneAdjacency == null) return false;
+            string[] nb;
+            if (!zoneAdjacency.TryGetValue(zone, out nb)) return false;
+            for (int i = 0; i < nb.Length; i++)
+                if (nb[i] != null && ringSet.Contains(nb[i])) return true;
+            return false;
+        }
+
+        // -- P66 VIP-Gesetz (T. ruling 03.12., Player-45 "Befehlskette") ----
+        // The mission's critical group ("Besiegt Weiss"-class, Player-22
+        // critical fact) is the enemy's victory objective. Two facts decide
+        // its slot (T.: "mindstens 1/3 Schaden => ganz frueh; kein Schaden
+        // UND kein Held in Reichweite => spaeter"):
+        //  * damage >= 1/3 -> HEAD of the order. The protected group is
+        //    already burning - every further hero activation before its own
+        //    is free ammunition on the mission goal.
+        //  * heroes provably in reach (ring touch, P50 channel) -> the
+        //    EFFICIENCY rank stands: it fights, and the matrix already
+        //    prices that.
+        //  * undamaged AND nobody in reach -> tail. Nothing to answer yet;
+        //    like the finisher it lets the heroes step into fire first.
+        //  * light damage (< 1/3), no ring -> rank stands (the documented
+        //    middle band: no law claims it).
+        // S4/S5 only (the finisher tier - low rungs stay the honest
+        // handicap). Multiple VIPs: the law runs per critical group in
+        // current order; the first head-move wins the head slot.
+        public static readonly Rational VipEarlyDamage = new Rational(1, 3);
+
+        static void ApplySlotVip(List<GroupFactsWithEv> order,
+                                 Dictionary<string, List<string>> tags,
+                                 Dictionary<string, List<string>> why,
+                                 HashSet<string> ringSet,
+                                 Dictionary<string, string[]> zoneAdjacency)
+        {
+            foreach (var w in new List<GroupFactsWithEv>(order))
+            {
+                if (!w.Facts.CriticalGroup) continue;
+                var dmg = Rational.One - w.Facts.VitalityFrac;
+                if (dmg < Rational.Zero) dmg = Rational.Zero;
+                if (dmg >= VipEarlyDamage)
+                {
+                    order.Remove(w);
+                    order.Insert(0, w);
+                    tags[w.Facts.GroupId].Add("vip_early");
+                    why[w.Facts.GroupId].Add(
+                        "VIP-Gesetz: die Schutzgruppe traegt bereits Schaden und handelt sofort");
+                    continue;
+                }
+                if (RingTouch(ringSet, w.Facts.Zone, zoneAdjacency))
+                {
+                    tags[w.Facts.GroupId].Add("vip_guarded");
+                    why[w.Facts.GroupId].Add(
+                        "VIP-Gesetz: Helden in Reichweite - die Schutzgruppe bleibt in ihrem Rang");
+                    continue;
+                }
+                if (dmg <= Rational.Zero)
+                {
+                    order.Remove(w);
+                    order.Add(w);
+                    tags[w.Facts.GroupId].Add("vip_late");
+                    why[w.Facts.GroupId].Add(
+                        "VIP-Gesetz: unversehrt und kein Held in Reichweite - die Schutzgruppe handelt spaeter");
+                    continue;
+                }
+                // light damage, no ring: rank stands (middle band, quiet).
+            }
         }
 
         static List<GroupFactsWithEv> Filter(List<GroupFactsWithEv> order,

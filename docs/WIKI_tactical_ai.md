@@ -181,7 +181,7 @@ Options window → **UI** tab, bottom section — exactly **five rows**:
 | Row | Values | What it does |
 |---|---|---|
 | **TACTICAL AI** | OFF / ON (**default: ON**) | Master switch. OFF = the app behaves exactly as classic Imperial Admiral, including the random activation draw — bit for bit. |
-| **DIFFICULTY** | Recruit → Stormtrooper → Veteran → Commandant → Thrawn (**default: Thrawn**) | How well the Imperials *choose* between their legal actions. It never changes stats, ranges, action counts or dice — only decisions. |
+| **DIFFICULTY** | Recruit → Stormtrooper → Veteran → Commander → Thrawn (**default: Thrawn**) | How well the Imperials *choose* between their legal actions. It never changes stats, ranges, action counts or dice — only decisions. |
 | **EXPLAIN** | NONE (**default**) / FULL | The AI's reasoning texts: FULL prints the "why" lines (target ranking, risk posture, focus change) on the activation pop-ups; NONE keeps the pop-ups purely operational. |
 | **INFO TEXT** | ON (default) / OFF | The short rules reminder under the action texts on every pop-up (one attack per activation; opening a door costs an action; guard pop-ups additionally define the guard zone). |
 | **PERSONA** | none + six commanders | Picks your Imperial commander doctrine for all campaigns (can also be set per campaign at setup; see [personas](#command-personas)). |
@@ -195,7 +195,7 @@ legacy code paths are kept verbatim, not patched around.
 On top of the global rows, every mission in a campaign list and the mission setup
 panel carries a teal **level badge**. Clicking it cycles:
 
-**AUTO → OFF → Recruit → Stormtrooper → Veteran → Commandant → Thrawn → AUTO**
+**AUTO → OFF → Recruit → Stormtrooper → Veteran → Commander → Thrawn → AUTO**
 
 - `AUTO` (default): the mission follows the global DIFFICULTY row.
 - A named level pins **this mission** to that difficulty regardless of the global row.
@@ -320,7 +320,7 @@ Each activation shows one pop-up, assembled from printed facts
    [Instructions](#instructions)). Two action slots per activation, at most one an
    attack unless the figure card prints more. The tree is *printed rules + priorities*, rendered as
    conditions you evaluate at the board.
-4. **Optional third block — printed villain abilities** (Commandant and up). When a
+4. **Optional third block — printed villain abilities** (Commander and up). When a
    villain card prints a special action (Force Choke, Bombardment…), it appears as
    its own block with the printed condition text. The block proposes; it never
    overrides the printed rules, and you confirm the condition at the board.
@@ -616,9 +616,9 @@ room. Six habits carry you over:
    followed best.
 5. **Flip the activation chip at the END of the hero's turn.** The next order is
    built from the board as it stands after that flip.
-6. **Some orders leave the choice to you.** An officer order asks: which figure in
-   reach repositions where, within 2 spaces? The order gives the goal; you pick the
-   figure and the tiles.
+6. **Some orders leave the choice to you.** An officer order says: choose another
+   Imperial figure within reach — it moves up to 2 spaces. The order gives the
+   goal; you pick the figure and the tiles.
 
 The printed rules never become optional. The AI rolls no dice, changes no values,
 and proposes only the legal moves of the active figure. Difficulty changes how well
@@ -719,7 +719,7 @@ highest-firepower hero draws shots, and the named focus target appears on every
 activation pop-up. One-round reaction delay, shortest-route approaches without dodging
 fire lanes. From here the Imperials feel like a competent squad.
 
-**Commandant (S4)** — professional tactics: two-round planning horizon on the
+**Commander (S4)** — professional tactics: two-round planning horizon on the
 movement envelope (they race your *options*, they don't read your mind), rare
 fumbles, full planner movement (zone control, covering doors and lanes, threat
 budgeting). Villain special abilities now appear as third popup blocks when their
@@ -1292,10 +1292,10 @@ pop-ups carry no duty rows at all. Nothing else on the surface moves.
 **The escort branch.** The duty branch is a printed if–then tree like every
 other one:
 
-- *? No rebel within threat range of you or your mission marker?* →
-  **Interact with the mission marker as the mission rule allows.**
-- *? Marker not reachable?* → Move towards the nearest mission marker.
-- *? Threat?* → Regular combat branch — the pattern tree below.
+- *No rebel within threat range of you or your mission marker, and the marker is
+  reachable?* → **Interact with the mission marker as the mission rule allows.**
+- *Marker not reachable?* → Move toward the nearest mission marker.
+- *Rebel within threat range?* → Regular combat branch — the pattern tree below.
 
 So an escort that gets shot at (or is genuinely threatened) fights exactly
 like any other figure: the duty rides the **movement** point only, the attack

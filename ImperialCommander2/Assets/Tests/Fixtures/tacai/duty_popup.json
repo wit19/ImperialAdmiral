@@ -5,22 +5,22 @@
   "tree_rows": 8,
   "de_contains": [
     "MISSIONSDIENST",
-    "<b>? Kein Rebell in Drohungsreichweite von dir oder deinem Missionsmarker?</b>",
+    "<b>Kein Rebell in Bedrohungsreichweite von dir oder deinem Missionsmarker und Marker erreichbar?</b>",
     "Interagiere mit dem Missionsmarker gemäß Missionsregel.",
-    "<b>? Marker nicht erreichbar?</b>",
+    "<b>Marker nicht erreichbar?</b>",
     "Bewege dich zum nächsten Missionsmarker.",
-    "<b>? Bedrohung?</b>",
+    "<b>Bedrohung?</b>",
     "Regulärer Gefechtsast",
-    "Drohungsreichweite = jeder Rebell, der dich oder den Marker bis zum Ende seiner nächsten Aktivierung erreichen und angreifen könnte",
+    "Bedrohungsreichweite = jeder Rebell, der dich oder den Marker bis zum Ende seiner nächsten Aktivierung erreichen und angreifen könnte",
     "Dienstplicht-Quote"
   ],
   "en_contains": [
     "MISSION DUTY",
-    "<b>? No rebel within threat range of you or your mission marker?</b>",
+    "<b>No rebel within threat range of you or your mission marker, and the marker is reachable?</b>",
     "Interact with the mission marker as the mission rule allows.",
-    "<b>? Marker not reachable?</b>",
-    "Move towards the nearest mission marker.",
-    "<b>? Threat?</b>",
+    "<b>Marker not reachable?</b>",
+    "Move toward the nearest mission marker.",
+    "<b>Rebel within threat range?</b>",
     "Regular combat branch",
     "Threat range = every rebel who could reach and attack you or the marker by the end of his next activation",
     "Duty quota"
@@ -37,7 +37,7 @@
     "expect": {
       "row_total": 9,
       "de_head_contains": "MISSIONSDIENST: Missionsobjekt Cell",
-      "en_head_contains": "MISSION DUTY: objective Cell",
+      "en_head_contains": "MISSION DUTY: mission object Cell",
       "quota_contains": "duty r1"
     }
   }

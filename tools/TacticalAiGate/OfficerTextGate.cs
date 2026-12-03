@@ -51,9 +51,13 @@ public static class OfficerTextGate
     const string AtkBranchEn = "Attack \u2192";
     const string ZweiFelder = "bis zu 2 Felder";
     const string ZiehtSich = "zieht sich";
-    const string GreiftWelches = "greift welches";
+    // 2026-12-03 text revision (player feedback, T. approval 1b/1c/c): the
+    // receiver questions became imperatives - "greift welches Ziel an:" is
+    // now "und ein Ziel f\u00fcr sie:", "repositions" is now "it moves".
+    const string ZielFuerSie = "ein Ziel f\u00fcr sie";
+    const string TargetForIt = "a target for it";
     const string Wachzone = "Wachzone";
-    const string OrdHeadDe = "<b>? Angriffspunkt verf\u00fcgbar?</b>";
+    const string OrdHeadDe = "<b>Angriffspunkt verf\u00fcgbar?</b>";
     const string WzDe = "<i><color=#9FC6FF>Wachzone: der Bereich der Mission";
     const string WzEn = "<i><color=#9FC6FF>Guard zone: the area of the mission";
 
@@ -165,9 +169,10 @@ public static class OfficerTextGate
             {
                 // bug2: regular = move only, never an attack in the order
                 Ok(de ? order.Contains(ZweiFelder) && order.Contains(ZiehtSich)
-                      : order.Contains("up to 2 spaces") && order.Contains("repositions"),
+                      : order.Contains("it moves up to 2 spaces"),
                    name + " order branch = move up to the printed 2");
-                Ok(!order.Contains(GreiftWelches) &&
+                Ok(!order.Contains(ZielFuerSie) &&
+                   order.IndexOf(TargetForIt) < 0 &&
                    order.ToLowerInvariant().IndexOf("attacks which") < 0 &&
                    order.ToLowerInvariant().IndexOf("it attacks") < 0,
                    name + " order branch orders NO attack (bug2)");
@@ -212,15 +217,16 @@ public static class OfficerTextGate
                    name + " choice line: one per command, never both, AP cost (C1)");
                 // Bewegung answer - printed move form, no attack inside
                 Ok(mv.Contains(de ? ZweiFelder : "up to 2 spaces") &&
-                   mv.Contains(de ? ZiehtSich : "repositions") &&
+                   mv.Contains(de ? ZiehtSich : "it moves") &&
                    mv.Contains(de ? "verbrauch" : "spends"),
                    name + " movement answer: move up to the printed 2 + AP cost");
-                Ok(!mv.Contains(GreiftWelches) &&
+                Ok(!mv.Contains(ZielFuerSie) &&
+                   mv.IndexOf(TargetForIt) < 0 &&
                    mv.ToLowerInvariant().IndexOf("attacks which") < 0 &&
                    mv.ToLowerInvariant().IndexOf("it attacks") < 0,
                    name + " movement answer orders NO attack (C1 exclusive)");
                 // Angriff answer - the M6h attack order, no movement inside
-                Ok(atk.Contains(de ? GreiftWelches : "attacks which"),
+                Ok(atk.Contains(de ? ZielFuerSie : TargetForIt),
                    name + " attack answer orders an attack");
                 Ok(!atk.Contains(ZiehtSich) && !atk.Contains(ZweiFelder) &&
                    atk.ToLowerInvariant().IndexOf("reposition") < 0 &&
@@ -256,7 +262,7 @@ public static class OfficerTextGate
         // {0} is the only placeholder the renderer substitutes
         Ok(v.Replace("{0}", "").IndexOf('{') < 0, name + " only the {0} placeholder");
         // the AP question headers survive (tree stays readable for apRule)
-        Ok(v.Contains(de ? OrdHeadDe : "<b>? Attack point available?</b>"),
+        Ok(v.Contains(de ? OrdHeadDe : "<b>Attack point available?</b>"),
            name + " keeps the attack-point question header");
         // bug3: Wachzone definition rides exactly the guard pair
         var guard = key.EndsWith("Guard");
@@ -309,8 +315,8 @@ public static class OfficerTextGate
     {
         Ok(v.Contains(de ? "Kein Notfall? \u2192" : "No emergency? \u2192"),
            name + " keep frame branch present (O-C)");
-        Ok(v.Contains(de ? "er steht unter Feuer" : "he is under fire") &&
-           v.Contains(de ? "ein Held steht direkt an ihm" : "a hero stands directly beside him") &&
+        Ok(v.Contains(de ? "du stehst unter Feuer" : "you are under fire") &&
+           v.Contains(de ? "ein Held steht direkt neben dir" : "a hero stands directly next to you") &&
            v.Contains(de ? "letzte lebende imperiale Gruppe" : "last surviving Imperial group"),
            name + " names the emergency conditions as table text (O-C)");
         // Vacuum trap (P46 law: banned list follows the living vocabulary -
@@ -328,7 +334,7 @@ public static class OfficerTextGate
         // are right now" (was "than it is right now" - a calque of De "als er
         // gerade entfernt ist" whose EN "it" had no antecedent). De untouched.
         var core = de
-            ? "nie weiter vom n\u00e4chsten imperialen Verb\u00fcndeten weg als er gerade entfernt ist"
+            ? "nie weiter vom n\u00e4chsten imperialen Verb\u00fcndeten weg als du gerade entfernt bist"
             : "farther from your nearest Imperial ally than you are right now";
         int n = 0, i = 0;
         while ((i = v.IndexOf(core, i)) >= 0) { n++; i += core.Length; }

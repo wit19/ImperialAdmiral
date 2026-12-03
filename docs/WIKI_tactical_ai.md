@@ -308,7 +308,7 @@ Each activation shows one pop-up, assembled from printed facts
    "the mission objective names him", "finishing him counts double", "mission
    goal 'wound all heroes' orders the healthy").
    Deliberately public: a human Imperial player has this information too.
-   **Soft-wish brackets (T., November 24):** under the three zone doctrines
+   **Soft-preference brackets (T., November 24):** under the three zone doctrines
    (Wachschutz, Jäger, Blockierer) the name stands in **parentheses** —
    `Primärziel: (Fenn)` — because for those roles the zone and the doctrine
    decide the attack more strongly than the target preference; where the brackets
@@ -336,7 +336,7 @@ printed):
   the announced focus target, not to whoever is closest.
 - **Movement serves the fire plan.** Advance figures close until the focus target
   is in range; Guard figures mostly *don't* move — holding the objective zone or a
-  chokepoint beats one more step.
+  choke point beats one more step.
 - **Doors cost an interaction action** — factor that into who goes where.
 - **Emplacement (Stativ/Tripod) figures** (e.g. E-Web, DG007) follow their printed
   exclusivity: movement *or* attack per activation. They lead with the attack and
@@ -648,7 +648,7 @@ labels as shipped):
 |---|---|---|---|
 | **Vorstoß** (aggressive) | "Vorstoß (zum Kampf vorrücken)" | Press toward the fight; the workhorse of hunt missions | 1.5 / 0.8 / 0.7 / 1.1 |
 | **Wachschutz** (guard) | "Wachschutz (Zone halten, Wege versperren, nie herauslocken)" | Hold the guard zone; clear only its own line, never be lured out; block heroes' paths to the objective (heavily tilted by the defend modifier) | 0.6 / 1.4 / 1.5 / 1.0 |
-| **Blockierer** (blocker) | "Blockierer (Engstelle halten)" | Hold a chokepoint/lane, attach to and interrupt attackers (the dice rows favour large bases) | 0.8 / 1.5 / 1.3 / 0.9 |
+| **Blockierer** (blocker) | "Blockierer (Engstelle halten)" | Hold a choke point/lane, attach to and interrupt attackers (the dice rows favour large bases) | 0.8 / 1.5 / 1.3 / 0.9 |
 | **Jäger** (hunter) | "Jäger (Fokuszone abkämmen — …)" | Sweep the focus zone; from tier 3 the Fokuszone lock: attack the hero working inside the zone OR moving into it (several candidates? the higher threat value), ignore heroes outside it who are not headed into it, move toward the zone (pop-up label carries its own definition — see the glossary) | 1.4 / 0.9 / 0.8 / **1.5** |
 | **Support** | "Support (Distanz halten, aus der Deckung)" | Keep distance, fire from cover | 0.9 / 1.0 / 1.3 / 1.0 |
 | **Hinterhalt** (ambusher) | "Hinterhalt (ungesehen bis zum ersten Schuss)" | Deny the point until a target enters range | 1.1 / 1.1 / 0.9 / 1.3 |
@@ -1488,7 +1488,7 @@ target line and the doctrine line as they now stand, in full wording, are
 collected in `docs/EXPORT_doktrin_texte_2026-11-21.md`.
 
 
-## The brackets that mean "wish, not order" (November 24)
+## The brackets that mean "preference, not order" (November 24)
 
 You asked, and the pop-up now speaks it: when an imperial figure activates
 under one of the three zone doctrines — Wachschutz, Jäger, Blockierer — its
@@ -1502,16 +1502,18 @@ like the retaliation clause rides behind them), and the EXPLAIN reason line
 keeps the bare name, because there you read the strict arithmetic of the
 pick, not the softness of the preference. The same ruling tightened the three
 zone trees' wording: the Wachschutz branch now reads "a hero in your guard
-zone **or at one of its mission objectives** in range", the Jäger branch
+zone **or at one of the zone's objectives**, within range and in clear
+line of sight", the Jäger branch
 "**or on the way to the mission objective**", and the Blockierer leads
 with an italic duty line — *"Blocking duty: deny the path to the mission
-objective — an attack is an opportunity on the way, not the order"* — and
+objective – an attack is an opportunity along the way, not the main task"* — and
 carries that task in its name (Blocker: *deny the path to the mission
-objective*, was "hold the chokepoint"). The duty stands above the target
-wish; where an attack branch still names the primary target alone (the
+objective*, was "hold the choke point"). The duty stands above the target
+preference; where an attack branch still names the primary target alone (the
 Vorstoß tree), that is the engine's truth, not a slip — while the
 Blockierer's attack branch, per T.'s ruling of the same day, offers the
-board choice: *"a hero or the primary target in range → attack it"*
+board choice: *"a hero or the primary target within range and in clear line of
+sight → attack it"*
 (ein Held oder Primärziel).
 
 ## The strongest shooter no longer waits (November 25)

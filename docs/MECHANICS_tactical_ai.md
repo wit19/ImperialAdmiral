@@ -2551,3 +2551,74 @@ combos stay out of the Massive map). The carrier read is `ProfileFor`'s
 merged `LoadoutItems` — the app already knows every loadout because it
 sells it (v3.11 law). No combo row, no match: bit-identical to every
 pre-P65 golden vector.
+
+
+## Die Kettenreaktion der Befehlskette — Schiene, VIP, Sterbefenster, Kaskade (December 3, P66/P67, Player-45 "Befehlskette")
+
+The Player-45 playtest named both the bug and the doctrine. General Weiss
+boards his AT-ST in round 3; the rebels' victory condition is his defeat; the
+heroes stand right beside the walker and shoot it. The AI pulled the Red
+Garrison forward TWICE, and the table had to override. Root cause chain
+(`docs/findings_player45_2026-12-03.md`): the position knowledge the P50
+attack-window law keys on had a freshness gate and almost no producers — a
+shot landing inside a hero's activation window wrote no position anywhere,
+and a silent hero activation erased yesterday's anchor. So the window never
+opened for the group under fire, and the finisher law (printed-EV tail pull)
+ran unchecked on the mission's own victory objective.
+
+**The position rail (P66 R1–R4, `SectionSpace`).** A group's last known
+section is now a FACT that never decays: `Spawn` with its own `section`
+payload (the deploy-ledger read — single entry DP -> that DP's
+`mapSectionOwner`) and the `Move` kind `{group, zone}` overwrite each other;
+nothing else touches the rail (`GroupSection`, `RailSections`). Deploy-seed
+candidate SETS never enter (a kandidatenmenge is not a position claim — same
+law as the retracted hero entry-sets). The SCHUSS-ANKER closes the playtest
+hole: a `GroupDamage` that lands while exactly ONE hero window is open
+attributes its shooter (R-A window law) and anchors that hero IN THE VICTIM's
+section — rule `schuss-fakt`, ungated by belief or freshness, because a shot
+proves weapons reach. Silent activations move nothing: anchors ride until
+overtaken, age is not a counter-proof (T.: "die Informationen sollen nicht
+verfallen"). Consumers opt in (`PlanZones(persistentPositions: …)`,
+`SelectNext(persistentRing: …)`, both switched on by the bridge wherever a
+section space rides): zones read the rail before the belief table, the ring
+carries ALL anchors, and `ZoneAdjacency` (proven one-hop over RECORDED edges
+only — permeability without an edge stays "no wall", never "adjacent")
+widens the reach laws. `Resync()` re-log carries the same section payload —
+a save/load may not amnesiate a rail that never decays.
+
+**The VIP law (P66 R5, `OrderPlanner.ApplySlotVip`, S4/S5).** A group the
+mission flags critical (Player-22 `critical` channel) is the enemy's victory
+objective, so `ApplySlotFinisher` skips it — for a VIP the tail slot is an
+execution. Two public facts decide its own slot (T.: "mindestens 1/3 Schaden
+=> ganz frueh; kein Schaden UND kein Held in Reichweite => spaeter"): damage
+>= 1/3 -> HEAD (`vip_early`), heroes provably in reach (`RingTouch` — own
+section or proven neighbour) -> the efficiency rank stands (`vip_guarded`),
+undamaged AND nobody in reach -> tail (`vip_late`); light damage without a
+ring is the documented middle band: no law claims it.
+
+**The dying jump (P66 R6, `ReactionOrder` push `DE`, class 4).** Only the
+PRINTED Elite-Offizier (`supporter && EliteCommander` — the Executive-Order
+identity) at or below the P54 Sterbefenster (vitality <= 1/4) that took a
+shot THIS or the LAST round jumps above the reaction classes ("handelt,
+bevor die Runde ihn ueberrollt"). Every other supporter stays exactly as
+today (T.: "sonst alle anderen Supporter weiter NICHT vorziehen"); no
+strength floor — the law keys on the printed command, and the top-half EV
+gate would silence exactly the officers it saves.
+
+**The attack cascade (P67, `OrderPlan.ApplyAttackCascade`, S4/S5).** T.'s
+activation doctrine, ruled HARD (not a bonus): at every press the remaining
+field is re-checked — provably attackable groups (hero ring touches their
+section or a PROVEN neighbour; unknown zone is never "attackable") form a
+hard head block, ordered by wounds taken descending (EVERY wound counts),
+then own printed EV, then index. Everything else keeps the efficiency order
+untouched, so heavies may still walk closer. It applies to every group
+(guards and supporters included); the chain/deploy/blocker moves and the
+VIP/finisher laws ride above. Opt-in everywhere: no ring knowledge, flag
+off, or S2/S3 -> the canon plan, bit-identical.
+
+Evidence: `player45_rail.json` (25 checks) + `attack_cascade.json` (15
+checks) run on the real feed path (`WorldEventFeed.Append ->
+SectionSpace.Project -> PlanZones / BasisPlan / SelectNext`), all hand-pinned
+laws incl. Null-Law and S3 shadows and the press-level freshness pair (a
+`Move` overtakes the basis, a fresh wound re-decides). Unity build
+`APP rc=0 errors=0`; harness `ALL PASS checks=47773 fails=0`.

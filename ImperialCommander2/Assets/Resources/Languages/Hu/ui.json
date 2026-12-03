@@ -418,7 +418,7 @@
   "ordInfoAttack": "Attack: use a weapon or an ability.",
   "ordInfoDoor": "Doors may be opened on the way to the objective – opening one costs an action (interact); locked doors may be opened only as the mission rules allow.",
   "ordInfoFlip": "Flip a hero's activation chip only at the END of that hero's turn – after damage has been announced, kills have been removed from the board and all interactions have been declared. This flip is the only signal that the hero's turn is over; if it is missing or made too early, the AI attributes the turn's events to the wrong hero.",
-  "ordInfoGuardZone": "Guard zone = the area around the mission objectives and terminals that the rebels must reach. Read its extent from the mission – the popup has no data on which spaces belong to the zone.",
+  "ordInfoGuardZone": "Guard zone = the area of the mission where the rebels must complete their objectives (terminals, doors, objects). Read its extent from the mission – the popup has no data on which spaces belong to the zone.",
   "ordInfoMassiveInterior": "Interior rule: Massive figures may not enter forbidden interior sections unless the mission says otherwise. The target's section is mixed (interior and exterior spaces): stay on the exterior spaces within that section.",
   "ordInfoRule": "Basic rule: an Imperial figure attacks only once per activation – unless its Imperial card explicitly allows several attacks. An unused action is lost; the figure then stays where it is.",
   "setInfo": "INFO TEXT",

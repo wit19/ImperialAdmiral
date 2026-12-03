@@ -418,7 +418,7 @@
   "ordInfoAttack": "Angriff: Waffe oder Fähigkeit nutzen.",
   "ordInfoDoor": "Türen dürfen auf dem Weg zum Ziel geöffnet werden – das Öffnen kostet eine Aktion (Interaktion); gesperrte Türen nur nach Missionsregel.",
   "ordInfoFlip": "Helden-Aktivierungs-Chips erst am Ende der jeweiligen Heldenrunde flippen – nachdem Schaden angesagt, Kills vom Brett entfernt und alle Interaktionen angesagt wurden. Dieser Flip ist das einzige Signal, dass der Zug des Helden vorbei ist; ohne ihn oder zu früh gesetzt rechnet die KI mit dem falschen Helden.",
-  "ordInfoGuardZone": "Wachzone = der Bereich um die Missionsziele und Terminals, den die Rebellen erreichen müssen. Ihren Verlauf liest du aus der Mission ab – das Popup kennt keine Zonenfelder.",
+  "ordInfoGuardZone": "Wachzone = der Bereich der Mission, in dem Rebellen ihre Ziele erfüllen müssen (Terminals, Türen, Objekte). Ihren Verlauf liest du aus der Mission ab – das Popup kennt keine Zonenfelder.",
   "ordInfoMassiveInterior": "Innenraum-Regel: Massive Figuren dürfen verbotene Innenraum-Sektionen nicht betreten, es sei denn, die Mission bestimmt es anders. Die Ziel-Sektion ist gemischt: Bleib auf den Außenfeldern innerhalb dieser Sektion.",
   "ordInfoRule": "Grundregel: Eine imperiale Figur greift pro Aktivierung nur ein Mal an – außer ihre imperiale Karte erlaubt ausdrücklich mehrere Angriffe. Eine ungenutzte Aktion verfällt; die Figur bleibt dann stehen.",
   "setInfo": "INFO-TEXT",

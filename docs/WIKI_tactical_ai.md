@@ -311,8 +311,8 @@ Each activation shows one pop-up, assembled from printed facts
    **Soft-wish brackets (T., November 24):** under the three zone doctrines
    (Wachschutz, Jäger, Blockierer) the name stands in **parentheses** —
    `Primärziel: (Fenn)` — because for those roles the zone and the doctrine
-   decide the attack more strongly than the target wish; where the brackets
-   are absent (Vorstoß, Unterstützung, Hinterhalt) the wish is strict. The
+   decide the attack more strongly than the target preference; where the brackets
+   are absent (Vorstoß, Unterstützung, Hinterhalt) the named hero is mandatory. The
    brackets wrap only the name; a fact tail (e.g. the retaliation clause)
    rides behind the closing bracket. The EXPLAIN reason line keeps the bare
    name — it documents the strict arithmetic of the pick, not its softness.
@@ -603,14 +603,14 @@ room. Six habits carry you over:
 
 1. **Read the doctrine line first.** It names the role — Advance, Guard, Blocker,
    Hunter, Support, Ambush — and the name carries its explanation, e.g. "Guard
-   (hold the zone, deny the paths, never be lured out)". For the three zone
+   (hold the zone, block the paths, never be lured out)". For the three zone
    doctrines (Guard, Hunter, Blocker), the zone and the role decide the attack
    more strongly than the target name does.
 2. **Work the tree top-down.** The first condition that is true on your real board
-   **is** the order. Every line under it is dead.
-3. **A target in brackets is a wish.** `primary target: (Fenn)` means: prefer
+   **is** the order. Ignore every line below it.
+3. **A target in brackets is a preference.** `primary target: (Fenn)` means: prefer
    Fenn, but if the zone hands the role a better hero, take that one. Without
-   brackets, the named hero is strict.
+   brackets, the named hero is mandatory.
 4. **"Move up to N" means up to.** You choose the path and the ending tile. A door
    costs one action. For Guard and Blocker, not moving at all is often the order
    followed best.
@@ -1494,13 +1494,13 @@ You asked, and the pop-up now speaks it: when an imperial figure activates
 under one of the three zone doctrines — Wachschutz, Jäger, Blockierer — its
 primary-target line reads `Primärziel: (Fenn)` with the name in parentheses.
 The brackets are the softness made visible: for those roles the ground and
-the doctrine decide what the figure attacks, and the named hero is a wish the
+the doctrine decide what the figure attacks, and the named hero is a preference the
 doctrine may well let slide. Where the brackets are absent — Vorstoß,
-Unterstützung, Hinterhalt — the wish is strict and the figure really points
-at that hero. Two honest edges: the brackets wrap only the name (a fact tail
+Unterstützung, Hinterhalt — the preference becomes mandatory and the figure really
+points at that hero. Two honest edges: the brackets wrap only the name (a fact tail
 like the retaliation clause rides behind them), and the EXPLAIN reason line
 keeps the bare name, because there you read the strict arithmetic of the
-pick, not the softness of the wish. The same ruling tightened the three
+pick, not the softness of the preference. The same ruling tightened the three
 zone trees' wording: the Wachschutz branch now reads "a hero in your guard
 zone **or at one of its mission objectives** in range", the Jäger branch
 "**or on the way to the mission objective**", and the Blockierer leads

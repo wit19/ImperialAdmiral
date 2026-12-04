@@ -2636,7 +2636,15 @@ hero with a curated profile row contributes his printed `EvDamagePerRound`
 (loadout included) at his LAST KNOWN anchor section — own zone always, a
 PROVEN one-hop neighbour only with printed `RangeMax >= 2` (no recorded
 corridor, no reach — Loch-Gesetz); two heroes stack; a hero without a
-profile contributes nothing (absence is never a threat). Block A then
+profile contributes nothing (absence is never a threat). P68.1 (T., same
+day) sharpened both ends of the yardstick: the curated EV is the per-roll
+proxy and a hero CAN attack twice in his round, so each contribution
+enters as `2 x EV` — the empire plans against what CAN happen, not what
+the hero promised; and the verdict line is `incoming >= life - 1`, one pip
+of slack, because bonus channels outside the attack EV (Diala's
+Machtschub) land on top. The slack's guard keeps the Null-Law intact:
+ZERO expected fire never sentences (a one-life group nobody reaches is not
+dying). Block A then
 tiers: sentenced first (own EV desc — what is lost most fires first), then
 everyone else by own EV desc (raw wounds WITHOUT a verdict no longer pull
 forward at all), and non-elite supporters ALWAYS last — even sentenced
@@ -2648,6 +2656,7 @@ no table, no zone, no card health -> no verdict, and no table means the
 P67 reading stands bit-identical (all 15 cascade vectors + every shadow
 untouched). Player-45's Commander-Weiss case is vector `d6`: the sentenced
 shooter outranks the deeper-wheeled group the old law put first.
-Evidence: `death_sentence.json` (16 checks, hand-pinned incl. the boundary
-`>=`, the stacking law, the edge law and both Null-Law shadows); harness
-`ALL PASS checks=47789 fails=0`.
+Evidence: `death_sentence.json` (22 checks, hand-pinned incl. the pip
+boundary `life - 1`, the zero-fire guard, the `2 x EV` barrage law, the
+stacking law, the edge law and both Null-Law shadows); harness
+`ALL PASS checks=47795 fails=0`.

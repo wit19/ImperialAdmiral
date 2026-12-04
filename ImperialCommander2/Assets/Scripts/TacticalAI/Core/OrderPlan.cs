@@ -954,7 +954,15 @@ namespace TacticalAI.Core
             Rational incoming;
             if (!expectedDamageByZone.TryGetValue(f.Zone, out incoming))
                 incoming = Rational.Zero;
-            return incoming >= life;
+            // P68.1 (T. ruling 04.12.): one pip of SLACK - bonus channels
+            // outside the curated attack EV (Diala's Machtschub extra
+            // damage) can land on top, so the verdict line is
+            // "erwarteter Schaden >= Restleben - 1". Positive-threat
+            // guard: zero expected fire never sentences (a one-life
+            // group that nobody reaches is NOT dying - absence remains
+            // no verdict, Null-Law untouched).
+            if (!(incoming > Rational.Zero)) return false;
+            return incoming >= life - Rational.One;
         }
 
         // -- P67 Angriffs-Kaskade (T. ruling 03.12., "Wer kann angreifen?

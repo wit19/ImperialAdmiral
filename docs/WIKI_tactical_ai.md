@@ -1906,8 +1906,10 @@ two sections away keeps its old efficiency order among the non-attackable,
 so it may still walk into the fight; it just never out-ranks a shooter
 standing at the heroes' face. Inside the block, the second playtest round
 sharpened the measure: what decides is the DEATH SENTENCE — expected rebel
-fire against the group's last known section (hero threat at their anchors,
-range and proven corridors counted) against its absolute remaining life.
+fire against the group's last known section (every hero at their anchors
+counted at double his printed attack value — he COULD strike twice — with
+range and proven corridors counted) against its remaining life minus one
+point of slack for tricks like Diala's force push.
 Anyone who would die before her own turn is activated first, hardest-hitting
 first. Everything else queues by its own firepower; plain wounds alone no
 longer pull anyone forward. And support figures without printed command rank

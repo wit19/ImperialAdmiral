@@ -107,17 +107,20 @@ namespace TacticalAiHarness
 
             var zb1 = SectionConsumers.PlanZones(spaceEdge, view4, prof5, null, false,
                 ReachMap(("K1", 5, 1)));
-            Check("d4_range_1_eigene_zone", "SECZ=5", DmgDump(zb1));
+            Check("d4_range_1_eigene_zone", "SECZ=10", DmgDump(zb1));
 
             var zb2 = SectionConsumers.PlanZones(spaceEdge, view4, prof5, null, false,
                 ReachMap(("K1", 5, 2)));
-            Check("d4_range_2_ueber_bewiesene_kante", "SECY=5,SECZ=5", DmgDump(zb2));
+            Check("d4_range_2_ueber_bewiesene_kante", "SECY=10,SECZ=10", DmgDump(zb2));
 
             var zb3 = SectionConsumers.PlanZones(spaceBare, view4, prof5, null, false,
                 ReachMap(("K1", 5, 2)));
-            Check("d4_ohne_kante_kein_nachbar", "SECZ=5", DmgDump(zb3));
+            Check("d4_ohne_kante_kein_nachbar", "SECZ=10", DmgDump(zb3));
 
-            // Sum law: two heroes stack the zone (the yardstick asks how
+            // Barrage law (P68.1, T. 04.12.): the curated EV is the per-roll
+            // proxy and a hero CAN attack twice in his round, so every
+            // contribution enters as 2 x EV. Sum law: two heroes stack the
+            // zone (the yardstick asks how
             // STRONG the assault is, not how many shoot).
             f4.Append("HeroDeployed", 1, new Dictionary<string, object>
             {
@@ -128,7 +131,7 @@ namespace TacticalAiHarness
                 new List<string[]> { new[] { "SECZ", "SECY", "door1" } });
             var zb5 = SectionConsumers.PlanZones(spaceEdge5, view5, prof5, null, false,
                 ReachMap(("K1", 5, 1), ("K2", 4, 1)));
-            Check("d4_zwei_helden_stapeln", "SECZ=9", DmgDump(zb5));
+            Check("d4_zwei_helden_stapeln", "SECZ=18", DmgDump(zb5));
 
             // Fail-closed: a hero WITHOUT a profile row contributes nothing
             // (absence is never a threat) - and no reach map at all leaves
@@ -138,6 +141,45 @@ namespace TacticalAiHarness
             Check("d4_ohne_profil_keine_bedrohung", "", DmgDump(zb6));
             var zb7 = SectionConsumers.PlanZones(spaceEdge, view5, prof5, null, false, null);
             Check("d4_null_law_tabelle_leer", "", DmgDump(zb7));
+
+            // D5 - P68.1 (T. ruling 04.12.): the verdict line is
+            // "incoming >= life - 1" (one pip of slack - bonus channels
+            // like Diala's Machtschub land ON TOP of the curated attack
+            // EV) and zero expected fire never sentences (positive-threat
+            // guard: a one-life group nobody reaches is NOT dying).
+            GroupFacts low14 = new GroupFacts("LOWEV", 4, "DG009", "Gardist",
+                                              "aggressive", 2, new Rational(7, 8), zone: "ZR");
+            GroupFacts lone = new GroupFacts("LONE", 5, "DG021", "Raider", "aggressive",
+                                             1, new Rational(1, 4), zone: "ZR");
+            Check("d5_puffer_grenze_13_gegen_14", true,
+                  OrderPlanner.DeathSentence(low14, cat["DG009"], Threat(("ZR", 13))));
+            Check("d5_einen_punkt_dahinter_nein", false,
+                  OrderPlanner.DeathSentence(low14, cat["DG009"], Threat(("ZR", 12))));
+            Check("d5_leben_1_mit_feuer", true,
+                  OrderPlanner.DeathSentence(lone, cat["DG021"], Threat(("ZR", 1))));
+            Check("d5_leben_1_ohn_feuer_nie", false,
+                  OrderPlanner.DeathSentence(lone, cat["DG021"], Threat(("ZR", 0))));
+            Check("d5_zone_ohne_eintrag_ohn_feuer_nie", false,
+                  OrderPlanner.DeathSentence(lone, cat["DG021"], Threat(("ANDERE", 5))));
+
+            // Cascade-level proof of the pip: LOWEV (life 14, low EV) faces
+            // 13 incoming - the OLD line (>= life) would leave it
+            // unsentenced and the EV line would put HIGH first; the PIP
+            // sentences it and it goes first. HIGH (life 8) faces 6:
+            // 6 < 7, no verdict - the guard's sibling, the buffer does not
+            // sentence the untouched.
+            GroupFacts lowCascade = new GroupFacts("LOWEV", 0, "DG009", "Gardist",
+                                                   "aggressive", 2, new Rational(7, 8), zone: "ZR");
+            GroupFacts highCascade = new GroupFacts("HIGH", 1, "DG021", "Raider",
+                                                    "aggressive", 2, Rational.One, zone: "ZW");
+            var adj5 = new Dictionary<string, string[]>(StringComparer.Ordinal)
+            {
+                { "ZW", new[] { "ZR" } },
+            };
+            var roster5 = new List<GroupFacts> { lowCascade, highCascade };
+            var sent5 = DeathPlan(roster5, new List<string> { "ZR" }, adj5,
+                                  Threat(("ZR", 13), ("ZW", 6)));
+            Check("d5_pip_kippt_die_ev_linie", "LOWEV,HIGH", Order(sent5));
 
             // D6 - Q4: the P59 wounded-strike queue uses the SAME scale.
             // WEAK (1/2 life 8) stands in the anchored hero's section with

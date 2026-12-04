@@ -528,7 +528,13 @@ namespace TacticalAI.Core
                     if (!(hp.EvDamagePerRound > Rational.Zero)) continue;
                     var az = space.HeroInSection(h.HeroId);
                     if (string.IsNullOrEmpty(az)) continue;
-                    Rational ev = hp.EvDamagePerRound;
+                    // P68.1 (T. ruling 04.12.): the barrage ASSUMPTION -
+                    // a hero CAN attack twice in his round, and the
+                    // curated EV is the per-roll proxy (bruiser 4, sniper
+                    // 6), so the worst-case incoming is 2 x EV. The
+                    // empire plays against what CAN happen, not what the
+                    // hero promised.
+                    Rational ev = hp.EvDamagePerRound * new Rational(2);
                     ZoneBelief.Accumulate(zb.ExpectedDamageByZone, az, ev);
                     if (hp.RangeMax >= 2)
                     {

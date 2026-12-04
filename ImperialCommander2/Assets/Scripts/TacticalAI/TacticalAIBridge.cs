@@ -699,7 +699,11 @@ namespace TacticalAI
                             // never handicapped with self-inflicted
                             // amnesia. Null-Law keeps old vectors: this
                             // bridge leg only feeds the live plan.
-                            persistentPositions: true);
+                            persistentPositions: true,
+                            // P68 (T. rulings 03.12.): the death-sentence
+                            // threat table - curated hero EV at the rail
+                            // anchors (see BuildHeroReach).
+                            heroReach: BuildHeroReach(v));
                         // Playtest forensics (T. 07.11, M14f Kontrollentwurf):
                         // one greppable snapshot per pull ("SD-ZONES::") so a
                         // playtest session records WHAT the proximity feed saw -
@@ -1075,7 +1079,15 @@ namespace TacticalAI
                                                   // wherever a section space
                                                   // carries ring knowledge
                                                   // (null space = canon).
-                                                  LastSectionSpace != null);
+                                                  LastSectionSpace != null,
+                                                  // P68 (T. rulings 03.12.):
+                                                  // with the table the Block A
+                                                  // sort is the death sentence
+                                                  // and non-elite supporters
+                                                  // sink (empty = P67 reading).
+                                                  LastSdZones != null &&
+                                                      LastSdZones.ExpectedDamageByZone.Count > 0
+                                                  ? LastSdZones.ExpectedDamageByZone : null);
             Tac.OrderPlanner.AssertPermutation(plan, facts.Select(f => f.GroupId));
             _slots = plan.Slots;
             var names = facts.ToDictionary(f => f.GroupId, f => f.Name);
@@ -1204,7 +1216,10 @@ namespace TacticalAI
                     // Reihenfolge neu pruefen" - the cascade rides the fresh
                     // basis of every press wherever the rail carries ring
                     // knowledge (null space = canon).
-                    attackCascade: LastSectionSpace != null);
+                    attackCascade: LastSectionSpace != null,
+                    // P68 (T. rulings 03.12.): the death-sentence threat
+                    // table for the fresh basis of THIS press.
+                    heroReach: BuildHeroReach(view));
                 foreach (var cd in candidates)
                     if (cd != null && cd.id == pick) { next = cd; break; }
                 if (next == null)
@@ -4109,6 +4124,35 @@ namespace TacticalAI
                                       + " mission=\"" + key + "\"");
             }
             return _missionCounter;
+        }
+
+        /// P68 (T. rulings 03.12., Player-45 doctrine round 2): the hero
+        /// threat table for the DEATH SENTENCE yardstick. Join = the rail's
+        /// own HeroId keys (the same name/id the focus table uses), priced
+        /// through the curated asset seam (M15 F1: card id first, curated
+        /// name fallback inside ProfileFor). Undefeated heroes with a real
+        /// printed threat only - a hero WITHOUT a profile row contributes
+        /// nothing (fail-closed: absence is never a threat). Empty/null =
+        /// the death-sentence law stays inert (Null-Law).
+        static Dictionary<string, Tac.HeroThreatProfile> BuildHeroReach(
+            Tac.FeedWorldView v)
+        {
+            if (v == null) return null;
+            Dictionary<string, Tac.HeroThreatProfile> m = null;
+            try
+            {
+                foreach (var h in v.Heroes)
+                {
+                    if (h == null || h.Defeated || string.IsNullOrEmpty(h.HeroId)) continue;
+                    var ch = CampaignHeroFor(h.HeroId);
+                    var prof = TacticalAIAssets.ProfileFor(h.HeroId, ch);
+                    if (prof == null || !(prof.EvDamagePerRound > Tac.Rational.Zero)) continue;
+                    if (m == null) m = new Dictionary<string, Tac.HeroThreatProfile>(StringComparer.Ordinal);
+                    m[h.HeroId] = prof;
+                }
+            }
+            catch { return null; }   // additive channel, fail-closed
+            return m;
         }
 
         /// <summary>Printed damage EV of one imperial figure's attack dice -

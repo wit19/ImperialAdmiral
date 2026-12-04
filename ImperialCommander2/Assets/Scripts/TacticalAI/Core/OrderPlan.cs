@@ -439,7 +439,16 @@ namespace TacticalAI.Core
                                           // (see ApplyAttackCascade). False
                                           // (every existing caller) = the
                                           // canon plan, bit-identical.
-                                          bool attackCascade = false)
+                                          bool attackCascade = false,
+                                          // P68 (T. rulings 03.12.): zone ->
+                                          // expected rebel damage (PlanZones
+                                          // .ExpectedDamageByZone). With the
+                                          // cascade on AND this table, Block
+                                          // A sorts by the DEATH SENTENCE
+                                          // and non-elite supporters sink to
+                                          // the always-last sub-block. Null =
+                                          // the P67 reading, bit-identical.
+                                          Dictionary<string, Rational> expectedDamageByZone = null)
         {
             var prof = skill;                       // resolve_skill(skill)
             var level = prof != null ? prof.Level : "ref";
@@ -545,7 +554,8 @@ namespace TacticalAI.Core
                 // over the whole cascade). Null-Law: flag off, ring
                 // unknown or empty -> bit-identical canon plan.
                 if (attackCascade)
-                    ApplyAttackCascade(order, tags, why, ringSet, zoneAdjacency);
+                    ApplyAttackCascade(order, tags, why, ringSet, zoneAdjacency,
+                                       expectedDamageByZone, cards);
                 ApplySlotFinisher(order, tags, why, counter, ringSet, zoneAdjacency);
                 // P66 (T. 03.12., Player-45 Ruling R5): the VIP law rides
                 // right behind the finisher step (the two are exclusive by
@@ -925,6 +935,28 @@ namespace TacticalAI.Core
                 (counter == "woundAll" ? " (Zaehler will frischen Schaden)" : ""));
         }
 
+        // -- P68 Todesurteil (T. rulings 03.12., Player-45 doctrine round 2) --
+        /// The verdict: expected rebel damage against the group's LAST
+        /// KNOWN section (PlanZones.ExpectedDamageByZone - heroes at their
+        /// carried anchors, printed EV incl. loadout) >= the group's
+        /// ABSOLUTE remaining life (printed Health x living figures x
+        /// vitality frac - the wound wheels are public own-card state).
+        /// "Stirbt sie, bevor sie selbst handeln kann?" Fail-closed every
+        /// way: no threat table, no zone, no card health -> NO verdict
+        /// (absence is never a death sentence - Null-Law).
+        public static bool DeathSentence(GroupFacts f, DeploymentCard card,
+                                         Dictionary<string, Rational> expectedDamageByZone)
+        {
+            if (expectedDamageByZone == null || expectedDamageByZone.Count == 0) return false;
+            if (f == null || string.IsNullOrEmpty(f.Zone)) return false;
+            if (card == null || card.Health <= 0 || f.NAlive <= 0) return false;
+            var life = new Rational((long)card.Health * f.NAlive) * f.VitalityFrac;
+            Rational incoming;
+            if (!expectedDamageByZone.TryGetValue(f.Zone, out incoming))
+                incoming = Rational.Zero;
+            return incoming >= life;
+        }
+
         // -- P67 Angriffs-Kaskade (T. ruling 03.12., "Wer kann angreifen?
         // Wer davon hat relativ den meisten Schaden? Wer davon macht selbst
         // den meisten Schaden?") --------------------------------------------
@@ -948,7 +980,9 @@ namespace TacticalAI.Core
                                        Dictionary<string, List<string>> tags,
                                        Dictionary<string, List<string>> why,
                                        HashSet<string> ringSet,
-                                       Dictionary<string, string[]> zoneAdjacency)
+                                       Dictionary<string, string[]> zoneAdjacency,
+                                       Dictionary<string, Rational> expectedDamageByZone,
+                                       Dictionary<string, DeploymentCard> cards)
         {
             if (ringSet == null || ringSet.Count == 0) return; // no attack knowledge
             var a = new List<GroupFactsWithEv>();
@@ -957,23 +991,77 @@ namespace TacticalAI.Core
                 if (RingTouch(ringSet, w.Facts.Zone, zoneAdjacency)) a.Add(w);
                 else b.Add(w);
             if (a.Count == 0) return; // nothing provably attackable: canon
-            SortStable(a, (x, y) =>
+            // P68 (T. rulings 03.12.): with the threat table the yardstick
+            // is the DEATH SENTENCE, not the relative wound: tier 1 =
+            // sentenced ("sie verliert ihren eigenen Zug") ordered by own
+            // EV desc - what is lost most fires first; tier 2 = the rest
+            // without the non-elite supporter identity, own EV desc (Q2:
+            // wounds WITHOUT a verdict no longer pull forward at all);
+            // tier 3 = non-elite supporters ALWAYS last (Q1: "sinken
+            // immer, auch bei Todesurteil" - their survival is a buff, not
+            // firepower; only VIP and DE lift them, by their own laws).
+            // Without the table the P67 reading stands bit-identical.
+            bool sentenced = expectedDamageByZone != null && expectedDamageByZone.Count > 0;
+            if (!sentenced)
+                SortStable(a, (x, y) =>
+                {
+                    // wounds taken desc = vitality frac asc (P55: wounds never
+                    // scale firepower - here they only order WHO GOES FIRST).
+                    int c = x.Facts.VitalityFrac.CompareTo(y.Facts.VitalityFrac);
+                    if (c != 0) return c;
+                    c = CompareDescending(x.PrintedEvTotal, y.PrintedEvTotal);
+                    if (c != 0) return c;
+                    return x.Facts.Index.CompareTo(y.Facts.Index);
+                });
+            else
             {
-                // wounds taken desc = vitality frac asc (P55: wounds never
-                // scale firepower - here they only order WHO GOES FIRST).
-                int c = x.Facts.VitalityFrac.CompareTo(y.Facts.VitalityFrac);
-                if (c != 0) return c;
-                c = CompareDescending(x.PrintedEvTotal, y.PrintedEvTotal);
-                if (c != 0) return c;
-                return x.Facts.Index.CompareTo(y.Facts.Index);
-            });
+                var t1 = new List<GroupFactsWithEv>();
+                var t2 = new List<GroupFactsWithEv>();
+                var t3 = new List<GroupFactsWithEv>();
+                foreach (var w in a)
+                {
+                    DeploymentCard card = null;
+                    if (w.Facts.CardId != null) cards.TryGetValue(w.Facts.CardId, out card);
+                    bool sink = w.Facts.Supporter && !w.Facts.EliteCommander;
+                    if (!sink && DeathSentence(w.Facts, card, expectedDamageByZone)) t1.Add(w);
+                    else if (!sink) t2.Add(w);
+                    else t3.Add(w);
+                }
+                Func<List<GroupFactsWithEv>, List<GroupFactsWithEv>> evSort = l =>
+                {
+                    SortStable(l, (x, y) =>
+                    {
+                        int c = CompareDescending(x.PrintedEvTotal, y.PrintedEvTotal);
+                        if (c != 0) return c;
+                        return x.Facts.Index.CompareTo(y.Facts.Index);
+                    });
+                    return l;
+                };
+                a = evSort(t1);
+                a.AddRange(evSort(t2));
+                a.AddRange(evSort(t3));
+            }
             order.Clear();
             order.AddRange(a);
             order.AddRange(b);
             foreach (var w in a)
             {
                 tags[w.Facts.GroupId].Add("attack_first");
-                why[w.Facts.GroupId].Add(
+                if (sentenced)
+                {
+                    DeploymentCard card = null;
+                    if (w.Facts.CardId != null) cards.TryGetValue(w.Facts.CardId, out card);
+                    bool sent = DeathSentence(w.Facts, card, expectedDamageByZone);
+                    if (sent && !(w.Facts.Supporter && !w.Facts.EliteCommander))
+                    {
+                        tags[w.Facts.GroupId].Add("death_sentence");
+                        why[w.Facts.GroupId].Add(
+                            "Todesurteil: der erwartete Heldenschaden uebersteigt die Restleben - diese Gruppe verliert sonst ihren eigenen Zug");
+                    }
+                    else why[w.Facts.GroupId].Add(
+                        "Angriffs-Kaskade: Helden in Reichweite - zuerst am Zug");
+                }
+                else why[w.Facts.GroupId].Add(
                     "Angriffs-Kaskade: Helden in Reichweite - zuerst am Zug" +
                     (w.Facts.VitalityFrac < Rational.One
                         ? ", der erlittene Schaden entscheidet"

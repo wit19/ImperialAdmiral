@@ -1901,10 +1901,17 @@ belongs to the printed Executive-Order officers alone; every other support
 figure behaves exactly as before.
 
 On top sits the cascade, ruling from the same playtest: provably attackable
-groups now lead the queue as a hard block, most-wounded first, then hardest-
-hitting. Not a weight — a rule. A heavy two sections away keeps its old
-efficiency order among the non-attackable, so it may still walk into the
-fight; it just never out-ranks a shooter standing at the heroes' face. All
-of it fades to the old behaviour exactly where the app knows nothing: no
-position record, no hero anchor, lower skill levels — the plan then runs the
-canon order, to the digit.
+groups now lead the queue as a hard block. Not a weight — a rule. A heavy
+two sections away keeps its old efficiency order among the non-attackable,
+so it may still walk into the fight; it just never out-ranks a shooter
+standing at the heroes' face. Inside the block, the second playtest round
+sharpened the measure: what decides is the DEATH SENTENCE — expected rebel
+fire against the group's last known section (hero threat at their anchors,
+range and proven corridors counted) against its absolute remaining life.
+Anyone who would die before her own turn is activated first, hardest-hitting
+first. Everything else queues by its own firepower; plain wounds alone no
+longer pull anyone forward. And support figures without printed command rank
+always go last inside the block — even sentenced: their survival is a buff,
+not firepower. All of it fades to the old behaviour exactly where the app
+knows nothing: no position record, no hero anchor, lower skill levels — the
+plan then runs the canon order, to the digit.

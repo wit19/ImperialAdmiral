@@ -180,12 +180,20 @@ namespace TacticalAI.Core
                                           // field (see OrderPlanner.
                                           // ApplyAttackCascade); false =
                                           // canon, bit-identical.
-                                          bool attackCascade = false)
+                                          bool attackCascade = false,
+                                          // P68 (T. rulings 03.12.): zone ->
+                                          // expected rebel damage (PlanZones
+                                          // .ExpectedDamageByZone); with the
+                                          // cascade on the Block A sort is
+                                          // the death sentence. Null = the
+                                          // P67 reading, bit-identical.
+                                          Dictionary<string, Rational> expectedDamageByZone = null)
         {
             var rng = new DeterministicRandom(RoundSeed(sessionSeed, roundNo));
             return OrderPlanner.PlanRound(roundNo, knownFacts, catalog, posture,
                                           skill, rng, roundNo, ringZones, contestZone, counter,
-                                          null, null, null, zoneAdjacency, attackCascade);
+                                          null, null, null, zoneAdjacency, attackCascade,
+                                          expectedDamageByZone);
         }
 
         /// <summary>Pick the next group to activate. Returns a member of
@@ -225,7 +233,13 @@ namespace TacticalAI.Core
                                         // rides the fresh basis of EVERY
                                         // press (basis is recomputed per
                                         // press anyway) - false = canon.
-                                        bool attackCascade = false)
+                                        bool attackCascade = false,
+                                        // P68 (T. rulings 03.12.): hero id ->
+                                        // curated threat profile; fills the
+                                        // ExpectedDamageByZone death-sentence
+                                        // table on this call's own PlanZones
+                                        // pass. Null = today's reading.
+                                        IDictionary<string, HeroThreatProfile> heroReach = null)
         {
             if (catalog == null)
                 throw new ArgumentException("ReactionOrder.SelectNext: catalog is null");
@@ -284,7 +298,7 @@ namespace TacticalAI.Core
                     sectionSpace, criticalSections, factList, catalog, wzReachGate);
                 threeMap = SectionConsumers.ThreeCPushes(sectionSpace, pending, roundNo);
                 zones = SectionConsumers.PlanZones(sectionSpace, view, prof, criticalSections,
-                                                   persistentRing);
+                                                   persistentRing, heroReach);
                 if (zones != null)
                     foreach (var f in factList)
                         if (f.Zone == null)
@@ -309,7 +323,11 @@ namespace TacticalAI.Core
                                      // window reading bit-identical).
                                      persistentRing && zones != null && zones.ZoneAdjacency.Count > 0
                                          ? zones.ZoneAdjacency : null,
-                                     attackCascade);
+                                     attackCascade,
+                                     // P68: the death-sentence table rides the
+                                     // same persistent rail as the adjacency.
+                                     zones != null && zones.ExpectedDamageByZone.Count > 0
+                                         ? zones.ExpectedDamageByZone : null);
                 var knownIds = new List<string>();
                 foreach (var f in knownFacts) knownIds.Add(f.GroupId);
                 OrderPlanner.AssertPermutation(plan, knownIds);
@@ -593,6 +611,24 @@ namespace TacticalAI.Core
                         c.Reason = "Sterbender Elite-Offizier: handelt, bevor die Runde ihn ueberrollt";
                     }
 
+            // -- P68 (T. ruling 03.12. Q4): the death sentence rides the WS
+            //    queue too. Same yardstick as the round cascade; without the
+            //    threat table the P59 reading (wheels first) stands. ---------
+            Dictionary<string, bool> sentTbl = null;
+            if (zones != null && zones.ExpectedDamageByZone.Count > 0)
+            {
+                sentTbl = new Dictionary<string, bool>(StringComparer.Ordinal);
+                foreach (var c0 in cands)
+                {
+                    DeploymentCard cc0 = null;
+                    if (c0.Fact != null && c0.Fact.CardId != null)
+                        catalog.TryGetValue(c0.Fact.CardId, out cc0);
+                    sentTbl[c0.Id] = OrderPlanner.DeathSentence(
+                        c0.Fact, cc0, zones.ExpectedDamageByZone);
+                }
+            }
+            var sentLaw = sentTbl;
+
             // -- collision: class desc, seq desc, basis position asc ----------
             //    planPos is unique (plan slots + unknown block ranks), so the
             //    comparison is a total order - fully deterministic.
@@ -607,11 +643,30 @@ namespace TacticalAI.Core
                 // stay a total order exactly as before.
                 if (a.Push == "WS" && b.Push == "WS")
                 {
-                    int w = a.Fact.VitalityFrac.CompareTo(b.Fact.VitalityFrac);
-                    if (w != 0) return w;
-                    if (a.EvKnown != b.EvKnown) return a.EvKnown ? -1 : 1;
-                    int e = b.Ev.CompareTo(a.Ev);
-                    if (e != 0) return e;
+                    if (sentLaw != null)
+                    {
+                        // P68 (T. ruling Q4): the SAME verdict scale as the
+                        // round cascade - sentenced first, then own EV; the
+                        // wound wheels demote to the last tiebreak (Q2: raw
+                        // wounds alone no longer decide).
+                        bool sa, sb;
+                        sentLaw.TryGetValue(a.Id, out sa);
+                        sentLaw.TryGetValue(b.Id, out sb);
+                        if (sa != sb) return sa ? -1 : 1;
+                        if (a.EvKnown != b.EvKnown) return a.EvKnown ? -1 : 1;
+                        int e = b.Ev.CompareTo(a.Ev);
+                        if (e != 0) return e;
+                        int w = a.Fact.VitalityFrac.CompareTo(b.Fact.VitalityFrac);
+                        if (w != 0) return w;
+                    }
+                    else
+                    {
+                        int w = a.Fact.VitalityFrac.CompareTo(b.Fact.VitalityFrac);
+                        if (w != 0) return w;
+                        if (a.EvKnown != b.EvKnown) return a.EvKnown ? -1 : 1;
+                        int e = b.Ev.CompareTo(a.Ev);
+                        if (e != 0) return e;
+                    }
                 }
                 // P54 Sterbefenster (see OrderPlanner.DyingWindow): within one
                 // class, the candidate whose own window closes with the

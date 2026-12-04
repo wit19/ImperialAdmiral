@@ -81,6 +81,12 @@ namespace TacticalAI.Core
     /// on today's null==null reading).
     public sealed class ZoneBelief
     {
+        public static void Accumulate(Dictionary<string, Rational> map, string key, Rational add)
+        {
+            Rational cur;
+            map[key] = map.TryGetValue(key, out cur) ? cur + add : add;
+        }
+
         public readonly Dictionary<string, string> ZoneByGroup =
             new Dictionary<string, string>(StringComparer.Ordinal);
         public readonly List<string> RingZones = new List<string>();
@@ -103,6 +109,18 @@ namespace TacticalAI.Core
         public string ThreatZone;
         public readonly Dictionary<string, int> GroupThreatDist =
             new Dictionary<string, int>(StringComparer.Ordinal);
+
+        // P68 (T. rulings 03.12., "Todesurteil"): zone -> EXPECTED rebel
+        // damage per round against anything in that zone. Summed from the
+        // heroes' curated printed threat (EvDamagePerRound, loadout incl.)
+        // at their LAST KNOWN anchors: same zone always; a PROVEN one-hop
+        // neighbour counts only when the hero's printed RangeMax >= 2
+        // (range beyond arm reach crosses a proven corridor - T.'s ruling
+        // "Zuzüglich Helden-Reichweite über bewiesene Wege"). A hero with
+        // NO profile row contributes nothing (fail-closed: no fact, no
+        // threat). Empty table = the death-sentence law never fires.
+        public readonly Dictionary<string, Rational> ExpectedDamageByZone =
+            new Dictionary<string, Rational>(StringComparer.Ordinal);
 
         public string ZoneOf(string group)
         {
@@ -406,7 +424,14 @@ namespace TacticalAI.Core
                                           //    verfallen"), and
                                           //  * fills ZoneAdjacency (proven
                                           //    one-hop) for reach laws.
-                                          bool persistentPositions = false)
+                                          bool persistentPositions = false,
+                                          // P68 (T. rulings 03.12.): hero id
+                                          // -> curated threat profile; the
+                                          // anchors live on the rail. Fills
+                                          // ExpectedDamageByZone for the
+                                          // death-sentence law; null =
+                                          // today's reading, bit-identical.
+                                          IDictionary<string, HeroThreatProfile> heroReach = null)
         {
             var zb = new ZoneBelief();
             if (space == null) return null;
@@ -488,6 +513,33 @@ namespace TacticalAI.Core
                 }
             }
 
+            // P68 (T. rulings 03.12.): expected rebel damage per zone - the
+            // death-sentence yardstick. Heroes at their LAST KNOWN anchors
+            // (the rail - anchors ride, T.: "Informationen sollen nicht
+            // verfallen"); own zone always, PROVEN one-hop only with
+            // printed RangeMax >= 2; no profile row -> contributes nothing
+            // (fail-closed). Undefeated heroes only.
+            if (heroReach != null && view != null)
+                foreach (var h in view.Heroes)
+                {
+                    if (h == null || h.Defeated || h.HeroId == null) continue;
+                    HeroThreatProfile hp;
+                    if (!heroReach.TryGetValue(h.HeroId, out hp) || hp == null) continue;
+                    if (!(hp.EvDamagePerRound > Rational.Zero)) continue;
+                    var az = space.HeroInSection(h.HeroId);
+                    if (string.IsNullOrEmpty(az)) continue;
+                    Rational ev = hp.EvDamagePerRound;
+                    ZoneBelief.Accumulate(zb.ExpectedDamageByZone, az, ev);
+                    if (hp.RangeMax >= 2)
+                    {
+                        var nbs = graph.NeighborsOf(az);
+                        if (nbs != null)
+                            foreach (var nb in nbs)
+                                if (!string.IsNullOrEmpty(nb))
+                                    ZoneBelief.Accumulate(zb.ExpectedDamageByZone, nb, ev);
+                    }
+                }
+
             // contestZone needs the critical set - it is a consumer input on
             // the decision side, so PlanZones derives the contest from what
             // it may see WITHOUT it: a 3c-live section (the probe already
@@ -513,9 +565,10 @@ namespace TacticalAI.Core
         /// object section and outranks the 3c fallback.
         public static ZoneBelief PlanZones(SectionSpace space, FeedWorldView view,
                                           SkillProfile profile, IEnumerable<string> criticalSections,
-                                          bool persistentPositions = false)
+                                          bool persistentPositions = false,
+                                          IDictionary<string, HeroThreatProfile> heroReach = null)
         {
-            var zb = PlanZones(space, view, profile, persistentPositions);
+            var zb = PlanZones(space, view, profile, persistentPositions, heroReach);
             if (zb == null) return null;
             var crit = new HashSet<string>(criticalSections ?? new string[0], StringComparer.Ordinal);
             if (crit.Count > 0)

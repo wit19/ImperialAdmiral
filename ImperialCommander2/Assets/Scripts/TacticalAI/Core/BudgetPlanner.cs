@@ -91,6 +91,12 @@ namespace TacticalAI.Core
                                       // A supporter WITHOUT leash fails
                                       // CLOSED - nothing to lead at the
                                       // landing sections.
+        public bool SupporterElite;   // P69a buy fact (T. ruling 05.12.,
+                                      // Player-19 Bespin r4): the caller read
+                                      // the PRINTED ELITE command (Executive
+                                      // Order / DG006 belt) on this supporter.
+                                      // The supporter cap exempts exactly
+                                      // this row while plain supporters live.
         public int ArrivalDist = -1;  // P57 buy fact: caller-measured hop
                                       // lower bound from the row's Sections
                                       // (fresh DPs) to the fight anchor;
@@ -125,6 +131,9 @@ namespace TacticalAI.Core
                    + (ArrivalBlocked ? " blocked=1" : "")
                    // P60 marker, same conditional law: absent = pre-P60
                    + (Supporter ? " sup=1" : "")
+                   // P69a marker, same conditional law (vector canon stays
+                   // byte-identical): absent = not an elite supporter row.
+                   + (SupporterElite ? " supE=1" : "")
                    + " score=" + Score;
         }
     }
@@ -195,7 +204,9 @@ namespace TacticalAI.Core
                                               bool dumpWindow,
                                               IList<BudgetAction> actions,
                                               IList<long> futureHandCosts,
-                                              int roundsLeft = 0)
+                                              int roundsLeft = 0,
+                                              bool ownSupporterAlive = false,
+                                              bool ownEliteSupporterAlive = false)
         {
             // ------------------------------------------------- Null-Law gate
             if (graph == null) return null;
@@ -258,6 +269,30 @@ namespace TacticalAI.Core
             // of keeping a standing group whole).
             if (!dumpWindow)
                 list.RemoveAll(a => a.Kind == KindBuy && a.Supporter && !a.Leash);
+
+            // ------------------------------------------- P69a Supporter-Kappe
+            // (T. ruling 05.12., Player-19 Bespin r4: threat 14 on the clock,
+            // an own officer already ALIVE on the board - and the shelf bought
+            // the 2-cost officer AGAIN instead of saving toward a card that
+            // could meet the threat. A second plain supporter leads nothing
+            // the living one does not already lead: it is a zero-job repeat.)
+            // CAP law over the supporter lane: while an own supporter is
+            // alive, plain supporter buys are REMOVED from the shelf; the
+            // ELITE supporter (printed Executive Order - it heads the
+            // activation order on its own, a different printed job) is the
+            // only exception while plain supporters live. An own ELITE
+            // supporter alive caps every supporter buy. Facts are the
+            // caller's board read (alive = currentSize > 0, undefeated side
+            // of the deploy ledger); both false => the law is inert and the
+            // P60 lane alone runs, bit-identical. Inert in the dump window
+            // (the threat MUST be spent - then a leading body still counts).
+            // Same skip+rerank shape as P60: no cost math moves, the card
+            // stays in the hand; when the board facts change the next
+            // ranking re-reads it.
+            if (!dumpWindow && (ownSupporterAlive || ownEliteSupporterAlive))
+                list.RemoveAll(a => a.Kind == KindBuy && a.Supporter &&
+                    (ownEliteSupporterAlive ||
+                     (ownSupporterAlive && !a.SupporterElite)));
 
             // ---------------------------------------------------- Spar-Regel
             // Cheapest other buy cost = the "naechste Kaufstufe" the rest

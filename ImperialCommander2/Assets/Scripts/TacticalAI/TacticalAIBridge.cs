@@ -335,6 +335,9 @@ namespace TacticalAI
             // P33-H4: DP-diversity memory is per-mission - a point taken in
             // the previous mission never blocks the next one.
             _dpChosenThisMission.Clear();
+            // P69b: the blast-cluster landing memory rides the same law -
+            // landings of the previous mission never crowd a new one.
+            _dpLandingsThisMission.Clear();
             LastSectionSpace = null;   // S-C: a stale belief never crosses
             // the session boundary either (same law as the feed view).
             // S-D: the consumer inputs ride the same law - a zone belief,
@@ -2494,6 +2497,41 @@ namespace TacticalAI
                 }
             }
             catch { sealSecs = null; }   // a hiccup never blocks a deploy
+            // P69b BLAST-CLUSTER gate (T. ruling 05.12., Player-19 Bespin r4:
+            // the Gamorrean wave landed in one section, the officer of the
+            // SAME purchase wave landed right next to it - Fenn's upgraded
+            // blast (Explosion 2) cut the whole cluster with one area attack).
+            // While ONE deployed, undefeated hero carries the killer blast on
+            // his OWN (per-hero max over printed explosion + his own fired
+            // loadout combo - never summed across heroes, that was T.'s
+            // explicit ruling), the sections this round's picks already
+            // landed on are CROWDED ground: the next buy of the same wave
+            // spreads out (Core stage 5, decided BEFORE the leash). No hero,
+            // no landing this round, gate below threshold => null => the
+            // ladder stays bit-identical (Null-Law).
+            List<string> crowdSecs = null;
+            try
+            {
+                int rndNow = CurrentRound();
+                if (rndNow > 0 && _dpLandingsThisMission.Count > 0)
+                {
+                    string blastHero;
+                    int blastVal = BestSingleHeroExplosion(out blastHero);
+                    if (blastVal >= Tac.HeroCards.ExplosionClusterMinimum)
+                    {
+                        crowdSecs = new List<string>();
+                        foreach (var l in _dpLandingsThisMission)
+                            if (l.Key == rndNow && !string.IsNullOrEmpty(l.Value) &&
+                                !crowdSecs.Contains(l.Value)) crowdSecs.Add(l.Value);
+                        if (crowdSecs.Count == 0) crowdSecs = null;
+                        else Debug.Log("[dp-blast] card=" + (card != null ? card.id : "-") +
+                                       " hero=" + blastHero + " blast=" + blastVal +
+                                       " gate>=" + Tac.HeroCards.ExplosionClusterMinimum +
+                                       " crowded=[" + string.Join(",", crowdSecs.ToArray()) + "]");
+                    }
+                }
+            }
+            catch { crowdSecs = null; }   // a hiccup never blocks a deploy
             if (anchors.Count > 0 || zones.Count > 0 ||
                 ownSecs.Count > 0 || usedDps.Count > 0)
             {
@@ -2512,7 +2550,7 @@ namespace TacticalAI
                     cands, anchors,
                     LastSectionSpace != null ? LastSectionSpace.Graph : null,
                     zones, SessionSeed(), CurrentRound(), ownSecs, usedDps,
-                    sealSecs, out scoreRows);
+                    sealSecs, crowdSecs, out scoreRows);
                 if (pick != null && pick.Candidate != null &&
                     Guid.TryParse(pick.Candidate.Guid, out var scoreChosen))
                 {
@@ -2521,6 +2559,12 @@ namespace TacticalAI
                     // inside one mission even where the ledger write lands
                     // later - optional deploys, H5 ordering).
                     RememberChosenDp(pick.Candidate.Guid);
+                    // P69b: the section is now LANDED-ON this round - the
+                    // next buy of the same wave reads it as crowded ground
+                    // while the blast gate is active. Stamped even if the
+                    // popup is later cancelled: the conservative direction
+                    // is spreading out, never clustering.
+                    RememberLandingSection(pick.Candidate.SectionGuid);
                     // Requirement 4: the Score-Bestandteile of EVERY
                     // candidate, one line per choice, always printed (the
                     // breadcrumb law) and language-neutral: GUIDs, tiers,
@@ -2545,7 +2589,12 @@ namespace TacticalAI
                               $"dist={pick.Dist.ToString("0.##", ci)} " +
                               $"zone={(pick.Score.ZoneKnown ? pick.Score.ZoneDist.ToString(ci) : "-")} " +
                               $"leash={(pick.Score.Own ? 1 : 0)} fresh={(pick.Score.Fresh ? 1 : 0)} " +
-                              $"all={allRows}]");
+                              $"all={allRows}" +
+                              // P69b forensic tail, conditional: absent =
+                              // the blast-cluster lane had no fact this pick.
+                              (crowdSecs != null
+                                  ? " blastCrowd=[" + string.Join(",", crowdSecs.ToArray()) + "]"
+                                  : "") + "]");
                     // P34-C Vergleichszeile (T. 08.11): winnerScore vs
                     // the BEST alternative plus the stage that separated
                     // them - "why did fresh not bite" is answered by the log
@@ -3228,6 +3277,11 @@ namespace TacticalAI
                             // row fail-closed when its landing sections
                             // hold no own group (pointloser Supporter).
                             Supporter = HasLeaderTrait(cd),
+                            // P69a: the PRINTED ELITE command fact (DG006
+                            // belt / Executive Order) - the only supporter
+                            // the supporter cap exempts while plain
+                            // supporters live (T. ruling 05.12.).
+                            SupporterElite = PrintedEliteCommand(cd),
                         };
                         act.Speed = cd.speed;   // P57: printed card speed
                         // (0/unset => no claim, arrival stage inert)
@@ -3251,9 +3305,21 @@ namespace TacticalAI
                 int roundsLeft57 = limit57 >= 0 && cur57 >= 0
                                  ? (int)Math.Max(0L, limit57 - cur57) : 0;
 
+                // P69a board facts (T. ruling 05.12., Player-19 Bespin r4):
+                // does an own supporter ALIVE on the board already do the
+                // leading job the shelf-officer would repeat? Same identity
+                // lanes the candidate builder and the officer tree read
+                // (Leader trait / printed command token, DG075/DG078 wall);
+                // elite = PrintedEliteCommand lane. ALIVE = the deployed
+                // group still stands (currentSize > 0) - a dead officer
+                // leads nobody and never caps anything.
+                bool ownSupAlive, ownSupEliteAlive;
+                OwnSupporterBoardFacts(out ownSupAlive, out ownSupEliteAlive);
+
                 var ranked = Tac.BudgetPlanner.Rank(graph, zones, axis, friendly,
                                                     posture, threat, gain, dumpWindow,
-                                                    actions, futureCosts, roundsLeft57);
+                                                    actions, futureCosts, roundsLeft57,
+                                                    ownSupAlive, ownSupEliteAlive);
                 if (ranked == null)
                 {
                     Debug.Log("TacticalAIBridge::BUDGET r" + CurrentRound()
@@ -3269,7 +3335,11 @@ namespace TacticalAI
                     + " dump=" + (dumpWindow ? "1" : "0")
                     + " threat=" + threat + " gain=" + gain
                     + " axis=[" + string.Join(",", axis.ToArray()) + "]"
-                    + " zones=[" + string.Join(",", zones.ToArray()) + "]");
+                    + " zones=[" + string.Join(",", zones.ToArray()) + "]"
+                    // P69a board facts, conditional so every pre-P69 line
+                    // stays byte-identical (playtest-log continuity).
+                    + (ownSupAlive ? " supBoard=1" : "")
+                    + (ownSupEliteAlive ? " supEliteBoard=1" : ""));
                 foreach (var row in ranked)
                 {
                     if (row.Kind == Tac.BudgetPlanner.KindHold)
@@ -5696,6 +5766,96 @@ namespace TacticalAI
             if (cd.id == "DG004" || cd.id == "DG005" ||
                 cd.id == "DG075" || cd.id == "DG078") exec = false;
             return exec;
+        }
+
+        /// <summary>P69a board read for the supporter cap (T. ruling 05.12.,
+        /// Player-19 Bespin r4): alive = an own deployed group still stands
+        /// (the standard deployedEnemies law: not dummy, currentSize &gt; 0)
+        /// whose card is a SUPPORTER on either identity lane the AI already
+        /// trusts - the printed Leader trait (the candidate builder's lane)
+        /// or the printed command token via DeploymentCard.FromRecord (the
+        /// officer tree's lane, DG075/DG078 walled there). eliteAlive = the
+        /// same scan reading the printed executive command (PrintedEliteCommand
+        /// belt). Fail-closed: any hiccup answers "no supporter seen" and
+        /// the cap stays inert - a broken read never walls the shelf.</summary>
+        static void OwnSupporterBoardFacts(out bool alive, out bool eliteAlive)
+        {
+            alive = false; eliteAlive = false;
+            try
+            {
+                var pool = DataStore.deployedEnemies;
+                if (pool == null) return;
+                foreach (var cd in pool)
+                {
+                    if (cd == null || cd.isDummy || cd.currentSize <= 0) continue;
+                    bool sup = HasLeaderTrait(cd);
+                    if (!sup)
+                    {
+                        var core = Tac.DeploymentCard.FromRecord(ToRecord(cd));
+                        sup = core != null && core.Supporter;
+                    }
+                    if (!sup) continue;
+                    alive = true;
+                    if (PrintedEliteCommand(cd)) eliteAlive = true;
+                }
+            }
+            catch { alive = false; eliteAlive = false; }
+        }
+
+        /// <summary>P69b blast gate (T. ruling 05.12.: the killer blast must
+        /// live in ONE hero, never accumulated across heroes). Scans the
+        /// deployed heroes with the SAME join law the focus/threat lanes use
+        /// (defeated heroes never carry a live threat, id/name join,
+        /// ProfileFor over id + campaign hero, CombosFiredFor over the
+        /// campaign heroID and the hero's OWN loadout) and answers the
+        /// highest SINGLE-hero blast value via HeroCards.ExplosionsWertMax -
+        /// a strict per-hero MAX, the sum is a category error: one area
+        /// attack belongs to one hero. Fail-closed: 0 (gate inert).</summary>
+        static int BestSingleHeroExplosion(out string heroId)
+        {
+            heroId = null;
+            try
+            {
+                var heroes = DataStore.deployedHeroes;
+                if (heroes == null || heroes.Count == 0) return 0;
+                var tbl = PatternWeightTable();
+                int best = 0;
+                foreach (var h in heroes)
+                {
+                    if (h == null) continue;
+                    if (h.heroState != null && h.heroState.isDefeated) continue;
+                    var id = h.name ?? h.id;
+                    var ch = CampaignHeroFor(id);
+                    if (ch == null) ch = CampaignHeroFor(h.id);
+                    var prof = TacticalAIAssets.ProfileFor(id, ch);
+                    var fired = tbl != null && ch != null && prof != null &&
+                                tbl.LoadoutCombos.Count > 0
+                        ? tbl.CombosFiredFor(ch.heroID, prof.LoadoutItems, prof.LoadoutSkills)
+                        : null;
+                    var card = TacticalAIAssets.CardFor(id);
+                    if (card == null) card = TacticalAIAssets.CardFor(h.id);
+                    int w = Tac.HeroCards.ExplosionsWertMax(
+                        card, prof != null ? prof.PinIds : null, fired);
+                    if (w > best) { best = w; heroId = id; }
+                }
+                return best;
+            }
+            catch { return 0; }
+        }
+
+        // P69b landing memory (blast-cluster law): every DP pick of this
+        // mission stamps (round, section) - the crowd fact for the NEXT buy
+        // of the SAME purchase wave (popup purchases share CurrentRound; the
+        // spawns land together next round, exactly where the hero's area
+        // attack waits). Per-mission storage, same reset law as the DP
+        // diversity memory: a stale landing never crosses a mission.
+        static readonly List<KeyValuePair<int, string>> _dpLandingsThisMission =
+            new List<KeyValuePair<int, string>>();
+
+        static void RememberLandingSection(string section)
+        {
+            if (string.IsNullOrEmpty(section)) return;
+            _dpLandingsThisMission.Add(new KeyValuePair<int, string>(CurrentRound(), section));
         }
 
         // PlayerFinale 15.11 (see ToRecord): [canonical, ...printed

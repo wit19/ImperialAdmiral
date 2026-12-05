@@ -135,6 +135,39 @@ public static class OfficerSupporterGate
         Eq(false, printers.Contains("DG075"), "DG075 prints no command token today");
         Eq(false, printers.Contains("DG078"), "DG078 prints no command token today");
 
+        // 2b. P69a ELITE belt (T. ruling 05.12., supporter cap law): the cap
+        //     exempts exactly the card that prints the EXECUTIVE token
+        //     ("{A} Executive Order" / "{A} Vollstreckungsbefehl") - the
+        //     belt keeps the printed job distinction true: across all
+        //     shipped card stores the executive printers are EXACTLY the
+        //     Elite-Offizier id DG006, and the plain pair DG004/DG005 keeps
+        //     printing the plain command WITHOUT the executive one. A new
+        //     executive printer goes RED here, not silently into the cap's
+        //     exception lane.
+        var execPrinters = new SortedSet<string>(StringComparer.Ordinal);
+        var plainWithExec = new List<string>();
+        foreach (var path in CardFiles())
+        {
+            if (!File.Exists(path)) continue;   // law 1 already screams
+            foreach (var c in CardsOf(ParseLenientRaw(path)))
+            {
+                var id = Json.AsStr(Json.Get(c, "id", "?"));
+                foreach (var a in Json.AsList(Json.Get(c, "abilities", new List<object>())))
+                {
+                    var n = Json.AsStr(Json.Get(Json.AsDict(a), "name", ""));
+                    if (n == "{A} Executive Order" || n == "{A} Vollstreckungsbefehl")
+                    {
+                        execPrinters.Add(id);
+                        if (id == "DG004" || id == "DG005") plainWithExec.Add(id);
+                    }
+                }
+            }
+        }
+        Eq("DG006", string.Join(",", execPrinters),
+           "printed EXECUTIVE token set over all shipped card data == { DG006 }");
+        Eq(0, plainWithExec.Count,
+           "the plain belt pair DG004/DG005 never prints the executive token");
+
         // 3. Core round-trip of the supporter law (keyword + id wall).
         DeploymentCard From(string id, string kw)
         {

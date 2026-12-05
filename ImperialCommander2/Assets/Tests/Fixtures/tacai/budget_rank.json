@@ -768,6 +768,77 @@
     "buy:DG016": { "axis": -1, "zone": 1, "leash": false, "spare": false, "score": 21 },
     "buy:DG013": { "axis": -1, "zone": 1, "leash": false, "spare": false, "score": 21 }
   }
+},
+{
+  "name": "p69a_cap_plain_supporter_when_plain_alive",
+  "_law": "P69a (T. ruling 05.12., Player-19 Bespin r4: threat 14, an own officer ALIVE on the board and the shelf bought the officer AGAIN): while an own supporter is alive, a PLAIN supporter buy is removed from the shelf - the living one already leads; the real row (the 6-cost line) re-ranks untouched.",
+  "zones": [ "S-D" ], "axis": [], "friendly": [ "S-A" ],
+  "posture": "defend", "threat": 5, "gain": 1, "dump": false, "future": [],
+  "own_supporter_alive": true,
+  "actions": [
+    { "kind": "buy", "id": "DG005", "name": "Imperialer Offizier", "cost": 2, "size": 1, "supporter": true, "sections": [ "S-A" ] },
+    { "kind": "buy", "id": "DG021", "name": "Sturmtruppen", "cost": 6, "size": 3, "sections": [ "S-A" ] }
+  ],
+  "expect": {
+    "order": [ "buy:DG021", "hold" ],
+    "buy:DG021": { "axis": -1, "zone": 2, "leash": true, "spare": false, "score": 17 }
+  }
+},
+{
+  "name": "p69a_cap_elite_exception_while_plain_alive",
+  "_law": "P69a exception half (printed job law): the ELITE supporter (printed Executive Order - it heads the activation order on its own) is NOT the zero-job repeat - with a plain own supporter alive it stays on the shelf and runs: 9 + leash 8 = 17.",
+  "zones": [ "S-D" ], "axis": [], "friendly": [ "S-A" ],
+  "posture": "defend", "threat": 5, "gain": 1, "dump": false, "future": [],
+  "own_supporter_alive": true,
+  "actions": [
+    { "kind": "buy", "id": "DG006", "name": "Elite-Offizier", "cost": 2, "size": 1, "supporter": true, "supporter_elite": true, "sections": [ "S-A" ] }
+  ],
+  "expect": {
+    "order": [ "buy:DG006", "hold" ],
+    "buy:DG006": { "axis": -1, "zone": 2, "leash": true, "spare": false, "score": 17 }
+  }
+},
+{
+  "name": "p69a_cap_elite_alive_caps_every_supporter",
+  "_law": "P69a full-cap half: an own ELITE supporter alive caps EVERY supporter buy (plain and elite) - the elite leading job is already done on the board; only the non-supporter row runs.",
+  "zones": [ "S-D" ], "axis": [], "friendly": [ "S-A" ],
+  "posture": "defend", "threat": 5, "gain": 1, "dump": false, "future": [],
+  "own_supporter_alive": true, "own_supporter_elite": true,
+  "actions": [
+    { "kind": "buy", "id": "DG006", "name": "Elite-Offizier", "cost": 2, "size": 1, "supporter": true, "supporter_elite": true, "sections": [ "S-A" ] },
+    { "kind": "buy", "id": "DG021", "name": "Sturmtruppen", "cost": 6, "size": 3, "sections": [ "S-A" ] }
+  ],
+  "expect": {
+    "order": [ "buy:DG021", "hold" ],
+    "buy:DG021": { "axis": -1, "zone": 2, "leash": true, "spare": false, "score": 17 }
+  }
+},
+{
+  "name": "p69a_cap_inert_in_dump_window",
+  "_law": "P69a Null-Law half 1 (same shape as P57/P60): in the dump window the threat MUST be spent - the cap is inert and the plain supporter buy runs despite the living own supporter: 9 + leash 8 = 17.",
+  "zones": [ "S-D" ], "axis": [], "friendly": [ "S-A" ],
+  "posture": "defend", "threat": 5, "gain": 1, "dump": true, "future": [],
+  "own_supporter_alive": true,
+  "actions": [
+    { "kind": "buy", "id": "DG005", "name": "Imperialer Offizier", "cost": 2, "size": 1, "supporter": true, "sections": [ "S-A" ] }
+  ],
+  "expect": {
+    "order": [ "buy:DG005", "hold" ],
+    "buy:DG005": { "axis": -1, "zone": 2, "leash": true, "spare": false, "score": 17 }
+  }
+},
+{
+  "name": "p69a_cap_inert_without_board_facts",
+  "_law": "P69a Null-Law half 2 (bit-compat): no own supporter facts (flags absent) - the P60 lane alone runs and the leashed plain supporter buys exactly like the pre-P69 canon: 9 + leash 8 = 17.",
+  "zones": [ "S-D" ], "axis": [], "friendly": [ "S-A" ],
+  "posture": "defend", "threat": 5, "gain": 1, "dump": false, "future": [],
+  "actions": [
+    { "kind": "buy", "id": "DG005", "name": "Imperialer Offizier", "cost": 2, "size": 1, "supporter": true, "sections": [ "S-A" ] }
+  ],
+  "expect": {
+    "order": [ "buy:DG005", "hold" ],
+    "buy:DG005": { "axis": -1, "zone": 2, "leash": true, "spare": false, "score": 17 }
+  }
 }
 ]
 }

@@ -79,12 +79,22 @@ namespace TacticalAiHarness
                         // P60 supporter fact (optional: absent => false =>
                         // the row is an ordinary purchase, gate inert)
                         Supporter = a.ContainsKey("supporter") && a["supporter"] != null && Json.AsBool(a["supporter"]),
+                        // P69a elite fact (optional: absent => false => the
+                        // row is a plain supporter, the cap exempts nothing)
+                        SupporterElite = a.ContainsKey("supporter_elite") && a["supporter_elite"] != null && Json.AsBool(a["supporter_elite"]),
                     };
                     foreach (var s in BudgetStrList(a, "sections")) act.Sections.Add(s);
                     actions.Add(act);   // null junk rows are exercised via the null literal below
                 }
                 // one real null row for the fail-closed reader law
                 if (name == "reader_junk_fails_closed") actions.Insert(0, null);
+
+                // P69a board facts (optional: absent => false => the cap
+                // law is inert, the P60 lane alone runs)
+                bool ownSupAlive = c.ContainsKey("own_supporter_alive") &&
+                                   c["own_supporter_alive"] != null && Json.AsBool(c["own_supporter_alive"]);
+                bool ownSupElite = c.ContainsKey("own_supporter_elite") &&
+                                   c["own_supporter_elite"] != null && Json.AsBool(c["own_supporter_elite"]);
 
                 var ranked = BudgetPlanner.Rank(
                     graph,
@@ -97,7 +107,8 @@ namespace TacticalAiHarness
                     c.ContainsKey("dump") && c["dump"] != null && Json.AsBool(c["dump"]),
                     actions,
                     BudgetLongList(c, "future"),
-                    c.ContainsKey("rounds_left") && c["rounds_left"] != null ? (int)Json.AsLong(c["rounds_left"]) : 0);
+                    c.ContainsKey("rounds_left") && c["rounds_left"] != null ? (int)Json.AsLong(c["rounds_left"]) : 0,
+                    ownSupAlive, ownSupElite);
 
                 // ------------------------------------------------ Null-Law
                 var expOrder = exp["order"];
@@ -154,7 +165,8 @@ namespace TacticalAiHarness
                     c.ContainsKey("dump") && c["dump"] != null && Json.AsBool(c["dump"]),
                     ranked.Where(x => x.Kind != BudgetPlanner.KindHold).ToList(),
                     BudgetLongList(c, "future"),
-                    c.ContainsKey("rounds_left") && c["rounds_left"] != null ? (int)Json.AsLong(c["rounds_left"]) : 0);
+                    c.ContainsKey("rounds_left") && c["rounds_left"] != null ? (int)Json.AsLong(c["rounds_left"]) : 0,
+                    ownSupAlive, ownSupElite);
                 var order2 = again == null ? null : again
                     .Select(x => x.Kind == BudgetPlanner.KindHold ? "hold" : x.Kind + ":" + x.Id)
                     .ToList();

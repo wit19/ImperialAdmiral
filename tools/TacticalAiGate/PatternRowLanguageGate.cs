@@ -69,6 +69,40 @@ public static class PatternRowLanguageGate
         var t = PatternWeights.Load();
         Eq(true, t.IsActive, "table.active");
 
+        // 1b. P69b numeric blast channel (T. ruling 05.12., Player-19 Bespin
+        //     r4): a loadoutCombos row may state "explosion" - the hero's
+        //     blast value in the PRINTED unit (same as effekte/explosion on
+        //     the hero card). Law for every future row edit, over the RAW
+        //     shipped file: a declared explosion must be a positive integer
+        //     (0/negative/garbage never reaches a blast gate), and the
+        //     loaded row set agrees with the raw declaration one-to-one.
+        //     Shipped pins: the H2+item124 row states exactly 2 - the same
+        //     killer level the fenn07 upgrade lane prints on the card.
+        {
+            var raw = ParseLenient(assetPath) as Dictionary<string, object>;
+            var combosRaw = raw != null && raw.ContainsKey("loadoutCombos")
+                ? Json.AsList(raw["loadoutCombos"]) : new List<object>();
+            int badExp = 0, expRows = 0;
+            foreach (var o in combosRaw)
+            {
+                var crow = Json.AsDict(o);
+                var ex = Json.Get(crow, "explosion", null);
+                if (ex == null) continue;
+                long ev = Json.AsLong(ex);
+                if (ev < 1L) { badExp++; continue; }
+                expRows++;
+            }
+            Eq(0, badExp, "every declared combo explosion is a positive integer");
+            var loadedExp = new List<long>();
+            foreach (var row in t.LoadoutCombos)
+                if (row.Explosion > 0) loadedExp.Add(row.Explosion);
+            Eq(expRows, loadedExp.Count, "loader keeps every explosion row");
+            int h2Exp = 0;
+            foreach (var row in t.LoadoutCombos)
+                if (row.Hero == "H2") h2Exp = row.Explosion;
+            Eq(2, h2Exp, "shipped H2+item124 row states explosion 2 (the killer level)");
+        }
+
         // catch-all last
         int catchAll = -1, lastId = -1;
         for (int i = 0; i < t.Rows.Count; i++)

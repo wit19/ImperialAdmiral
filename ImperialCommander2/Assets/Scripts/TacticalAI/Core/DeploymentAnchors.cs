@@ -107,6 +107,16 @@ namespace TacticalAI.Core
                                              // Banned objective section). The
                                              // caller's fact; false everywhere
                                              // the seal lane is inert.
+        public bool Crowded;                 // P69b (T. ruling 05.12., Player-19
+                                             // Bespin r4): the caller's blast
+                                             // gate is ACTIVE (one deployed,
+                                             // undefeated hero carries the
+                                             // killer blast on his OWN) AND
+                                             // this DP's section is ground an
+                                             // own purchase of THIS round has
+                                             // already landed on. The caller's
+                                             // fact; false everywhere the gate
+                                             // is inert - rows stay identical.
         public ulong Seed;                   // legacy tie key (last resort)
 
         public string Dump()
@@ -121,7 +131,10 @@ namespace TacticalAI.Core
                 + "|fresh=" + (Fresh ? "1" : "0")
                 // P61 marker, conditional so every pre-P60 row stays
                 // byte-identical (vector canon law): absent = no seal claim.
-                + (Seal ? "|seal=1" : "");
+                + (Seal ? "|seal=1" : "")
+                // P69b marker, same conditional law: absent = the blast
+                // cluster stage had no claim on this row.
+                + (Crowded ? "|crowd=1" : "");
         }
     }
 
@@ -447,14 +460,31 @@ namespace TacticalAI.Core
         ///      DP is ever demoted (rebels can never "enforce quiet" at a DP).
         ///      The law never spawns into the hole: the seal is open ground by
         ///      construction (the SealSection BFS).
-        ///   5. FRIEND LEASH (ownSections): now a Vollrecht (see Choose doc).
-        ///   6. DP-DIVERSITAET (usedDps = the deploy-ledger points + the
+        ///   5. BLAST CLUSTER (P69b, T. ruling 05.12., Player-19 Bespin r4:
+        ///      the Gamorrean wave landed in one section and the officer of
+        ///      the SAME purchase wave landed right next to it because the
+        ///      friend leash pulled there - Fenn's upgraded blast (Explosion
+        ///      2) then cut the whole clustered wave with one area attack).
+        ///      crowdSections = the sections this round's own picks already
+        ///      landed on, handed over ONLY while the caller's BLAST GATE is
+        ///      active: the killer blast value must live in ONE deployed,
+        ///      undefeated hero on his OWN (printed explosion plus his own
+        ///      fired loadout combo, per hero - never summed across heroes,
+        ///      T.'s ruling; the area attack is one hero's one attack). A DP
+        ///      in an already-landed section LOSES to a DP in a fresh section,
+        ///      decided BEFORE the leash - the leash is exactly what caused
+        ///      the cluster. Pure demotion among the still-tied candidates:
+        ///      it never seats a DP on its own. Gate inactive, no landing this
+        ///      round, or crowdSections null => stage inert, rows
+        ///      byte-identical. All DPs crowded => all tied => inert.
+        ///   6. FRIEND LEASH (ownSections): now a Vollrecht (see Choose doc).
+        ///   7. DP-DIVERSITAET (usedDps = the deploy-ledger points + the
         ///      points this mission's bridge picks already chose): an UNUSED
         ///      DP beats a used one (letzte Welle nicht auf denselben Punkt),
         ///      but only among candidates every earlier stage called equal -
         ///      it never out-ranks a spatial or leash claim. All used => all
         ///      tied => the law never walls the choice. null/empty => inert.
-        ///   7. the LEGACY seed chain TieKey -> Name -> Guid, bit-identical.
+        ///   8. the LEGACY seed chain TieKey -> Name -> Guid, bit-identical.
         /// Determinism: no RNG anywhere; the same inputs yield the same pick.
         /// rows: every scored candidate in CALLER ORDER for the EXPLAIN line
         /// and the vectors (may be null when the caller needs no parts).</summary>
@@ -466,6 +496,26 @@ namespace TacticalAI.Core
                                                 IList<string> ownSections,
                                                 IList<string> usedDps,
                                                 IList<string> sealSections,
+                                                out List<DpRow> rows)
+        {
+            return ChooseScored(cands, anchors, graph, zoneSections, sessionSeed,
+                                round, ownSections, usedDps, sealSections, null, out rows);
+        }
+
+        /// <summary>P69b overload (T. ruling 05.12.): the same ladder plus
+        /// the BLAST CLUSTER fact - crowdSections = the sections this round's
+        /// own picks already landed on, passed NON-NULL only while the
+        /// caller's blast gate is active (see stage 5). null => the stage is
+        /// inert and every pre-P69 call stays bit-identical.</summary>
+        public static DeployChoice ChooseScored(IList<DeployCandidate> cands,
+                                                IList<DeployAnchor> anchors,
+                                                SectionGraph graph,
+                                                IList<string> zoneSections,
+                                                ulong sessionSeed, int round,
+                                                IList<string> ownSections,
+                                                IList<string> usedDps,
+                                                IList<string> sealSections,
+                                                IList<string> crowdSections,
                                                 out List<DpRow> rows)
         {
             rows = null;
@@ -490,6 +540,7 @@ namespace TacticalAI.Core
                     Own = OwnSectionHit(c.SectionGuid, ownSections),
                     Fresh = !UsedHit(c.Guid, usedDps),
                     Seal = SectionHit(c.SectionGuid, sealSections),
+                    Crowded = SectionHit(c.SectionGuid, crowdSections),
                     Seed = TieKey(c.Name, sessionSeed, round),
                 };
                 bool zk; int zd;
@@ -544,13 +595,19 @@ namespace TacticalAI.Core
             // section (open ground hugging the Banned objective) beats one
             // outside; both inside or both outside: no claim, fall through.
             if (c.Seal != b.Seal) return c.Seal ? -1 : 1;
-            // stage 5: friend leash as Vollrecht (0 when both/neither/no data)
+            // stage 5 (P69b): BLAST CLUSTER demotion - a DP in a section this
+            // round's own picks already landed on loses while the caller's
+            // blast gate is active (crowdSections handed over); both crowded
+            // or neither: no claim, fall through. Decides BEFORE the leash -
+            // the leash is exactly what clustered the wave in Player-19 r4.
+            if (c.Crowded != b.Crowded) return c.Crowded ? 1 : -1;
+            // stage 6: friend leash as Vollrecht (0 when both/neither/no data)
             int ownCmp = OwnSectionCompare(c.Candidate.SectionGuid, b.Candidate.SectionGuid, ownSections);
             if (ownCmp != 0) return ownCmp;
-            // stage 6: DP diversity - unused beats used (both fresh or both
+            // stage 7: DP diversity - unused beats used (both fresh or both
             // used, or no ledger data: inert, falls through).
             if (c.Fresh != b.Fresh) return c.Fresh ? -1 : 1;
-            // stage 7: the legacy seed chain, bit-identical
+            // stage 8: the legacy seed chain, bit-identical
             if (c.Seed != b.Seed) return c.Seed < b.Seed ? -1 : 1;
             int cmp = string.Compare(c.Candidate.Name ?? "", b.Candidate.Name ?? "",
                                      StringComparison.Ordinal);
@@ -563,11 +620,11 @@ namespace TacticalAI.Core
         /// ladder as a PAIRWISE read-back over already-materialized rows, so
         /// the log can print WHY the winner beat the strongest alternative
         /// instead of leaving the fresh/leash transitions to interpretation.
-        /// DecideScored mirrors CompareScored exactly, except stage 5 reads
+        /// DecideScored mirrors CompareScored exactly, except stage 6 reads
         /// the row's materialized Own fact (OwnSectionCompare over
         /// ownSections is exactly Own=true outranking Own=false, both or
-        /// neither = inert). Returns "tier"|"dist"|"zone"|"seal"|"leash"|
-        /// "fresh"|"seed"|"name"|"guid"|"equal". Null-safe: "".</summary>
+        /// neither = inert). Returns "tier"|"dist"|"zone"|"seal"|"crowd"|
+        /// "leash"|"fresh"|"seed"|"name"|"guid"|"equal". Null-safe: "".</summary>
         public static int DecideScored(DpRow c, DpRow b)
         {
             if (c == null || b == null) return 0;
@@ -583,6 +640,7 @@ namespace TacticalAI.Core
                 if (c.ZoneDist != b.ZoneDist) return c.ZoneDist < b.ZoneDist ? -1 : 1;
             }
             if (c.Seal != b.Seal) return c.Seal ? -1 : 1;
+            if (c.Crowded != b.Crowded) return c.Crowded ? 1 : -1;
             if (c.Own != b.Own) return c.Own ? -1 : 1;
             if (c.Fresh != b.Fresh) return c.Fresh ? -1 : 1;
             if (c.Seed != b.Seed) return c.Seed < b.Seed ? -1 : 1;
@@ -610,6 +668,7 @@ namespace TacticalAI.Core
                 if (c.ZoneDist != b.ZoneDist) return "zone";
             }
             if (c.Seal != b.Seal) return "seal";
+            if (c.Crowded != b.Crowded) return "crowd";
             if (c.Own != b.Own) return "leash";
             if (c.Fresh != b.Fresh) return "fresh";
             if (c.Seed != b.Seed) return "seed";

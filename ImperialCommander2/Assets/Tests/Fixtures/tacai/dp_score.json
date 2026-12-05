@@ -313,6 +313,62 @@
   { "guid": "dp-b", "name": "DP Porch 2", "section": "S-PORCH", "x": 910, "y": 1010 }
  ],
  "seal": [ "S-PORCH" ]
+},
+{
+ "name": "p69b_crowd_outranks_leash",
+ "_law": "P69b (T. ruling 05.12., Player-19 Bespin r4: the Gamorrean wave landed on Yellow 1, the officer of the SAME purchase wave landed right next to it because the leash pulled there - Fenn's upgraded blast cut the whole cluster with one area attack). Blast gate active (caller handed crowd): DP Yellow 1 stands in this round's landing section AND holds own groups, DP Yellow 2 is plain fresh ground. The BLAST-CLUSTER demotion (stage 5) sits BEFORE the friend leash (stage 6) - spreading out outranks clustering next to one's own. Hand-pilled winner.",
+ "seed": 7, "round": 5,
+ "cands": [
+  { "guid": "dp-a", "name": "DP Yellow 1", "section": "S-Y", "x": 0, "y": 0 },
+  { "guid": "dp-b", "name": "DP Yellow 2", "section": "S-G", "x": 4, "y": 4 }
+ ],
+ "own": [ "S-Y" ],
+ "crowd": [ "S-Y" ],
+ "expect": {
+  "winner": "dp-b",
+  "rows": [
+   "DP Yellow 1|tier=1|anchor=-|zone=-|own=1|fresh=1|crowd=1",
+   "DP Yellow 2|tier=1|anchor=-|zone=-|own=0|fresh=1"
+  ],
+  "cmp": { "alt": "dp-a", "stage": "crowd", "winner_pairwise": true }
+ }
+},
+{
+ "name": "p69b_crowd_beats_fresh",
+ "_law": "P69b stage order: the cluster demotion (5) sits BEFORE DP-diversity (7) - a FRESH point in this round's landing section loses to a USED point on fresh ground; the ledger law never lures the second wave back into the blast radius.",
+ "seed": 3, "round": 8,
+ "cands": [
+  { "guid": "dp-a", "name": "DP One", "section": "SEC-A", "x": 0, "y": 0 },
+  { "guid": "dp-b", "name": "DP Two", "section": "SEC-B", "x": 6, "y": 6 }
+ ],
+ "used": [ "dp-b" ],
+ "crowd": [ "SEC-A" ],
+ "expect": {
+  "winner": "dp-b",
+  "rows": [
+   "DP One|tier=1|anchor=-|zone=-|own=0|fresh=1|crowd=1",
+   "DP Two|tier=1|anchor=-|zone=-|own=0|fresh=0"
+  ],
+  "cmp": { "alt": "dp-a", "stage": "crowd", "winner_pairwise": true }
+ }
+},
+{
+ "name": "p69b_crowd_inert_when_all_crowded",
+ "_law": "P69b Null-Law half: ALL candidates stand in crowded ground - the stage calls them equal (pure demotion, never a seat on its own) and the legacy seed chain decides (record-style winner, pinned by relation).",
+ "seed": 4, "round": 6,
+ "cands": [
+  { "guid": "dp-a", "name": "DP Crow 1", "section": "SEC-C", "x": 900, "y": 1000 },
+  { "guid": "dp-b", "name": "DP Crow 2", "section": "SEC-C", "x": 910, "y": 1010 }
+ ],
+ "crowd": [ "SEC-C" ],
+ "expect": {
+  "winner_in": [ "dp-a", "dp-b" ],
+  "rows": [
+   "DP Crow 1|tier=1|anchor=-|zone=-|own=0|fresh=1|crowd=1",
+   "DP Crow 2|tier=1|anchor=-|zone=-|own=0|fresh=1|crowd=1"
+  ],
+  "cmp": { "stage": "seed", "alt_not_winner": true }
+ }
 }
 ],
  "null_law": [

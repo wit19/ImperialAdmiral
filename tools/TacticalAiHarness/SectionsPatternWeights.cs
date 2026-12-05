@@ -387,6 +387,56 @@ namespace TacticalAiHarness
                                             new List<string> { "skillZ" }).Count);
             Check("p65_synth_needs_every_id", 0L,
                   (long)synth.CombosFiredFor("H9", new List<string> { "itemQ" }, null).Count);
+            // ------------------ P69b numeric blast channel (T. ruling 05.12.,
+            // Player-19 Bespin r4): the killer blast must live in ONE hero -
+            // the combo row now carries explosion=2 in the PRINTED unit
+            // (effekte/explosion). ExplosionsWertMax reads it per hero as a
+            // MAX with the printed value (a combo raises the hero's blast,
+            // never adds a second one); the cluster gate's threshold constant
+            // sits on the SAME number the P64/P65 lanes already price.
+            Check("p69_combo_explosion_shipped", 2L, (long)combo.Explosion);
+            var fennCard = HeroCards.For("Fenn Signis");
+            Check("p69_fenn_card", true, fennCard != null);
+            // printed base alone = 1: BELOW the killer level (base stays un-
+            // penalised - the P64/P65 law re-confirmed as a number).
+            Check("p69_fenn_printed_only", 1L,
+                  (long)HeroCards.ExplosionsWertMax(fennCard, null, null));
+            // fenn07 upgrade lane over the pin ids reaches exactly 2.
+            Check("p69_fenn_upgrade_lane", 2L,
+                  (long)HeroCards.ExplosionsWertMax(
+                      fennCard, new List<string> { "fenn07" }, null));
+            // the Unterlauf combo channel reaches exactly 2 (the fired rows
+            // from the shipped predicate).
+            Check("p69_fenn_combo_channel", 2L,
+                  (long)HeroCards.ExplosionsWertMax(fennCard, null, firedFenn));
+            // MAX law, never a sum: upgrade AND combo together stay at 2 -
+            // one hero, one blast, one area attack.
+            Check("p69_fenn_max_never_sum", 2L,
+                  (long)HeroCards.ExplosionsWertMax(
+                      fennCard, new List<string> { "fenn07" }, firedFenn));
+            // Null-Law half: NO card AND no fired combo = 0 (gate inert).
+            Check("p69_no_card_no_blast", 0L,
+                  (long)HeroCards.ExplosionsWertMax(null, null, null));
+            // A FIRED combo is itself a full printed claim: even without a
+            // curated card row the loadout knowledge stands (the loader
+            // only ever fires rows authored for that hero id) - facts that
+            // EXIST count, the gate errs toward spreading out.
+            Check("p69_combo_claim_without_card", 2L,
+                  (long)HeroCards.ExplosionsWertMax(null, null, firedFenn));
+            Check("p69_cluster_minimum", 2L, (long)HeroCards.ExplosionClusterMinimum);
+            // P69b predicate half: an explosion-ONLY combo row (no pattern
+            // mods at all) still FIRES - the numeric channel is a full claim.
+            var synthExp = new PatternWeightTable();
+            synthExp.LoadoutCombos.Add(new PatternWeightTable.HeroComboMod
+            {
+                Hero = "H9",
+                Requires = new List<string> { "itemQ" },
+                Explosion = 3,
+            });
+            Check("p69_explosion_only_fires", 1L,
+                  (long)synthExp.CombosFiredFor("H9", new List<string> { "itemQ" }, null).Count);
+            Check("p69_explosion_only_inert_other", 0L,
+                  (long)synthExp.CombosFiredFor("H1", new List<string> { "itemQ" }, null).Count);
             // Aggregate arithmetic on the real rows: Fenn WITH Unterlauf but
             // no skill card pays -40 (beast 48->8, default row gone);
             // Massive sees nothing (both contributors flagged). Fenn card +

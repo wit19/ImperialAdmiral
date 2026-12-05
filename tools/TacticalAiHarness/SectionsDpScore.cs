@@ -99,10 +99,13 @@ namespace TacticalAiHarness
                 var own = StrList("own");
                 var used = StrList("used");
                 var seal = StrList("seal");   // P61 seal sections (absent = inert)
+                var crowd = StrList("crowd"); // P69b blast-cluster sections
+                                              // (absent = the stage is inert)
 
                 List<DpRow> rows;
                 var pick = DeploymentAnchors.ChooseScored(cands, anchors, graph, zones,
-                                                          seed, round, own, used, seal, out rows);
+                                                          seed, round, own, used, seal,
+                                                          crowd, out rows);
                 var rowDumps = rows == null
                     ? new List<string>()
                     : rows.Select(r => r.Dump()).ToList();
@@ -122,7 +125,8 @@ namespace TacticalAiHarness
                 // determinism: the same inputs must yield the same answer.
                 List<DpRow> rows2;
                 var pick2 = DeploymentAnchors.ChooseScored(cands, anchors, graph, zones,
-                                                           seed, round, own, used, seal, out rows2);
+                                                           seed, round, own, used, seal,
+                                                           crowd, out rows2);
                 Check(path + "|determinism",
                       pick == null ? "" : pick.Candidate.Guid,
                       pick2 == null ? "" : pick2.Candidate.Guid);

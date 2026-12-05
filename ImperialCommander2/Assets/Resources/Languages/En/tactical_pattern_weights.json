@@ -338,8 +338,9 @@
    "mods": {
     "blocker": -40
    },
+   "explosion": 2,
    "$massiveExempt": true,
-   "_why": "T. 02.12.: Unterlauf HH-4 raises the blast further - Fenn base Chaosschuss (printed Explosion 1) + Unterlauf reaches the same killer threshold as fenn07 alone (Explosion 2 vs clustered troops), so the same blocker price applies; the base ability alone stays unpenalised and the item alone on a hero WITHOUT an explosion source stays inert (printed knowledge, printed id: the app never sees the sheet)."
+   "_why": "T. 02.12.: Unterlauf HH-4 raises the blast further - Fenn base Chaosschuss (printed Explosion 1) + Unterlauf reaches the same killer threshold as fenn07 alone (Explosion 2 vs clustered troops), so the same blocker price applies; the base ability alone stays unpenalised and the item alone on a hero WITHOUT an explosion source stays inert (printed knowledge, printed id: the app never sees the sheet). P69b (T. 05.12.) adds the NUMERIC channel: explosion=2 states this loadout's blast value in the printed unit (same as effekte/explosion on the hero card) - the board's blast-cluster gate reads it PER HERO, never summed across heroes."
   }
  ]
 }

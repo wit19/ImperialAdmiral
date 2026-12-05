@@ -2660,3 +2660,39 @@ Evidence: `death_sentence.json` (22 checks, hand-pinned incl. the pip
 boundary `life - 1`, the zero-fire guard, the `2 x EV` barrage law, the
 stacking law, the edge law and both Null-Law shadows); harness
 `ALL PASS checks=47795 fails=0`.
+
+**The cap and the blast radius (P69, T. ruling December 5, Player-19 Bespin
+playtest).** Two findings, one numeric channel. (a) The SUPPORTER CAP
+(`BudgetPlanner.Rank` facts `ownSupporterAlive`/`ownEliteSupporterAlive`,
+bridge `OwnSupporterBoardFacts`): r4 showed threat 14 with an own officer
+already ALIVE on the board and the shelf buying the 2-cost officer AGAIN —
+a second plain supporter leads nothing the living one does not already
+lead. While an own supporter lives (deployed, not dummy, `currentSize > 0`;
+identity over the two lanes the AI already trusts — printed Leader trait or
+command token, DG075/DG078 walled), PLAIN supporter buys are removed from
+the shelf; the ELITE supporter (printed Executive Order, belt: exactly
+DG006 — `OfficerSupporterGate` law 2b) is exempt while plain supporters
+live, and an own elite alive caps every supporter buy. Inert in the dump
+window and without the facts (P60 lane alone runs, bit-identical).
+Evidence: `budget_rank.json` 5 hand-pinned vectors (order + per-row fields,
+cap removal before Spar/P57 so no cost math moves).
+(b) The BLAST-CLUSTER gate (`DeploymentAnchors` stage 5, bridge
+`BestSingleHeroExplosion` + `_dpLandingsThisMission`): the Gamorrean wave
+landed in one section and the officer of the SAME purchase wave landed
+right next to it — the leash pulled there — and Fenn's upgraded blast cut
+the whole cluster with one area attack. T.'s ruling, in his words: the
+explosion damage must be that high IN ONE HERO, never accumulated across
+heroes. The gate therefore reads a per-hero MAX (`HeroCards.ExplosionsWertMax`
+= printed `effekte/explosion` upgrade lane over the hero's pin ids, raised
+to its level by his own FIRED loadout combos — the new NUMERIC channel: the
+H2+item124 row now states `explosion: 2` in the same printed unit
+(`PatternWeightTable.HeroComboMod.Explosion`, parsed fail-closed, fireable
+alone); threshold `HeroCards.ExplosionClusterMinimum = 2`). While one
+deployed, undefeated hero reaches it on his OWN, every DP standing in a
+section this round's picks already landed on is DEMOTED (`DpRow.Crowded`,
+dump marker `|crowd=1`) — decided BEFORE the leash, a pure demotion that
+never seats a DP, inert on every pre-P69 input. Evidence: `dp_score.json`
+3 relation vectors (crowd>leash, crowd>fresh, all-crowded inert),
+`pattern_weights.json` 11 checks pinning the shipped channel (printed 1 <
+cap, fenn07 lane = 2, combo = 2, MAX never a sum, explosion-only row fires).
+Evidence: harness `ALL PASS checks=47866 fails=0`.

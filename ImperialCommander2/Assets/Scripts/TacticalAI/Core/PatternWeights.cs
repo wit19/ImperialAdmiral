@@ -111,7 +111,8 @@ namespace TacticalAI.Core
         /// P65 fired-combo predicate: rows whose hero id matches AND whose
         /// required ids are ALL carried by the SAME hero (items and skills
         /// form one candidate pool - both channels may be required). Only
-        /// rows with a usable pattern-mod set can fire.
+        /// rows with a usable pattern-mod set OR a numeric explosion claim
+        /// (P69b) can fire.
         public List<HeroComboMod> CombosFiredFor(
             string heroId,
             System.Collections.Generic.IList<string> itemIds,
@@ -122,7 +123,7 @@ namespace TacticalAI.Core
             foreach (var row in LoadoutCombos)
             {
                 if (!string.Equals(row.Hero, heroId, StringComparison.Ordinal)) continue;
-                if (row.Mods == null || row.Mods.Count == 0) continue;
+                if ((row.Mods == null || row.Mods.Count == 0) && row.Explosion <= 0) continue;
                 bool ok = true;
                 foreach (var need in row.Requires)
                 {
@@ -150,6 +151,13 @@ namespace TacticalAI.Core
             public List<string> Requires = new List<string>();
             public Dictionary<string, int> Mods = new Dictionary<string, int>();
             public bool MassiveExempt;
+            /// P69b (T. ruling 05.12.): the NUMERIC blast channel of the
+            /// combo - the hero's Explosion value in the SAME unit as the
+            /// printed effekte/explosion card field (Explosion 2 = the fenn07
+            /// killer level). 0 = no claim (row stays a pure mod combo).
+            /// The board's blast-cluster gate reads this PER HERO (max with
+            /// the hero's printed value), never summed across heroes.
+            public int Explosion;
         }
 
         public bool IsActive { get { return Rows.Count > 0; } }
@@ -409,7 +417,18 @@ namespace TacticalAI.Core
                         if (crow.TryGetValue("$massiveExempt", out flag) && flag != null &&
                             (flag is bool ? (bool)flag : Json.AsLong(flag) != 0L))
                             row.MassiveExempt = true;
-                        if (row.Requires.Count > 0 && row.Mods.Count > 0)
+                        // P69b numeric blast channel (row-level like
+                        // $massiveExempt - it is NOT a pattern mod key).
+                        // Non-numeric/absent => 0 (no claim); negatives clamp
+                        // to 0 (fail-closed: a combo never LOWERS a blast).
+                        object exo;
+                        if (crow.TryGetValue("explosion", out exo) && exo != null)
+                        {
+                            int ev = (int)Json.AsLong(exo);
+                            if (ev > 0) row.Explosion = ev;
+                        }
+                        if (row.Requires.Count > 0 &&
+                            (row.Mods.Count > 0 || row.Explosion > 0))
                             t.LoadoutCombos.Add(row);
                     }
                 object rowsObj;

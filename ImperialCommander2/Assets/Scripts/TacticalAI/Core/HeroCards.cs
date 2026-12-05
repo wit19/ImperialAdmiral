@@ -643,6 +643,33 @@ namespace TacticalAI.Core
         }
 
         public static HeroCard For(string name) => Load().For(name);
+
+        /// <summary>P69b (T. ruling 05.12., Player-19 Bespin r4): the blast
+        /// value a SINGLE hero carries on his own - the printed
+        /// effekte/explosion (upgrade lane read over the hero's pin ids) and
+        /// his fired loadout combos' numeric explosion channel, MAX per hero:
+        /// a combo RAISES that hero's blast to its printed level, it never
+        /// adds a second independent blast and nothing is ever SUMMED across
+        /// heroes - the attack that cuts a clustered wave is ONE hero's ONE
+        /// area attack. Null card / no combos = the printed floor (0).</summary>
+        public static int ExplosionsWertMax(
+            HeroCard card,
+            System.Collections.Generic.IList<string> pinIds,
+            System.Collections.Generic.IList<PatternWeightTable.HeroComboMod> fired)
+        {
+            int w = card != null ? card.ExplosionsWertEffektiv(pinIds) : 0;
+            if (fired != null)
+                foreach (var c in fired)
+                    if (c != null && c.Explosion > w) w = c.Explosion;
+            return w;
+        }
+
+        /// <summary>The killer threshold of the blast-cluster gate: Explosion
+        /// 2 - the fenn07-upgrade / H2+Unterlauf level that cuts a clustered
+        /// stand with one area attack (curated facts 02.12.: printed base 1
+        /// stays BELOW, both P64/P65 lanes land ON this value). One constant
+        /// here so Core, bridge and harness read the same number.</summary>
+        public const int ExplosionClusterMinimum = 2;
     }
 
     /// <summary>Hero threat v2 (see file header). Pure function - no state,

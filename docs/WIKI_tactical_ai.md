@@ -1917,3 +1917,19 @@ always go last inside the block — even sentenced: their survival is a buff,
 not firepower. All of it fades to the old behaviour exactly where the app
 knows nothing: no position record, no hero anchor, lower skill levels — the
 plan then runs the canon order, to the digit.
+
+## The wave that landed in the blast's shadow (December 5)
+
+Player-19's Bespin playtest asked two questions about the same round. Why
+did the shelf buy the cheap officer again while threat sat at 14 and an
+officer already stood on the board? And why did the second purchase of the
+wave spawn right next to the Gamorreans, inside one blast of a hero whose
+upgraded explosion cuts a clustered stand? The answer became one numeric
+channel and two laws. The shelf now sees the board: while an own supporter
+lives, a plain officer is a repeat purchase of a job already done, and it
+stays in the hand — unless it is the elite commander, whose printed
+executive order is a different job. And deployment now counts landings:
+while ONE hero carries the killer blast on his own (the number lives on the
+card and on the gear combo, in the printed unit, never summed across
+heroes), the next wave of the same round spreads to fresh ground — before
+the friend-leash can cluster it into the blast radius again.

@@ -56,7 +56,131 @@ public static class NeutralPreyGate
     static readonly string App =
         "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2";
     static readonly string Missions = Path.Combine(App, "Assets/Resources/SagaMissions");
-    static readonly string Census = Path.Combine(App, "../docs/CENSUS_beute_objekte.md");
+    // P74 golden census (Thomas 08.12.: a fresh clone on another build
+    //    machine must not depend on an untracked local doc): the 117 blessed
+    //    rows live in code - identical fail-closed drift anchor, zero public
+    //    doc surface. Re-bless: run the gate with mode 'golden' and replace
+    //    this array; the human doc stays a local work paper.
+    static readonly string[] GoldenRows =
+    {
+        "| CENSUS BESPIN1.json | Window 1 | 491aeaf3 | token | neutral | P4 | Nein |",
+        "| CENSUS BESPIN1.json | Window 2 | a5242b3c | token | neutral | P4 | Nein |",
+        "| CENSUS CORE1.json | Door North | 98907d92 | door | neutral | P4 | Nein |",
+        "| CENSUS CORE1.json | Door East | 628f5a4b | door | neutral | P4 | Nein |",
+        "| CENSUS CORE1.json | Door South | 7965c8a5 | door | neutral | P4 | Nein |",
+        "| CENSUS CORE11.json | Door North | e4abd589 | door | neutral | P4 | Nein |",
+        "| CENSUS CORE11.json | Door East | 2c105e11 | door | neutral | P4 | Nein |",
+        "| CENSUS CORE11.json | Door West | 71e51334 | door | neutral | P4 | Nein |",
+        "| CENSUS CORE11.json | Door South | a92d82bb | door | neutral | P4 | Nein |",
+        "| CENSUS CORE14.json | Outer Door | ef73d503 | door | neutral | P4 | Nein |",
+        "| CENSUS CORE14.json | Inner Door | 72b5929e | door | neutral | P4 | Nein |",
+        "| CENSUS CORE16.json | Door 1 | 9ed84cad | door | neutral | P4 | Nein |",
+        "| CENSUS CORE16.json | Door 2 | bef35689 | door | neutral | P4 | Nein |",
+        "| CENSUS CORE2.json | Terminal1 | 71710954 | terminal | neutral | P4 | Nein |",
+        "| CENSUS CORE2.json | Terminal2 | d90b24a6 | terminal | neutral | P4 | Nein |",
+        "| CENSUS CORE2.json | Terminal3 | 739d0d45 | terminal | neutral | P4 | Nein |",
+        "| CENSUS CORE2.json | Terminal4 | 60441375 | terminal | neutral | P4 | Nein |",
+        "| CENSUS CORE24.json | Data Core | d524289c | token | jagt | P1 | Nein |",
+        "| CENSUS CORE24.json | Archive Door | 3779f3aa | door | neutral | P4 | Nein |",
+        "| CENSUS CORE27.json | Northern Door | 595ecbe0 | door | neutral | P4 | Nein |",
+        "| CENSUS CORE27.json | Southern Door | aaf59fb6 | door | neutral | P4 | Nein |",
+        "| CENSUS CORE28.json | Door West | 0f3225ba | door | neutral | P4 | Nein |",
+        "| CENSUS CORE28.json | Door East | 81443b1e | door | neutral | P4 | Nein |",
+        "| CENSUS CORE28.json | Door West 2 | c16c6300 | door | neutral | P4 | Nein |",
+        "| CENSUS CORE28.json | Door East 2 | c8bad807 | door | neutral | P4 | Nein |",
+        "| CENSUS CORE3.json | Terminal 1 | b78a226e | terminal | neutral | P4 | Nein |",
+        "| CENSUS CORE3.json | Terminal 2 | f65eef08 | terminal | neutral | P4 | Nein |",
+        "| CENSUS CORE3.json | Terminal 3 | da1e1588 | terminal | neutral | P4 | Nein |",
+        "| CENSUS CORE4.json | Hangar Door 1 | 5abf38ac | door | neutral | P4 | Nein |",
+        "| CENSUS CORE4.json | Hangar Door 2 | efaabec4 | door | neutral | P4 | Nein |",
+        "| CENSUS CORE5.json | Power Station 1 | 07f25dcd | terminal | schuetzt | P2 | Nein |",
+        "| CENSUS CORE5.json | Power Station 2 | 722cee71 | terminal | schuetzt | P2 | Nein |",
+        "| CENSUS CORE5.json | Power Station 3 | fe29cf6a | terminal | schuetzt | P2 | Nein |",
+        "| CENSUS CORE5.json | Power Station 4 | 4685a0ed | terminal | schuetzt | P2 | Nein |",
+        "| CENSUS CORE7.json | Door 1 | 3dfb60c9 | door | neutral | P4 | Nein |",
+        "| CENSUS CORE7.json | Door 2 | 3d7c1c49 | door | neutral | P4 | Nein |",
+        "| CENSUS CORE7.json | Cell Door | 37062af8 | door | neutral | P4 | Nein |",
+        "| CENSUS CORE7.json | Transmission Terminal | 438f6719 | terminal | neutral | P4 | Nein |",
+        "| CENSUS EMPIRE1.json | Shield Generator 1 | db3f6b8d | terminal | neutral | P4 | Nein |",
+        "| CENSUS EMPIRE1.json | Shield Generator 2 | b2138e00 | terminal | neutral | P4 | Nein |",
+        "| CENSUS EMPIRE10.json | Door 1 | 6c68ff60 | door | neutral | P4 | Nein |",
+        "| CENSUS EMPIRE10.json | Door 2 | 978b0eb1 | door | neutral | P4 | Nein |",
+        "| CENSUS EMPIRE3.json | Protester 1 | b76939b9 | token | jagt | P1 | Ja |",
+        "| CENSUS EMPIRE3.json | Protester 2 | 94d905c8 | token | jagt | P1 | Ja |",
+        "| CENSUS EMPIRE3.json | Protester 3 | c998787d | token | jagt | P1 | Ja |",
+        "| CENSUS EMPIRE3.json | Protester 4 | 0b7b8b29 | token | jagt | P1 | Ja |",
+        "| CENSUS EMPIRE3.json | Protester 5 | 3bed2537 | token | jagt | P1 | Ja |",
+        "| CENSUS EMPIRE3.json | Protester 6 | 11a6d3ac | token | jagt | P1 | Ja |",
+        "| CENSUS EMPIRE3.json | Protester 7 | 438f5870 | token | jagt | P1 | Ja |",
+        "| CENSUS EMPIRE3.json | Protester 8 | a939b77e | token | jagt | P1 | Ja |",
+        "| CENSUS EMPIRE3.json | Protester 9 | 40e7a655 | token | jagt | P1 | Ja |",
+        "| CENSUS HOTH2.json | Door Storehouse | fc54b861 | door | neutral | P4 | Nein |",
+        "| CENSUS HOTH2.json | Door Workshop | c36b9dcb | door | neutral | P4 | Nein |",
+        "| CENSUS HOTH2.json | Door Control Room | 27be102f | door | neutral | P4 | Nein |",
+        "| CENSUS HOTH2.json | Door Clinic | 52172669 | door | neutral | P4 | Nein |",
+        "| CENSUS HOTH2.json | Barricade 1 | 949fd1bf | token | neutral | P4 | Nein |",
+        "| CENSUS HOTH2.json | Barricade 2 | cbe25f45 | token | neutral | P4 | Nein |",
+        "| CENSUS HOTH2.json | Barricade 3 | 5a73ec1b | token | neutral | P4 | Nein |",
+        "| CENSUS HOTH2.json | Barricade 4 | 6592be36 | token | neutral | P4 | Nein |",
+        "| CENSUS HOTH4.json | Control System 1 | f15d54d3 | terminal | neutral | P4 | Nein |",
+        "| CENSUS HOTH4.json | Control System 2 | 9b7e7a58 | terminal | neutral | P4 | Nein |",
+        "| CENSUS HOTH8.json | Checkpoint Red | 593b9726 | token | neutral | P4 | Nein |",
+        "| CENSUS HOTH8.json | Checkpoint Blue | 03185daa | token | neutral | P4 | Nein |",
+        "| CENSUS HOTH8.json | Checkpoint Green | 238c4c68 | token | neutral | P4 | Nein |",
+        "| CENSUS HOTH8.json | Siege Wall 1 | a575d3e8 | token | jagt | P1 | Nein |",
+        "| CENSUS HOTH8.json | Siege Wall 2 | b3de9b8b | token | jagt | P1 | Nein |",
+        "| CENSUS HOTH9.json | Door NE | 30631406 | door | neutral | P4 | Nein |",
+        "| CENSUS HOTH9.json | Door N | 12b2f0b8 | door | neutral | P4 | Nein |",
+        "| CENSUS HOTH9.json | Door S | 10df348c | door | neutral | P4 | Nein |",
+        "| CENSUS HOTH9.json | Door SE | 7903bdc0 | door | neutral | P4 | Nein |",
+        "| CENSUS JABBA1.json | Beacon 1 | 2c71f9b4 | token | neutral | P4 | Nein |",
+        "| CENSUS JABBA1.json | Beacon 2 | 5545e865 | token | neutral | P4 | Nein |",
+        "| CENSUS JABBA10.json | Barricade 1 | 63717e9f | token | neutral | P4 | Nein |",
+        "| CENSUS JABBA10.json | Barricade 2 | 1e149c77 | token | neutral | P4 | Nein |",
+        "| CENSUS JABBA10.json | Barricade 3 | a0f25169 | token | neutral | P4 | Nein |",
+        "| CENSUS JABBA11.json | Cell 1 | 7a5d07ac | token | neutral | P4 | Nein |",
+        "| CENSUS JABBA11.json | Cell 2 | 1f8aed36 | token | neutral | P4 | Nein |",
+        "| CENSUS JABBA12.json | Support 1 | 1d6c37bb | token | neutral | P4 | Nein |",
+        "| CENSUS JABBA12.json | Support 2 | 723ddaaf | token | neutral | P4 | Nein |",
+        "| CENSUS JABBA12.json | Support 3 | 9737f1e5 | token | neutral | P4 | Nein |",
+        "| CENSUS JABBA12.json | Support 4 | 2cda8b11 | token | neutral | P4 | Nein |",
+        "| CENSUS JABBA12.json | Support 5 | d14f3b91 | token | neutral | P4 | Nein |",
+        "| CENSUS JABBA2.json | Engine | 83dcc253 | token | neutral | P4 | Nein |",
+        "| CENSUS JABBA3.json | Terminal 1 | e0fbdfeb | terminal | neutral | P4 | Nein |",
+        "| CENSUS JABBA3.json | Terminal 2 | 684488d2 | terminal | neutral | P4 | Nein |",
+        "| CENSUS JABBA3.json | Terminal 3 | 3e429cf7 | terminal | neutral | P4 | Nein |",
+        "| CENSUS JABBA4.json | Door 1 | 262971f6 | door | neutral | P4 | Nein |",
+        "| CENSUS JABBA4.json | Door 2 | edc3fc97 | door | neutral | P4 | Nein |",
+        "| CENSUS JABBA4.json | Door 3 | 259f458b | door | neutral | P4 | Nein |",
+        "| CENSUS JABBA6.json | Door 1 | 3f498bdd | door | neutral | P4 | Nein |",
+        "| CENSUS JABBA6.json | Door 2 | 9054c033 | door | neutral | P4 | Nein |",
+        "| CENSUS JABBA6.json | Weak Point 1 | f3221333 | token | neutral | P4 | Nein |",
+        "| CENSUS JABBA6.json | Weak Point 2 | c21c2c86 | token | neutral | P4 | Nein |",
+        "| CENSUS JABBA6.json | Weak Point 3 | 2ac55005 | token | neutral | P4 | Nein |",
+        "| CENSUS JABBA6.json | Weak Point 4 | e85e3543 | token | neutral | P4 | Nein |",
+        "| CENSUS JABBA6.json | Weak Point 5 | 189b93c1 | token | neutral | P4 | Nein |",
+        "| CENSUS JABBA6.json | Weak Point 6 | 54543b1d | token | neutral | P4 | Nein |",
+        "| CENSUS OTHER11.json | Door 1 | 292f5073 | door | neutral | P4 | Nein |",
+        "| CENSUS OTHER11.json | Door 2 | 102c5c26 | door | neutral | P4 | Nein |",
+        "| CENSUS OTHER11.json | Door 3 | 047d4f81 | door | neutral | P4 | Nein |",
+        "| CENSUS OTHER11.json | Door 4 | 9441a013 | door | neutral | P4 | Nein |",
+        "| CENSUS OTHER11.json | Refugee Tassi | f1f5c450 | token | neutral | P4 | Ja |",
+        "| CENSUS OTHER11.json | Refugee Camsir | d027b5d7 | token | neutral | P4 | Ja |",
+        "| CENSUS OTHER11.json | Refugee Dumudu | 8a14e512 | token | neutral | P4 | Ja |",
+        "| CENSUS OTHER11.json | Refugee Sheedro | e127b561 | token | neutral | P4 | Ja |",
+        "| CENSUS OTHER21.json | Door 1 | a23558e4 | door | neutral | P4 | Nein |",
+        "| CENSUS OTHER21.json | Door 2 | 08a90865 | door | neutral | P4 | Nein |",
+        "| CENSUS OTHER21.json | Door 3 | 7a21649b | door | neutral | P4 | Nein |",
+        "| CENSUS OTHER3.json | Warship | d39dbb1c | highlight | jagt | P1 | Nein |",
+        "| CENSUS OTHER37.json | Security Station 1 | f8454455 | token | neutral | P4 | Nein |",
+        "| CENSUS OTHER37.json | Security Station 2 | 2429899a | token | neutral | P4 | Nein |",
+        "| CENSUS OTHER37.json | Security Station 3 | 8d3cf270 | token | neutral | P4 | Nein |",
+        "| CENSUS TWIN2.json | Safe Door | fa70937f | door | neutral | P4 | Nein |",
+        "| CENSUS TWIN4.json | Cantina Door 1 | b64be74e | door | neutral | P4 | Nein |",
+        "| CENSUS TWIN4.json | Cantina Door 2 | 8dbb677d | door | neutral | P4 | Nein |",
+        "| CENSUS TWIN4.json | Junk Shop Door 1 | 40aad4da | door | neutral | P4 | Nein |",
+        "| CENSUS TWIN4.json | Junk Shop Door 2 | 0f269c05 | door | neutral | P4 | Nein |",
+    };
 
     // ---------------- producer mirror (WorldEventsUnity P33-H4c/P38) --------
     static readonly string[] AttackWords = { "can attack", "angreifen" };
@@ -654,20 +778,22 @@ public static class NeutralPreyGate
                                   + r.EntityType + " | " + r.Pol + " | " + r.Basis + " | "
                                   + (r.Bystander ? "Ja" : "Nein") + " |");
             Console.WriteLine("== rows: " + all.Count + " ==");
+            if (args.Contains("golden"))
+            {
+                Console.WriteLine("== embed-ready golden array (mode 'golden') ==");
+                foreach (var r in all)
+                    Console.WriteLine("        \"| CENSUS " + r.Mission + " | " + r.Name +
+                                      " | " + r.Guid8 + " | " + r.EntityType + " | " + r.Pol +
+                                      " | " + r.Basis + " | " + (r.Bystander ? "Ja" : "Nein") + " |\",");
+            }
             Console.WriteLine("NeutralPreyGate census printed (fails=" + fails + ")");
             if (fails > 0) Environment.ExitCode = 1;
             return;
         }
 
-        // ---- verify the census document, fail-closed -----------------------
-        if (!File.Exists(Census))
-        {
-            Ok(false, "census: docs/CENSUS_beute_objekte.md exists");
-            Environment.ExitCode = 1;
-            return;
-        }
+        // ---- verify the golden census, fail-closed -------------------------
         var docRows = new Dictionary<string, string>(StringComparer.Ordinal);  // mission|guid8|name -> pol|basis|bystander|type
-        foreach (var line in File.ReadAllLines(Census))
+        foreach (var line in GoldenRows)
         {
             if (!line.StartsWith("| CENSUS ")) continue;
             var bits = line.Trim('|').Split('|');

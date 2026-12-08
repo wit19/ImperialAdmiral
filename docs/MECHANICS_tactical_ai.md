@@ -2780,5 +2780,8 @@ path is now an UNTRACKED local work paper (gitignored), so a fresh clone
 must restore it before the gate runs, or that leg has to move into a
 local-only script. Evidence: gen_whats_new --check UP
 TO DATE, harness ALL PASS, gates ALL PASS, taboo_lint GREEN, compile
-APP/TESTS rc=0; after commit `git ls-tree HEAD docs/` will show exactly
-the four allowed entries.
+APP/TESTS rc=0; `git ls-tree HEAD docs/` shows exactly the four allowed
+entries. The census anchor no longer needs the local doc: the 117 blessed
+rows are embedded in NeutralPreyGate.cs (P74), so the gate is green on a
+bare clone; re-bless via the gate's 'golden' mode, which prints
+embed-ready rows.

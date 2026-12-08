@@ -2696,3 +2696,35 @@ never seats a DP, inert on every pre-P69 input. Evidence: `dp_score.json`
 `pattern_weights.json` 11 checks pinning the shipped channel (printed 1 <
 cap, fenn07 lane = 2, combo = 2, MAX never a sum, explosion-only row fires).
 Evidence: harness `ALL PASS checks=47866 fails=0`.
+
+## The wiki rebuild — themed sections, honest version (December 8, P70, docs hop, T. review)
+
+T. read the wiki and found two things at once. (a) Commits that landed AFTER
+v1.0.6 showed under "Stand: v1.0.6" as newest entries - the digest printed a
+release nobody had cut, because the P66-P68.1 hops (and P69's own stamp)
+skipped the dev bump (deviation recorded in the DataStore appVersion line).
+(b) Twenty-eight dated chapters appended below the manual made the page
+useless as a reference - the structure had become a log.
+
+The wiki now reads: manual chapters (unchanged, same anchors), then EIGHT
+theme blocks - board and reactions, combat order, procurement, deployment,
+doctrine, printed truth, missions, interface - then a short maintenance
+chapter. Every dated law chapter moved VERBATIM under its theme (heading
+text untouched, so every old anchor and link still lands); the December-5
+law was split in its two halves: the supporter cap lives under procurement
+("The second officer led nobody"), the blast-cluster rule under deployment
+("The wave that landed in the blast's shadow", rewritten to the deployment
+half only). Each theme heading carries a generated line naming that theme's
+newest law and its count; the digest shrank to a summary: version, counts,
+and the three newest laws BY DATE (document order is theme order, so it can
+no longer answer "what is newest").
+
+Version law (the part that was broken): `tools/gen_whats_new.py` takes the
+digest version from `TacticalAiBuildStamp.Value` and `--check` is the gate
+mode - a hop that ships laws without the stamp bump now fails QA RED instead
+of quietly showing a stale release in the wiki. Pitfall recorded: the stamp
+file lives under `Assets/Scripts/TacticalAI/` (not `Models/`); a tool that
+looks somewhere else must exit loudly, not guess. New laws arrive in their
+theme, dated as always, chronological within the theme; run the tool after
+each law-chapter edit, run `--check` in QA. Both version lines reset to
+v1.0.7-dev.2 in this hop (DataStore + BuildStamp, P35 lockstep restored).

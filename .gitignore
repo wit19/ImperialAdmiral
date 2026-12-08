@@ -95,3 +95,11 @@ __pycache__/
 *.keystore.meta
 *.jks
 *.pass
+
+# docs/ publish allowlist: ONLY these ship (Thomas 08.12. - the rest are
+# local work documents: concepts, censuses, QA findings, PR drafts)
+docs/*
+!docs/WIKI_tactical_ai.md
+!docs/MECHANICS_tactical_ai.md
+!docs/ANDROID_build.md
+!docs/images/

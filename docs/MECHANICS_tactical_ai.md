@@ -2754,3 +2754,31 @@ is "Version:" now (tool change). Code identifiers (`FokuszoneHeadFor`,
 match inside them. Both version lines to v1.0.7-dev.3 (DataStore +
 BuildStamp, P35 lockstep). Evidence: gen_whats_new --check UP TO DATE,
 harness ALL PASS, gates ALL PASS, taboo_lint GREEN, compile APP/TESTS rc=0.
+
+## The docs de-publish (December 8, P72, Thomas: "soll gar nicht veröffentlich sein")
+
+The public docs/ folder had grown into a workroom: concepts, geometry and
+prey censuses, a doctrine text export, a PR draft and eighteen QA findings
+files rode on the public fork. Only three documents belong there: this
+file, the player wiki and the Android build guide (plus docs/images/, the
+wiki's showcase photo). Everything else was `git rm`'d — concepts and
+censuses remain local work papers, findings records stay in the local
+tree — and `.gitignore` now carries a docs allowlist (`docs/*` ignored,
+the three files + images excepted) so a future hop CANNOT re-publish a
+work paper by accident. The wiki's three links into the removed files
+were retargeted (log evidence stands on its own, the concept pointer
+merged into the MECHANICS sentence, the doctrine export pointer now names
+the real home: the `doc*`/`apTree*` keys in `Languages/<lang>/ui.json`).
+MECHANICS mentions of census/findings files are prose references to
+historical records — kept, no dead markdown links remain in either
+published file. Honest limit: git HISTORY still contains the removed
+files (deletion does not erase history); full erasure needs a history
+rewrite, which is Thomas' call, not a silent side effect. Both version
+lines to v1.0.7-dev.4 (P35 lockstep). One gate leg to know: the interior
+gate's census section asserts `docs/CENSUS_beute_objekte.md` exists - that
+path is now an UNTRACKED local work paper (gitignored), so a fresh clone
+must restore it before the gate runs, or that leg has to move into a
+local-only script. Evidence: gen_whats_new --check UP
+TO DATE, harness ALL PASS, gates ALL PASS, taboo_lint GREEN, compile
+APP/TESTS rc=0; after commit `git ls-tree HEAD docs/` will show exactly
+the four allowed entries.

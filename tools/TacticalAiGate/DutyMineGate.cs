@@ -27,7 +27,7 @@ public static class DutyMineGate
     }
 
     static readonly string App =
-        "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2";
+        RepoRoot.App;
 
     // golden vector (docs/CONCEPT_missions_duty.md 7 + card t_1f4d7286)
     static readonly Dictionary<string, string> DutyGolden = new Dictionary<string, string>

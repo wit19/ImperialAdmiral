@@ -39,9 +39,9 @@ using TacticalAI.Core;
 public static class MassiveInteriorGate
 {
     static readonly string App =
-        "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2";
+        RepoRoot.App;
     static readonly string Repo =
-        "/home/open/work/ia-ai/ImperialCommander2";
+        RepoRoot.Root;
 
     static int fails;
     static int checks;

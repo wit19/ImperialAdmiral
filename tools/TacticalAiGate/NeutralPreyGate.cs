@@ -54,7 +54,7 @@ public static class NeutralPreyGate
     }
 
     static readonly string App =
-        "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2";
+        RepoRoot.App;
     static readonly string Missions = Path.Combine(App, "Assets/Resources/SagaMissions");
     // P74 golden census (Thomas 08.12.: a fresh clone on another build
     //    machine must not depend on an untracked local doc): the 117 blessed

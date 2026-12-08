@@ -28,7 +28,7 @@ public static class MissionCriticalGate
     }
 
     static readonly string App =
-        "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2";
+        RepoRoot.App;
 
     // Null-safe string read: the mission files may carry null names where
     // the generator (data-existence law) wrote ""; "" and null are the same

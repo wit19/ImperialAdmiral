@@ -38,7 +38,7 @@ public static class DutyCoreGate
         r.Ranking.Where(id => !r.Escorts.Contains(id)).ToList();
 
     static readonly string App =
-        "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2";
+        RepoRoot.App;
 
     public static void Run()
     {

@@ -35,7 +35,7 @@ public static class TabooLintGate
         var candidates = new[]
         {
             Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(), "..", "..")),
-            "/home/open/work/ia-ai/ImperialCommander2",
+            RepoRoot.Try(),
         };
         foreach (var c in candidates)
             if (File.Exists(Path.Combine(c, "tools", "taboo_lint.py"))) return c;

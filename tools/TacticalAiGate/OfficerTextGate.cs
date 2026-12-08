@@ -37,7 +37,7 @@ public static class OfficerTextGate
     }
 
     static readonly string App =
-        "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2";
+        RepoRoot.App;
 
     // printed German keywords (Languages/De card asset DG004/DG006 ability lane)
     const string Befehl = "Befehl";

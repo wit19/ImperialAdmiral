@@ -35,7 +35,7 @@ public static class DutyScrubGate
     }
 
     static readonly string App =
-        "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2";
+        RepoRoot.App;
     static readonly string[] Langs =
         { "Br", "De", "En", "Es", "Fr", "Hu", "It", "Nl", "No", "Pl", "Ru" };
 

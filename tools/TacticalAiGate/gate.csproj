@@ -7,7 +7,7 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="prog.cs" /><Compile Include="stub.cs" />
+    <Compile Include="prog.cs" /><Compile Include="stub.cs" /><Compile Include="RepoRoot.cs" />
     <Compile Include="..\..\ImperialCommander2\Assets\Scripts\TacticalAI\Core\*.cs" />
     <Compile Include="WorldFeedGate.cs" /><Compile Include="OverlordGate.cs" />
     <Compile Include="WoundFocusGate.cs" />

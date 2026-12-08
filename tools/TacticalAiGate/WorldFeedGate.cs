@@ -144,6 +144,6 @@ public static class WorldFeedGate
     {
         // canonical catalog fixture (same source as the console harness)
         return DeploymentCard.LoadCatalog(Json.Parse(System.IO.File.ReadAllText(
-            "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2/Assets/Tests/Fixtures/tacai/units_core.json")));
+            RepoRoot.App + "/Assets/Tests/Fixtures/tacai/units_core.json")));
     }
 }

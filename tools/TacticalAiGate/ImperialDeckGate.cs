@@ -18,7 +18,7 @@ public static class ImperialDeckGate
     }
 
     static readonly string App =
-        "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2";
+        RepoRoot.App;
 
     public static int Run()
     {

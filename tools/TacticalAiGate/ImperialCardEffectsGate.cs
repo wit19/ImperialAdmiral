@@ -32,7 +32,7 @@ public static class ImperialCardEffectsGate
     }
 
     static readonly string App =
-        "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2";
+        RepoRoot.App;
 
     static Dictionary<string, DeploymentCard> Catalog()
     {

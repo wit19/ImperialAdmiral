@@ -28,7 +28,7 @@ public static class SectionTextGate
     }
 
     static readonly string LangRoot =
-        "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2/Assets/Resources/Languages";
+        RepoRoot.App + "/Assets/Resources/Languages";
 
     static readonly string[] Locales =
         { "Br", "De", "En", "Es", "Fr", "Hu", "It", "Nl", "No", "Pl", "Ru" };

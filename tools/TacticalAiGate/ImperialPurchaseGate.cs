@@ -20,7 +20,7 @@ public static class ImperialPurchaseGate
     }
 
     static readonly string App =
-        "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2";
+        RepoRoot.App;
 
     // Greedy stage mirror (same primitives as SagaCampaign.
     // RunImperialUpgradeStage / the harness ledger).

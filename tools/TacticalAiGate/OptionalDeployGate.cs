@@ -26,7 +26,7 @@ public static class OptionalDeployGate
     }
 
     static readonly string App =
-        "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2";
+        RepoRoot.App;
 
     static readonly string[] Keys = {
         "optionalDeployTitleUC", "optionalDeployPickGroupUC", "optionalDeployPickDpUC",

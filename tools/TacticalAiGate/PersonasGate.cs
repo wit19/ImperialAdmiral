@@ -36,7 +36,7 @@ public static class PersonasGate
     }
 
     static readonly string App =
-        "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2";
+        RepoRoot.App;
 
     // The legal effect kinds of the v2.1 four-channel ridge plus the two
     // legacy channels that are still allowed to SHIP until the asset swap

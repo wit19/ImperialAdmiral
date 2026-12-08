@@ -22,7 +22,7 @@ public static class UiCompletenessGate
     }
 
     static readonly string App =
-        "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2";
+        RepoRoot.App;
 
     // The exact 20 keys the EMPIRE12 Player.log named (1 x uiSetup, 19 x uiSettings).
     static readonly Dictionary<string, string[]> TicketKeys = new Dictionary<string, string[]>

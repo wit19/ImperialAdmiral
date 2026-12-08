@@ -66,7 +66,7 @@ public static class InteriorDpProbe
             return cwd;
         var up = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", ".."));
         if (Directory.Exists(Path.Combine(up, "ImperialCommander2"))) return up;
-        return "/home/open/work/ia-ai/ImperialCommander2";
+        return RepoRoot.Root;
     }
 
     static readonly Regex TcRule = new Regex(",\\s*([}\\]])");

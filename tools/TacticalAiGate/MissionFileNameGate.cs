@@ -31,7 +31,7 @@ public static class MissionFileNameGate
     }
 
     static readonly string App =
-        "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2";
+        RepoRoot.App;
 
     public static void Run()
     {

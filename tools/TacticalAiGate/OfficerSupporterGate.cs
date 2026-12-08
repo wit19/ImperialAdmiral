@@ -33,7 +33,7 @@ using TacticalAI.Core;
 public static class OfficerSupporterGate
 {
     static readonly string App =
-        "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2";
+        RepoRoot.App;
 
     static int fails = 0;
     static void Eq(object expected, object actual, string what)

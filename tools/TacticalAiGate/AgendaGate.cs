@@ -27,7 +27,7 @@ public static class AgendaGate
     }
 
     static readonly string App =
-        "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2";
+        RepoRoot.App;
 
     // Minimal deterministic serializer for the leak scan (no fixtures,
     // no ordering assumptions - everything is string data here anyway).

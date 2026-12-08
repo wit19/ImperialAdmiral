@@ -29,7 +29,7 @@ public static class DeploymentFilterGate
     }
 
     static readonly string App =
-        "/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2";
+        RepoRoot.App;
 
     static void Ok(bool cond, string what)
     {

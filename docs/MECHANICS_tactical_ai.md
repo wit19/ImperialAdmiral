@@ -2728,3 +2728,29 @@ looks somewhere else must exit loudly, not guess. New laws arrive in their
 theme, dated as always, chronological within the theme; run the tool after
 each law-chapter edit, run `--check` in QA. Both version lines reset to
 v1.0.7-dev.2 in this hop (DataStore + BuildStamp, P35 lockstep restored).
+
+## The wiki EN surgery (December 8, P71, docs hop, T.: "Das Wiki muss englisch sein")
+
+The player wiki had drifted into a bilingual mess: the digest label read
+"Stand:", the doctrine and persona tables quoted the GERMAN popup strings,
+and several chapters quoted German log lines a player in the English build
+never sees. The wiki is the English surface — every term and quote now
+equals the string the EN build actually prints, verified against
+`Languages/En/ui.json` (uiTacticalAI) and `Languages/En/CampaignData/
+skills.json`, never from memory: Advance / Guard / Blocker / Hunter /
+Support / Ambush (`doc*` keys), focus zone, guard zone, primary target
+(`focusPrefix` = "primary target:"), the six persona names (Stormtrooper
+Captain, Field Marshal, ISB Commander, Hutt Warlord, Droid Director,
+Grand Moff of Oppression), and the printed cards ("Hammer and Anvil",
+"Masterstroke", "Sharpshooter", "Bank Shot", "Mon Cala Special Forces").
+Two quotes were retired instead of translated, because the English build
+prints no equivalent: a Core `why`-lane line (German-only forensic text —
+now described, not quoted) and a door-attack phrase that was never a
+shipped string in ANY language (invented by the wiki author; removed).
+Residual scan after the pass: zero umlauts, zero German quotes and
+guillemets, every remaining "die" the English dice word. The digest label
+is "Version:" now (tool change). Code identifiers (`FokuszoneHeadFor`,
+`ordExplainWachzone`) survive untouched — word-boundary replacement cannot
+match inside them. Both version lines to v1.0.7-dev.3 (DataStore +
+BuildStamp, P35 lockstep). Evidence: gen_whats_new --check UP TO DATE,
+harness ALL PASS, gates ALL PASS, taboo_lint GREEN, compile APP/TESTS rc=0.

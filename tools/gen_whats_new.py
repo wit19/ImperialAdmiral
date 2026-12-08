@@ -125,7 +125,7 @@ def render(text, secs):
     by_date = [s for _, s in sorted(
         ((sort_key(d, i), (t, s, d, tt)) for i, (t, s, d, tt) in enumerate(secs)))]
     newest = by_date[-1]
-    lines.append(f"> **Stand:** {version()} — {total} laws in {len(themes)} themed "
+    lines.append(f"> **Version:** {version()} — {total} laws in {len(themes)} themed "
                  f"sections. Newest: **{newest[3][: -len(newest[2]) - 2].strip()}** "
                  f"({newest[2]}).")
     lines.append(">")

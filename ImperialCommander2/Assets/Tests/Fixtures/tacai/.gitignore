@@ -6,3 +6,10 @@
 #   HeroProfileTests         -> NUnit Assert.Ignore
 path.json
 risk.json
+# Meta side products of the ignored/regenerated files above - Unity
+# regenerates them locally, a committed one would be an orphan in
+# fresh checkouts. Paired patterns only: metas of REAL fixtures stay
+# versionable (81 are tracked in this directory).
+path.json.meta
+risk.json.meta
+*_record.json.meta

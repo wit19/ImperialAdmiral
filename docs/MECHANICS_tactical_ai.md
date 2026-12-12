@@ -1536,7 +1536,14 @@ NOW whose cost ≤ `threat + projectedGain` (projectedGain =
 this reachability test — never spendable), and (c) it is NOT a dump
 window: the FINAL-ROUND-DUMP law (M14d-R) outranks saving — threat may
 not survive the last round, so inside the dump window the Spar penalty is
-inert (`budget_rank.spare_off_in_dump`). Sparing must AIM at something:
+inert (`budget_rank.spare_off_in_dump`). WINDOW law (12.12, Lothal1
+playtest): the popup arms the dump at `round ≥ roundLimit − 1` — a buy at
+the end of round N lands in round N+1, so arming only AT the final round
+was one window too late: missions that end by event never open a final
+round popup at all, the window never fired and the threat rotted through
+the mission end. The final-round popup itself stays inside the window
+(Bespin-type missions, which do open it — the 06.11 shape is unchanged
+there). Sparing must AIM at something:
 with no bigger card reachable the heavy buy stays first
 (`spare_never_without_a_bigger_goal`) — deferring the best card for
 nothing would just lose a round of pressure. A fully spared round shows

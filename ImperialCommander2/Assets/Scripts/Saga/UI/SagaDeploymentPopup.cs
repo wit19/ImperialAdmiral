@@ -325,12 +325,24 @@ namespace Saga
 		}
 
 		/// <summary>
-		/// TAC threat economy (T. 06.11): true when this is the LAST
-		/// deployment round of a round-limited mission AND the strict budget
-		/// still affords a group from hand. A last round only exists when
-		/// the user enforces the limit (roundLimitToggle on/dangerous - the
-		/// same gate the DM gain-doubling reads in the mode handlers);
-		/// toggle OFF means endless rounds, no round is "last", nothing may
+		/// TAC threat economy (T. 06.11, window widened T. 12.12): true when
+		/// this popup is a LAST EFFECTIVE procurement window of a
+		/// round-limited mission AND the strict budget still affords a group
+		/// from hand. "Last effective" = the purchase made here still lands
+		/// in a round that is played: the popup at the end of round N feeds
+		/// round N+1, so the window arms at round == roundLimit - 1 (that
+		/// purchase arrives in the final round) AND stays armed at
+		/// round == roundLimit (Bespin-type missions, where the final round
+		/// still opens a real DM popup - the 06.11 law keeps its shape).
+		/// Lothal1 playtest 12.12: that mission ends by EVENT, the final
+		/// round never opens the popup, so a round == roundLimit window was
+		/// unreachable and the threat rotted through the mission end
+		/// ("Sparen in der letzten Runde ist sinnlos"). A last round only
+		/// exists when the user enforces the limit (roundLimitToggle
+		/// on/dangerous - the same toggle the DM gain-doubling reads in
+		/// the mode handlers, though the doubling is the stricter branch:
+		/// the dump arms at 1 or 2, the doubling only at 2); toggle OFF
+		/// means endless rounds, no round is "last", nothing may
 		/// be dumped.
 		/// </summary>
 		bool FinalRoundThreatDump()
@@ -341,7 +353,11 @@ namespace Saga
 			if ( !TacticalAI.TacticalAIBridge.TacticalMissionActive() ) return false;
 			if ( PlayerPrefs.GetInt( "roundLimitToggle" ) == 0 ) return false;
 			var gv = DataStore.sagaSessionData.gameVars;
-			if ( gv.roundLimit == -1 || gv.round < gv.roundLimit ) return false;
+			//Window law (T. 12.12): the popup of round N spends for round
+			//N+1 - arming one round later would spend for a round that is
+			//never played. A roundLimit of 1 arms its only popup (round 1)
+			//exactly as the 06.11 law did - no behavior change there.
+			if ( gv.roundLimit == -1 || gv.round + 1 < gv.roundLimit ) return false;
 			return DataStore.GetFuzzyDeployable( gv.currentThreat ) != null;
 		}
 

@@ -2499,6 +2499,78 @@
       },
         "walk": ["DT1", "HD1", "ST1"]
       }
+    },
+    {
+      "name": "p78_target_exhausted","round": 3,
+      "skill": 3,
+      "seed": 1059,
+      "posture": "eliminate",
+      "counter": null,
+      
+      "events": [
+        {
+          "kind": "MissionStart",
+          "round": 1,
+          "payload": {
+            "objective": "Eliminate the rebels.",
+            "priorityTarget": "",
+            "roundLimit": -1,
+            "mission": "p78_chain",
+            "missionType": "Story"
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "DT1",
+          "card": "DG056",
+          "index": 0,
+          "name": "Todestruppler",
+          "pattern": "aggressive",
+          "n_alive": 2,
+          "comms_holder": 1,
+          "chain_target": 1,
+          "vitality": "1"
+        },
+        {
+          "id": "HD1",
+          "card": "DG001",
+          "index": 1,
+          "name": "Anfuehrer",
+          "pattern": "aggressive",
+          "n_alive": 1,
+          "chain_target": 1,
+          "vitality": "1"
+        },
+        {
+          "id": "ST1",
+          "card": "DG013",
+          "index": 2,
+          "name": "Vorposten",
+          "pattern": "aggressive",
+          "n_alive": 2,
+          "vitality": "1"
+        }
+      ],
+      "pending": [
+        "DT1",
+        "ST1"
+      ],
+      "order": [
+        "DT1",
+        "ST1"
+      ],
+      "expect": {
+        "pick": "DT1",
+        "why": "TACTICAL next r3 -> Todestruppler |Basis:0|basis:0| ; vor Vorposten |Basis:0|basis:1| — Geplante Reihenfolge",
+        "basis": {
+          "order": [
+            "DT1",
+            "HD1"
+          ],
+          "miss": ""
+        }
+      }
     }
   ]
 }

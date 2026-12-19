@@ -2843,7 +2843,10 @@ case pins the Recruit handicap honestly). The winner's account line names
 the reason and the number ("Kette: N Kettenziel(e) noch aktivierbar"), and
 every group whose own card prints the comms carries the rule text in its
 INFO block (ordInfoCommsChain, 11 languages, De translated - who follows is
-the human's table decision, the line says so). Evidence: 5 new fixture cases
-(1 Grundfall, 2 Grenzen, 2 Null-Laws; p78_dying_before_chain walks the full
-sequence), harness ALL PASS (47901 checks), TacticalAiGate ALL PASS, compile
-APP 295/TESTS 10 rc=0. Both version lines to v1.0.8-dev.2 (P35 lockstep).
+the human's table decision, the line says so). Evidence: 6 new fixture cases
+(1 Grundfall, 2 Grenzen, 3 Null-Laws incl. p78_target_exhausted =
+on-board-but-already-activated target does NOT boost; 4 cases pin the full
+activation walk), harness ALL PASS (47907 checks), TacticalAiGate ALL PASS,
+compile APP 295/TESTS 10 rc=0. Both version lines to v1.0.8-dev.2 (P35
+lockstep); release act 19.12. resets both to the plain v1.0.8 (tag v1.0.8;
+cumulative v1.0.7..v1.0.8: P77 + P78 + upstream merge).

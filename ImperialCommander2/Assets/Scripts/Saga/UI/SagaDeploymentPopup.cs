@@ -87,6 +87,8 @@ namespace Saga
 		/// </summary>
 		public void Show( DeployMode mode, bool skipThreatIncrease, bool isOptionalDeployment, Action callback = null, DeploymentGroupOverride ovrd = null, bool manual = false, bool buttonFlow = false )
 		{
+			InputManager.Instance.PushFocus( gameObject );
+
 			acceptInput = true;
 			gameObject.SetActive( true );
 

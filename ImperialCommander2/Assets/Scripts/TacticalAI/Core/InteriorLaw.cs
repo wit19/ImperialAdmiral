@@ -141,6 +141,32 @@ namespace TacticalAI.Core
             return (side == null || side.Length == 0 || side == "A") ? "A" : "B";
         }
 
+        /// <summary>P77 (playtest 19.12., LOTHAL5): the ONE authored DP
+        /// position law. The mission file stores mapEntities entityPosition
+        /// as an "X,Y" string in ICE editor units (10 units/hex) - the same
+        /// lane the census (massive_interior_census.py) and InteriorDpProbe
+        /// consume against the corner-anchor tile rects. The runtime
+        /// mapEntities list must NEVER be read for this: the entity prefabs
+        /// rewrite mapEntity.entityPosition with the Unity transform in Init
+        /// (DPointPrefab.cs:22 -> (X/10+0.5, 0, -Y/10-0.5)), so every live
+        /// DP carries world-space coordinates after load and the authored-
+        /// unit rects contain none of them (tileless -> Ambiguous -> the
+        /// ban can never fire; the playtest log showed status=Ambiguous on
+        /// DPs whose authored tile is RR-pinned Banned). Invariant culture,
+        /// exactly two numbers; pinned by SectionsInterior.</summary>
+        public static bool TryAuthoredPoint(string position, out double x, out double y)
+        {
+            x = 0; y = 0;
+            if (string.IsNullOrEmpty(position)) return false;
+            var parts = position.Split(new[] { ',', ' ' },
+                StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length != 2) return false;
+            return double.TryParse(parts[0], System.Globalization.NumberStyles.Float,
+                       System.Globalization.CultureInfo.InvariantCulture, out x)
+                && double.TryParse(parts[1], System.Globalization.NumberStyles.Float,
+                       System.Globalization.CultureInfo.InvariantCulture, out y);
+        }
+
         // ------------------------------------------- the shipped table ------
         // One row per (expansion, tileID, side) of dimensions.json, emitted
         // by tools/massive_interior_census.py in census order (expansion,

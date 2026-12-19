@@ -514,6 +514,31 @@ namespace TacticalAiHarness
                 Check("interior[replan." + name + "].hit",
                     Json.AsStr(c["expect"]), hit ?? "");
             }
+
+            // ---- P77 (playtest 19.12.): the authored DP point law ----------
+            // The live builder may only trust the mission file's "X,Y" string
+            // (ICE editor units) - the runtime entityPosition is transform-
+            // rewritten (DPointPrefab.cs:22). Hand vectors pin the parse law
+            // the builder shares with the census/probe coordinates.
+            {
+                double px, py;
+                Func<string, string> pt = s =>
+                    InteriorLaw.TryAuthoredPoint(s, out px, out py)
+                        ? "T " + px.ToString("R",
+                              System.Globalization.CultureInfo.InvariantCulture)
+                              + " " + py.ToString("R",
+                              System.Globalization.CultureInfo.InvariantCulture)
+                        : "F";
+                Check("interior[point.lothal5_dp_yellow1]", "T 980 980", pt("980,980"));
+                Check("interior[point.lothal5_dp_yellow2]", "T 1030 1010", pt("1030,1010"));
+                Check("interior[point.spaces]", "T -30 10", pt(" -30 , 10 "));
+                Check("interior[point.decimal_inv]", "T 980.5 -12.25", pt("980.5,-12.25"));
+                Check("interior[point.one_number]", "F", pt("980"));
+                Check("interior[point.three_numbers]", "F", pt("980,980,9"));
+                Check("interior[point.empty]", "F", pt(""));
+                Check("interior[point.null]", "F", pt(null));
+                Check("interior[point.text]", "F", pt("980,x"));
+            }
         }
     }
 }

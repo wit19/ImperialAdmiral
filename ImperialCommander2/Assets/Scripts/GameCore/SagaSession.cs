@@ -139,6 +139,26 @@ namespace Saga
 
 			Debug.Log( $"InitGameVars()::Round Limit set to [{gameVars.roundLimit}]" );
 			Debug.Log( $"InitGameVars()::Round Limit Event set to [{gameVars.roundLimitEvent}]" );
+
+			// P77b (playtest 19.12.): per-card deployment overrides are
+			// serialized into the session save and a restored campaign session
+			// carries them across mission boundaries - the playtest showed a
+			// stale DG086 modification "+5 Ges." displayed where the loaded
+			// mission authors "+1 Ges." (the label lane always shows
+			// ovrd.modification: SagaDGPrefab/DynamicCardPrefab/
+			// EnemyActivationPopup/DiceRoller). Tactical mode = printed card
+			// values + the mission's own events, nothing else, so sweep the
+			// registry BEFORE the mission builds its own overrides (this runs
+			// ahead of ParseMission). Legacy stays bit-identical (06.11 law -
+			// gated).
+			if ( TacticalAI.TacticalAIBridge.TacticalMissionActive() )
+			{
+				int swept = gameVars.dgOverrides.Count + ( gameVars.dgOverridesAll != null ? 1 : 0 );
+				gameVars.dgOverrides.Clear();
+				gameVars.dgOverridesAll = null;
+				if ( swept > 0 )
+					Debug.Log( $"TacticalAIBridge::override-sweep cleared {swept} stale card override(s) (P77b)" );
+			}
 		}
 
 		/// <summary>

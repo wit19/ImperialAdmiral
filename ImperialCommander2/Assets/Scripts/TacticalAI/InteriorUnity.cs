@@ -277,16 +277,69 @@ namespace TacticalAI
                 sections[kv.Key] = InteriorLaw.SectionStatus(kv.Value);
 
             // ---- DP -> tile (census mapping, 1:1) --------------------------
+            // P77 (playtest 19.12., LOTHAL5): the DP POINTS come from the
+            // mission's own JSON, never from the runtime entity list. The
+            // entity prefabs rewrite mapEntity.entityPosition with the Unity
+            // transform in Init (DPointPrefab.cs:22 - world space, Y=0), so
+            // the runtime positions live in a different coordinate universe
+            // than the authored-unit rects below: every live DP read
+            // tileless -> Ambiguous -> the ban could never fire anywhere
+            // (the playtest log: status=Ambiguous on DPs standing on RR-
+            // pinned Banned core tiles). The mission JSON is what the census
+            // and InteriorDpProbe pin, so parsing it up here ALSO feeds the
+            // D6 lane below (one parse, one authored truth, spec 9.2).
+            string missionJson = session != null ? session.missionStringified : null;
+            Dictionary<string, object> missionRoot = null;
+            if (!string.IsNullOrEmpty(missionJson))
+            {
+                try
+                {
+                    missionRoot = TacticalAI.Core.Json.AsDict(TacticalAI.Core.Json.Parse(
+                        TrailingCommaRx.Replace(missionJson, "$1")));
+                }
+                catch { missionRoot = null; }   // D6 lane reads null as before
+            }
+            var authoredDp = new Dictionary<string, double[]>(StringComparer.Ordinal);
+            if (missionRoot != null)
+            {
+                foreach (var raw in TacticalAI.Core.Json.AsList(
+                             TacticalAI.Core.Json.Get(missionRoot, "mapEntities", null)))
+                {
+                    var ent = TacticalAI.Core.Json.AsDict(raw);
+                    if (ent == null) continue;
+                    // EntityType.DeploymentPoint == 3 (Interfaces-Enums.cs:59)
+                    if ((long)TacticalAI.Core.Json.Get(ent, "entityType", -1L) != 3L) continue;
+                    var gu = TacticalAI.Core.Json.Get(ent, "GUID", null) as string;
+                    if (string.IsNullOrEmpty(gu)) continue;
+                    double ax, ay;
+                    if (!InteriorLaw.TryAuthoredPoint(
+                            TacticalAI.Core.Json.Get(ent, "entityPosition", null) as string,
+                            out ax, out ay)) continue;
+                    authoredDp[gu.ToLowerInvariant()] = new[] { ax, ay };
+                }
+            }
             var dps = new Dictionary<string, MissionInteriorSnapshot.DpEntry>(StringComparer.Ordinal);
             var entities = missionData != null ? missionData.mapEntities : null;
+            int dpAuthored = 0, dpRuntime = 0;
             if (entities != null)
             {
                 foreach (var e in entities)
                 {
                     if (e == null || e.entityType != Saga.EntityType.DeploymentPoint) continue;
                     var dpsec = e.mapSectionOwner.ToString().ToLowerInvariant();
-                    double x = e.entityPosition == null ? 0 : e.entityPosition.X;
-                    double y = e.entityPosition == null ? 0 : e.entityPosition.Y;
+                    double x, y;
+                    double[] ap;
+                    if (authoredDp.TryGetValue(DpKey(e.GUID), out ap))
+                    { x = ap[0]; y = ap[1]; dpAuthored++; }
+                    else
+                    {
+                        // runtime-spawned DP (not in the mission file): the
+                        // runtime position is all there is - honestly kept,
+                        // the tileless/Ambiguous read reports itself.
+                        x = e.entityPosition == null ? 0 : e.entityPosition.X;
+                        y = e.entityPosition == null ? 0 : e.entityPosition.Y;
+                        dpRuntime++;
+                    }
                     var cands = new List<TileRect>();
                     foreach (var t in tiles)
                         if (t.X0 - Eps <= x && x <= t.X1 + Eps && t.Y0 - Eps <= y && y <= t.Y1 + Eps)
@@ -305,6 +358,8 @@ namespace TacticalAI
                     };
                 }
             }
+            Debug.Log("[interior] dp_coords authored=" + dpAuthored + " runtime=" + dpRuntime +
+                      " (P77: authored mission JSON is law; runtime = entities not in the file)");
 
             var overrides = new InteriorLaw.OverrideSet();
 
@@ -318,13 +373,11 @@ namespace TacticalAI
             // this block mirrors it 1:1; the gate's census-equality pin (spec
             // 9.4) only holds because both sides read the same lanes.
             var lanes = new List<KeyValuePair<string, string>>(); // (cardID, dp guid)
-            string missionJson = session != null ? session.missionStringified : null;
-            if (!string.IsNullOrEmpty(missionJson))
+            if (missionRoot != null)
             {
                 try
                 {
-                    var root = TacticalAI.Core.Json.AsDict(TacticalAI.Core.Json.Parse(
-                        TrailingCommaRx.Replace(missionJson, "$1")));
+                    var root = missionRoot;   // P77: parsed once above, same authored truth
                     // -- initial groups (probe 356-372) --
                     foreach (var gRaw in TacticalAI.Core.Json.AsList(
                                  TacticalAI.Core.Json.Get(root, "initialDeploymentGroups", new List<object>())))

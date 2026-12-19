@@ -252,6 +252,12 @@ namespace Saga
 
 		public bool IsMapSectionActive( Guid guid )
 		{
+			// P77c (playtest 19.12., log Z.395): tilesLoaded can answer while
+			// mapSections is not filled yet - the .Any(...) then NRE'd (caught
+			// isolated by the world-feed Safe wrapper, and the same call runs
+			// from Crate/Token/DPoint prefabs). null list reads inactive, the
+			// honest answer; populated behaviour untouched.
+			if ( mapSections == null ) return false;
 			return mapSections.Any( x => x.GUID == guid && x.isActive );
 		}
 

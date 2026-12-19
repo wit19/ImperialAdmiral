@@ -2792,3 +2792,30 @@ entries. The census anchor no longer needs the local doc: the 117 blessed
 rows are embedded in NeutralPreyGate.cs (P74), so the gate is green on a
 bare clone; re-bless via the gate's 'golden' mode, which prints
 embed-ready rows.
+
+P77 (playtest 19.12., LOTHAL5 - "The ban that never fired"): the interior
+DP ban had never fired in a live mission. DPointPrefab.Init rewrites
+mapEntity.entityPosition with the Unity transform ((X/10+.5, 0, -Y/10-.5),
+DPointPrefab.cs:22 - every entity prefab does this); InteriorUnity.Build
+read exactly those runtime points against tile rects in AUTHORED ICE units,
+so every DP resolved tileless -> Ambiguous -> the published D2 fail-open
+made it usable (the law and the census rows were right the whole time:
+DP Yellow 1=Core34B, DP Yellow 2=Core20B, RR-pinned BANNED). Root fix, not
+a patch: the builder reads the DP points from session.missionStringified -
+the same authored truth the census, the InteriorDpProbe and the D6 lane
+read - via the ONE parse law InteriorLaw.TryAuthoredPoint, pinned by 9
+harness vectors in SectionsInterior; the forensic line
+"[interior] dp_coords authored=N runtime=M" names the source of every
+point. Fourth-engine lesson: the three offline engines all read the
+authored JSON, only the Unity builder read the transform-rewritten copy -
+any future geometry consumer must ask WHO reads WHICH coordinate copy,
+authored numbers come from the mission file, runtime numbers from the
+engine, never both in one comparison. Same playtest: tactical mission
+start sweeps the serialized per-card dgOverrides in InitGameVars (gated on
+TacticalMissionActive, legacy bit-identical) - the stale "+5 Ges." label
+was an old DeploymentGroupOverride surviving in the session save across
+mission borders (the label lane always prints ovrd.modification); and the
+playtest log's poll NRE got the TileManager.IsMapSectionActive null guard.
+Evidence: harness ALL PASS (47875 checks), MassiveInteriorGate ALL PASS,
+compile_check 295 files errors=0. Both version lines to v1.0.8-dev.1
+(P35 lockstep).

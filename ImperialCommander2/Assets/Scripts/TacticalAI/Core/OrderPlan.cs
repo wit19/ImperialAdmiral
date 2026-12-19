@@ -100,6 +100,19 @@ namespace TacticalAI.Core
         // activation jump; every other supporter stays exactly as today.
         // Default false keeps every pinned vector (Null-Law).
         public bool EliteCommander;
+        // P78 Kettenpflicht (T. ruling 19.12., playtest LOTHAL5): the card
+        // PRINTS the chain comms ("Taktische Kommunikation"/"Tactical Comms"
+        // - after your activation, a Death Trooper or LEADER group with
+        // printed cost <= 6 may activate immediately; limit once per round).
+        // CommsHolder = this group's card prints it; ChainTarget = this
+        // group is a LEGAL chain target of somebody else's comms (printed
+        // Death Trooper identity or the ANFÜHRER trait, printed cost <= 6).
+        // Both lanes read the printed card (bridge helpers PrintedComms /
+        // PrintedChainTarget, DG-id belt mirrors PrintedEliteCommand law).
+        // Default false keeps EVERY pre-P78 vector and caller bit-identical
+        // (Null-Law).
+        public bool CommsHolder;
+        public bool ChainTarget;
 
         public GroupFacts(string groupId, int index, string cardId, string name,
                           string pattern, int nAlive, Rational vitalityFrac,
@@ -107,7 +120,8 @@ namespace TacticalAI.Core
                           bool isHeavy = false, bool isSwarm = false,
                           bool priorityOne = false, bool supporter = false,
                           bool movementBuffOnly = false,
-                          bool criticalGroup = false, bool eliteCommander = false)
+                          bool criticalGroup = false, bool eliteCommander = false,
+                          bool commsHolder = false, bool chainTarget = false)
         {
             GroupId = groupId;
             Index = index;
@@ -125,6 +139,8 @@ namespace TacticalAI.Core
             MovementBuffOnly = movementBuffOnly;
             CriticalGroup = criticalGroup;
             EliteCommander = eliteCommander;
+            CommsHolder = commsHolder;
+            ChainTarget = chainTarget;
         }
     }
 

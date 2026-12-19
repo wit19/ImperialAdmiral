@@ -262,6 +262,10 @@ public class UITacticalAI
 	// key skips the line (no-blank-row law); UiCompletenessGate pins all 11
 	// languages against En.
 	public string ordExplainMassiveSeal, ordInfoMassiveInterior;
+	// P78 (T. 19.12., chain comms law): the printed chain rule rides the
+	// INFO block of every activation whose own card prints "Taktische
+	// Kommunikation"/"Tactical Comms". No arguments; missing key skips.
+	public string ordInfoCommsChain;
 	// expNone/expPostHoc/expFull REMOVED (T. 02.11): the explain switch
 	// is a plain AN/AUS toggle reusing setOn/setOff; NACHHER entfällt.
 }

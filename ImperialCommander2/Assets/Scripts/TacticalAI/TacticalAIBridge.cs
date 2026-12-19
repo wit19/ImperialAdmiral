@@ -1183,7 +1183,11 @@ namespace TacticalAI
                             criticalGroup: view != null && view.FindGroup(cd.id) != null &&
                                            view.FindGroup(cd.id).CriticalKnown &&
                                            view.FindGroup(cd.id).Critical,
-                            eliteCommander: PrintedEliteCommand(cd));
+                            eliteCommander: PrintedEliteCommand(cd),
+                            // P78: the same two printed facts on the
+                            // synthesized fact (same lane law as BuildGroups).
+                            commsHolder: PrintedComms(cd),
+                            chainTarget: PrintedChainTarget(cd));
                     }
                     pending.Add(cd.id);
                     selFacts.Add(f);
@@ -1546,6 +1550,14 @@ namespace TacticalAI
                 if (_interiorAnchorFactThis == Tac.InteriorLaw.MaskAdvisory &&
                     !string.IsNullOrEmpty(Li.ordInfoMassiveInterior))
                     infoLines.Add(Li.ordInfoMassiveInterior);
+                // P78 (T. ruling 19.12., playtest LOTHAL5): the group's own
+                // card prints the chain comms - the printed rule rides its
+                // INFO block (the ability text is the group's own printed
+                // card content; who follows is the human's table decision,
+                // the law says so in the line itself). Only a PrintedComms
+                // card shows it; missing key skips (no-blank-row law).
+                if (PrintedComms(cd) && !string.IsNullOrEmpty(Li.ordInfoCommsChain))
+                    infoLines.Add(Li.ordInfoCommsChain);
                 if (infoLines.Count > 0)
                 {
                     var withInfo = new List<string>(plan.Blocks ?? new string[0]);
@@ -5768,6 +5780,51 @@ namespace TacticalAI
             return exec;
         }
 
+        /// P78 (T. ruling 19.12., playtest LOTHAL5): the PRINTED chain comms
+        /// ("Taktische Kommunikation"/"Tactical Comms" - after your
+        /// activation, a "Death Trooper" or LEADER group with printed cost
+        /// <= 6 may activate immediately; limit once per round). Ability
+        /// NAME lane (the abilities arrive localized via SetCardTranslations
+        /// - De + EN are the two real stores, the other nine carry EN
+        /// mirrors), DG-id belt mirrors the PrintedEliteCommand belt law
+        /// (DG056-59, verified against both shipped stores 19.12.).
+        static readonly HashSet<string> CommsCardIds = new HashSet<string>(
+            StringComparer.Ordinal) { "DG056", "DG057", "DG058", "DG059" };
+
+        static bool PrintedComms(global::DeploymentCard cd)
+        {
+            if (cd == null) return false;
+            if (CommsCardIds.Contains(cd.id)) return true;
+            var ab = cd.abilities;
+            if (ab != null)
+                foreach (var a in ab)
+                {
+                    if (a == null) continue;
+                    if (a.name == "Taktische Kommunikation" ||
+                        a.name == "Tactical Comms") return true;
+                }
+            return false;
+        }
+
+        /// P78 chain target fact: the card prints its legality - printed
+        /// cost <= 6 AND (printed Death Trooper identity - id belt or name
+        /// lane "Todestruppler"/"Death Trooper", which also catches the
+        /// "(Elite)" variant - OR the ANFÜHRER/Leader trait lane
+        /// HasLeaderTrait already reads language-safe). Hondo (cost 6,
+        /// Leader) and every DG056-59 card pass; Thrawn (cost 6, no Leader
+        /// trait) does NOT: the print says LEADER, not villain. Cost gate
+        /// reads the PRINTED cd.cost, never the persona-discounted
+        /// DeployCost - the ability keys on the card, not on the table price.
+        static bool PrintedChainTarget(global::DeploymentCard cd)
+        {
+            if (cd == null) return false;
+            if (cd.cost > 6) return false;
+            if (CommsCardIds.Contains(cd.id)) return true;
+            if (HasLeaderTrait(cd)) return true;
+            var n = cd.name ?? "";
+            return n.Contains("Todestruppler") || n.Contains("Death Trooper");
+        }
+
         /// <summary>P69a board read for the supporter cap (T. ruling 05.12.,
         /// Player-19 Bespin r4): alive = an own deployed group still stands
         /// (the standard deployedEnemies law: not dummy, currentSize &gt; 0)
@@ -6203,7 +6260,13 @@ namespace TacticalAI
                     criticalGroup: gv != null && gv.CriticalKnown && gv.Critical,
                     // P66 (Player-45 R6): printed executive command identity
                     // (catalog keyword lane, plan.OfficerElite law).
-                    eliteCommander: core.Keywords.Contains("OfficerExecOrder")));
+                    eliteCommander: core.Keywords.Contains("OfficerExecOrder"),
+                    // P78 (T. 19.12.): printed chain comms identity + chain
+                    // target legality (both printed card lanes, id-belt
+                    // mirrors PrintedEliteCommand; Null-Law: no print, no
+                    // rise - every pre-P78 fact is bit-identical).
+                    commsHolder: PrintedComms(cd),
+                    chainTarget: PrintedChainTarget(cd)));
                 var fig = new Tac.Figure
                 {
                     Id = cd.id, GroupId = cd.id, Card = core, Team = "imperial",

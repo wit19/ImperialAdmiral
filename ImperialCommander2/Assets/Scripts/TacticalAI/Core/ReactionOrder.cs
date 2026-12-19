@@ -154,6 +154,15 @@ namespace TacticalAI.Core
             public bool Dying;
             public bool EvKnown;
             public Rational Ev;
+            // P78 Kettenpflicht (T. ruling 19.12., playtest LOTHAL5): this
+            // candidate prints the chain comms AND at least one legal chain
+            // target is still pending in THIS pick (ChainTargets > 0). A key
+            // INSIDE the candidate's own class, positioned BETWEEN the
+            // Sterbefenster line and the seq/basis line: the dying window
+            // outranks the chain economy (T. 19.12.), and the class order
+            // itself is untouched law.
+            public bool Chain;
+            public int ChainTargets;                    // open targets excl. self
         }
 
         /// <summary>The basis the overlay ranks on: PlanRound over the
@@ -563,6 +572,41 @@ namespace TacticalAI.Core
                 if (c.EvKnown)
                     c.Dying = OrderPlanner.DyingWindow(c.Fact, c.Ev, p54FieldMaxEv);
 
+            // -- P78 Kettenpflicht flag (T. ruling 19.12., playtest LOTHAL5
+            //    r2/r3: DG056 rode Basis last while its comms could still
+            //    have chained DG058 + Hondo - the printed extra activation
+            //    died unused in the queue) -------------------------------------
+            // A group whose card prints the chain comms rises to the HEAD of
+            // ITS OWN class while at least one legal chain target is still
+            // pending in this pick (the pending list IS the "still there and
+            // activatable" reading - ExhaustGroup law makes the count self-updating,
+            // no per-round counter needed: the holder exhausts with its own
+            // activation, so the printed "einmal pro Runde" needs no state).
+            // NO class line is ever crossed (the standing class ladder is
+            // untouched law, T. 19.12.), and the comparator places the key
+            // BEHIND the Sterbefenster line - a dying group's last action
+            // belongs to itself, not to the chain economy (T. 19.12.).
+            // S2+ (play
+            // strength like P59; a comms holder itself dying is simply not
+            // promoted beyond its dying-window rank).
+            if (rung >= 2)
+            {
+                int chainAvail = 0;
+                foreach (var c in cands)
+                    if (c.Fact != null && c.Fact.ChainTarget) chainAvail++;
+                foreach (var c in cands)
+                {
+                    if (c.Fact == null || !c.Fact.CommsHolder) continue;
+                    int open = chainAvail - (c.Fact.ChainTarget ? 1 : 0); // never chains itself
+                    if (open <= 0) continue;
+                    c.Chain = true;
+                    c.ChainTargets = open;
+                    if (c.Cls == ClassBasis)
+                        c.Reason = "Kette: " + open + (open == 1
+                            ? " Kettenziel noch aktivierbar" : " Kettenziele noch aktivierbar");
+                }
+            }
+
             // -- P59 Verwundeten-Sprung (T. 01.12., Player-44.log DG016) ------
             // Own wounds (vitality < full - the damage wheel is public own-
             // card state) PLUS top-half printed damage EV (the SAME 2*ev >=
@@ -676,6 +720,24 @@ namespace TacticalAI.Core
                 // construction; both flag states fall through to the old law
                 // (total order via seq/basis stays intact).
                 if (a.Dying != b.Dying) return a.Dying ? -1 : 1;
+                // P78 Kettenpflicht (see flag block): WITHIN one class the
+                // comms holder rises above the healthy field - placed after
+                // the Sterbefenster line on purpose (the dying window always
+                // bites first, T. 19.12.), and the class comparison above is
+                // untouched (no holder ever crosses a class line). Two
+                // holders: more open chain targets first, then printed
+                // damage EV desc; everything else falls through to the old
+                // seq/basis law. Pre-P78 vectors carry no comms fact, so the
+                // branch is inert there by construction.
+                if (a.Chain != b.Chain) return a.Chain ? -1 : 1;
+                if (a.Chain && b.Chain)
+                {
+                    if (a.ChainTargets != b.ChainTargets)
+                        return b.ChainTargets.CompareTo(a.ChainTargets);
+                    if (a.EvKnown != b.EvKnown) return a.EvKnown ? -1 : 1;
+                    int ce = b.Ev.CompareTo(a.Ev);
+                    if (ce != 0) return ce;
+                }
                 // S-D Bedrohungsordnung (concept 13.3, card t_c52dd34b):
                 // among Wachzone candidates only - higher printed damage EV
                 // first, no-catalog candidates last (unknown is never

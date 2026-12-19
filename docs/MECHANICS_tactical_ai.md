@@ -2819,3 +2819,31 @@ playtest log's poll NRE got the TileManager.IsMapSectionActive null guard.
 Evidence: harness ALL PASS (47875 checks), MassiveInteriorGate ALL PASS,
 compile_check 295 files errors=0. Both version lines to v1.0.8-dev.1
 (P35 lockstep).
+
+P78 (playtest 19.12., LOTHAL5 - Kettenpflicht des Komms-Inhabers): the
+printed chain comms died in the queue. A DG056 holder rode the basis tail
+while its comms targets (DG056 #2 cost<=6, Hondo DG001 as ANFUEHRER) sat
+pending in the same pick; the manual pre-pull in the playtest proved the
+value - one activation, then the comms chained further activations. Law: a
+CommsHolder with >=1 legal pending ChainTarget rises to the HEAD of its own
+class - comparator key placed BETWEEN the Sterbefenster line and the
+seq/basis line, so the dying window always bites first (the dying window
+outranks the chain economy - ruling T. 19.12) and no class line is ever
+crossed (the standing class ladder is
+untouched law - ruling T. 19.12; boost INSIDE the rules, never a P59-style leap). Facts ride the printed card:
+PrintedComms (Taktische Kommunikation/Tactical Comms keyword) and
+PrintedChainTarget (printed Death Trooper identity or ANFUEHRER trait,
+printed cost <= 6) - both mirrored from the PrintedEliteCommand belt law,
+default false = Null-Law, every pre-P78 vector bit-identical. Exhaustion is
+stateless by construction: the ChainTarget count reads the PENDING LIST per
+pick, and the holder itself exhausts with its activation (printed einmal pro
+Runde needs no counter). Two holders in one class: more open targets first,
+then printed EV desc. Skill gate rung>=2 (S2+, like P59 - the p78_s1_inert
+case pins the Recruit handicap honestly). The winner's account line names
+the reason and the number ("Kette: N Kettenziel(e) noch aktivierbar"), and
+every group whose own card prints the comms carries the rule text in its
+INFO block (ordInfoCommsChain, 11 languages, De translated - who follows is
+the human's table decision, the line says so). Evidence: 5 new fixture cases
+(1 Grundfall, 2 Grenzen, 2 Null-Laws; p78_dying_before_chain walks the full
+sequence), harness ALL PASS (47901 checks), TacticalAiGate ALL PASS, compile
+APP 295/TESTS 10 rc=0. Both version lines to v1.0.8-dev.2 (P35 lockstep).

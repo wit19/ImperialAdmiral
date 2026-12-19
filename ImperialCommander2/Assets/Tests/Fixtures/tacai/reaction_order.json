@@ -2114,6 +2114,391 @@
         "pick": "ATDP",
         "why": "TACTICAL next r3 -> AT-DP |WS:4000(seq 4)|basis:1| ; vor Offizier |WS:4001(seq 6)|basis:0| — Verwundet und schlagstark: Sprung an die Spitze"
       }
+    },
+    {
+      "name": "p78_chain_head",
+      "comment": "P78 Grundfall (playtest LOTHAL5 r3, ruling T. 19.12): DG056-Halter auf Basis, ein Kettenziel noch pending - der Halter steigt an die SPITZE der Basis-Klasse und die Why-Zeile nennt den Grund und die Zahl. Kein Event noetig: das Gesetz keyt auf den Facts, nicht auf dem Feed.",
+      "round": 2,
+      "skill": 3,
+      "seed": 1113,
+      "posture": "eliminate",
+      "counter": null,
+      "events": [
+        {
+          "kind": "MissionStart",
+          "round": 1,
+          "payload": {
+            "objective": "Eliminate the rebels.",
+            "priorityTarget": "",
+            "roundLimit": -1,
+            "mission": "p78_chain",
+            "missionType": "Story"
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "DT1",
+          "card": "DG056",
+          "index": 0,
+          "name": "Todestruppler",
+          "pattern": "aggressive",
+          "n_alive": 2,
+          "comms_holder": 1,
+          "chain_target": 1,
+          "vitality": "1"
+        },
+        {
+          "id": "HD1",
+          "card": "DG001",
+          "index": 1,
+          "name": "Anfuehrer",
+          "pattern": "aggressive",
+          "n_alive": 1,
+          "chain_target": 1,
+          "vitality": "1"
+        },
+        {
+          "id": "ST1",
+          "card": "DG013",
+          "index": 2,
+          "name": "Vorposten",
+          "pattern": "aggressive",
+          "n_alive": 2,
+          "vitality": "1"
+        }
+      ],
+      "pending": [
+        "DT1",
+        "HD1",
+        "ST1"
+      ],
+      "order": [
+        "DT1",
+        "HD1",
+        "ST1"
+      ],
+      "expect": {
+        "pick": "DT1",
+        "why": "TACTICAL next r2 -> Todestruppler |Basis:0|basis:1| ; vor Anfuehrer |Basis:0|basis:0| — Kette: 1 Kettenziel noch aktivierbar",
+      "basis": {
+        "order": [
+          "HD1",
+          "DT1"
+        ],
+        "miss": "Aussetzer (Stufe S3): Rang 1/2 vertauscht"
+      }
+      }
+    },
+    {
+      "name": "p78_dying_before_chain",
+      "comment": "P78 Grenze 1 (ruling T. 19.12: the dying window outranks the chain economy): ein sterbender Feld-Halter (vitality 1/4, EV oben - Supporter, der nie auf Klasse 4 springt) laeuft in derselben Klasse VOR jedem gesunden Halter, auch wenn der mehr offene Kettenziele hat. Der comparator-Key sitzt bewusst hinter der Sterbefenster-Zeile.",
+      "round": 3,
+      "skill": 3,
+      "seed": 977,
+      "posture": "eliminate",
+      "counter": null,
+      "walk": 1,
+      "events": [
+        {
+          "kind": "MissionStart",
+          "round": 1,
+          "payload": {
+            "objective": "Eliminate the rebels.",
+            "priorityTarget": "",
+            "roundLimit": -1,
+            "mission": "p78_chain",
+            "missionType": "Story"
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "DY1",
+          "card": "DG056",
+          "index": 0,
+          "name": "Todestruppler",
+          "pattern": "aggressive",
+          "n_alive": 1,
+          "comms_holder": 1,
+          "chain_target": 1,
+          "supporter": 1,
+          "vitality": "1/4"
+        },
+        {
+          "id": "DT2",
+          "card": "DG056",
+          "index": 1,
+          "name": "Todestruppler (Elite)",
+          "pattern": "aggressive",
+          "n_alive": 2,
+          "comms_holder": 1,
+          "chain_target": 1,
+          "vitality": "1"
+        },
+        {
+          "id": "HD1",
+          "card": "DG001",
+          "index": 2,
+          "name": "Anfuehrer",
+          "pattern": "aggressive",
+          "n_alive": 1,
+          "chain_target": 1,
+          "vitality": "1"
+        }
+      ],
+      "pending": [
+        "DY1",
+        "DT2",
+        "HD1"
+      ],
+      "order": [
+        "DY1",
+        "DT2",
+        "HD1"
+      ],
+      "expect": {
+        "pick": "DY1",
+      "basis": {
+        "order": [
+          "DT2",
+          "HD1",
+          "DY1"
+        ],
+        "miss": "Aussetzer (Stufe S3): Rang 2/3 vertauscht"
+      },
+        "walk": ["DY1", "DT2", "HD1"]
+      }
+    },
+    {
+      "name": "p78_class_line_kept",
+      "comment": "P78 Grenze 2 (the standing class ladder is untouched law, ruling T. 19.12): die Kette ueberquert NIEMALS eine Klassengrenze. X1 (verwundet + EV oben) springt auf Klasse 4 (P59) und fuehrt; der gesunde Halter DT2 foehrt danach erst die Basis-Klasse - die Kette hebt ihn nie ueber eine Reaktionsklasse.",
+      "round": 3,
+      "skill": 3,
+      "seed": 978,
+      "posture": "eliminate",
+      "counter": null,
+      "walk": 1,
+      "events": [
+        {
+          "kind": "MissionStart",
+          "round": 1,
+          "payload": {
+            "objective": "Eliminate the rebels.",
+            "priorityTarget": "",
+            "roundLimit": -1,
+            "mission": "p78_chain",
+            "missionType": "Story"
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "X1",
+          "card": "DG056",
+          "index": 0,
+          "name": "Todestruppler",
+          "pattern": "aggressive",
+          "n_alive": 2,
+          "comms_holder": 1,
+          "chain_target": 1,
+          "vitality": "1/2"
+        },
+        {
+          "id": "DT2",
+          "card": "DG056",
+          "index": 1,
+          "name": "Todestruppler (Elite)",
+          "pattern": "aggressive",
+          "n_alive": 2,
+          "comms_holder": 1,
+          "chain_target": 1,
+          "vitality": "1"
+        },
+        {
+          "id": "HD1",
+          "card": "DG001",
+          "index": 2,
+          "name": "Anfuehrer",
+          "pattern": "aggressive",
+          "n_alive": 1,
+          "chain_target": 1,
+          "vitality": "1"
+        }
+      ],
+      "pending": [
+        "X1",
+        "DT2",
+        "HD1"
+      ],
+      "order": [
+        "X1",
+        "DT2",
+        "HD1"
+      ],
+      "expect": {
+        "pick": "X1",
+      "basis": {
+        "order": [
+          "DT2",
+          "X1",
+          "HD1"
+        ],
+        "miss": "Aussetzer (Stufe S3): Rang 1/2 vertauscht"
+      },
+        "walk": ["X1", "DT2", "HD1"]
+      }
+    },
+    {
+      "name": "p78_no_target_inert",
+      "comment": "P78 Null-Law 1: Halter OHNE legales pendinges Kettenziel (kein chain_target-Feld) steigt NICHT - reine Basis-Reihenfolge wie vor P78. Kein Zaehler, kein Zustand: Exhaustion der Ziele loescht den Schub von selbst.",
+      "round": 3,
+      "skill": 3,
+      "seed": 1113,
+      "posture": "eliminate",
+      "counter": null,
+      "walk": 1,
+      "events": [
+        {
+          "kind": "MissionStart",
+          "round": 1,
+          "payload": {
+            "objective": "Eliminate the rebels.",
+            "priorityTarget": "",
+            "roundLimit": -1,
+            "mission": "p78_chain",
+            "missionType": "Story"
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "DT1",
+          "card": "DG056",
+          "index": 0,
+          "name": "Todestruppler",
+          "pattern": "aggressive",
+          "n_alive": 2,
+          "comms_holder": 1,
+          "chain_target": 1,
+          "vitality": "1"
+        },
+        {
+          "id": "ST1",
+          "card": "DG013",
+          "index": 1,
+          "name": "Vorposten",
+          "pattern": "aggressive",
+          "n_alive": 2,
+          "vitality": "1"
+        },
+        {
+          "id": "PL1",
+          "card": "DG021",
+          "index": 2,
+          "name": "Plaine",
+          "pattern": "aggressive",
+          "n_alive": 1,
+          "vitality": "1"
+        }
+      ],
+      "pending": [
+        "DT1",
+        "ST1",
+        "PL1"
+      ],
+      "order": [
+        "DT1",
+        "PL1",
+        "ST1"
+      ],
+      "expect": {
+        "pick": "DT1",
+      "basis": {
+        "order": [
+          "DT1",
+          "PL1"
+        ],
+        "miss": ""
+      },
+        "walk": ["DT1", "PL1", "ST1"]
+      }
+    },
+    {
+      "name": "p78_s1_inert",
+      "comment": "P78 Null-Law 2 (ehrliches S1-Handicap wie P59): auf Stufe 1 steigt der Halter nicht - die Kette ist Spielstaerke, kein Zwang fuer Einsteiger-Bretter. Gleiche Gruppen wie p78_chain_head.",
+      "round": 3,
+      "skill": 1,
+      "seed": 1113,
+      "posture": "eliminate",
+      "counter": null,
+      "walk": 1,
+      "events": [
+        {
+          "kind": "MissionStart",
+          "round": 1,
+          "payload": {
+            "objective": "Eliminate the rebels.",
+            "priorityTarget": "",
+            "roundLimit": -1,
+            "mission": "p78_chain",
+            "missionType": "Story"
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "DT1",
+          "card": "DG056",
+          "index": 0,
+          "name": "Todestruppler",
+          "pattern": "aggressive",
+          "n_alive": 2,
+          "comms_holder": 1,
+          "chain_target": 1,
+          "vitality": "1"
+        },
+        {
+          "id": "HD1",
+          "card": "DG001",
+          "index": 1,
+          "name": "Anfuehrer",
+          "pattern": "aggressive",
+          "n_alive": 1,
+          "chain_target": 1,
+          "vitality": "1"
+        },
+        {
+          "id": "ST1",
+          "card": "DG013",
+          "index": 2,
+          "name": "Vorposten",
+          "pattern": "aggressive",
+          "n_alive": 2,
+          "vitality": "1"
+        }
+      ],
+      "pending": [
+        "DT1",
+        "HD1",
+        "ST1"
+      ],
+      "order": [
+        "DT1",
+        "HD1",
+        "ST1"
+      ],
+      "expect": {
+        "pick": "DT1",
+      "basis": {
+        "order": [
+          "DT1",
+          "HD1"
+        ],
+        "miss": ""
+      },
+        "walk": ["DT1", "HD1", "ST1"]
+      }
     }
   ]
 }

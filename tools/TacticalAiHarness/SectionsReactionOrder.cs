@@ -655,7 +655,14 @@ namespace TacticalAiHarness
                     zone: null, arrivedRound: arrived,
                     isHeavy: Json.AsLong(Json.Get(g, "heavy", (long)0)) == 1,
                     isSwarm: Json.AsLong(Json.Get(g, "swarm", (long)0)) == 1,
-                    priorityOne: Json.AsLong(Json.Get(g, "priority_one", (long)0)) == 1));
+                    priorityOne: Json.AsLong(Json.Get(g, "priority_one", (long)0)) == 1,
+                    supporter: Json.AsLong(Json.Get(g, "supporter", (long)0)) == 1,
+                    // P78 (T. 19.12.): the two printed-chain facts ride the
+                    // fixture as plain flags (the bridge lane reading itself
+                    // is pinned by the CommsLaneGate; the CORE law keys on
+                    // the facts). Absent = false = every pre-P78 case inert.
+                    commsHolder: Json.AsLong(Json.Get(g, "comms_holder", (long)0)) == 1,
+                    chainTarget: Json.AsLong(Json.Get(g, "chain_target", (long)0)) == 1));
             }
             return outl;
         }

@@ -50,6 +50,19 @@ namespace TacticalAI.Core
         /// positional precision (positioned anchors are measured first; a
         /// section-only anchor is the fallback claim only).</summary>
         public bool HasPosition = true;
+
+        /// <summary>Playtest-20.12 (HOTH7 DP finding): the polarity the
+        /// phase filter must apply to this row. "active" (the default and
+        /// every pre-change row) = the shipped M14d momentary law: the
+        /// objective is pending while isActive==true. "inactive" = the
+        /// power-station style mined by the COMPLETION-SIGNATURE law
+        /// (tools/dp_anchor_mine.py): the mission COMPLETES the objective
+        /// BY activating it, so the anchor rides while isActive==false -
+        /// otherwise the DP ranker spawns toward objectives the rebels
+        /// already finished (the playtest complaint). The mined column
+        /// value; a missing column reads as "active" (byte-identical for
+        /// every legacy table).</summary>
+        public string LiveWhen = "active";
     }
 
     /// <summary>One already-filtered DP candidate. Name participates ONLY
@@ -196,7 +209,7 @@ namespace TacticalAI.Core
             var rows = rowsRaw as List<object>;
             if (cols == null || rows == null) return list;
 
-            int iFile = -1, iGuid = -1, iPos = -1, iSec = -1;
+            int iFile = -1, iGuid = -1, iPos = -1, iSec = -1, iLive = -1;
             for (int i = 0; i < cols.Count; i++)
             {
                 var c = Json.AsStr(cols[i]) ?? "";
@@ -204,6 +217,7 @@ namespace TacticalAI.Core
                 else if (c == "entityGuid") iGuid = i;
                 else if (c == "entityPosition") iPos = i;
                 else if (c == "sectionGuid") iSec = i;
+                else if (c == "liveWhen") iLive = i;   // playtest-20.12, optional
             }
             if (iFile < 0 || iGuid < 0 || iPos < 0 || iSec < 0) return list;
 
@@ -222,9 +236,31 @@ namespace TacticalAI.Core
                 if (guid.Length == 0 || sec.Length == 0) continue;
                 double x, y;
                 if (!TryPosition(pos, out x, out y)) continue;    // unreadable position: absent
-                list.Add(new DeployAnchor { EntityGuid = guid, SectionGuid = sec, X = x, Y = y });
+                // playtest-20.12 polarity column: OPTIONAL (a row without the
+                // cell exists), only the exact value "inactive" flips; any
+                // other value reads as the legacy "active" (fail-open into
+                // the shipped momentary law).
+                var liveWhen = "active";
+                if (iLive >= 0 && cells.Count > iLive &&
+                    string.Equals((Json.AsStr(cells[iLive]) ?? "").Trim(),
+                                  "inactive", StringComparison.OrdinalIgnoreCase))
+                    liveWhen = "inactive";
+                list.Add(new DeployAnchor { EntityGuid = guid, SectionGuid = sec, X = x, Y = y,
+                    LiveWhen = liveWhen });
             }
             return list;
+        }
+
+        /// <summary>The phase law as a pure decision (playtest-20.12,
+        /// HOTH7 DP finding): is this anchor live RIGHT NOW given the live
+        /// entity's isActive? "inactive" rows (completion-by-activation)
+        /// ride while the entity is NOT active; everything else keeps the
+        /// shipped M14d momentary law bit-identically. The props-missing
+        /// through-pass stays the caller's (no manager = no phase truth).
+        /// Harness-pinned: dp_anchors.json anchor_live_cases.</summary>
+        public static bool AnchorLive(string liveWhen, bool isActiveNow)
+        {
+            return liveWhen == "inactive" ? !isActiveNow : isActiveNow;
         }
 
         // "x,y" in invariant culture (mine law); extra components ignored,

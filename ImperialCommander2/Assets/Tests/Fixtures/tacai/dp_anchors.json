@@ -1,7 +1,7 @@
 {
  "_meta": {
   "file": "dp_anchors.json",
-  "law": "M14c P25-C2 (card t_15ea0fba): DP ranked choice with mission-objective anchors. Expect blocks generated INDEPENDENTLY by tools/gen_dp_anchor_fixture.py (Python mirror of the Core law), same discipline as sim-exported vectors; seed-hash tie chain unchanged (TieKey -> name -> guid). Empire11 data pin (informant GUID + section) runs against the SHIPPED table file, zero fixtures, inside the harness."
+  "law": "M14c P25-C2 (card t_15ea0fba): DP ranked choice with mission-objective anchors. Expect blocks generated INDEPENDENTLY by tools/gen_dp_anchor_fixture.py (Python mirror of the Core law), same discipline as sim-exported vectors; seed-hash tie chain unchanged (TieKey -> name -> guid). Empire11 data pin (informant GUID + section) runs against the SHIPPED table file, zero fixtures, inside the harness. playtest-20.12 (HOTH7 DP finding): anchor_live_cases pins the per-row liveWhen polarity (completion-by-activation stations ride while NOT active; every legacy row keeps the momentary law)."
  },
  "rank_cases": [
   {
@@ -452,5 +452,132 @@
     }
    ]
   }
- }
+ },
+ "anchor_live_cases": [
+  {
+   "name": "active_live",
+   "note": "momentary law unchanged: active polarity, entity active -> live",
+   "liveWhen": "active",
+   "isActive": true,
+   "expect": true
+  },
+  {
+   "name": "active_done",
+   "note": "momentary law unchanged: active polarity, entity inactive -> not live",
+   "liveWhen": "active",
+   "isActive": false,
+   "expect": false
+  },
+  {
+   "name": "inactive_pending",
+   "note": "completion-by-activation (HOTH7 power station law): pending = NOT active -> live",
+   "liveWhen": "inactive",
+   "isActive": false,
+   "expect": true
+  },
+  {
+   "name": "inactive_done",
+   "note": "station activated == objective finished -> anchor retires",
+   "liveWhen": "inactive",
+   "isActive": true,
+   "expect": false
+  },
+  {
+   "name": "parse_no_column",
+   "note": "legacy 4-column table: row exists, polarity defaults to the shipped active law",
+   "file": "HOTHX.json",
+   "expectCount": 1,
+   "expectLiveWhen": "active",
+   "table": {
+    "columns": [
+     "missionFile",
+     "entityGuid",
+     "entityPosition",
+     "sectionGuid"
+    ],
+    "rows": [
+     [
+      "HOTHX.json",
+      "aaaaaaaa-bbbb-cccc-dddd-1",
+      "100,200",
+      "11111111-1111-1111-1111-111111111111"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "parse_inactive_cell",
+   "note": "liveWhen=inactive parses through",
+   "file": "HOTHX.json",
+   "expectCount": 1,
+   "expectLiveWhen": "inactive",
+   "table": {
+    "columns": [
+     "missionFile",
+     "entityGuid",
+     "entityPosition",
+     "sectionGuid",
+     "liveWhen"
+    ],
+    "rows": [
+     [
+      "HOTHX.json",
+      "aaaaaaaa-bbbb-cccc-dddd-1",
+      "100,200",
+      "11111111-1111-1111-1111-111111111111",
+      "inactive"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "parse_short_row",
+   "note": "optional cell missing in a 5-column table: the row still exists, active law",
+   "file": "HOTHX.json",
+   "expectCount": 1,
+   "expectLiveWhen": "active",
+   "table": {
+    "columns": [
+     "missionFile",
+     "entityGuid",
+     "entityPosition",
+     "sectionGuid",
+     "liveWhen"
+    ],
+    "rows": [
+     [
+      "HOTHX.json",
+      "aaaaaaaa-bbbb-cccc-dddd-1",
+      "100,200",
+      "11111111-1111-1111-1111-111111111111"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "parse_junk_value",
+   "note": "fail-open law: any value other than inactive reads as the legacy active polarity",
+   "file": "HOTHX.json",
+   "expectCount": 1,
+   "expectLiveWhen": "active",
+   "table": {
+    "columns": [
+     "missionFile",
+     "entityGuid",
+     "entityPosition",
+     "sectionGuid",
+     "liveWhen"
+    ],
+    "rows": [
+     [
+      "HOTHX.json",
+      "aaaaaaaa-bbbb-cccc-dddd-1",
+      "100,200",
+      "11111111-1111-1111-1111-111111111111",
+      "pending"
+     ]
+    ]
+   }
+  }
+ ]
 }

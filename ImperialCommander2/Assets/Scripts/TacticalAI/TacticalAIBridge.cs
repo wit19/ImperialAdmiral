@@ -2822,15 +2822,23 @@ namespace TacticalAI
                                 StringComparison.OrdinalIgnoreCase)) continue;
                         var live = map != null ? map.GetEntity(e.GUID) : null;
                         var ent = live ?? e;
-                        //M14d phase law: an objective anchors ONLY while it is
-                        //LIVE on the board (the mission's own events flip
-                        //entityProperties.isActive - protesters activate,
-                        //claimed clues deactivate). Not live right now =>
-                        //this row pulls nothing; the anchor set moves WITH the
-                        //mission phase. Data-only filter: rebels standing
-                        //near a DP can never "enforce quiet" at it.
+                        //M14d phase law (playtest-20.12 polarity extension,
+                        //HOTH7 DP finding): an objective anchors ONLY while
+                        //it is LIVE on the board - and which isActive value
+                        //means LIVE is ROW polarity, not a global law: the
+                        //mined liveWhen column carries it. Power-station
+                        //style objectives are COMPLETED BY activation
+                        //("inactive" rows): they anchor while isActive==
+                        //false, so the DP ranker stops chasing objectives
+                        //the rebels already finished (the exact playtest
+                        //complaint). "active" rows keep the shipped
+                        //momentary law bit-identically (protesters activate,
+                        //claimed clues deactivate). Data-only filter:
+                        //rebels standing near a DP can never "enforce
+                        //quiet" at it.
                         var props = ent.entityProperties;
-                        if (props != null && !props.isActive) break;
+                        if (props != null && !Tac.DeploymentAnchors.AnchorLive(
+                                r.LiveWhen, props.isActive)) break;
                         list.Add(new Tac.DeployAnchor
                         {
                             EntityGuid = e.GUID.ToString(),

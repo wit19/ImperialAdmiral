@@ -57,7 +57,53 @@ OUT = os.path.join(REPO, "ImperialCommander2", "Assets", "Resources", "Data",
                    "taktische_mission_critical.json")
 
 ANCHOR_TYPES = {"Terminal", "Token", "Crate"}   # SectionTrust.MissionCriticalSections law
-COLUMNS = ["missionFile", "entityGuid", "entityPosition", "sectionGuid"]
+COLUMNS = ["missionFile", "entityGuid", "entityPosition", "sectionGuid",
+           "liveWhen"]
+
+# Playtest-20.12 (HOTH7 DP finding): an objective anchor is LIVE only while
+# the objective is still PENDING - but missions disagree on which isActive
+# value means pending. Power-station style missions author the objective
+# INACTIVE and the SUCCESS event flips it to true: there the anchor must
+# ride while isActive==false, else the DP ranker keeps spawning toward
+# objectives the rebels already finished (the exact playtest complaint).
+# COMPLETION-SIGNATURE law (mechanical, no mission knowledge): an event
+# completes the objective iff its action types are a subset of
+# {3 ModifyVariable, 15 ModifyMapEntity, 17 EndEvent} AND carry a variable
+# change - phase-start events (reveal/door/opening) additionally carry
+# deployments (6-10), section activations (16) or text/threat (1,2) and
+# keep the legacy polarity. A row flips to "inactive" only when its
+# completion-signature events flip isActive to true and NEVER to false;
+# anything else stays "active" = today's momentary law, bit-identical.
+COMPLETION_ACTIONS = {3, 15, 17}
+
+
+def collect_events(mission):
+    evs = list(mission.get("globalEvents") or [])
+    for g in mission.get("eventGroups") or []:
+        evs += list(g.get("events") or [])
+    return evs
+
+
+def live_when(mission, guid):
+    """'inactive' = the anchor rides while the entity is NOT active
+    (activation == completion); 'active' = the shipped momentary law."""
+    flips = set()
+    for e in collect_events(mission):
+        acts = e.get("eventActions") or []
+        types = [a.get("eventActionType") for a in acts]
+        if 3 not in types or not set(types) <= COMPLETION_ACTIONS:
+            continue
+        for a in acts:
+            if a.get("eventActionType") != 15:
+                continue
+            for em in a.get("entitiesToModify") or []:
+                if str(em.get("sourceGUID", "")).lower() == guid:
+                    props = em.get("entityProperties") or {}
+                    if "isActive" in props:
+                        flips.add(bool(props["isActive"]))
+    if flips == {True}:
+        return "inactive"
+    return "active"
 
 META = {
     "file": "taktische_mission_critical.json",
@@ -76,10 +122,16 @@ META = {
              "live IMapEntity.entityPosition. Positions-Subtask-IDs are not "
              "anchor data and are deliberately absent; readers ignore unknown "
              "columns. Language neutrality: GUIDs + coordinates only, no names. "
-             "P37a adds the dutyAnchors section (same document, own columns): "
-             "per duty mission the mined targetField/markerToken anchors of the "
-             "fourth mechanical rule, data-exists re-resolved - a separate "
-             "channel, never mixed into the DP rows."),
+             "liveWhen (playtest-20.12 HOTH7 polarity law): 'inactive' = the "
+             "objective completes BY activation (a completion-signature event - "
+             "action types subset of {3,15,17} with a ModifyVariable - flips "
+             "its isActive to true and never to false), so the anchor rides "
+             "while the entity is NOT active; 'active' = the shipped momentary "
+             "law (anchor while isActive). P37a adds the dutyAnchors section "
+             "(same document, own columns): per duty mission the mined "
+             "targetField/markerToken anchors of the fourth mechanical rule, "
+             "data-exists re-resolved - a separate channel, never mixed into "
+             "the DP rows."),
 }
 
 
@@ -136,7 +188,7 @@ def main():
             if live_sec != section.lower():
                 fail("%s: table section %s != live mapSectionOwner %s for %s"
                      % (mfile, section, live_sec, guid))
-            rows.append([mfile, guid, pos, live_sec])
+            rows.append([mfile, guid, pos, live_sec, live_when(mission, guid)])
 
     rows.sort(key=lambda r: (r[0].lower(), r[1]))
 

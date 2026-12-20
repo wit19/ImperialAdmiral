@@ -136,6 +136,10 @@ namespace TacticalAiHarness
                     Check("shipped.empire11.section", START_SEC, rows[0].SectionGuid);
                     Check("shipped.empire11.posX", 1080.0, rows[0].X);
                     Check("shipped.empire11.posY", 1080.0, rows[0].Y);
+                    // playtest-20.12: the informant keeps the shipped
+                    // momentary polarity - the new column never moved a
+                    // pre-existing row's law (canon proof #2).
+                    Check("shipped.empire11.liveWhen", "active", rows[0].LiveWhen);
                 }
                 // file-id match is OrdinalIgnoreCase, a title NEVER matches
                 Check("shipped.caseInsensitiveRow", 1L,
@@ -159,6 +163,42 @@ namespace TacticalAiHarness
                         Check("shipped.missionPosition", "1080,1080", Json.AsStr(ent["entityPosition"]));
                         Check("shipped.missionSection", START_SEC, Json.AsStr(ent["mapSectionOwner"]));
                     }
+                }
+            }
+
+            // ---------------- playtest-20.12 anchor polarity (HOTH7 DP law)
+            // OPTIONAL key law: the cross-canon counter-proof runs this
+            // harness against a base fixture dir that lacks the block - it
+            // must skip cleanly, never crash.
+            if (v.ContainsKey("anchor_live_cases"))
+            foreach (var raw in Json.AsList(v["anchor_live_cases"]))
+            {
+                var c = Json.AsDict(raw);
+                var name = Json.AsStr(c["name"]);
+                if (c.ContainsKey("table"))
+                {
+                    // parsed polarity: the liveWhen column of a table
+                    var t = Json.AsDict(c["table"]);
+                    var doc = new Dictionary<string, object>
+                    {
+                        ["columns"] = t["columns"],
+                        ["rows"] = t["rows"],
+                    };
+                    var got = DeploymentAnchors.RowsForMission(
+                        doc, Json.AsStr(c["file"]));
+                    Check("live[" + name + "].count",
+                          Json.AsLong(c["expectCount"]), (long)got.Count);
+                    foreach (var e in got)
+                        Check("live[" + name + "].when." + e.EntityGuid,
+                              Json.AsStr(c["expectLiveWhen"]), e.LiveWhen);
+                }
+                else
+                {
+                    // pure phase-law vector through AnchorLive
+                    Check("live[" + name + "]", Json.AsBool(c["expect"]),
+                          DeploymentAnchors.AnchorLive(
+                              Json.AsStr(c["liveWhen"]),
+                              Json.AsBool(c["isActive"])));
                 }
             }
         }

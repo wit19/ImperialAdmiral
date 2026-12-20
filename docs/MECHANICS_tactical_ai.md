@@ -2935,3 +2935,61 @@ compile APP 295 files errors=0 / TESTS 10 errors=0. WIKI: law paragraph
 Massive/interior chapter (chapter keeps its date; no new law chapter). Playtest
 forensic: "[dp-massive] RandomDeployment redraw card=..." per rejected draw.
 Both version lines to v1.0.9-dev.2 (P35 lockstep).
+
+## P81 - 20.12.2026: playtest audit - printed card truth + per-row DP-anchor polarity (Thomas' playtest log + Player.log)
+
+Three playtest complaints, two real bugs, one honest non-bug (crate credits:
+every crate pays 50 - the log shows exactly ONE crate opened, 50 + 4x200
+mission-end = 850, the missing crate was the missing 50; no code defect).
+
+Card lane (commit 71cf493f). The Repulsor Tank pop-up printed 1 AP for
+Konzentrierter Beschuss where the printed card carries 2: the live ability
+lane (Languages/{De,En}/DeploymentGroups - the ONLY two overlays carrying
+the ability, the No/Hu/Nl/Br hits are the dead ignored lane, 0 runtime
+readers per the OVERWRITE law) said "{A}" - one AP icon; the 2-AP syntax
+"{A} {A}" already existed in-project (Get Into Position) and each {A}
+renders one icon (EnemyActivationPopup.cs). Full audit of all 69 enemy
+cards (36 Imperial + 33 Mercenary) against the audited community dataset
+(lvisintini/imperial-assault-data master, MIT, test suite): health, speed
+and groupTraits correct on EVERY card (only the HeavyWeapon spelling
+differs); 14 cost digits had drifted from the first digitization upstream
+(AT-ST 11->14, DG025 8->10 Thomas ruling "gedruckte Karte ist law",
+DG003/007/008/027/033/034/035/052/064 deploy + DG026/027/068/069 rcost).
+Receipts: the untouched fame lane equals the official deployment cost on
+ALL 69 cards - the file always carried the truth next to the drift.
+Corpus-wide zero cost mismatches after the fix; the language overlay has
+no cost lane (cost lives only in CardData), so no mirrors to sweep.
+
+DP-anchor polarity (commit 6919086b). Player.log HOTH7 rounds: rounds with
+zero activated stations = every dp-score "anchor=-" (all anchors dropped);
+every round after a station Success = "decided=dist winner anchor=0" AT THE
+COMPLETED station. Root cause: M14d assumed ONE global phase polarity
+(anchor while isActive==true) - right for claimed-clue/protester missions,
+INVERTED for power-station missions (authored INACTIVE, Success flips
+true): anchors came alive exactly when the objective was consumed. Fix =
+per-row mined polarity, never a mission special case:
+tools/dp_anchor_mine.py COMPLETION-SIGNATURE law - an event completes an
+objective iff its action types are a subset of {3 ModifyVariable,
+15 ModifyMapEntity, 17 EndEvent} AND carry the variable change; a row
+flives to liveWhen="inactive" only when completion events flip isActive
+true and NEVER false. Phase-start events (deployments 6-10, section
+activations 16, text/threat 1-2 - "First door open", "Reveal Tree Houses")
+keep the momentary law. 23/598 rows flip across 10 missions (HOTH6/7/8,
+OTHER22/29/31/33/34, EMPIRE6/14); inside HOTH7 the split is per-entity
+correct (activation-completion stations flip; briefing-activated turret/PS3
+keep the old reading - verified against their own Success events).
+Core: DeployAnchor.LiveWhen (default "active", optional column, fail-open
+parse - anything but "inactive" = legacy); single pure truth
+DeploymentAnchors.AnchorLive(liveWhen,isActiveNow); the bridge filter
+routes through it, props-missing through-pass unchanged. Miner idempotency
+proven (two runs, table sha256 byte-identical).
+
+QA: harness ALL PASS 47943->47956 (Canon zahlgleich; 13 new checks: 4
+AnchorLive vectors + 4 parse table cases (count+when each) + shipped
+EMPIRE11 liveWhen=active canon pin; anchor_live_cases OPTIONAL in the
+runner per counter-proof law; fixture diff additive - minus lines = _meta
+law sentence + brace only). TacticalAiGate ALL PASS rc=0; build.sh APP
+rc=0 errors=0 files=295 / TESTS rc=0 files=10, warning CS on touched files
+empty. WIKI: two law paragraphs under their themes ("Landing points chase
+the objective that is still open", "The printed number is the number").
+Both version lines to v1.0.9-dev.3 (P35 lockstep).

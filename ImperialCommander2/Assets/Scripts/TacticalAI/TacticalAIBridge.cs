@@ -2246,9 +2246,10 @@ namespace TacticalAI
         /// definition, unknown-pool fail-open, or useful). false = the
         /// candidate is SKIPPED and the ranking re-ranks - no cost is ever
         /// re-priced (spec 4-D3-C: "the gate just removes dead candidates
-        /// before scoring"). Public because DataStore.GetStrictDeployable
-        /// and PersonaState.SwapDeployCandidate call THIS one gate; a
-        /// second implementation is a drift, not a feature.</summary>
+        /// before scoring"). Public because DataStore.GetStrictDeployable,
+        /// PersonaState.SwapDeployCandidate and - since P80 (T. 20.12.) -
+        /// the MissionEventHandler.RandomDeployment draw ask THIS one gate;
+        /// a second implementation is a drift, not a feature.</summary>
         public static bool MassiveBuyUseful(global::DeploymentCard card)
         {
             try

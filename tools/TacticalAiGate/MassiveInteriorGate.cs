@@ -1559,5 +1559,31 @@ public static class MassiveInteriorGate
             CountActive(popup, "TryRefundUselessMassive(") > 1)
             Fail("usefulness: the reinforcement rail (HandleReinforcements) must stay untouched and single-lane");
         else Ok("usefulness: reinforcement selection rails untouched (spec: never rewrite the selection logics)");
+
+        // --- P80 (T. 20.12.): the mission's OWN random-draw event asks the
+        // SAME single gate. RandomDeployment used to pick open groups by pure
+        // RNG within the cost budget - a useless Massive drawn on an interior
+        // map strands the whole deployment. Rejected draws leave the pool and
+        // the loop redraws; a pool that runs dry deploys what was drawn
+        // before. No second usefulness model, no invented replacement figures.
+        var meh = ReadSrc("ImperialCommander2/Assets/Scripts/Saga/Managers/MissionEventHandler.cs");
+        if (CountActive(meh, "TacticalAI.TacticalAIBridge.MassiveBuyUseful( cd )") != 1)
+            Fail("P80: RandomDeployment draw gate not exactly once (the SAME one gate the buy rails ask - a second usefulness model is drift)");
+        else
+        {
+            int iRejectDecl = meh.IndexOf("var rejectedP80 = new List<DeploymentCard>();", StringComparison.Ordinal);
+            int iRejectFlt  = meh.IndexOf("!rejectedP80.Contains( x )", StringComparison.Ordinal);
+            int iRngDraw    = meh.IndexOf("cd = p[rnd[0]];", StringComparison.Ordinal);
+            int iGateP80    = meh.IndexOf("TacticalAI.TacticalAIBridge.MassiveBuyUseful( cd )", StringComparison.Ordinal);
+            int iAccept     = meh.IndexOf("list.Add( cd );", StringComparison.Ordinal);
+            int iRedrawLog  = meh.IndexOf("\"[dp-massive] RandomDeployment redraw card=\"", StringComparison.Ordinal);
+            if (iRejectDecl < 0 || iRejectFlt < 0 || iRngDraw < 0 || iGateP80 < 0 || iAccept < 0 || iRedrawLog < 0)
+                Fail("P80: draw-law markers missing (decl=" + iRejectDecl + " filter=" + iRejectFlt +
+                     " draw=" + iRngDraw + " gate=" + iGateP80 + " accept=" + iAccept + " log=" + iRedrawLog + ")");
+            else if (!(iRejectDecl < iRejectFlt && iRejectFlt < iRngDraw &&
+                       iRngDraw < iGateP80 && iGateP80 < iAccept && iGateP80 < iRedrawLog))
+                Fail("P80: draw-law order moved - the rejection pool must exist before the draw filter, the filter before the RNG, the gate between the draw and the acceptance, the redraw forensic with the rejection");
+            else Ok("P80: RandomDeployment asks the ONE gate after drawing and BEFORE accepting - rejected Massive leave the pool (rejection rides the draw filter), the loop redraws, a dry pool deploys what was drawn before (no stranded deployment, Legacy bit-identical behind the gate's mode law)");
+        }
     }
 }

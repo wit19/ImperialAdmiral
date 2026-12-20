@@ -384,6 +384,20 @@ namespace Saga
 
 			Debug.Log( $"THREAT COST LIMIT::{threatLimit}" );
 
+			// P80 (T. 20.12.): Massive-aware draw. This event always drew open
+			// groups by pure RNG within the cost budget - on an interior-heavy
+			// map it could draw an AT-ST that has no legal place to land or
+			// matter, and that group then strands: the deployment it belongs to
+			// can never close. The law is the SAME single buy gate every
+			// purchase rail already asks (TacticalAIBridge.MassiveBuyUseful,
+			// P41e): a rejected draw leaves the pool and the loop redraws - the
+			// mission still says "deploy a random affordable group", it just
+			// never gets a group that could not act. A pool that runs dry on
+			// rejections deploys what was drawn before (no stranded deployment,
+			// no invented replacement figures). Mode law: the gate answers true
+			// outside the Tactical mode, so Legacy draws bit-identically.
+			var rejectedP80 = new List<DeploymentCard>();
+
 			do
 			{
 				var p = DataStore.deploymentCards
@@ -396,12 +410,19 @@ namespace Saga
 					.FilterByFaction()
 					.MinusCannotRedeploy()
 					.Concat( DataStore.sagaSessionData.EarnedVillains )
-					.Where( x => x.cost <= threatLimit && !list.ContainsCard( x ) )
+					.Where( x => x.cost <= threatLimit && !list.ContainsCard( x ) && !rejectedP80.Contains( x ) )
 					.ToList();
 				if ( p.Count > 0 )
 				{
 					int[] rnd = GlowEngine.GenerateRandomNumbers( p.Count );
 					cd = p[rnd[0]];
+					if ( !TacticalAI.TacticalAIBridge.MassiveBuyUseful( cd ) )
+					{
+						rejectedP80.Add( cd );
+						Debug.Log( "[dp-massive] RandomDeployment redraw card=" + cd.id +
+							" (useless Massive removed from the draw pool - a group without a legal place to land or matter is never drawn)" );
+						continue;
+					}
 					list.Add( cd );
 					threatLimit -= cd.cost;
 				}

@@ -2894,7 +2894,7 @@ CORE4 Core19A D6 registrations and the D6 fail-closed law are untouched -
 authored indoor Massives keep lifting the ban mission-scoped (outdoor
 census cases became honest outdoor_noneed: CORE11 AT-ST, JABBA9 Rancor on
 Jabba3B which the printed list does NOT name interior despite the palace
-biome). Stage 3: harness fixture massive_interior.json repinned + 17 edge
+biome). Stage 3: harness fixture massive_interior.json repinned + 18 edge
 vectors added (Hoth 20B/21B-gap/22B/25B, Twin 3B/4B, Bespin 12B + synthetic
 13A "no row, no fabricated pin", Jabba 2A/3A/3B, HotE 12A/13A-gap/15A,
 Lothal 1A/2A-gap/9A-gap/11A), 266 interior checks. Stage 4: WIKI law chapter
@@ -2905,3 +2905,33 @@ MassiveInteriorGate ALL PASS (checks=167 fails=0), full gate ALL PASS,
 harness ALL PASS (47943 checks), census idempotent (sha256 stable across two
 runs), compile APP 295 rc=0. Both version lines to v1.0.9-dev.1 (P35
 lockstep).
+
+
+## P80 - 20.12.2026: the mission's own random draw asks the ONE usefulness gate (Thomas)
+
+Question (Thomas): can the pre-round-1 selection of open groups notice that
+a Massive cannot act on this map and take another figure instead? Rail
+audit: every PURCHASE rail (strict economy, ranked popups, fallback buy via
+GetFuzzyDeployable->GetStrictDeployable, persona swaps) already asked the
+single P41e gate MassiveBuyUseful before booking; the STARTING groups are
+authored mission content (never rewritten - that is why the D6 law exists);
+ONE rail was blind: the RandomDeployment mission event
+(MissionEventHandler.cs) drew open groups by pure RNG within the cost
+budget, no Massive check, no interior check - a useless walker drawn on an
+interior map strands (the deployment can never close, the group rots in the
+pool). Law applied at that one rail: drawn candidate -> the SAME single
+bridge gate -> rejected: card leaves the pool (rejectedP80 rides the draw
+filter), the loop redraws; pool dry: deploy what was drawn before, stop.
+No second usefulness model (the gate is THE law, per its own docstring -
+the gate seam scan now pins MissionEventHandler as the third caller), no
+invented replacement figures (mission pool stays untouched), Legacy
+bit-identical (ActiveNow lives inside the gate). Gate: new P80 seam section
+(marker order: rejection pool before the draw filter, filter before the RNG,
+gate between draw and acceptance, redraw forensic with the rejection);
+MassiveInteriorGate checks 167->168 ALL PASS, full TacticalAiGate ALL PASS,
+harness regression ALL PASS (47943 checks unchanged - no core law moved),
+compile APP 295 files errors=0 / TESTS 10 errors=0. WIKI: law paragraph
+"The mission's own dice ask the same question (December 20)" inside the
+Massive/interior chapter (chapter keeps its date; no new law chapter). Playtest
+forensic: "[dp-massive] RandomDeployment redraw card=..." per rejected draw.
+Both version lines to v1.0.9-dev.2 (P35 lockstep).

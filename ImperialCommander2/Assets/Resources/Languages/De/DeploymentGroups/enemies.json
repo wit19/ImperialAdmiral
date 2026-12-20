@@ -614,7 +614,7 @@
 		],
 		"abilities": [
 			{
-				"name": "{A} Konzentrierter Beschuss",
+				"name": "{A} {A} Konzentrierter Beschuss",
 				"text": "Führe 2 Angriffe gegen dieselbe Figur durch."
 			},
 			{

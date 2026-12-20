@@ -614,7 +614,7 @@
 		],
 		"abilities": [
 			{
-				"name": "{A} Focus Fire",
+				"name": "{A} {A} Focus Fire",
 				"text": "Perform 2 attacks targeting the same figure."
 			},
 			{

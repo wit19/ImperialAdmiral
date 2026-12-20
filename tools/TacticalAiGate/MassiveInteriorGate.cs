@@ -14,20 +14,22 @@ using TacticalAI.Core;
 //   (1) census-vs-file equality: every census row is a data row of the law
 //       table and vice versa (position + field equality - the table and the
 //       census artifact can never drift silently);
-//   (2) RR enumeration completeness, fail-CLOSED (D2 "the mapping
-//       verification stays fail-CLOSED"): every enumerated core id
-//       19..36 resolves Banned and 38/39 resolves Open through BOTH sides,
-//       every one of them found in dimensions.json and in the table - an
-//       unmatched RR id fails the build and is named;
+//   (2) FAQ v4 enumeration completeness, fail-CLOSED (D2 "the mapping
+//       verification stays fail-CLOSED"): all 137 enumerated interior
+//       (expansion,side,id) triples resolve Banned and core 38/39 resolve
+//       Open, every one of them found in dimensions.json and in the table -
+//       an unmatched pair fails the build and is named;
 //   (3) mapping verification: each row's candidate re-derives from the
 //       shipped biome label by the D1 rule, and a signed ruling is only ever
 //       a known status word (no shipped row is signed yet - the slot is
 //       verified empty/consistent);
-//   (4) the ONE error class the design must not commit (spec section 7):
-//       numeric overlap - Hoth ids inside 19..36 must NEVER resolve Banned;
+//   (4) the FAQ v4 enumeration gap + side-asymmetry guard: the tiles the
+//       v4 text names NOT interior (Core 37A vs 37B, Hoth 21B/25B/27B/28B,
+//       Twin 7B/10B/11B, Bespin 11A/12A, Empire 13A/14A, Lothal 2A/9A/10A)
+//       must resolve Open BY THE ENUMERATION, never by biome guess;
 //   (5) the four-state derivation on the REAL CORE4 map (a second compile
 //       context of the same law the harness pins): Start Section Banned,
-//       Hangar Mixed, Warehouse Mixed, Clearing Ambiguous - the authored
+//       Hangar Banned, Warehouse Mixed, Clearing Open - the authored
 //       indoor Massive case of the census section 6.
 // The override-set runtime==census comparison (spec 5-H3/9.4) landed with
 // P41c (card t_a2e54ec9): RunDpOverrideCensusEquality pins it BOTH direc-
@@ -60,6 +62,64 @@ public static class MassiveInteriorGate
     const string InteriorLabel = "Interior";
 
     static readonly string[] Expansions = { "Core", "Twin", "Hoth", "Bespin", "Jabba", "Empire", "Lothal", "Other" };
+
+    // Repin lane (like NeutralPreyGate's 'census' mode): prints the CURRENT
+    // truth for the hand-pinned golden tables - FilterPoolPin rows, corpus
+    // totals and the AuthoredOverridePin rows with the law word re-derived
+    // by the probe engine. Run via: dotnet run --project ... gate.csproj --
+    // dumppools. Paste the output over the pins when the LAW moves (never
+    // to make a moved DP placement green - that is a real regression).
+    public static void DumpPools()
+    {
+        List<InteriorDpProbe.MissionProbe> all;
+        try { all = InteriorDpProbe.ProbeAll(); }
+        catch (Exception e) { Console.WriteLine("dp probe fail-closed: " + e.Message); return; }
+        var lines = new List<string>();
+        int sumActive = 0, sumBannedActive = 0;
+        foreach (var mp in all)
+        {
+            var bannedActive = mp.ActiveDps
+                .Where(g => mp.Dps[g].Status == TileStatus.Banned)
+                .OrderBy(g => g, StringComparer.Ordinal).ToList();
+            sumActive += mp.ActiveDps.Count;
+            sumBannedActive += bannedActive.Count;
+            if (bannedActive.Count > 0)
+                lines.Add(mp.Name + "|" + mp.ActiveDps.Count + "|" + bannedActive.Count + "|" +
+                          string.Join(",", bannedActive));
+        }
+        Console.WriteLine("== FilterPoolPin (" + lines.Count + " rows, totals active=" + sumActive +
+                          " bannedActive=" + sumBannedActive + ") ==");
+        foreach (var l in lines) Console.WriteLine("        \"" + l + "\",");
+        int sumBanned = all.Sum(m => m.BannedByDp.Count);
+        Console.WriteLine("== totals: shippedDps=" + all.Sum(m => m.Dps.Count) +
+                          " bannedMappedDps=" + sumBanned + " ==");
+        var detail = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var mp in all)
+            foreach (var p in mp.Authored)
+            {
+                var key = mp.Name.Replace(".json", "") + "|" + p.Channel + "|" + p.CardId + "|" + p.Dp;
+                var dp = mp.Dps[p.Dp];
+                detail[key] = (dp.TileRef ?? "") + "|" + dp.Kind + "|" +
+                              (dp.Status == TileStatus.Banned ? "BANNED"
+                               : dp.Status == TileStatus.Open ? "OPEN" : "NOT_BANNED");
+            }
+        Console.WriteLine("== AuthoredOverridePin repinned ==");
+        foreach (var row in AuthoredOverridePin)
+        {
+            var c = row.Split('|');
+            var key = c[0] + "|" + c[1] + "|" + c[2] + "|" + c[3];
+            var got = detail.ContainsKey(key) ? detail[key] : "<missing>";
+            var parts = got.Split('|');
+            var word = parts.Length == 3 ? parts[2] : got;
+            string pinWord = c[6];
+            if (word == "BANNED") pinWord = "BANNED";
+            else if (word == "OPEN") pinWord = "OPEN";
+            else if (c[6] == "AMBIG_MIXED") pinWord = "AMBIG_MIXED";
+            else pinWord = "UNKNOWN";
+            Console.WriteLine("        \"" + c[0] + "|" + c[1] + "|" + c[2] + "|" + c[3] + "|" +
+                              c[4] + "|" + c[5] + "|" + pinWord + "\",");
+        }
+    }
 
     public static void Run()
     {
@@ -465,8 +525,9 @@ public static class MassiveInteriorGate
             // mapping verification (fail-closed): the candidate re-derives
             // from the shipped biome label by the D1 rule
             string expected;
-            if (RrInterior(cExp, (int)Json.AsLong(c["tileID"]))) expected = "BANNED";
-            else if (RrExterior(cExp, (int)Json.AsLong(c["tileID"]))) expected = "OPEN";
+            if (RrInterior(cExp, cSide, (int)Json.AsLong(c["tileID"]))) expected = "BANNED";
+            else if (RrExterior(cExp, cSide, (int)Json.AsLong(c["tileID"]))) expected = "OPEN";
+            else if (RrCovers(cExp)) expected = "OPEN";   // FAQ v4 closure sentence
             else if (cBiome == InteriorLabel) expected = "BANNED_CANDIDATE";
             else if (OpenLabels.Contains(cBiome)) expected = "OPEN";
             else if (AmbigLabels.Contains(cBiome)) expected = "AMBIGUOUS";
@@ -497,19 +558,46 @@ public static class MassiveInteriorGate
         }
         if (drift == 0) Ok("census-vs-file equality: all " + lawRows.Length + " rows field-identical, same order");
         if (candErr == 0) Ok("mapping verification: every candidate re-derives from the shipped biome label (D1 rule)");
-        if (signed == 0) Ok("signature slot: no shipped row signed yet (all rows law-free except the RR pins)");
+        if (signed == 0) Ok("signature slot: no shipped row signed yet (FAQ v4 enumerates every shipped row; the slot covers future expansions only)");
         else Ok("signature slot: " + signed + " signed row(s), every ruling a known status word");
 
-        // 4. RR enumeration completeness - fail-CLOSED, unmatched ids named.
-        int unmatched = 0, wrong = 0;
-        for (int id = 19; id <= 39; id++)
+        // 4. FAQ v4 enumeration completeness - fail-CLOSED, unmatched pairs
+        //    named. 137 interior (expansion, side, id) triples plus the 4
+        //    explicit-exterior core 38/39 sides: every enumerated pair must
+        //    be in dimensions.json AND in the shipped law table AND resolve
+        //    the pinned status through InteriorLaw with the enumeration
+        //    reason. A hole in the enumeration is a law-free Massive tile -
+        //    the one thing the law refuses to ship.
+        int unmatched = 0, wrong = 0, checked_ = 0;
+        foreach (var pr in RrInteriorPairs)
         {
-            bool interior = id >= 19 && id <= 36;
-            bool exterior = id == 38 || id == 39;
-            if (!interior && !exterior) continue;   // id 37 carries no RR law row
-            foreach (var side in new[] { "A", "B" })
+            string exp = pr.Item1, side = pr.Item2; int id = pr.Item3;
+            string where = exp + side + id;
+            Dictionary<int, string[]> ex;
+            string biome = "None";
+            bool inDims = dims.TryGetValue(exp, out ex) && ex.ContainsKey(id);
+            if (inDims) biome = ex[id][side == "A" ? 0 : 1];
+            CrosswalkRow row;
+            bool inTable = InteriorLaw.TryRow(exp, id.ToString(), side, out row);
+            string reason;
+            var st = InteriorLaw.StatusForTile(exp, id.ToString(), side, biome, out reason);
+            checked_++;
+            if (!inDims || !inTable || row.Biome != biome || reason != InteriorLaw.ReasonRrPin)
             {
-                string where = "Core" + id + side;
+                unmatched++;
+                Fail("unmatched FAQ v4 interior pair " + where + ": in dimensions.json=" + inDims +
+                     ", in law table=" + inTable + " (D2: mapping verification fails the build)");
+            }
+            else if (st != TileStatus.Banned)
+            {
+                wrong++;
+                Fail("interior pair " + where + " resolves " + st + " through InteriorLaw, FAQ v4 text says Banned");
+            }
+        }
+        foreach (var side in new[] { "A", "B" })
+            foreach (int id in new[] { 38, 39 })
+            {
+                string where = "Core" + side + id;
                 Dictionary<int, string[]> core;
                 string biome = "None";
                 bool inDims = dims.TryGetValue("Core", out core) && core.ContainsKey(id);
@@ -518,48 +606,121 @@ public static class MassiveInteriorGate
                 bool inTable = InteriorLaw.TryRow("Core", id.ToString(), side, out row);
                 string reason;
                 var st = InteriorLaw.StatusForTile("Core", id.ToString(), side, biome, out reason);
-                var want = interior ? TileStatus.Banned : TileStatus.Open;
-                if (!inDims || !inTable || row.Biome != biome || reason != InteriorLaw.ReasonRrPin)
+                checked_++;
+                if (!inDims || !inTable || row.Biome != biome)
                 {
                     unmatched++;
-                    Fail("unmatched RR id " + where + ": in dimensions.json=" + inDims +
-                         ", in law table=" + inTable + " (D2: mapping verification fails the build)");
+                    Fail("unmatched explicit-exterior pair " + where + ": in dimensions.json=" + inDims +
+                         ", in law table=" + inTable);
                 }
-                else if (st != want)
+                else if (st != TileStatus.Open)
                 {
                     wrong++;
-                    Fail("RR id " + where + " resolves " + st + " through InteriorLaw, RR text says " + want);
+                    Fail("explicit-exterior pair " + where + " resolves " + st + ", RRG text says Open");
                 }
             }
-        }
-        if (unmatched == 0) Ok("RR enumeration: all 40 enumerated (id,side) pairs found in dimensions.json AND the law table (fail-closed)");
-        if (wrong == 0) Ok("RR enumeration: 19..36 both sides resolve Banned, 38/39 resolve Open through InteriorLaw");
+        if (unmatched == 0) Ok("FAQ v4 enumeration: all " + checked_ + " enumerated (expansion,side,id) pairs found in dimensions.json AND the law table (fail-closed)");
+        if (wrong == 0) Ok("FAQ v4 enumeration: 137 interior pairs resolve Banned, core 38/39 both sides resolve Open through InteriorLaw");
 
-        // 5. the ONE error class (spec section 7): numeric overlap must not
-        //    ban a non-core physical tile. Hoth carries shipped ids inside
-        //    19..36 (census section 5).
-        int overlap = 0, overlapOk = 0;
-        foreach (var r in lawRows)
+        // 5. the enumeration gap + asymmetry guard: tiles the FAQ v4 text
+        //    names NOT interior although their data or old guesses said
+        //    otherwise. The side asymmetry (Core 37A open vs 37B interior)
+        //    and every printed gap must resolve Open by the enumeration
+        //    reason - a side-blind rule or a biome-guess regression trips
+        //    here, not in production.
+        string[,] gapRows =
         {
-            int id;
-            if (!int.TryParse(r.TileId, out id)) continue;
-            if (r.Expansion == "Core" || id < 19 || id > 36) continue;
-            overlap++;
+            { "Core", "37", "A" },     // FAQ v4 asymmetry: forest exterior
+            { "Hoth", "21", "B" },     // printed gap, named SNOW
+            { "Hoth", "25", "B" }, { "Hoth", "27", "B" }, { "Hoth", "28", "B" },
+            { "Twin", "7", "B" }, { "Twin", "10", "B" }, { "Twin", "11", "B" },
+            { "Bespin", "11", "A" }, { "Bespin", "12", "A" },
+            { "Empire", "13", "A" }, { "Empire", "14", "A" },   // printed gap, CITY
+            { "Lothal", "2", "A" }, { "Lothal", "9", "A" }, { "Lothal", "10", "A" }, // printed gap, FOREST
+        };
+        int gapOk = 0;
+        for (int g = 0; g < gapRows.GetLength(0); g++)
+        {
+            string exp = gapRows[g, 0], idS = gapRows[g, 1], side = gapRows[g, 2];
+            CrosswalkRow row;
+            if (!InteriorLaw.TryRow(exp, idS, side, out row))
+            { Fail("enumeration-gap guard: " + exp + side + idS + " missing from the law table"); continue; }
             string reason;
-            var st = InteriorLaw.StatusForTile(r.Expansion, r.TileId, r.Side, r.Biome, out reason);
-            if (st == TileStatus.Banned)
-                Fail("numeric overlap committed: " + r.Expansion + r.TileId + r.Side +
-                     " inside the RR id range resolves Banned (expansion ids never join the enumeration)");
-            else overlapOk++;
+            var st = InteriorLaw.StatusForTile(exp, idS, side, row.Biome, out reason);
+            if (st != TileStatus.Open || reason != InteriorLaw.ReasonRrPin)
+                Fail("enumeration-gap guard: " + exp + side + idS + " resolves " + st +
+                     " (" + reason + ") - must be Open pinned by the FAQ v4 closure sentence");
+            else gapOk++;
         }
-        if (overlap > 0 && overlap == overlapOk)
-            Ok("numeric-overlap guard: all " + overlap + " non-core shipped ids inside 19..36 resolve NOT-Banned");
-        else if (overlap == 0)
-            Fail("numeric-overlap guard found no non-core ids inside 19..36 - dimensions.json changed shape?");
+        if (gapOk == gapRows.GetLength(0))
+            Ok("enumeration-gap guard: all " + gapOk + " named gap/asymmetry tiles (Core 37A, Hoth 21B/25B/27B/28B, Twin 7B/10B/11B, Bespin 11A/12A, Empire 13A/14A, Lothal 2A/9A/10A) resolve Open by law, not by guess");
+        // and the interior side of the asymmetry:
+        {
+            CrosswalkRow row; string reason;
+            if (InteriorLaw.TryRow("Core", "37", "B", out row))
+            {
+                var st = InteriorLaw.StatusForTile("Core", "37", "B", row.Biome, out reason);
+                if (st != TileStatus.Banned || reason != InteriorLaw.ReasonRrPin)
+                    Fail("enumeration-gap guard: Core37B resolves " + st + " - FAQ v4 lists 19B-37B interior (side asymmetry broken)");
+                else Ok("enumeration-gap guard: Core37B resolves Banned - the 37A/37B side asymmetry holds");
+            }
+            else Fail("enumeration-gap guard: Core37B missing from the law table");
+        }
     }
 
-    static bool RrInterior(string exp, int id) { return exp == "Core" && id >= 19 && id <= 36; }
-    static bool RrExterior(string exp, int id) { return exp == "Core" && (id == 38 || id == 39); }
+    // Independent FAQ v4 copy for the gate (the gate must not trust the
+    // implementation's copy): interior ranges/singles (expansion, side,
+    // lo, hi) exactly per the official FFG FAQ v4 TERRAIN enumeration,
+    // side-exact; explicit exterior = RRG core 38/39; closure sentence
+    // covers every shipped tile not listed interior.
+    static readonly Tuple<string, string, int, int>[] RrInteriorSpec =
+    {
+        Tuple.Create("Core", "A", 19, 36), Tuple.Create("Core", "B", 19, 37),
+        Tuple.Create("Hoth", "B", 1, 20), Tuple.Create("Hoth", "B", 22, 24),
+        Tuple.Create("Twin", "A", 1, 7), Tuple.Create("Twin", "B", 1, 3),
+        Tuple.Create("Bespin", "A", 1, 10), Tuple.Create("Bespin", "B", 1, 12),
+        Tuple.Create("Jabba", "A", 2, 2), Tuple.Create("Jabba", "A", 7, 7),
+        Tuple.Create("Jabba", "A", 10, 10), Tuple.Create("Jabba", "A", 13, 13),
+        Tuple.Create("Jabba", "A", 15, 15), Tuple.Create("Jabba", "A", 17, 17),
+        Tuple.Create("Jabba", "B", 1, 2), Tuple.Create("Jabba", "B", 5, 5),
+        Tuple.Create("Jabba", "B", 7, 7), Tuple.Create("Jabba", "B", 9, 13),
+        Tuple.Create("Jabba", "B", 15, 15), Tuple.Create("Jabba", "B", 17, 17),
+        Tuple.Create("Empire", "A", 1, 12), Tuple.Create("Empire", "A", 15, 18),
+        Tuple.Create("Lothal", "A", 1, 1), Tuple.Create("Lothal", "A", 3, 8),
+        Tuple.Create("Lothal", "A", 11, 12),
+        Tuple.Create("Lothal", "B", 3, 3), Tuple.Create("Lothal", "B", 8, 8),
+        Tuple.Create("Lothal", "B", 11, 11),
+    };
+
+    static bool RrCovers(string exp)
+    {
+        foreach (var s in RrInteriorSpec) if (s.Item1 == exp) return true;
+        return false;
+    }
+
+    static bool RrInterior(string exp, string side, int id)
+    {
+        foreach (var s in RrInteriorSpec)
+            if (s.Item1 == exp && s.Item2 == side && id >= s.Item3 && id <= s.Item4)
+                return true;
+        return false;
+    }
+
+    static bool RrExterior(string exp, string side, int id)
+    {
+        return exp == "Core" && (id == 38 || id == 39);
+    }
+
+    static readonly System.Collections.Generic.IEnumerable<Tuple<string, string, int>> RrInteriorPairs = BuildRrInteriorPairs();
+
+    static System.Collections.Generic.IEnumerable<Tuple<string, string, int>> BuildRrInteriorPairs()
+    {
+        var seen = new System.Collections.Generic.HashSet<string>();
+        foreach (var s in RrInteriorSpec)
+            for (int id = s.Item3; id <= s.Item4; id++)
+                if (seen.Add(s.Item1 + "|" + s.Item2 + "|" + id))
+                    yield return Tuple.Create(s.Item1, s.Item2, id);
+    }
 
     // ------------------------------------------------ CORE4 four-state -----
     static void RunCore4Sections()
@@ -587,9 +748,9 @@ public static class MassiveInteriorGate
         var wantByName = new Dictionary<string, SectionStatusT>(StringComparer.Ordinal)
         {
             { "Start Section", SectionStatusT.Banned },          // pure interior room of the authored Weiss/AT-ST
-            { "Section 2 - Hangar", SectionStatusT.Mixed },
+            { "Section 2 - Hangar", SectionStatusT.Banned },      // FAQ v4: every Hangar tile is listed interior (19..36/37B) - the old Mixed came from the 37B UNKNOWN hole the v4 list closes
             { "Section 3 - Warehouse", SectionStatusT.Mixed },
-            { "Section 4 - Clearing", SectionStatusT.Ambiguous } // unsigned core outdoor - fail-open WITH the forensic line
+            { "Section 4 - Clearing", SectionStatusT.Open }      // core outdoor tiles - exterior by the v4 closure sentence, no forensic line needed
         };
         foreach (var sRaw in secs)
         {
@@ -656,28 +817,28 @@ public static class MassiveInteriorGate
     // family). Columns: mission|channel|cardID|dpGuid|tile|dp_kind|pinned.
     static readonly string[] AuthoredOverridePin =
     {
-        "CORE1|event6|DG073|2252d135-34c0-437b-b7fc-4c850c6c3f24|Core14A|section|UNKNOWN",
-        "CORE11|event6|DG014|9eda6375-5593-488d-9833-572a5104767f|Core2A|single|UNKNOWN",
-        "CORE13|initial|DG014|67a37723-c6ab-438b-a4b8-60740ff43637|Core6A|status_uniform|UNKNOWN",
-        "CORE16|event6|DG014|dd42f18e-e47b-4665-a0bf-0b4616624a14|Core4A|single|UNKNOWN",
+        "CORE1|event6|DG073|2252d135-34c0-437b-b7fc-4c850c6c3f24|Core14A|section|OPEN",
+        "CORE11|event6|DG014|9eda6375-5593-488d-9833-572a5104767f|Core2A|single|OPEN",
+        "CORE13|initial|DG014|67a37723-c6ab-438b-a4b8-60740ff43637|Core6A|status_uniform|OPEN",
+        "CORE16|event6|DG014|dd42f18e-e47b-4665-a0bf-0b4616624a14|Core4A|single|OPEN",
         "CORE4|event21|fbc990e4-bb60-4996-9471-1c83ec228930|1390e70b-96fc-4759-a422-129c5eb175cd|Core19A|single|BANNED",
         "CORE4|event6|DG073|1390e70b-96fc-4759-a422-129c5eb175cd|Core19A|single|BANNED",
-        "CORE4|event6|DG073|5259f0cc-9c65-4885-bf33-5a9b15aa78a2|Core2B|single|UNKNOWN",
-        "EMPIRE1|event6|DG046|03dd838d-6ff6-4f89-a742-d64765178338|Empire1B|status_uniform|UNKNOWN",
-        "EMPIRE13|event6|DG046|a8142ab6-52dc-43a9-8ed5-872cdf85a9a2|Empire8B|status_uniform|UNKNOWN",
-        "EMPIRE4|event6|DG046|ded513cc-509e-4eb2-8c4a-2e29c559bcf2|Empire1B|status_uniform|UNKNOWN",
-        "HOTH1|event21|88e2c662-66f1-4817-99c6-44d2dd36653e|57260ede-8508-43a0-aadb-3d1c46ef1cff|Hoth2A|status_uniform|UNKNOWN",
-        "HOTH4|event6|DG025|e0d55fc0-2bce-4d74-a5a2-f0429c5fe941|Hoth20A|single|UNKNOWN",
-        "HOTH8|event6|DG014|2bbe3a60-59f3-4744-b0f1-f7be8d56de16|Hoth20A|single|UNKNOWN",
-        "HOTH8|event6|DG025|ef12143f-4674-41d9-ba04-2cf57310cf5c|Hoth5A|status_uniform|UNKNOWN",
-        "JABBA11|event6|DG045|08528482-2f97-499b-b187-b994e0562bcb|Jabba4A|single|UNKNOWN",
+        "CORE4|event6|DG073|5259f0cc-9c65-4885-bf33-5a9b15aa78a2|Core2B|single|OPEN",
+        "EMPIRE1|event6|DG046|03dd838d-6ff6-4f89-a742-d64765178338|Empire1B|status_uniform|OPEN",
+        "EMPIRE13|event6|DG046|a8142ab6-52dc-43a9-8ed5-872cdf85a9a2|Empire8B|status_uniform|OPEN",
+        "EMPIRE4|event6|DG046|ded513cc-509e-4eb2-8c4a-2e29c559bcf2|Empire1B|status_uniform|OPEN",
+        "HOTH1|event21|88e2c662-66f1-4817-99c6-44d2dd36653e|57260ede-8508-43a0-aadb-3d1c46ef1cff|Hoth2A|status_uniform|OPEN",
+        "HOTH4|event6|DG025|e0d55fc0-2bce-4d74-a5a2-f0429c5fe941|Hoth20A|single|OPEN",
+        "HOTH8|event6|DG014|2bbe3a60-59f3-4744-b0f1-f7be8d56de16|Hoth20A|single|OPEN",
+        "HOTH8|event6|DG025|ef12143f-4674-41d9-ba04-2cf57310cf5c|Hoth5A|status_uniform|OPEN",
+        "JABBA11|event6|DG045|08528482-2f97-499b-b187-b994e0562bcb|Jabba4A|single|OPEN",
         "JABBA12|event6|DG045|1a803129-7fa5-4d3a-8209-0346417b4ef1||ambiguous_mixed|AMBIG_MIXED",
-        "JABBA16|event6|DG045|b47c341a-d8ec-41a3-8aeb-4c4bda7b8a61|Core16A|single|UNKNOWN",
-        "JABBA9|event6|DG045|1b951ae3-9291-4a3a-980f-a1926fc87f61|Jabba3B|single|UNKNOWN",
-        "OTHER16|event6|DG073|bde8faad-b2f6-4b5e-81a8-02f44626ac31|Core6A|single|UNKNOWN",
-        "OTHER2|event6|DG014|7c932f59-9f05-4517-aa26-070303a417ec|Jabba8B|single|UNKNOWN",
-        "OTHER25|event6|DG065|45d23632-7360-4164-bfda-5bc09be0f3b4|Core15B|single|UNKNOWN",
-        "OTHER25|event6|DG065|da91186d-606b-46ff-b8d2-06dac5a2fb10|Twin4B|status_uniform|UNKNOWN",
+        "JABBA16|event6|DG045|b47c341a-d8ec-41a3-8aeb-4c4bda7b8a61|Core16A|single|OPEN",
+        "JABBA9|event6|DG045|1b951ae3-9291-4a3a-980f-a1926fc87f61|Jabba3B|single|OPEN",
+        "OTHER16|event6|DG073|bde8faad-b2f6-4b5e-81a8-02f44626ac31|Core6A|single|OPEN",
+        "OTHER2|event6|DG014|7c932f59-9f05-4517-aa26-070303a417ec|Jabba8B|single|OPEN",
+        "OTHER25|event6|DG065|45d23632-7360-4164-bfda-5bc09be0f3b4|Core15B|single|OPEN",
+        "OTHER25|event6|DG065|da91186d-606b-46ff-b8d2-06dac5a2fb10|Twin4B|status_uniform|OPEN",
     };
 
     // The builder-lane registration outcome over those rows (InteriorUnity's
@@ -776,8 +937,8 @@ public static class MassiveInteriorGate
         if (sumDps != 1660) Fail("total shipped DPs " + sumDps + " != census 1660");
         else Ok("total shipped DPs == census 1660");
         int sumBanned = all.Sum(m => m.BannedByDp.Count);
-        if (sumBanned != 481) Fail("total Banned-mapped DPs " + sumBanned + " != census-derived 481");
-        else Ok("total Banned-mapped DPs == 481 (RR-core pinned DP seats)");
+        if (sumBanned != 757) Fail("total Banned-mapped DPs " + sumBanned + " != pinned 757");
+        else Ok("total Banned-mapped DPs == 757 (FAQ v4 pinned DP seats)");
     }
 
     // ------------------------------------------------ filtered DP pools -----
@@ -791,13 +952,12 @@ public static class MassiveInteriorGate
     // pinned like the crosswalk table - a moved DP placement fails here).
     static readonly string[] FilterPoolPin =
     {
-        // mission-file | authored-active DPs | Banned among them | Banned GUIDs (ordinal)
-        "BESPIN1.json|6|4|345e2621-e692-4c84-a0e4-b46f49c04387,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,7b29df31-50bf-45fa-8cfc-9f0a98e527a0,c0c065ed-7859-4d9b-a290-dba5f6ef5ad0",
-        "BESPIN2.json|3|2|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
-        "BESPIN3.json|2|1|d40f0588-3761-4977-91f6-5d8dbe09b59c",
-        "BESPIN4.json|4|3|2e35c1c1-e257-4195-ae0a-0b94cbd3e374,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
-        "BESPIN5.json|4|1|c8062d94-a52f-4458-b2cf-3c7b515747e5",
-        "BESPIN6.json|2|1|5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+        "BESPIN1.json|6|6|345e2621-e692-4c84-a0e4-b46f49c04387,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,7b29df31-50bf-45fa-8cfc-9f0a98e527a0,c0c065ed-7859-4d9b-a290-dba5f6ef5ad0,c8062d94-a52f-4458-b2cf-3c7b515747e5",
+        "BESPIN2.json|3|3|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,c8062d94-a52f-4458-b2cf-3c7b515747e5",
+        "BESPIN3.json|2|2|c8062d94-a52f-4458-b2cf-3c7b515747e5,d40f0588-3761-4977-91f6-5d8dbe09b59c",
+        "BESPIN4.json|4|4|2e35c1c1-e257-4195-ae0a-0b94cbd3e374,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,c8062d94-a52f-4458-b2cf-3c7b515747e5",
+        "BESPIN5.json|4|4|11e7b33e-fbe6-4823-a42b-be18f9238877,246fa49d-3d54-4625-b5ed-268833846a69,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,c8062d94-a52f-4458-b2cf-3c7b515747e5",
+        "BESPIN6.json|2|2|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,c8062d94-a52f-4458-b2cf-3c7b515747e5",
         "CORE10.json|3|3|1c35bb0a-2f6f-478d-a31f-f042f7f2092a,9e551b22-5830-4da5-a5e1-5e8cc5c040ea,c8062d94-a52f-4458-b2cf-3c7b515747e5",
         "CORE12.json|3|1|b4993597-fee3-44fc-81d9-42ea8cac7940",
         "CORE14.json|3|3|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,c8062d94-a52f-4458-b2cf-3c7b515747e5",
@@ -820,56 +980,73 @@ public static class MassiveInteriorGate
         "CORE9.json|4|3|533e29c6-441e-4bbf-bf0f-81cc06fb4b2a,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,748927fe-d4fd-468c-8ab1-5a82bb954ca9",
         "EMPIRE1.json|12|4|16d4fc00-dcf0-4848-8213-86be26d5c626,3676372a-1be6-4730-aa49-5e81fc638cff,3f0b8cbb-334f-4480-9f48-1209072af5d9,ac10b1ec-64de-4ad8-acf1-6d33eda75e91",
         "EMPIRE10.json|4|2|0a190ebe-515f-488f-99d3-fccf849b86b5,f930016a-0f7d-455f-8de9-5468b1af5fa7",
+        "EMPIRE12.json|4|3|7bc33271-afd0-45ef-87e3-b38103e689e6,c8062d94-a52f-4458-b2cf-3c7b515747e5,e051ac9e-9da4-41cb-9944-c877278604e0",
+        "EMPIRE14.json|4|3|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,c8062d94-a52f-4458-b2cf-3c7b515747e5",
         "EMPIRE15.json|4|2|ad623ae2-dfaa-4387-8424-9da412e3060c,e639bc6c-c230-4461-8f5b-04baf9ae8b70",
         "EMPIRE16.json|5|2|58a56a1f-5c4b-4504-a296-3cd098f27824,674b8b91-cded-4b3a-b28b-d44e68c95f74",
         "EMPIRE3.json|6|1|5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+        "EMPIRE5.json|2|2|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,c8062d94-a52f-4458-b2cf-3c7b515747e5",
         "EMPIRE6.json|8|6|2e35c1c1-e257-4195-ae0a-0b94cbd3e374,3d1d97c7-7847-495e-874d-350c919eb61b,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,9908c08b-ccdd-401f-8162-a06138d2a33a,b37863a7-3faa-4c5b-b2ec-6256560de146,b9857a1f-3670-4bab-a53a-368108242e83",
+        "EMPIRE7.json|4|3|2e35c1c1-e257-4195-ae0a-0b94cbd3e374,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,c8062d94-a52f-4458-b2cf-3c7b515747e5",
         "EMPIRE8.json|1|1|c8062d94-a52f-4458-b2cf-3c7b515747e5",
-        "EMPIRE9.json|35|1|c8062d94-a52f-4458-b2cf-3c7b515747e5",
-        "HOTH13.json|3|1|c8062d94-a52f-4458-b2cf-3c7b515747e5",
-        "HOTH4.json|7|3|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,c8062d94-a52f-4458-b2cf-3c7b515747e5",
-        "HOTH5.json|5|2|dcd58dac-f855-4582-9195-c8d30a25c54b,fc27b286-ed82-46d0-86ed-7d51ecafef08",
-        "JABBA1.json|9|2|c8062d94-a52f-4458-b2cf-3c7b515747e5,dd1cde18-31f7-40af-b870-c40679beb7f0",
+        "EMPIRE9.json|35|2|c5ca588f-9f51-4b7c-afc7-71130f45169e,c8062d94-a52f-4458-b2cf-3c7b515747e5",
+        "HOTH1.json|3|1|64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+        "HOTH11.json|3|1|64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+        "HOTH12.json|3|1|a92c7ce7-041f-4941-b38a-9dd2cb4dbea8",
+        "HOTH13.json|3|3|3452217e-5e00-469a-b52e-a587e4d31d1a,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,c8062d94-a52f-4458-b2cf-3c7b515747e5",
+        "HOTH14.json|5|1|22f4e55b-49e4-4737-8de8-aa35eb2fe983",
+        "HOTH16.json|3|1|8b70590f-a258-4390-86a8-c5acc816fc8f",
+        "HOTH3.json|3|3|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,c8062d94-a52f-4458-b2cf-3c7b515747e5",
+        "HOTH4.json|7|5|1f62a62f-511e-4289-b414-f5e5aeca49a9,5980b10f-357d-4f4f-aeab-16f689f71de5,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,c8062d94-a52f-4458-b2cf-3c7b515747e5",
+        "HOTH5.json|5|3|38fbc9d3-4102-4439-a700-5b6e239ee814,dcd58dac-f855-4582-9195-c8d30a25c54b,fc27b286-ed82-46d0-86ed-7d51ecafef08",
+        "HOTH6.json|2|2|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,c8062d94-a52f-4458-b2cf-3c7b515747e5",
+        "JABBA1.json|9|5|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,c8062d94-a52f-4458-b2cf-3c7b515747e5,dd1cde18-31f7-40af-b870-c40679beb7f0,ee22b88a-3c51-4921-a0c0-1e0320a755fd",
+        "JABBA12.json|4|1|0bb95897-936f-4137-9ae4-1052ec8ff098",
         "JABBA14.json|5|2|71503db5-2165-418b-a6d8-102cf990ba19,e98b1127-0ca0-4b0e-aa9e-543c8c207f9a",
-        "JABBA15.json|2|1|5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+        "JABBA15.json|2|2|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,c8062d94-a52f-4458-b2cf-3c7b515747e5",
         "JABBA2.json|8|2|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,c8062d94-a52f-4458-b2cf-3c7b515747e5",
+        "JABBA3.json|5|2|945c8854-e3e0-4244-aba5-f2bbcdca66e6,ca2f1800-57ef-463e-a3ab-c8b35b59a295",
+        "JABBA4.json|2|1|78ca65a1-8a3c-41d2-8dfb-b7eb42719f66",
         "JABBA5.json|3|1|64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
-        "JABBA7.json|10|1|0edc5995-7760-4611-bfb0-0d9323942ae4",
+        "JABBA7.json|10|4|0edc5995-7760-4611-bfb0-0d9323942ae4,2abce296-f640-49af-993a-735b7e11cb86,b2ee9618-f1bd-452f-8022-d29a0b342ee7,d0aeea30-0de5-45d5-9246-f47a465480af",
         "JABBA8.json|4|2|c38d0068-5f0e-4a77-a21d-04e622adc520,ee06ae5c-c814-4c37-bb11-ee096e716915",
-        "JABBA9.json|9|1|5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+        "JABBA9.json|9|7|33b5f6c9-c308-478d-b29e-d8a9a94ae77f,44d65754-dc3f-465a-ae50-9a473035952a,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,7413969c-796f-4d4c-89f5-59d39a075463,aa8d4f0c-3511-45d9-8583-08e56fe445d6,c5b8102b-1660-4ac6-b1f2-b782be2efffa,c8062d94-a52f-4458-b2cf-3c7b515747e5",
+        "LOTHAL1.json|3|3|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,c8062d94-a52f-4458-b2cf-3c7b515747e5",
         "LOTHAL3.json|5|2|4c9dc91b-9115-404a-a37e-8f06cbb07c45,d1899911-c671-40f9-ba86-b113bdd9518a",
-        "LOTHAL4.json|4|1|5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+        "LOTHAL4.json|4|4|0575ba7c-00e8-48f3-9da6-dbe3c1dc666d,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,bc73ffeb-be9c-4854-b372-1d161e13630f,c8062d94-a52f-4458-b2cf-3c7b515747e5",
         "LOTHAL5.json|3|2|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,c8062d94-a52f-4458-b2cf-3c7b515747e5",
         "OTHER1.json|3|1|c8062d94-a52f-4458-b2cf-3c7b515747e5",
         "OTHER12.json|4|1|a523f2be-ada0-4ece-a32c-8813d0a2a60f",
         "OTHER13.json|5|3|38914952-e3f1-4b24-8c7e-9fc587efe1ec,4c600620-9135-41f6-a6bc-4bce2141e1b9,754b68c8-b523-4c3a-872e-7d86fa29a1fd",
         "OTHER14.json|4|4|2f23baa7-0857-46ae-a79a-3f0c3d8ef0e3,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,83857f4a-bd42-4930-92ed-87109bbc48e1,c8062d94-a52f-4458-b2cf-3c7b515747e5",
-        "OTHER15.json|6|2|a2ab878c-79d9-43f3-9a6e-aa64a4eef7b2,d486b2a6-0001-4a6b-9172-983eb7a7b671",
-        "OTHER19.json|4|1|aa5c6e13-ae44-4593-8b03-3baba0ba326c",
+        "OTHER15.json|6|3|a2ab878c-79d9-43f3-9a6e-aa64a4eef7b2,cf90f3fa-de1d-4b9e-858c-73f2e5718255,d486b2a6-0001-4a6b-9172-983eb7a7b671",
+        "OTHER18.json|3|3|691f5f8d-7a1e-46b9-a9ef-d8a78074e1c9,a875ccca-093d-4ac7-8da9-5046212196f8,ca34616f-d7b7-4fca-ab97-d749a7b166f3",
+        "OTHER19.json|4|4|0d5a85cd-62f6-41ad-8438-56add3a72b13,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,aa5c6e13-ae44-4593-8b03-3baba0ba326c,c8062d94-a52f-4458-b2cf-3c7b515747e5",
         "OTHER20.json|2|2|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,c8062d94-a52f-4458-b2cf-3c7b515747e5",
         "OTHER21.json|4|3|2c80523c-0fcb-4d95-947f-08909912bede,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,d47765c7-792b-44c8-9a94-2a29928e5449",
-        "OTHER22.json|5|1|64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
-        "OTHER24.json|6|4|2e35c1c1-e257-4195-ae0a-0b94cbd3e374,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,c1724cd9-17cd-478a-87aa-2bf631d25013,e86e413d-50d1-462a-949d-7eadf3228ecc",
-        "OTHER26.json|3|1|114be456-88e4-4bb8-81b4-c3ca3186bd90",
+        "OTHER22.json|5|5|1b08c84b-5d3b-4f76-a624-eb2b9175768a,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,c8062d94-a52f-4458-b2cf-3c7b515747e5,fbf0d4c4-58df-4716-9c5a-7cbc0c85d75e",
+        "OTHER24.json|6|6|2e35c1c1-e257-4195-ae0a-0b94cbd3e374,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,c1724cd9-17cd-478a-87aa-2bf631d25013,c8062d94-a52f-4458-b2cf-3c7b515747e5,e86e413d-50d1-462a-949d-7eadf3228ecc",
+        "OTHER26.json|3|3|114be456-88e4-4bb8-81b4-c3ca3186bd90,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,c8062d94-a52f-4458-b2cf-3c7b515747e5",
         "OTHER27.json|4|2|98aa7b67-4208-466d-91d9-34db2b0c42e9,ac4c7f78-1a60-4faf-b94f-beb3f14f0777",
-        "OTHER28.json|3|2|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,c8062d94-a52f-4458-b2cf-3c7b515747e5",
+        "OTHER28.json|3|3|51b8d95e-bc5e-423b-82ca-a6e02f70df32,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,c8062d94-a52f-4458-b2cf-3c7b515747e5",
         "OTHER29.json|3|1|63923376-f691-466d-af92-e30b36bea0df",
         "OTHER3.json|3|1|c8062d94-a52f-4458-b2cf-3c7b515747e5",
         "OTHER30.json|5|4|114faa29-2c9a-4422-904d-fdd1915c70dc,2e35c1c1-e257-4195-ae0a-0b94cbd3e374,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
         "OTHER33.json|5|5|1be7eabf-530e-44dd-b1d6-bfdcedde0f1d,28a70da5-feac-4fa0-a1ea-8c683aba98f2,35ee83a5-30ce-48b4-907b-ccc47e77e3ad,a63cc7fd-07e5-46c7-9781-ddb412bd0e4c,c8062d94-a52f-4458-b2cf-3c7b515747e5",
+        "OTHER34.json|8|6|0b0fb958-d110-44fd-ae3b-3a870a22f0ab,203fc4b4-2be1-41d9-a12d-f2dbddd2e4d4,255926e7-40cf-46a6-982d-9f313ee6f8c4,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,732f5d61-0f20-4ca7-8aeb-e8c1f509ffa8,73a575f6-dbfb-40a7-9ddf-35e0209e4b0f",
         "OTHER35.json|3|3|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,c8062d94-a52f-4458-b2cf-3c7b515747e5,d7ebcb77-84f8-42b8-a7b2-133ae1952eee",
         "OTHER36.json|5|2|8ce1e2f1-7a86-4e0f-a582-c1560288f3d0,f66bc97e-78dd-40c1-a1a8-ff28d8482f69",
         "OTHER37.json|2|2|64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,c8062d94-a52f-4458-b2cf-3c7b515747e5",
-        "OTHER39.json|5|1|c8062d94-a52f-4458-b2cf-3c7b515747e5",
+        "OTHER39.json|5|2|64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,c8062d94-a52f-4458-b2cf-3c7b515747e5",
         "OTHER4.json|4|4|a43ebea6-b1cf-4776-aa62-0f09dbdd6554,c8062d94-a52f-4458-b2cf-3c7b515747e5,f65f6be9-6a8f-4a73-9974-8af08307e5ff,f7900d85-8c56-49ca-87dc-9430a2df56a3",
         "OTHER40.json|5|5|2e35c1c1-e257-4195-ae0a-0b94cbd3e374,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,8b502450-a1df-4cb0-9cd4-c9412392ecff,c8062d94-a52f-4458-b2cf-3c7b515747e5",
         "OTHER5.json|2|2|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,c8062d94-a52f-4458-b2cf-3c7b515747e5",
         "OTHER7.json|4|2|6d502bbb-3807-4243-8ede-676f0b1557fa,9a453ac7-3eed-4997-a7ea-aa92367f9f5a",
         "OTHER8.json|3|1|36d05822-7bb5-4387-993b-cdaa85609fd8",
-        "TWIN2.json|3|1|5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
-        "TWIN4.json|8|4|0bf24492-f8ec-40a5-964d-327c6421f19f,70f2c672-3792-4a55-87f2-b1de449bc43c,c5ce6da4-f003-41b4-8ebb-d523ca3a1981,d8fb385b-cccc-4ecc-a57b-58a701642533",
-        "TWIN5.json|4|3|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,c8062d94-a52f-4458-b2cf-3c7b515747e5",
-        "TWIN6.json|5|2|d1bd8711-c951-4fa9-8018-7a7217f64c97,e48bdeff-3417-47ee-8c15-6561dc1bee3c",
+        "TWIN2.json|3|2|5bdffef2-c7c7-4e16-ab66-dca82b0481fd,c8062d94-a52f-4458-b2cf-3c7b515747e5",
+        "TWIN4.json|8|6|0bf24492-f8ec-40a5-964d-327c6421f19f,70f2c672-3792-4a55-87f2-b1de449bc43c,b7afc1ad-fe48-46cd-b6fb-fb7c213a9433,c5ce6da4-f003-41b4-8ebb-d523ca3a1981,d8fb385b-cccc-4ecc-a57b-58a701642533,f03799e6-8f27-4c11-aead-c99de0b1e8a1",
+        "TWIN5.json|4|4|2e35c1c1-e257-4195-ae0a-0b94cbd3e374,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2,c8062d94-a52f-4458-b2cf-3c7b515747e5",
+        "TWIN6.json|5|5|18157e8e-9031-48bb-9b06-fbb3a5341cff,5bdffef2-c7c7-4e16-ab66-dca82b0481fd,c8062d94-a52f-4458-b2cf-3c7b515747e5,d1bd8711-c951-4fa9-8018-7a7217f64c97,e48bdeff-3417-47ee-8c15-6561dc1bee3c",
     };
 
     static void RunMassiveFilterPins()
@@ -906,8 +1083,8 @@ public static class MassiveInteriorGate
 
         if (sumActive != 523) Fail("authored-active DP total " + sumActive + " != pinned 523");
         else Ok("rails 2-5 feed one authored-active pool per mission: 523 DPs across the corpus");
-        if (sumBannedActive != 167) Fail("Banned-among-active total " + sumBannedActive + " != pinned 167");
-        else Ok("167 of them sit Banned: the hard filter's corpus delta for Massive cards without a D6 override");
+        if (sumBannedActive != 256) Fail("Banned-among-active total " + sumBannedActive + " != pinned 256");
+        else Ok("256 of them sit Banned: the hard filter's corpus delta for Massive cards without a D6 override");
 
         // CORE4 lane (the census' authored-indoor mission): DG073 keeps the
         // FULL pool (D6 override from the authored indoor placement), DG014

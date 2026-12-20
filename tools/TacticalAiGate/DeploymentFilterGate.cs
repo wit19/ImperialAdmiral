@@ -152,8 +152,8 @@ public static class DeploymentFilterGate
            "one tactical seam, no second entry: no rail bypasses the hard filter (popup carries no own filter)");
         Ok(rf.FilterDpCalls == 2 && rf.LegacyRandom,
            "trait filter intact (both FilterDP sites) + legacy random line verbatim: the Massive tile filter sits BEHIND both, tactical-OFF stays bit-identical");
-        Ok(rf.SumActive == 523 && rf.SumBannedActive == 167 && rf.MissionsWithBannedActive == 78,
-           "filtered pool delta pinned: 167 of 523 authored-active DPs (78 missions) drop for Massive cards without a D6 override");
+        Ok(rf.SumActive == 523 && rf.SumBannedActive == 256 && rf.MissionsWithBannedActive == 95,
+           "filtered pool delta pinned: 256 of 523 authored-active DPs (95 missions) drop for Massive cards without a D6 override");
 
         Console.WriteLine(fails == 0 ? "DeploymentFilterGate: ALL PASS"
                                      : "DeploymentFilterGate: " + fails + " FAILURES");

@@ -16,20 +16,30 @@
 # FAILT CLOSED, wenn es eine einzige unmatching enumerierte id gibt - das
 # Gesetz verweigert den Ship, wenn die Enumeration Luecken hat." Implemented
 # as exit(1) on: mission count != 138; any placed tile without a dimensions
-# descriptor; any RR-enumerated core id (19..36 both sides, 38/39 both sides)
-# missing from dimensions.json; an authored DP reference whose GUID resolves
+# descriptor; any FAQ-v4-enumerated (expansion, side, id) missing from
+# dimensions.json; an authored DP reference whose GUID resolves
 # neither to a DeploymentPoint entity nor to a known editor sentinel; a tile
 # expansion index outside the Expansion enum; duplicate card ids.
 #
-# THE PINNED RR ENUMERATION (D1 - the tile enumeration is the LAW, the biome
+# THE PINNED ENUMERATION (D1 - the tile enumeration is the LAW, the biome
 # field is only evidence; "RR ist die Mutter aller Interior-Regeln", T.
-# 09.11). The rulebook's Core-tile interior list, quoted into the tool as the
-# only authority for the core ban:
-#   RR interior (BANNED):  19A-36A and 19B-36B  -> 18 tiles x 2 sides = 36
-#   RR exterior (OPEN):    38A/38B, 39A/39B
-# Scope of the enumeration is the CORE expansion (the physical base-game
-# tiles). Expansion sets that NUMERICALLY overlap (Hoth ids 19..28) are NOT
-# covered by this enumeration - the pin is keyed (expansion=="Core", id).
+# 09.11). Authority upgraded to FAQ v4 (effective 6.12.19, swi_faq_v4.pdf,
+# TERRAIN section) - the complete printed interior list over all shipped
+# expansions, side-exact:
+#   Core    19A-36A and 19B-37B                    (FAQ adds 37B - the RRG
+#                                                  era text ended at 19B-36B)
+#   Hoth    01B-20B and 22B-24B                    (A side not listed)
+#   Twin    01A-07A and 01B-03B
+#   Bespin  01A-10A and 01B-12B
+#   Jabba   02A, 07A, 10A, 13A, 15A, 17A,
+#           01B-02B, 05B, 07B, 09B-13B, 15B, 17B
+#   Empire  01A-12A and 15A-18A                    (B side not listed)
+#   Lothal  01A, 03A-08A, 11A-12A, 03B, 08B, 11B
+# The printed closure sentence ("Any space that is not an interior space is
+# an exterior space") makes every OTHER shipped tile exterior: for the seven
+# enumerated expansions every row is law-complete - interior by the list,
+# exterior by the closure. The pin is keyed (expansion, side, id); numeric
+# overlap across expansions stays harmless (spec 7 error class).
 # The MassiveInteriorGate hop (H2) re-pins the enumeration inside TacticalAI
 # and fails the build on an unmatched id; this census is the data-side twin
 # of that gate.
@@ -151,8 +161,25 @@ PX_PER_HEX = 10.0
 # Lothal, Other. (The 07.11 geometry census list omitted Other - index 7
 # tiles exist; this census pins the full enum and fails closed out of range.)
 EXPANSIONS = ["Core", "Twin", "Hoth", "Bespin", "Jabba", "Empire", "Lothal", "Other"]
-RR_INTERIOR_IDS = set(range(19, 37))          # RR: 19A-36A and 19B-36B
-RR_EXTERIOR_IDS = {38, 39}                    # RR: 38A/38B, 39A/39B
+# FAQ v4 interior enumeration, keyed (expansion, side) -> explicit id list.
+# Side-asymmetric on purpose (Core 37A exterior vs 37B interior). The
+# closure sentence covers every non-listed shipped tile (exterior).
+RR_INTERIOR_IDS = {
+    ("Core",   "A"): set(range(19, 37)),
+    ("Core",   "B"): set(range(19, 38)),
+    ("Hoth",   "B"): set(range(1, 21)) | set(range(22, 25)),
+    ("Twin",   "A"): set(range(1, 8)),
+    ("Twin",   "B"): set(range(1, 4)),
+    ("Bespin", "A"): set(range(1, 11)),
+    ("Bespin", "B"): set(range(1, 13)),
+    ("Jabba",  "A"): {2, 7, 10, 13, 15, 17},
+    ("Jabba",  "B"): {1, 2, 5, 7, 9, 10, 11, 12, 13, 15, 17},
+    ("Empire", "A"): set(range(1, 13)) | set(range(15, 19)),
+    ("Lothal", "A"): {1, 3, 4, 5, 6, 7, 8, 11, 12},
+    ("Lothal", "B"): {3, 8, 11},
+}
+RR_EXTERIOR_IDS = {("Core", "A"): {38, 39}, ("Core", "B"): {38, 39}}
+RR_EXPANSIONS = ["Core", "Twin", "Hoth", "Bespin", "Jabba", "Empire", "Lothal"]
 OPEN_BIOMES = {"Streets", "Desert", "Plains", "Snow", "Ice", "Forest"}
 AMBIG_BIOMES = {"Halls", "Jabba", "Imperial", "None", "Menu"}
 NULL_GUID = "00000000-0000-0000-0000-000000000000"
@@ -219,22 +246,28 @@ def rect_of(x, y, rot, w, h):
     return None
 
 
-def tile_status(expansion, tid, biome):
-    """Return (pinned_status, candidate_status). pinned_status only knows the
-    RR enumeration (everything else is UNKNOWN - the law has no row yet);
-    candidate_status is the fail-open reading the census reports per D2."""
-    pinned = "UNKNOWN"
-    candidate = "UNKNOWN"
-    if expansion == "Core" and tid in RR_INTERIOR_IDS:
+def tile_status(expansion, side, tid, biome):
+    """Return (pinned_status, candidate_status). pinned_status knows the
+    FAQ v4 enumeration: interior by the printed list, exterior by explicit
+    list or the closure sentence; everything outside the seven enumerated
+    expansions is UNKNOWN (the law has no row yet). candidate_status is
+    what the RUNTIME law resolves to for enumerated rows (the enumeration
+    overrides the biome evidence) and the fail-open biome reading
+    elsewhere, per D2."""
+    if RR_INTERIOR_IDS.get((expansion, side)) is not None and \
+       tid in RR_INTERIOR_IDS[(expansion, side)]:
         return ("BANNED", "BANNED")
-    if expansion == "Core" and tid in RR_EXTERIOR_IDS:
+    if RR_EXTERIOR_IDS.get((expansion, side)) is not None and \
+       tid in RR_EXTERIOR_IDS[(expansion, side)]:
         return ("OPEN", "OPEN")
-    # Strict D1/9.1 reading: the law rows are the RR enumeration (core
-    # 19..36 both sides -> Interior; 38/39 -> Outdoor) and SIGNED crosswalk
-    # rows only. Every OTHER id - core 1..18/37 included - has NO law row:
+    if expansion in RR_EXPANSIONS:
+        # closure sentence: enumerated expansion, not listed -> exterior.
+        # Keyed per side; numeric overlap across expansions stays harmless.
+        return ("OPEN", "OPEN")
+    # Not covered by the printed enumeration (future expansion data):
     # pinned stays UNKNOWN and the candidate reading is the biome evidence
     # below (runtime: fail-OPEN + forensic log, D2). The census does not
-    # widen the enumeration beyond what the RR/T. text names.
+    # widen the enumeration beyond what the official text names.
     if biome == "Interior":
         return ("UNKNOWN", "BANNED_CANDIDATE")
     if biome in OPEN_BIOMES:
@@ -310,11 +343,16 @@ def main():
             fail("duplicate dimensions descriptor " + str(key))
         dims[key] = (int(e["width"]), int(e["height"]),
                      e.get("biomeA") or "None", e.get("biomeB") or "None")
-    # RR fail-closed existence: every enumerated id must have a descriptor.
-    for i in sorted(RR_INTERIOR_IDS | RR_EXTERIOR_IDS):
-        if ("Core", i) not in dims:
-            fail("RR-enumerated core tile id %d has NO dimensions descriptor "
-                 "- the law refuses to ship on a hole in the enumeration" % i)
+    # FAQ-v4 fail-closed existence: every enumerated (expansion, side, id)
+    # must have a dimensions descriptor - a hole in the shipped data under
+    # a printed interior id is a law-free Massive tile, the one thing the
+    # law refuses to ship.
+    for (exps, side), ids in sorted(RR_INTERIOR_IDS.items()):
+        for i in sorted(ids | RR_EXTERIOR_IDS.get((exps, side), set())):
+            if (exps, i) not in dims:
+                fail("FAQ-v4-enumerated tile %s%s%d has NO dimensions "
+                     "descriptor - the law refuses to ship on a hole in "
+                     "the enumeration" % (exps, side, i))
 
     # ---------------- card data (shipped, live IsMassive source) ----------
     cards = {}
@@ -433,7 +471,7 @@ def main():
                     warnings.append("%s: tile %s rotation %s not a 90 deg "
                                     "multiple - rect skipped" % (mfile, t.get("name"), rot))
                     continue
-                pinned, cand = tile_status(exp, tid, biome)
+                pinned, cand = tile_status(exp, side, tid, biome)
                 tiles.append((r, secguid, exp, tid, side, biome, pinned, cand))
                 sec_tile_sets.setdefault(secguid, []).append((pinned, cand))
                 ev = identity_evidence.setdefault((exp, tid, side), {
@@ -785,9 +823,9 @@ def main():
     rows = []
     for (exp, tid), (w, h, ba, bb) in dims.items():
         for side, biome in (("A", ba), ("B", bb)):
-            pinned, cand = tile_status(exp, tid, biome)
+            pinned, cand = tile_status(exp, side, tid, biome)
             ev = identity_evidence.get((exp, tid, side))
-            rr = exp == "Core" and (tid in RR_INTERIOR_IDS or tid in RR_EXTERIOR_IDS)
+            rr = exp in RR_EXPANSIONS   # FAQ v4: list or closure sentence
             rows.append({
                 "biome": biome,
                 "candidate_status": cand,
@@ -825,12 +863,13 @@ def main():
         f.write(doc)
     payload = {"generated_by": "tools/massive_interior_census.py - regenerate, "
                                "never hand-edit",
-               "law": ("rows are CROSSWALK CANDIDATES only (spec D1/D2): the "
-                       "runtime crosswalk may hold RR core enumerations plus "
-                       "T.-SIGNED rows alone; candidate_status is the "
-                       "census reading, t_ruling is the signature slot "
-                       "(null until signed). An unverified expansion row "
-                       "reads fail-OPEN at runtime with a forensic log line "
+               "law": ("rows are decided by the FAQ v4 enumeration (interior "
+                       "list or closure sentence) - candidate_status names "
+                       "that reading for the seven enumerated expansions; "
+                       "t_ruling is the signature slot for expansions the "
+                       "printed text does not cover (null until signed). An "
+                       "uncovered expansion row reads fail-OPEN at runtime "
+                       "with a forensic log line "
                        "(D2). Unmatched expansion ids must not enter the "
                        "crosswalk - the MassiveInteriorGate hop ships a "
                        "closed enum (D1)."),
@@ -871,8 +910,9 @@ def build_doc(campaigns, per_mission, identity_evidence, dp_identity_kind,
     add("")
     add("Scope: spec `docs/CONCEPT_massive_interior_v1.md` v1.3 section 5-H1 "
         "(census only - no law ships from this document; every status below "
-        "is the RR enumeration or an UNSIGNED candidate row pending a "
-        "T. signature per row, D2).")
+        "is the FAQ v4 enumeration or, for expansions the printed text does "
+        "not cover, an UNSIGNED candidate row pending a T. signature per "
+        "row, D2).")
     add("")
     add("## 1. Massive identity (shipped card data)")
     add("")
@@ -925,43 +965,61 @@ def build_doc(campaigns, per_mission, identity_evidence, dp_identity_kind,
         "'\\r' gap is ever fixed. The gap itself is a live-code finding for "
         "a later hop, not something P41a touches.")
     add("")
-    add("## 2. The pinned RR enumeration (law, not evidence)")
+    add("## 2. The pinned enumeration - FAQ v4 (law, not evidence)")
     add("")
-    add("- **BANNED** - core expansion, tileID 19..36, both sides (RR "
-        "interior list 19A-36A and 19B-36B; 36 tile sides).")
-    add("- **OPEN**  - core expansion, tileID 38 and 39, both sides (RR "
-        "outdoor text, T. 08.11 - the only outdoor text the law names).")
-    add("- **UNKNOWN** - every other id (core 1..18 and 37 included): the "
-        "enumeration ships no law row for them, so the pinned reading stays "
-        "UNKNOWN; the candidate reading is the biome evidence (core 1..18 "
-        "are Forest/Desert biomes). Runtime reading of an UNKNOWN row is "
-        "fail-OPEN + forensic log (D2) - the census never widens the law "
-        "beyond the enumerated text.")
-    add("- Fail-closed verified: every RR-enumerated core id resolves to a "
-        "dimensions descriptor in this run.")
+    add("Authority: official FFG FAQ version 4 (effective 6.12.19), "
+        "swi_faq_v4.pdf, TERRAIN section - the complete interior tile "
+        "enumeration, side-exact, over all seven shipped expansions:")
     add("")
-    add("Biome-field evidence for the D1 precedence claim: core tiles "
-        "19..36 all carry `biomeA=\"Imperial\", biomeB=\"Interior\"` - the "
-        "RR pins BOTH sides interior, so the label `Imperial` is NOT outdoor "
-        "evidence. Core 39B is `biomeB=\"None\"` and the RR pins it outdoor, "
-        "so `None` is not interior evidence either. This is why every "
-        "`Halls/Jabba/Imperial/None/Menu` expansion row is an AMBIGUOUS "
-        "candidate, never auto-banned.")
+    add("- **Core** 19A-36A and 19B-37B (the RRG-era text ended at 19B-36B; "
+        "FAQ v4 adds 37B - side asymmetry: 37A is forest exterior).")
+    add("- **Return to Hoth** 01B-20B and 22B-24B (A side never listed - "
+        "snow exterior; 21B is the printed gap, named SNOW by the same "
+        "document).")
+    add("- **Twin Shadows** 01A-07A and 01B-03B.")
+    add("- **The Bespin Gambit** 01A-10A and 01B-12B.")
+    add("- **Jabba's Realm** 02A, 07A, 10A, 13A, 15A, 17A, 01B-02B, 05B, "
+        "07B, 09B-13B, 15B, 17B.")
+    add("- **Heart of the Empire** 01A-12A and 15A-18A (B side never "
+        "listed; 13A/14A are the printed gap, named CITY by the same "
+        "document).")
+    add("- **Tyrants of Lothal** 01A, 03A-08A, 11A-12A, 03B, 08B, 11B "
+        "(2A/9A/10A are the printed gap, named FOREST by the same "
+        "document).")
+    add("")
+    add("- **BANNED** - every (expansion, side, id) in the lists above.")
+    add("- **OPEN** - the explicit RRG sentence (core 38A/38B/39A/39B) "
+        "plus the printed CLOSURE sentence: \"Any space that is not an "
+        "interior space is an exterior space\" - every shipped tile not "
+        "listed interior is exterior BY LAW, not by census guess.")
+    add("- **UNKNOWN** - expansions outside the seven enumerated sets "
+        "(none shipped): the candidate reading is the biome evidence and "
+        "the runtime reading is fail-OPEN + forensic log (D2).")
+    add("- Fail-closed verified: every enumerated (expansion, side, id) "
+        "resolves to a dimensions descriptor in this run.")
+    add("")
+    add("Biome-field evidence lost its law role where the enumeration "
+        "speaks: core 19..36 carry `biomeA=\"Imperial\"` and are pinned "
+        "interior; core 39B is `biomeB=\"None\"` and pinned outdoor; Hoth "
+        "5B-20B carry `biomeB=\"Ice\"` and FAQ v4 pins them interior (ice "
+        "caves inside the base); Hoth 27B/28B and Twin 7B/10B/11B carry "
+        "`biome=\"Interior\"` and FAQ v4 lists them NOT interior - exterior "
+        "by closure. The label is texture, the printed list is law.")
     add("")
     add("## 3. Tile inventory (placed in shipped missions)")
     add("")
-    add("Every (expansion, tileID, side) actually placed on a shipped map, "
-        "with the D2 candidate reading. `pinned` = RR enumeration only "
-        "(core rows); `candidate` = census reading of the biome field "
-        "(unsigned).")
+    add("Every (expansion, tileID, side) actually placed on a shipped map. "
+        "`pinned` = FAQ v4 enumeration (interior list or closure sentence); "
+        "`candidate` = what the runtime law resolves to (enumeration where "
+        "it speaks, biome evidence - unsigned - where it does not).")
     add("")
     add("| expansion | tileID | side | biome | placed | DP anchors | pinned | candidate | t_ruling |")
     add("|---|---|---|---|---|---|---|---|---|")
     for (exp, tid, side) in sorted(identity_evidence.keys()):
         ev = identity_evidence[(exp, tid, side)]
-        pinned, cand = tile_status(exp, tid, ev["biome"])
-        rr = exp == "Core" and (tid in RR_INTERIOR_IDS or tid in RR_EXTERIOR_IDS)
-        sig = ("RR law (no signature needed)" if rr
+        pinned, cand = tile_status(exp, side, tid, ev["biome"])
+        rr = exp in RR_EXPANSIONS
+        sig = ("FAQ v4 enumeration (no signature needed)" if rr
                else "unsigned - census decision is T.' signature line")
         add("| %s | %d | %s | %s | %d | %d | %s | %s | %s |"
             % (exp, tid, side, ev["biome"], ev["placements"],
@@ -1193,23 +1251,23 @@ def build_doc(campaigns, per_mission, identity_evidence, dp_identity_kind,
     add("")
     add("## 10. What the enumeration does NOT cover")
     add("")
-    add("- **RR scope**: the pinned enumeration is the CORE expansion only. "
-        "Hoth tile ids 19..28 NUMERICALLY overlap the RR interior range but "
-        "are different physical tiles - the crosswalk keys on "
-        "(expansion, tileID, side) and a bare 'id in 19..36' rule would "
-        "wrongly ban them (the one error class named in spec 7). The same "
-        "keying keeps a Core-19 placed in another campaign correctly BANNED "
-        "(same physical tile).")
-    add("- **Biome gaps**: no shipped `Halls/Jabba/Imperial/None/Menu` row "
-        "is signed. Halls (Bespin/Empire) and Jabba-palace tiles are exactly "
-        "the RR 'Hallen' class the rulebook would need its own interior "
-        "rules for; `Imperial` appears as the A-side of the core interior "
-        "tiles themselves; `None` appears on core 38/39 which the RR pins "
-        "outdoor. Every such row stays AMBIGUOUS until a T. signature "
-        "(the signature slot is `t_ruling` in "
-        "`tools/massive_interior_crosswalk_candidates.json`, mirrored per "
-        "row in the doc's census table). Runtime consequence until signed: "
-        "D2 fail-OPEN + one forensic log line per activation.")
+    add("- **Expansion scope**: the pinned enumeration is the FAQ v4 text "
+        "over the seven shipped expansions. An expansion OUTSIDE that text "
+        "(future data) is UNKNOWN and reads fail-OPEN + forensic log (D2) - "
+        "the census never widens the law beyond the printed document. "
+        "Numeric overlap across expansions stays harmless: the crosswalk "
+        "keys on (expansion, tileID, side), so a bare 'id in 19..36' rule "
+        "is the one error class named in spec 7 and no shipped code ever "
+        "applies it unscoped. Side is part of the key for the same reason: "
+        "Core 37A exterior vs 37B interior.")
+    add("- **Biome labels are evidence only**: no shipped `Halls/Jabba/"
+        "Imperial/None/Menu` row needs a signature anymore - FAQ v4 decided "
+        "every shipped (expansion, side, id) either interior (list) or "
+        "exterior (closure sentence). The `t_ruling` signature slot stays "
+        "live for expansions the printed text does not cover (mirrored per "
+        "row in the doc's census table). For an uncovered expansion the "
+        "runtime consequence stays fail-OPEN + one forensic log line per "
+        "activation.")
     add("- **DP-GUID assignment method**: the app itself never maps a "
         "Deployment Point to a tile (all runtime logic rides mapSectionOwner); "
         "the assignment above is a CENSUS method, not runtime truth. Seam "

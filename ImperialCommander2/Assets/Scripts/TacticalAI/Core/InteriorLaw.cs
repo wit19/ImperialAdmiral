@@ -81,7 +81,7 @@ namespace TacticalAI.Core
         public readonly string Side;        // "A"/"B", normalized by the GetBiomeType law
         public readonly string Biome;       // per-side BiomeType label as shipped
         public readonly string Candidate;   // H1 census reading ("BANNED_CANDIDATE" = unsigned interior evidence)
-        public readonly bool RrEnumerated;  // row named by the RR core enumeration
+        public readonly bool RrEnumerated;  // row decided by the FAQ v4 enumeration (interior list or closure sentence)
         public readonly string Ruling;      // T. signature; "" = unsigned
 
         public CrosswalkRow(string expansion, string tileId, string side,
@@ -114,24 +114,121 @@ namespace TacticalAI.Core
         public const string OverrideUnverified = "override_unverified";    // authored DP Ambiguous -> NO lift, ban stays (v1.3 finding 4)
         public const string OverrideOutdoorNoneed = "outdoor_noneed";      // authored DP Open -> nothing to lift
 
-        // RR enumeration (the printed law, Core expansion only):
-        //   19A-36A and 19B-36B interior (banned); 38A/38B/39A/39B exterior.
-        public const int RrInteriorFirst = 19;
-        public const int RrInteriorLast = 36;
+        // --------------------------------------------------- enumeration ----
+        // THE PRINTED LAW, FAQ v4 (effective 6.12.19) - the complete interior
+        // tile enumeration over all seven shipped expansions, quoted verbatim
+        // from the official FFG document (swi_faq_v4.pdf, TERRAIN section;
+        // cross-check record: docs/COUPLING_tile_ids_v1.md):
+        //   Core game tiles 19A-36A and 19B-37B
+        //   Return to Hoth tiles 01B-20B and 22B-24B
+        //   Twin Shadows tiles 01A-07A and 01B-03B
+        //   The Bespin Gambit tiles 01A-10A and 01B-12B
+        //   Jabba's Realm tiles 02A, 07A, 10A, 13A, 15A, 17A,
+        //                      01B-02B, 05B, 07B, 09B-13B, 15B, 17B
+        //   Heart of the Empire tiles 01A-12A and 15A-18A
+        //   Tyrants of Lothal tiles 01A, 03A-08A, 11A-12A, 03B, 08B, 11B
+        // The RRG-era wording this replaces ("19A-36A and 19B-36B", Core
+        // only) is the pre-FAQ text; FAQ v4 is the current authority and
+        // added 37B plus every expansion list. The closure sentence of the
+        // printed law - "Any space that is not an interior space is an
+        // exterior space" - makes every non-enumerated shipped tile
+        // EXTERIOR; the enumeration is per SIDE (side matters: Core 37A is
+        // forest exterior while 37B is interior).
+        // Explicit exterior list (the RRG sentence kept for the record;
+        // for the enumerated expansions the closure sentence covers it).
         public const int RrExteriorFirst = 38;
         public const int RrExteriorLast = 39;
 
-        /// <summary>True iff (Core expansion) id+side is RR-enumerated
-        /// interior (banned). Keyed (expansion, id) - expansion ids never
-        /// join the enumeration (census section 10).</summary>
-        public static bool RrInterior(string expansion, int tileId)
+        static readonly string[] RrEnumeratedExpansions =
+            { "Core", "Hoth", "Twin", "Bespin", "Jabba", "Empire", "Lothal" };
+
+        static int[] Range(int a, int b)
         {
-            return expansion == "Core" && tileId >= RrInteriorFirst && tileId <= RrInteriorLast;
+            var r = new int[b - a + 1];
+            for (int i = 0; i < r.Length; i++) r[i] = a + i;
+            return r;
         }
 
-        public static bool RrExterior(string expansion, int tileId)
+        static int[] Join(params int[][] parts)
         {
-            return expansion == "Core" && tileId >= RrExteriorFirst && tileId <= RrExteriorLast;
+            var list = new System.Collections.Generic.List<int>();
+            foreach (var p in parts) if (p != null) list.AddRange(p);
+            list.Sort();
+            return list.ToArray();
+        }
+
+        /// <summary>True iff (expansion, side, id) is FAQ-v4-enumerated
+        /// INTERIOR (banned). Side is a REQUIRED key (the printed ranges are
+        /// side-asymmetric). Keyed (expansion, side, id) - expansions
+        /// outside the seven enumerated sets never join (census section 10
+        /// numeric-overlap law, kept for future expansion data).</summary>
+        public static bool RrInterior(string expansion, string side, int tileId)
+        {
+            int[] ids = InteriorIdsFor(expansion, NormalizeSide(side));
+            if (ids == null) return false;
+            foreach (var i in ids) if (i == tileId) return true;
+            return false;
+        }
+
+        /// <summary>True iff the FAQ v4 enumeration names this tile EXPLICIT
+        /// exterior (Core 38/39, the RRG sentence). The closure sentence
+        /// (not-enumerated -> exterior) is NOT folded in here: it is applied
+        /// at the row level in StatusForRow, so a phantom id without a
+        /// shipped row stays the loud row_missing fail-open it always was.</summary>
+        public static bool RrExterior(string expansion, string side, int tileId)
+        {
+            return expansion == "Core" && tileId >= RrExteriorFirst &&
+                   tileId <= RrExteriorLast;
+        }
+
+        /// <summary>True iff the expansion is covered by the FAQ v4
+        /// enumeration at all (then: a shipped row of it is law-complete -
+        /// interior by list, exterior by the closure sentence).</summary>
+        public static bool RrCovers(string expansion)
+        {
+            foreach (var e in RrEnumeratedExpansions)
+                if (e == expansion) return true;
+            return false;
+        }
+
+        static int[] InteriorIdsFor(string expansion, string side)
+        {
+            int[] a, b;
+            InteriorIdsFor(expansion, out a, out b);
+            return side == "A" ? a : b;
+        }
+
+        internal static void InteriorIdsFor(string expansion,
+                                            out int[] sideA, out int[] sideB)
+        {
+            sideA = null; sideB = null;
+            switch (expansion)
+            {
+                case "Core":   sideA = Range(19, 36); sideB = Range(19, 37); break;
+                case "Hoth":   sideA = null; sideB = Join(Range(1, 20), Range(22, 24)); break;
+                case "Twin":   sideA = Range(1, 7);   sideB = Range(1, 3); break;
+                case "Bespin": sideA = Range(1, 10);  sideB = Range(1, 12); break;
+                case "Jabba":  sideA = new[] { 2, 7, 10, 13, 15, 17 };
+                               sideB = new[] { 1, 2, 5, 7, 9, 10, 11, 12, 13, 15, 17 }; break;
+                case "Empire": sideA = Join(Range(1, 12), Range(15, 18)); sideB = null; break;
+                case "Lothal": sideA = Join(new[] { 1 }, Range(3, 8), new[] { 11, 12 });
+                               sideB = new[] { 3, 8, 11 }; break;
+            }
+        }
+
+        /// <summary>The full enumerated interior id list per expansion+side,
+        /// sorted (gate + census completeness anchors; fail-closed feeds).</summary>
+        public static string[][] RrEnumeratedPairs()
+        {
+            var list = new System.Collections.Generic.List<string[]>();
+            foreach (var e in RrEnumeratedExpansions)
+            {
+                int[] a, b;
+                InteriorIdsFor(e, out a, out b);
+                if (a != null) foreach (var i in a) list.Add(new[] { e, i.ToString(), "A" });
+                if (b != null) foreach (var i in b) list.Add(new[] { e, i.ToString(), "B" });
+            }
+            return list.ToArray();
         }
 
         /// <summary>GetBiomeType law (MapTile.cs): tileSide=="A" reads side A,
@@ -175,66 +272,66 @@ namespace TacticalAI.Core
         // file table and the census artifact can never drift silently.
         public static readonly CrosswalkRow[] CrosswalkRows = new CrosswalkRow[]
         {
-        new CrosswalkRow("Bespin", "1", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "1", "B", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "2", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "2", "B", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "3", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "3", "B", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "4", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "4", "B", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "5", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "5", "B", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "6", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "6", "B", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "7", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "7", "B", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "8", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "8", "B", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "9", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "9", "B", "Interior", "BANNED_CANDIDATE", false, ""),
-        new CrosswalkRow("Bespin", "10", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "10", "B", "Interior", "BANNED_CANDIDATE", false, ""),
-        new CrosswalkRow("Bespin", "11", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Bespin", "11", "B", "None", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "12", "A", "None", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Bespin", "12", "B", "None", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Core", "1", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Core", "1", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Core", "2", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Core", "2", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Core", "3", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Core", "3", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Core", "4", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Core", "4", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Core", "5", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Core", "5", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Core", "6", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Core", "6", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Core", "7", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Core", "7", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Core", "8", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Core", "8", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Core", "9", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Core", "9", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Core", "10", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Core", "10", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Core", "11", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Core", "11", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Core", "12", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Core", "12", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Core", "13", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Core", "13", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Core", "14", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Core", "14", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Core", "15", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Core", "15", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Core", "16", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Core", "16", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Core", "17", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Core", "17", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Core", "18", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Core", "18", "B", "Desert", "OPEN", false, ""),
+        new CrosswalkRow("Bespin", "1", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "1", "B", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "2", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "2", "B", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "3", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "3", "B", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "4", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "4", "B", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "5", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "5", "B", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "6", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "6", "B", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "7", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "7", "B", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "8", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "8", "B", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "9", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "9", "B", "Interior", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "10", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "10", "B", "Interior", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "11", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Bespin", "11", "B", "None", "BANNED", true, ""),
+        new CrosswalkRow("Bespin", "12", "A", "None", "OPEN", true, ""),
+        new CrosswalkRow("Bespin", "12", "B", "None", "BANNED", true, ""),
+        new CrosswalkRow("Core", "1", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Core", "1", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Core", "2", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Core", "2", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Core", "3", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Core", "3", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Core", "4", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Core", "4", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Core", "5", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Core", "5", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Core", "6", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Core", "6", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Core", "7", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Core", "7", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Core", "8", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Core", "8", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Core", "9", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Core", "9", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Core", "10", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Core", "10", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Core", "11", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Core", "11", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Core", "12", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Core", "12", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Core", "13", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Core", "13", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Core", "14", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Core", "14", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Core", "15", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Core", "15", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Core", "16", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Core", "16", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Core", "17", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Core", "17", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Core", "18", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Core", "18", "B", "Desert", "OPEN", true, ""),
         new CrosswalkRow("Core", "19", "A", "Imperial", "BANNED", true, ""),
         new CrosswalkRow("Core", "19", "B", "Interior", "BANNED", true, ""),
         new CrosswalkRow("Core", "20", "A", "Imperial", "BANNED", true, ""),
@@ -271,186 +368,186 @@ namespace TacticalAI.Core
         new CrosswalkRow("Core", "35", "B", "Interior", "BANNED", true, ""),
         new CrosswalkRow("Core", "36", "A", "Imperial", "BANNED", true, ""),
         new CrosswalkRow("Core", "36", "B", "Interior", "BANNED", true, ""),
-        new CrosswalkRow("Core", "37", "A", "None", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Core", "37", "B", "None", "AMBIGUOUS", false, ""),
+        new CrosswalkRow("Core", "37", "A", "None", "OPEN", true, ""),
+        new CrosswalkRow("Core", "37", "B", "None", "BANNED", true, ""),
         new CrosswalkRow("Core", "38", "A", "None", "OPEN", true, ""),
         new CrosswalkRow("Core", "38", "B", "Forest", "OPEN", true, ""),
         new CrosswalkRow("Core", "39", "A", "None", "OPEN", true, ""),
         new CrosswalkRow("Core", "39", "B", "None", "OPEN", true, ""),
-        new CrosswalkRow("Empire", "1", "A", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "1", "B", "Streets", "OPEN", false, ""),
-        new CrosswalkRow("Empire", "2", "A", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "2", "B", "Streets", "OPEN", false, ""),
-        new CrosswalkRow("Empire", "3", "A", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "3", "B", "Streets", "OPEN", false, ""),
-        new CrosswalkRow("Empire", "4", "A", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "4", "B", "Streets", "OPEN", false, ""),
-        new CrosswalkRow("Empire", "5", "A", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "5", "B", "Streets", "OPEN", false, ""),
-        new CrosswalkRow("Empire", "6", "A", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "6", "B", "Streets", "OPEN", false, ""),
-        new CrosswalkRow("Empire", "7", "A", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "7", "B", "Streets", "OPEN", false, ""),
-        new CrosswalkRow("Empire", "8", "A", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "8", "B", "Streets", "OPEN", false, ""),
-        new CrosswalkRow("Empire", "9", "A", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "9", "B", "Streets", "OPEN", false, ""),
-        new CrosswalkRow("Empire", "10", "A", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "10", "B", "Streets", "OPEN", false, ""),
-        new CrosswalkRow("Empire", "11", "A", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "11", "B", "Streets", "OPEN", false, ""),
-        new CrosswalkRow("Empire", "12", "A", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "12", "B", "Streets", "OPEN", false, ""),
-        new CrosswalkRow("Empire", "13", "A", "None", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "13", "B", "None", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "14", "A", "None", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "14", "B", "None", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "15", "A", "None", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "15", "B", "None", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "16", "A", "None", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "16", "B", "None", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "17", "A", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "17", "B", "Streets", "OPEN", false, ""),
-        new CrosswalkRow("Empire", "18", "A", "Halls", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Empire", "18", "B", "Streets", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "1", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "1", "B", "Interior", "BANNED_CANDIDATE", false, ""),
-        new CrosswalkRow("Hoth", "2", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "2", "B", "Interior", "BANNED_CANDIDATE", false, ""),
-        new CrosswalkRow("Hoth", "3", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "3", "B", "Interior", "BANNED_CANDIDATE", false, ""),
-        new CrosswalkRow("Hoth", "4", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "4", "B", "Interior", "BANNED_CANDIDATE", false, ""),
-        new CrosswalkRow("Hoth", "5", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "5", "B", "Ice", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "6", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "6", "B", "Ice", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "7", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "7", "B", "Ice", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "8", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "8", "B", "Ice", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "9", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "9", "B", "Ice", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "10", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "10", "B", "Ice", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "11", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "11", "B", "Ice", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "12", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "12", "B", "Ice", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "13", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "13", "B", "Ice", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "14", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "14", "B", "Ice", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "15", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "15", "B", "Ice", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "16", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "16", "B", "Ice", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "17", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "17", "B", "Ice", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "18", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "18", "B", "Ice", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "19", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "19", "B", "Ice", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "20", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "20", "B", "Ice", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "21", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "21", "B", "Ice", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "22", "A", "Snow", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "22", "B", "None", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Hoth", "23", "A", "None", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Hoth", "23", "B", "None", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Hoth", "24", "A", "None", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Hoth", "24", "B", "None", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Hoth", "25", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "25", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "26", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "26", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Hoth", "27", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Hoth", "27", "B", "Interior", "BANNED_CANDIDATE", false, ""),
-        new CrosswalkRow("Hoth", "28", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Hoth", "28", "B", "Interior", "BANNED_CANDIDATE", false, ""),
-        new CrosswalkRow("Jabba", "1", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Jabba", "1", "B", "Jabba", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Jabba", "2", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Jabba", "2", "B", "Jabba", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Jabba", "3", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Jabba", "3", "B", "Jabba", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Jabba", "4", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Jabba", "4", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Jabba", "5", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Jabba", "5", "B", "Jabba", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Jabba", "6", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Jabba", "6", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Jabba", "7", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Jabba", "7", "B", "Jabba", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Jabba", "8", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Jabba", "8", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Jabba", "9", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Jabba", "9", "B", "Jabba", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Jabba", "10", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Jabba", "10", "B", "Jabba", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Jabba", "11", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Jabba", "11", "B", "Jabba", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Jabba", "12", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Jabba", "12", "B", "Jabba", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Jabba", "13", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Jabba", "13", "B", "Jabba", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Jabba", "14", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Jabba", "14", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Jabba", "15", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Jabba", "15", "B", "Jabba", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Jabba", "16", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Jabba", "16", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Jabba", "17", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Jabba", "17", "B", "Jabba", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Lothal", "1", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Lothal", "1", "B", "Plains", "OPEN", false, ""),
-        new CrosswalkRow("Lothal", "2", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Lothal", "2", "B", "Plains", "OPEN", false, ""),
-        new CrosswalkRow("Lothal", "3", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Lothal", "3", "B", "Interior", "BANNED_CANDIDATE", false, ""),
-        new CrosswalkRow("Lothal", "4", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Lothal", "4", "B", "Plains", "OPEN", false, ""),
-        new CrosswalkRow("Lothal", "5", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Lothal", "5", "B", "Plains", "OPEN", false, ""),
-        new CrosswalkRow("Lothal", "6", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Lothal", "6", "B", "Plains", "OPEN", false, ""),
-        new CrosswalkRow("Lothal", "7", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Lothal", "7", "B", "Plains", "OPEN", false, ""),
-        new CrosswalkRow("Lothal", "8", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Lothal", "8", "B", "Interior", "BANNED_CANDIDATE", false, ""),
-        new CrosswalkRow("Lothal", "9", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Lothal", "9", "B", "Plains", "OPEN", false, ""),
-        new CrosswalkRow("Lothal", "10", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Lothal", "10", "B", "Plains", "OPEN", false, ""),
-        new CrosswalkRow("Lothal", "11", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Lothal", "11", "B", "Interior", "BANNED_CANDIDATE", false, ""),
-        new CrosswalkRow("Lothal", "12", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Lothal", "12", "B", "Plains", "OPEN", false, ""),
-        new CrosswalkRow("Twin", "1", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Twin", "1", "B", "Interior", "BANNED_CANDIDATE", false, ""),
-        new CrosswalkRow("Twin", "2", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Twin", "2", "B", "Interior", "BANNED_CANDIDATE", false, ""),
-        new CrosswalkRow("Twin", "3", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Twin", "3", "B", "Interior", "BANNED_CANDIDATE", false, ""),
-        new CrosswalkRow("Twin", "4", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Twin", "4", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Twin", "5", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Twin", "5", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Twin", "6", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Twin", "6", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Twin", "7", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Twin", "7", "B", "Interior", "BANNED_CANDIDATE", false, ""),
-        new CrosswalkRow("Twin", "8", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Twin", "8", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Twin", "9", "A", "Forest", "OPEN", false, ""),
-        new CrosswalkRow("Twin", "9", "B", "Desert", "OPEN", false, ""),
-        new CrosswalkRow("Twin", "10", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Twin", "10", "B", "Interior", "BANNED_CANDIDATE", false, ""),
-        new CrosswalkRow("Twin", "11", "A", "Imperial", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Twin", "11", "B", "Interior", "BANNED_CANDIDATE", false, ""),
-        new CrosswalkRow("Twin", "12", "A", "None", "AMBIGUOUS", false, ""),
-        new CrosswalkRow("Twin", "12", "B", "None", "AMBIGUOUS", false, ""),
+        new CrosswalkRow("Empire", "1", "A", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Empire", "1", "B", "Streets", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "2", "A", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Empire", "2", "B", "Streets", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "3", "A", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Empire", "3", "B", "Streets", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "4", "A", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Empire", "4", "B", "Streets", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "5", "A", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Empire", "5", "B", "Streets", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "6", "A", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Empire", "6", "B", "Streets", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "7", "A", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Empire", "7", "B", "Streets", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "8", "A", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Empire", "8", "B", "Streets", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "9", "A", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Empire", "9", "B", "Streets", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "10", "A", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Empire", "10", "B", "Streets", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "11", "A", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Empire", "11", "B", "Streets", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "12", "A", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Empire", "12", "B", "Streets", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "13", "A", "None", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "13", "B", "None", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "14", "A", "None", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "14", "B", "None", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "15", "A", "None", "BANNED", true, ""),
+        new CrosswalkRow("Empire", "15", "B", "None", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "16", "A", "None", "BANNED", true, ""),
+        new CrosswalkRow("Empire", "16", "B", "None", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "17", "A", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Empire", "17", "B", "Streets", "OPEN", true, ""),
+        new CrosswalkRow("Empire", "18", "A", "Halls", "BANNED", true, ""),
+        new CrosswalkRow("Empire", "18", "B", "Streets", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "1", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "1", "B", "Interior", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "2", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "2", "B", "Interior", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "3", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "3", "B", "Interior", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "4", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "4", "B", "Interior", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "5", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "5", "B", "Ice", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "6", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "6", "B", "Ice", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "7", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "7", "B", "Ice", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "8", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "8", "B", "Ice", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "9", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "9", "B", "Ice", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "10", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "10", "B", "Ice", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "11", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "11", "B", "Ice", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "12", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "12", "B", "Ice", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "13", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "13", "B", "Ice", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "14", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "14", "B", "Ice", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "15", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "15", "B", "Ice", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "16", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "16", "B", "Ice", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "17", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "17", "B", "Ice", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "18", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "18", "B", "Ice", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "19", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "19", "B", "Ice", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "20", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "20", "B", "Ice", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "21", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "21", "B", "Ice", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "22", "A", "Snow", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "22", "B", "None", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "23", "A", "None", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "23", "B", "None", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "24", "A", "None", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "24", "B", "None", "BANNED", true, ""),
+        new CrosswalkRow("Hoth", "25", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "25", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "26", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "26", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "27", "A", "Imperial", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "27", "B", "Interior", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "28", "A", "Imperial", "OPEN", true, ""),
+        new CrosswalkRow("Hoth", "28", "B", "Interior", "OPEN", true, ""),
+        new CrosswalkRow("Jabba", "1", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Jabba", "1", "B", "Jabba", "BANNED", true, ""),
+        new CrosswalkRow("Jabba", "2", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Jabba", "2", "B", "Jabba", "BANNED", true, ""),
+        new CrosswalkRow("Jabba", "3", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Jabba", "3", "B", "Jabba", "OPEN", true, ""),
+        new CrosswalkRow("Jabba", "4", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Jabba", "4", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Jabba", "5", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Jabba", "5", "B", "Jabba", "BANNED", true, ""),
+        new CrosswalkRow("Jabba", "6", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Jabba", "6", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Jabba", "7", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Jabba", "7", "B", "Jabba", "BANNED", true, ""),
+        new CrosswalkRow("Jabba", "8", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Jabba", "8", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Jabba", "9", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Jabba", "9", "B", "Jabba", "BANNED", true, ""),
+        new CrosswalkRow("Jabba", "10", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Jabba", "10", "B", "Jabba", "BANNED", true, ""),
+        new CrosswalkRow("Jabba", "11", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Jabba", "11", "B", "Jabba", "BANNED", true, ""),
+        new CrosswalkRow("Jabba", "12", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Jabba", "12", "B", "Jabba", "BANNED", true, ""),
+        new CrosswalkRow("Jabba", "13", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Jabba", "13", "B", "Jabba", "BANNED", true, ""),
+        new CrosswalkRow("Jabba", "14", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Jabba", "14", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Jabba", "15", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Jabba", "15", "B", "Jabba", "BANNED", true, ""),
+        new CrosswalkRow("Jabba", "16", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Jabba", "16", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Jabba", "17", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Jabba", "17", "B", "Jabba", "BANNED", true, ""),
+        new CrosswalkRow("Lothal", "1", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Lothal", "1", "B", "Plains", "OPEN", true, ""),
+        new CrosswalkRow("Lothal", "2", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Lothal", "2", "B", "Plains", "OPEN", true, ""),
+        new CrosswalkRow("Lothal", "3", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Lothal", "3", "B", "Interior", "BANNED", true, ""),
+        new CrosswalkRow("Lothal", "4", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Lothal", "4", "B", "Plains", "OPEN", true, ""),
+        new CrosswalkRow("Lothal", "5", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Lothal", "5", "B", "Plains", "OPEN", true, ""),
+        new CrosswalkRow("Lothal", "6", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Lothal", "6", "B", "Plains", "OPEN", true, ""),
+        new CrosswalkRow("Lothal", "7", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Lothal", "7", "B", "Plains", "OPEN", true, ""),
+        new CrosswalkRow("Lothal", "8", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Lothal", "8", "B", "Interior", "BANNED", true, ""),
+        new CrosswalkRow("Lothal", "9", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Lothal", "9", "B", "Plains", "OPEN", true, ""),
+        new CrosswalkRow("Lothal", "10", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Lothal", "10", "B", "Plains", "OPEN", true, ""),
+        new CrosswalkRow("Lothal", "11", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Lothal", "11", "B", "Interior", "BANNED", true, ""),
+        new CrosswalkRow("Lothal", "12", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Lothal", "12", "B", "Plains", "OPEN", true, ""),
+        new CrosswalkRow("Twin", "1", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Twin", "1", "B", "Interior", "BANNED", true, ""),
+        new CrosswalkRow("Twin", "2", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Twin", "2", "B", "Interior", "BANNED", true, ""),
+        new CrosswalkRow("Twin", "3", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Twin", "3", "B", "Interior", "BANNED", true, ""),
+        new CrosswalkRow("Twin", "4", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Twin", "4", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Twin", "5", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Twin", "5", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Twin", "6", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Twin", "6", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Twin", "7", "A", "Imperial", "BANNED", true, ""),
+        new CrosswalkRow("Twin", "7", "B", "Interior", "OPEN", true, ""),
+        new CrosswalkRow("Twin", "8", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Twin", "8", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Twin", "9", "A", "Forest", "OPEN", true, ""),
+        new CrosswalkRow("Twin", "9", "B", "Desert", "OPEN", true, ""),
+        new CrosswalkRow("Twin", "10", "A", "Imperial", "OPEN", true, ""),
+        new CrosswalkRow("Twin", "10", "B", "Interior", "OPEN", true, ""),
+        new CrosswalkRow("Twin", "11", "A", "Imperial", "OPEN", true, ""),
+        new CrosswalkRow("Twin", "11", "B", "Interior", "OPEN", true, ""),
+        new CrosswalkRow("Twin", "12", "A", "None", "OPEN", true, ""),
+        new CrosswalkRow("Twin", "12", "B", "None", "OPEN", true, ""),
         };
 
         static readonly Dictionary<string, int> RowIndex = BuildIndex();
@@ -509,16 +606,19 @@ namespace TacticalAI.Core
         {
             int id = 0;
             bool numeric = tileId != null && int.TryParse(tileId, out id);
-            if (numeric && (RrInterior(expansion, id) || RrExterior(expansion, id)))
+            string nside = NormalizeSide(side);
+            if (numeric && (RrInterior(expansion, nside, id) ||
+                            RrExterior(expansion, nside, id)))
             {
-                // RR enumeration: physical tile property, the biome label is
-                // NOT evidence against it (census section 2). A drifted biome
-                // argument cannot un-pin an enumerated tile.
+                // FAQ v4 enumeration: physical tile property, the biome label
+                // is NOT evidence against it (census section 2). A drifted
+                // biome argument cannot un-pin an enumerated tile.
                 reason = ReasonRrPin;
-                return RrInterior(expansion, id) ? TileStatus.Banned : TileStatus.Open;
+                return RrInterior(expansion, nside, id) ? TileStatus.Banned
+                                                        : TileStatus.Open;
             }
             CrosswalkRow row;
-            if (TryRow(expansion, tileId, side, out row))
+            if (TryRow(expansion, tileId, nside, out row))
                 return StatusForRow(row, biome, out reason);
             reason = ReasonRowMissing;
             return TileStatus.Ambiguous;
@@ -538,13 +638,26 @@ namespace TacticalAI.Core
         {
             int id;
             bool numeric = int.TryParse(row.TileId, out id);
-            // the enumeration is expansion-scoped: use the ROW's expansion,
-            // never a hardcoded "Core" - a non-Core row must never inherit
-            // the Core pin (spec section 7 numeric-overlap error class).
-            if (row.RrEnumerated && numeric && (RrInterior(row.Expansion, id) || RrExterior(row.Expansion, id)))
+            // the enumeration is expansion-scoped: use the ROW's expansion
+            // and the ROW's side, never a hardcoded "Core" (spec section 7
+            // numeric-overlap error class). FAQ v4 makes every shipped row
+            // of the seven enumerated expansions law-complete: interior by
+            // the printed list, exterior by the closure sentence ("Any
+            // space that is not an interior space is an exterior space") -
+            // applied ONLY here, at row level, so a phantom id without a
+            // shipped row stays the loud row_missing fail-open.
+            if (row.RrEnumerated && numeric)
             {
-                reason = ReasonRrPin;
-                return RrInterior(row.Expansion, id) ? TileStatus.Banned : TileStatus.Open;
+                if (RrInterior(row.Expansion, row.Side, id))
+                {
+                    reason = ReasonRrPin;
+                    return TileStatus.Banned;
+                }
+                if (RrExterior(row.Expansion, row.Side, id) || RrCovers(row.Expansion))
+                {
+                    reason = ReasonRrPin;   // closure: enumerated expansion,
+                    return TileStatus.Open; // not listed -> exterior by law
+                }
             }
             if (row.Ruling == "")
             {

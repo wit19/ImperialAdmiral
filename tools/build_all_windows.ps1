@@ -48,10 +48,14 @@ Write-Host "Unity: $UnityPath" -ForegroundColor DarkGray
 # module in the used Hub install. Without the module Unity cannot switch
 # the target; pre-check so the reason lands as one clear line.
 if ($env:OS -eq 'Windows_NT' -and ($Targets -contains 'StandaloneOSX')) {
-    $unityRoot = Split-Path (Split-Path $UnityPath)
-    $macMod = Join-Path $unityRoot 'Data\PlaybackEngines\MacStandaloneSupport'
+    # module lives at <install>\Editor\Data\PlaybackEngines - ONE level up
+    # from Unity.exe (my first probe went two levels up into a folder that
+    # does not exist - false warning on T.'s machine 21.12., where Mac
+    # builds via Mono have worked all along)
+    $editorDir = Split-Path $UnityPath
+    $macMod = Join-Path $editorDir 'Data\PlaybackEngines\MacStandaloneSupport'
     if (-not (Test-Path $macMod)) {
-        Write-Warning ("macOS Build Support module missing in $unityRoot - Unity cannot switch to StandaloneOSX. Add it via Hub > Installed > gear > Add modules (or leave it to the nightly CI).")
+        Write-Warning ("macOS Build Support module missing in $editorDir - Unity cannot switch to StandaloneOSX. Add it via Hub > Installed > gear > Add modules (or leave it to the nightly CI).")
         $Targets = $Targets | Where-Object { $_ -ne 'StandaloneOSX' }
     }
 }

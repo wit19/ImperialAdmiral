@@ -66,19 +66,31 @@ jobs:
     needs: build
     if: github.event_name == 'workflow_dispatch' || vars.NIGHTLY_ENABLED == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # default GITHUB_TOKEN is read-only -> 403 on release create (run 50754378024)
     steps:
       - uses: actions/download-artifact@v4
         with:
           pattern: nightly-*
           path: dist
+      # download-artifact UNPACKS each artifact (no .zip files on disk), so
+      # the release files are packed here - one zip per platform folder.
+      - name: Pack platform folders
+        run: |
+          cd dist
+          for d in */; do
+            (cd "$d" && zip -qr "../nightly-${d%/}.zip" .)
+          done
+          ls -la ../*.zip
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: nightly
           name: Nightly build
           prerelease: true
           make_latest: false
+          overwrite_files: true
           body: >-
             Automated nightly players (Windows, Linux, macOS, Android).
             Android rides the debug keystore; desktop builds are unsigned
             and not notarized - by design for a nightly.
-          files: dist/**/*.zip
+          files: dist/*.zip

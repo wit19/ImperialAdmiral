@@ -65,7 +65,22 @@ $logDir    = Join-Path $buildRoot 'logs'
 $distDir   = Join-Path $repoRoot 'Dist'
 New-Item -ItemType Directory -Force -Path $logDir, $distDir | Out-Null
 
+# Clean slate after an aborted run: kill only processes that were started
+# with -batchmode from THIS Unity exe (never the interactive editor you
+# have open) and drop the project lock - the leftover lockfile is what
+# made the next start fail with "another instance is running".
+$orphans = Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" -ErrorAction SilentlyContinue |
+    Where-Object { $_.CommandLine -match '-batchmode' -and $_.ExecutablePath -eq $UnityPath }
+if ($orphans) {
+    Write-Warning ("terminating orphaned batchmode Unity: " + (($orphans | ForEach-Object Id) -join ', '))
+    $orphans | ForEach-Object { Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue }
+    Start-Sleep -Seconds 2
+}
+Remove-Item (Join-Path $repoRoot "$ProjectDir\Temp\UnityLockfile") -ErrorAction SilentlyContinue
+
 $failed = @()
+$proc = $null
+try {
 foreach ($t in $Targets) {
     Write-Host "`n=== release build: $t ===" -ForegroundColor Cyan
     $log = Join-Path $logDir "release-$t.log"
@@ -103,6 +118,18 @@ foreach ($t in $Targets) {
     Compress-Archive -Path (Join-Path $src '*') -DestinationPath $zip -CompressionLevel Optimal
     $mb = [math]::Round((Get-Item $zip).Length / 1MB, 1)
     Write-Host ("OK  {0}  ->  {1}  ({2} MB, {3:N0}s)" -f $t, $zip, $mb, $sw.Elapsed.TotalSeconds) -ForegroundColor Green
+}
+} finally {
+    # Ctrl+C only kills this PowerShell window - the Start-Process child
+    # is a separate process and would keep building as an orphan (which
+    # is exactly what poisoned the next start). The finally block runs on
+    # Ctrl+C, on exceptions and on normal end: the child never survives.
+    if ($proc -and -not $proc.HasExited) {
+        Write-Warning ("stopping orphaned Unity (PID $($proc.Id))")
+        Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+        Start-Sleep -Seconds 2
+        Remove-Item (Join-Path $repoRoot "$ProjectDir\Temp\UnityLockfile") -ErrorAction SilentlyContinue
+    }
 }
 
 Write-Host ''

@@ -35,17 +35,18 @@ jobs:
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == matrix.target
         uses: game-ci/unity-builder@v4
         env:
+          # game-ci v4: license FILE (Unity Personal via the license client,
+          # see the repo README / game-ci docs) - email+password activation
+          # is not supported by v4 (proven by run 50752797614).
           UNITY_LICENSE: "${{ secrets.UNITY_LICENSE }}"
-          UNITY_EMAIL: "${{ secrets.UNITY_EMAIL }}"
-          UNITY_PASSWORD: "${{ secrets.UNITY_PASSWORD }}"
         with:
           unityVersion: 2020.3.49f1
           targetPlatform: ${{ matrix.target }}
           projectPath: ImperialCommander2
           buildMethod: NightlyBuild.Build
-          # Android is IL2CPP in this project -> needs the NDK the editor
-          # expects; r19c is the documented companion of Unity 2020.3.
-          androidNDKVersion: 19c
+          # (unity-builder v4 ships its own Android SDK/NDK image - there is
+          # no NDK input anymore; Android correctness is proven by the
+          # matrix, not by a parameter here.)
 
       - name: Upload ${{ matrix.target }}
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == matrix.target

@@ -119,7 +119,16 @@ public static class NightlyBuild
                     PlayerSettings.Android.keystorePass = File.ReadAllText(passPath).Trim();
                     PlayerSettings.Android.keyaliasName = "nightly";
                     PlayerSettings.Android.keyaliasPass = PlayerSettings.Android.keystorePass;
-                    Debug.Log("[NightlyBuild] Android: nightly keystore applied from sibling files - self-updating nightlies");
+                    // PERSIST before BuildPipeline: run 50811552203 showed
+                    // the player build RELOADS the app domain and RE-IMPORTS
+                    // ProjectSettings.asset from disk one second after the
+                    // setters ran - in-memory-only values were lost and the
+                    // Android publisher saw the old user.keystore entry and
+                    // debug-signed again (13:37:44 applied -> 13:37:45
+                    // "Start importing ProjectSettings/ProjectSettings.asset"
+                    // + "Registering precompiled user dll's").
+                    AssetDatabase.SaveAssets();
+                    Debug.Log("[NightlyBuild] Android: nightly keystore applied from sibling files + ProjectSettings persisted - self-updating nightlies");
                 }
                 else
                 {

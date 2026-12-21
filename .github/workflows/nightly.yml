@@ -1,0 +1,79 @@
+# Nightly multi-platform builds (playtest artifact factory).
+# The schedule only runs while the repo variable NIGHTLY_ENABLED is "true"
+# - switch it on once the UNITY_LICENSE secret exists, so a missing license
+# never paints main red at 03:17. workflow_dispatch always works for a
+# manual try.
+name: nightly
+
+on:
+  schedule:
+    - cron: '17 3 * * *'   # 03:17 UTC (~04:17 Berlin), daily
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Build target (all = all four)'
+        type: choice
+        default: all
+        options: [all, StandaloneWindows64, StandaloneLinux64, StandaloneOSX, Android]
+
+concurrency:
+  group: nightly
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || vars.NIGHTLY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [StandaloneWindows64, StandaloneLinux64, StandaloneOSX, Android]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build ${{ matrix.target }}
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == matrix.target
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: "${{ secrets.UNITY_LICENSE }}"
+          UNITY_EMAIL: "${{ secrets.UNITY_EMAIL }}"
+          UNITY_PASSWORD: "${{ secrets.UNITY_PASSWORD }}"
+        with:
+          unityVersion: 2020.3.49f1
+          targetPlatform: ${{ matrix.target }}
+          projectPath: ImperialCommander2
+          buildMethod: NightlyBuild.Build
+          # Android is IL2CPP in this project -> needs the NDK the editor
+          # expects; r19c is the documented companion of Unity 2020.3.
+          androidNDKVersion: 19c
+
+      - name: Upload ${{ matrix.target }}
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == matrix.target
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-${{ matrix.target }}
+          path: ImperialCommander2/Build/${{ matrix.target }}
+          retention-days: 14
+
+  # Rolling prerelease "nightly": playtesters always find the current
+  # builds without digging through workflow runs.
+  release:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' || vars.NIGHTLY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nightly-*
+          path: dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nightly
+          name: Nightly build
+          prerelease: true
+          make_latest: false
+          body: >-
+            Automated nightly players (Windows, Linux, macOS, Android).
+            Android rides the debug keystore; desktop builds are unsigned
+            and not notarized - by design for a nightly.
+          files: dist/**/*.zip

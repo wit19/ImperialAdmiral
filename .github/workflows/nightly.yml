@@ -24,6 +24,10 @@ jobs:
   build:
     if: github.event_name == 'workflow_dispatch' || vars.NIGHTLY_ENABLED == 'true'
     runs-on: ubuntu-latest
+    env:
+      # Job-level so step-if can read it (a step's own if cannot see its
+      # own env block - silently skipped decode step, run 50793662843).
+      NIGHTLY_KS: "${{ secrets.NIGHTLY_KEYSTORE_B64 }}"
     strategy:
       fail-fast: false
       matrix:
@@ -31,14 +35,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # (Job-level env NIGHTLY_KS below carries the secret: a step's own
+      # if may NOT read its own env block - silently skipped decode step
+      # in run 50793662843.)
       - name: Decode nightly Android keystore
         # game-ci's docker forwards ONLY its UNITY_* whitelist - a custom
         # env never reaches Unity (run 50771237038). So the keystore FILE
         # goes into the checked-out tree here, and the documented
         # UNITY_ANDROID_KEYSTORE_* vars below carry the credentials.
         # (secrets.X is NOT legal in step-if - GitHub 422'd the parse;
-        # route through the step env instead.)
-        if: matrix.target == 'Android' && env.KS_B64 != ''
+        # route through the job env instead.)
+        if: matrix.target == 'Android' && env.NIGHTLY_KS != ''
         env:
           KS_B64: "${{ secrets.NIGHTLY_KEYSTORE_B64 }}"
         run: printf '%s' "$KS_B64" | base64 -d > ImperialCommander2/nightly.keystore && ls -la ImperialCommander2/nightly.keystore

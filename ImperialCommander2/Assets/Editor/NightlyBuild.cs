@@ -50,16 +50,32 @@ public static class NightlyBuild
                 // Keystore law: game-ci's docker ONLY forwards its own
                 // UNITY_* whitelist - the custom NIGHTLY_KEYSTORE_B64 env
                 // never reached Unity (run 50771237038 logged "no
-                // NIGHTLY_KEYSTORE secrets"). The working route is the
-                // documented UNITY_ANDROID_KEYSTORE_NAME/PASS +
-                // UNITY_ANDROID_KEYALIAS_NAME/PASS with the keystore file
-                // decoded into the project by a pre-step. Those are applied
-                // to PlayerSettings BEFORE the buildMethod runs, so this
-                // block must NOT clear them any more - it only logs which
-                // keystore the build will actually use.
-                Debug.Log( string.IsNullOrEmpty( PlayerSettings.Android.keystoreName )
-                    ? "[NightlyBuild] Android: NO keystore configured -> Unity debug keystore (rotates per runner, no self-update)"
-                    : $"[NightlyBuild] Android keystore: {PlayerSettings.Android.keystoreName} (alias {PlayerSettings.Android.keyaliasName})" );
+                // NIGHTLY_KEYSTORE secrets"). The file arrives decoded at
+                // the container path the workflow passes via
+                // UNITY_ANDROID_KEYSTORE_NAME. game-ci does NOT reliably
+                // apply those vars to PlayerSettings when a custom
+                // buildMethod runs (run 50793662843 still built with the
+                // project's user.keystore entry -> silent per-run debug
+                // key, APK cert "CN=Android Debug" proven). So apply them
+                // HERE; ProjectSettings' user.keystore fallback stays
+                // untouched when the vars are absent (forks, desktop).
+                var ksName = Environment.GetEnvironmentVariable( "UNITY_ANDROID_KEYSTORE_NAME" );
+                var ksPass2 = Environment.GetEnvironmentVariable( "UNITY_ANDROID_KEYSTORE_PASS" );
+                var ksAlias = Environment.GetEnvironmentVariable( "UNITY_ANDROID_KEYALIAS_NAME" );
+                if ( !string.IsNullOrEmpty( ksName ) && File.Exists( ksName ) )
+                {
+                    PlayerSettings.Android.keystoreName = ksName;
+                    PlayerSettings.Android.keystorePass = ksPass2;
+                    PlayerSettings.Android.keyaliasName = ksAlias;
+                    PlayerSettings.Android.keyaliasPass = Environment.GetEnvironmentVariable( "UNITY_ANDROID_KEYALIAS_PASS" );
+                    Debug.Log( $"[NightlyBuild] Android: nightly keystore applied: {ksName} (alias {ksAlias}) - self-updating nightlies" );
+                }
+                else
+                {
+                    Debug.Log( string.IsNullOrEmpty( PlayerSettings.Android.keystoreName )
+                        ? "[NightlyBuild] Android: NO keystore configured -> Unity debug keystore (rotates per runner, no self-update)"
+                        : $"[NightlyBuild] Android keystore: {PlayerSettings.Android.keystoreName} (alias {PlayerSettings.Android.keyaliasName})" );
+                }
                 // Co-existence law (T. 21.12.): the nightly gets its OWN
                 // package id so it never displaces or collides with an
                 // installed official build on the same device. PROVEN in

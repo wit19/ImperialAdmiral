@@ -49,7 +49,7 @@ Write-Host "Unity: $UnityPath" -ForegroundColor DarkGray
 # the target; pre-check so the reason lands as one clear line.
 if ($env:OS -eq 'Windows_NT' -and ($Targets -contains 'StandaloneOSX')) {
     $unityRoot = Split-Path (Split-Path $UnityPath)
-    $macMod = Join-Path $unityRoot 'Data\\PlaybackEngines\\MacStandaloneSupport'
+    $macMod = Join-Path $unityRoot 'Data\PlaybackEngines\MacStandaloneSupport'
     if (-not (Test-Path $macMod)) {
         Write-Warning ("macOS Build Support module missing in $unityRoot - Unity cannot switch to StandaloneOSX. Add it via Hub > Installed > gear > Add modules (or leave it to the nightly CI).")
         $Targets = $Targets | Where-Object { $_ -ne 'StandaloneOSX' }

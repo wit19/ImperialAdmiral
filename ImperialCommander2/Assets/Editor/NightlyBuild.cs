@@ -77,6 +77,38 @@ public static class NightlyBuild
                 }
                 if (ksPath != null)
                 {
+                    // Fail LOUD on wrong credentials: run 50803010401
+                    // proved Unity swallows an unopenable keystore and
+                    // ships a debug-signed APK (log said "applied", cert
+                    // said CN=Android Debug). Load the PKCS12 with the
+                    // given password BEFORE building - wrong password
+                    // throws, job goes red, no lying green nightly.
+                    // Reflection because Roslyn shims lack the type and
+                    // Unity's .NET 4.x surface has it.
+                    var x509 = Type.GetType(
+                        "System.Security.Cryptography.X509Certificates.X509Certificate2, System.Security.Cryptography.X509Certificates");
+                    if (x509 == null)
+                    {
+                        // assembly may not be loaded yet in a fresh editor domain
+                        try
+                        {
+                            System.Reflection.Assembly.Load("System.Security.Cryptography.X509Certificates");
+                            x509 = Type.GetType("System.Security.Cryptography.X509Certificates.X509Certificate2");
+                        }
+                        catch (Exception) { }
+                    }
+                    if (x509 == null)
+                    {
+                        throw new Exception("[NightlyBuild] Android: X509Certificate2 type unavailable - cannot pre-verify keystore, refusing blind signing");
+                    }
+                    try
+                    {
+                        Activator.CreateInstance(x509, new object[] { ksPath, File.ReadAllText(passPath).Trim() });
+                    }
+                    catch (Exception e)
+                    {
+                        throw new Exception("[NightlyBuild] Android: nightly keystore does not open with nightly.keystore.pass - aborting instead of silently debug-signing: " + e.Message);
+                    }
                     PlayerSettings.Android.keystoreName = ksPath;
                     PlayerSettings.Android.keystorePass = File.ReadAllText(passPath).Trim();
                     PlayerSettings.Android.keyaliasName = "nightly";

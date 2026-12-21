@@ -41,39 +41,29 @@ public static class NightlyBuild
         {
             case BuildTarget.Android:
                 location = Path.Combine(location, "imperial-admiral-nightly.apk");
-                // Stable NIGHTLY keystore (secret), never the release key
-                // and never the per-runner debug key: a fresh debug key per
-                // CI run means every nightly collides with yesterday's
-                // (same package id, different signature -> reinstall
-                // hell). NIGHTLY_KEYSTORE_B64/PASS are throwaway nightly
-                // credentials; without them we fall back to the old debug
-                // behaviour (nightly still builds, just cannot
-                // self-upgrade).
-                var ksB64 = Environment.GetEnvironmentVariable( "NIGHTLY_KEYSTORE_B64" );
-                var ksPass = Environment.GetEnvironmentVariable( "NIGHTLY_KEYSTORE_PASS" );
-                if ( !string.IsNullOrEmpty( ksB64 ) && !string.IsNullOrEmpty( ksPass ) )
-                {
-                    var ksPath = Path.Combine( Path.GetTempPath(), "nightly.keystore" );
-                    File.WriteAllBytes( ksPath, Convert.FromBase64String( ksB64 ) );
-                    PlayerSettings.Android.keystoreName = ksPath;
-                    PlayerSettings.Android.keystorePass = ksPass;
-                    PlayerSettings.Android.keyaliasName = "nightly";
-                    PlayerSettings.Android.keyaliasPass = ksPass;
-                    Debug.Log( "[NightlyBuild] Android: stable nightly keystore (self-updating nightlies)" );
-                }
-                else
-                {
-                    // debug keystore only: CI must never hold release signing
-                    // material, and an unsigned APK is exactly what a nightly is.
-                    PlayerSettings.Android.keystoreName = string.Empty;
-                    PlayerSettings.Android.keystorePass = string.Empty;
-                    PlayerSettings.Android.keyaliasName = string.Empty;
-                    PlayerSettings.Android.keyaliasPass = string.Empty;
-                    Debug.Log( "[NightlyBuild] Android: no NIGHTLY_KEYSTORE secrets - debug keystore (no self-update)" );
-                }
+                // Single arm64 APK (run 50771237038: with both ABIs enabled
+                // 2020.3 emitted a FOLDER of per-ABI APKs instead of the
+                // file at locationPathName - playtesters cannot be asked to
+                // guess which one to install). arm64 matches what the
+                // official release ships ("Imperial.Admiral.arm64-v8a.apk").
+                PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+                // Keystore law: game-ci's docker ONLY forwards its own
+                // UNITY_* whitelist - the custom NIGHTLY_KEYSTORE_B64 env
+                // never reached Unity (run 50771237038 logged "no
+                // NIGHTLY_KEYSTORE secrets"). The working route is the
+                // documented UNITY_ANDROID_KEYSTORE_NAME/PASS +
+                // UNITY_ANDROID_KEYALIAS_NAME/PASS with the keystore file
+                // decoded into the project by a pre-step. Those are applied
+                // to PlayerSettings BEFORE the buildMethod runs, so this
+                // block must NOT clear them any more - it only logs which
+                // keystore the build will actually use.
+                Debug.Log( string.IsNullOrEmpty( PlayerSettings.Android.keystoreName )
+                    ? "[NightlyBuild] Android: NO keystore configured -> Unity debug keystore (rotates per runner, no self-update)"
+                    : $"[NightlyBuild] Android keystore: {PlayerSettings.Android.keystoreName} (alias {PlayerSettings.Android.keyaliasName})" );
                 // Co-existence law (T. 21.12.): the nightly gets its OWN
                 // package id so it never displaces or collides with an
-                // installed official build on the same device.
+                // installed official build on the same device. PROVEN in
+                // run 50771237038's APK manifest: com.wit19.ImperialAdmiral.nightly.
                 PlayerSettings.SetApplicationIdentifier( BuildTargetGroup.Android,
                     PlayerSettings.GetApplicationIdentifier( BuildTargetGroup.Android ) + ".nightly" );
                 break;

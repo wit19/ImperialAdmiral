@@ -74,14 +74,15 @@ jobs:
           pattern: nightly-*
           path: dist
       # download-artifact UNPACKS each artifact (no .zip files on disk), so
-      # the release files are packed here - one zip per platform folder.
+      # the release files are packed here - one zip per platform folder
+      # (the folder already carries the nightly- prefix, run 50757443158).
       - name: Pack platform folders
         run: |
           cd dist
           for d in */; do
-            (cd "$d" && zip -qr "../nightly-${d%/}.zip" .)
+            (cd "$d" && zip -qr "../${d%/}.zip" .)
           done
-          ls -la ../*.zip
+          ls -la ./*.zip
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: nightly

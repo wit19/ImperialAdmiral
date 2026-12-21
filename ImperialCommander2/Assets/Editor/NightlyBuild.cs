@@ -107,7 +107,13 @@ public static class NightlyBuild
                     }
                     catch (Exception e)
                     {
-                        throw new Exception("[NightlyBuild] Android: nightly keystore does not open with nightly.keystore.pass - aborting instead of silently debug-signing: " + e.Message);
+                        // mono's real complaint hides behind the reflection
+                        // wrapper - unwrap or the log is worthless (run
+                        // 50806025777: "target of an invocation" vs the
+                        // actual "Input data cannot be coded as a valid
+                        // certificate" = Mono cannot read JDK25 PKCS12)
+                        var real = e is System.Reflection.TargetInvocationException tie && tie.InnerException != null ? tie.InnerException : e;
+                        throw new Exception("[NightlyBuild] Android: nightly keystore does not open with nightly.keystore.pass - aborting instead of silently debug-signing: " + real.GetType().Name + ": " + real.Message);
                     }
                     PlayerSettings.Android.keystoreName = ksPath;
                     PlayerSettings.Android.keystorePass = File.ReadAllText(passPath).Trim();

@@ -102,16 +102,28 @@ jobs:
         env:
           KS_PASS: "${{ secrets.NIGHTLY_KEYSTORE_PASS }}"
         run: |
-          APK=$(find ImperialCommander2/Build/Android -name "*.apk" -type f | head -1)
-          [ -n "$APK" ] || { echo "::error::no APK produced"; exit 1; }
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f 2>/dev/null | sort -V | tail -1)
           [ -n "$APKSIGNER" ] || { echo "::error::apksigner not found in SDK"; exit 1; }
-          echo "signing $APK with $APKSIGNER"
-          "$APKSIGNER" sign --ks ImperialCommander2/nightly.keystore --ks-pass "pass:$KS_PASS" --ks-key-alias nightly --key-pass "pass:$KS_PASS" "$APK"
-          echo "--- verify:"
-          "$APKSIGNER" verify --print-certs "$APK" | head -8
-          "$APKSIGNER" verify --print-certs "$APK" | grep -qi "IC2 Nightly" || { echo "::error::APK not signed with the nightly key"; exit 1; }
-          echo "APK signed + verified with the nightly key (apksigner)"
+          # Unity in the game-ci container runs as root, so its output tree
+          # is root-owned and the runner user could not even replace a file
+          # in it (run 50844773494: AccessDeniedException in apksigner's
+          # Files.move). Ephemeral runner, passwordless sudo is the
+          # toolchain's own documented pattern - take ownership of the
+          # output dir, then sign EVERY apk (universal build ships one per
+          # ABI in a folder named *.apk - signing only the first would
+          # leave the v7a build debug-signed on the release page).
+          sudo chown -R "$(id -un)" ImperialCommander2/Build/Android
+          N=0
+          for APK in $(find ImperialCommander2/Build/Android -name "*.apk" -type f); do
+            echo "signing $APK"
+            "$APKSIGNER" sign --ks ImperialCommander2/nightly.keystore --ks-pass "pass:$KS_PASS" --ks-key-alias nightly --key-pass "pass:$KS_PASS" "$APK"
+            echo "--- verify:"
+            "$APKSIGNER" verify --print-certs "$APK" | head -8
+            "$APKSIGNER" verify --print-certs "$APK" | grep -qi "IC2 Nightly" || { echo "::error::$APK not signed with the nightly key"; exit 1; }
+            N=$((N+1))
+          done
+          [ "$N" -gt 0 ] || { echo "::error::no APK produced"; exit 1; }
+          echo "all $N APKs signed + verified with the nightly key (apksigner)"
 
       - name: Upload ${{ matrix.target }}
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == matrix.target

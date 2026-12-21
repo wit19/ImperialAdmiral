@@ -36,7 +36,9 @@ jobs:
         # env never reaches Unity (run 50771237038). So the keystore FILE
         # goes into the checked-out tree here, and the documented
         # UNITY_ANDROID_KEYSTORE_* vars below carry the credentials.
-        if: matrix.target == 'Android' && secrets.NIGHTLY_KEYSTORE_B64 != ''
+        # (secrets.X is NOT legal in step-if - GitHub 422'd the parse;
+        # route through the step env instead.)
+        if: matrix.target == 'Android' && env.KS_B64 != ''
         env:
           KS_B64: "${{ secrets.NIGHTLY_KEYSTORE_B64 }}"
         run: printf '%s' "$KS_B64" | base64 -d > ImperialCommander2/nightly.keystore && ls -la ImperialCommander2/nightly.keystore
@@ -56,10 +58,11 @@ jobs:
           # Android nightly signing (game-ci whitelist route): stable
           # throwaway nightly key, never the release keystore. The file
           # path is CONTAINER-side (/github/workspace), the decode step
-          # wrote the runner-side twin.
-          UNITY_ANDROID_KEYSTORE_NAME: "/github/workspace/ImperialCommander2/nightly.keystore"
+          # wrote the runner-side twin. Secret absent (forks) -> empty
+          # vars -> game-ci keeps the old Unity-debug-keystore behaviour.
+          UNITY_ANDROID_KEYSTORE_NAME: "${{ secrets.NIGHTLY_KEYSTORE_B64 != '' && '/github/workspace/ImperialCommander2/nightly.keystore' || '' }}"
           UNITY_ANDROID_KEYSTORE_PASS: "${{ secrets.NIGHTLY_KEYSTORE_PASS }}"
-          UNITY_ANDROID_KEYALIAS_NAME: "nightly"
+          UNITY_ANDROID_KEYALIAS_NAME: "${{ secrets.NIGHTLY_KEYSTORE_B64 != '' && 'nightly' || '' }}"
           UNITY_ANDROID_KEYALIAS_PASS: "${{ secrets.NIGHTLY_KEYSTORE_PASS }}"
         with:
           unityVersion: 2020.3.49f1

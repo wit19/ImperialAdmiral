@@ -24,7 +24,11 @@ public static class ReleaseBuild
     public static void Build()
     {
         var target = EditorUserBuildSettings.activeBuildTarget;
-        var root = Path.Combine(Directory.GetCurrentDirectory(), "Build");
+        // Output lives next to the PROJECT, never next to the process CWD:
+        // Unity switches its working directory to the project folder on
+        // startup (CI proves it since day one), and the 21.12. local run
+        // proved the CWD assumption misplaces the player one level up.
+        var root = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "Build");
         Directory.CreateDirectory(root);
 
         var scenes = EditorBuildSettings.scenes

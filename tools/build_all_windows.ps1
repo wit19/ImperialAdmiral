@@ -18,7 +18,7 @@
 #  - Requires an activated Unity license in the used Editor (Hub is enough).
 #  - Android needs the Android module installed in that Unity version.
 #  - Exit code 1 if any target failed; per-target Unity log in Build\logs\.
-#  - Outputs: Dist\release-<Target>.zip, players under Build\<Target>\.
+#  - Outputs: Dist\release-<Target>.zip, players under <ProjectDir>\Build\<Target>\.
 
 param(
     [string[]]$Targets = @('StandaloneWindows64','StandaloneLinux64','StandaloneOSX','Android'),
@@ -110,9 +110,15 @@ foreach ($t in $Targets) {
         continue
     }
 
-    # zip the player output for this target -> Dist/release-<Target>.zip
-    $src = Join-Path $buildRoot $t
-    if (-not (Test-Path $src)) { Write-Host "no output dir $src" -ForegroundColor Red; $failed += $t; continue }
+    # zip the player output -> Dist/release-<Target>.zip. Unity cds into
+    # the project folder itself, so the player lands in <ProjectDir>\Build;
+    # accept either location, whichever exists wins.
+    $srcCandidates = @(
+        (Join-Path $buildRoot $t),
+        (Join-Path (Join-Path $repoRoot $ProjectDir) "Build\$t")
+    )
+    $src = $srcCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+    if (-not $src) { Write-Host "no output dir (looked in: $($srcCandidates -join ' and '))" -ForegroundColor Red; $failed += $t; continue }
     $zip = Join-Path $distDir "release-$t.zip"
     Remove-Item $zip -ErrorAction SilentlyContinue
     Compress-Archive -Path (Join-Path $src '*') -DestinationPath $zip -CompressionLevel Optimal

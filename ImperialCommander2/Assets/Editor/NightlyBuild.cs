@@ -10,6 +10,8 @@ using System;
 using System.IO;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.AddressableAssets;
+using UnityEditor.AddressableAssets.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
@@ -62,7 +64,31 @@ public static class NightlyBuild
             options = BuildOptions.None,
         };
 
-        Debug.Log($"[NightlyBuild] target={target} path={location} scenes={scenes.Length}");
+        Debug.Log( $"[NightlyBuild] target={target} path={location} scenes={scenes.Length}" );
+
+        // Addressables content FIRST. StreamingAssets is gitignored (repo
+        // law: no built bundles in git), so a fresh CI checkout has NO
+        // runtime catalog - without this step the player ships without tile
+        // textures and mission data ("LoadTile()::Empire_7B not found",
+        // Windows nightly 21.12.). BuildPlayerContent runs the project's
+        // active data builder for the ACTIVE target, so every platform
+        // gets its own bundles + catalog into StreamingAssets/aa, exactly
+        // like the manual editor build the releases ride on.
+        AddressableAssetSettings.BuildPlayerContent( out AddressablesPlayerBuildResult addrResult );
+        if ( !string.IsNullOrEmpty( addrResult.Error ) )
+        {
+            Debug.LogError( $"[NightlyBuild] Addressables content build FAILED: {addrResult.Error}" );
+            EditorApplication.Exit( 2 );
+            return;
+        }
+        var catalog = Path.Combine( Application.streamingAssetsPath, "aa", "catalog.json" );
+        if ( !File.Exists( catalog ) )
+        {
+            Debug.LogError( $"[NightlyBuild] content build reported success but {catalog} is missing" );
+            EditorApplication.Exit( 3 );
+            return;
+        }
+
         var report = BuildPipeline.BuildPlayer(opts);
         var summary = report.summary;
         Debug.Log($"[NightlyBuild] result={summary.result} size={summary.totalSize} time={summary.totalTime}");

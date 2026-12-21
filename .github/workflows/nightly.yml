@@ -94,8 +94,29 @@ jobs:
           prerelease: true
           make_latest: false
           overwrite_files: true
-          body: >-
+          body: |-
             Automated nightly players (Windows, Linux, macOS, Android).
-            Android rides the debug keystore; desktop builds are unsigned
+            Android rides the nightly keystore; desktop builds are unsigned
             and not notarized - by design for a nightly.
+
+            **Playing a campaign - which "tree" are you on?**
+
+            **Desktop:** the nightly shares the SAME save folder as the
+            official game (`wit19/Imperial Admiral` in Unity's LocalLow /
+            Application Support folder). You can pick up your current
+            official campaign in the nightly directly - that is intended,
+            nightlies exist to test real saves. One caveat: a nightly may
+            write save data that an OLDER official build cannot read. If a
+            campaign matters to you, copy the save folder before nightly
+            testing.
+
+            **Android:** the nightly is a SEPARATE app (package id
+            `com.wit19.ImperialAdmiral.nightly`). It can be installed next
+            to the official app, and it updates itself nightly. But its
+            saves live in its own sandbox: a campaign started in the
+            nightly STAYS in the nightly, a campaign started in the
+            official app STAYS there. A running campaign cannot be
+            migrated between nightly and release - pick your tree (nightly
+            or release) BEFORE starting a campaign and stay on it until
+            the campaign ends.
           files: dist/*.zip

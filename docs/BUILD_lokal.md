@@ -19,7 +19,7 @@ zips in `Dist\`:
 
 | Output | Content |
 |---|---|
-| `Dist\release-StandaloneWindows64.zip` | Windows player |
+| `Dist\release-StandaloneWindows64-<version>.zip` | Windows player |
 | `Dist\release-StandaloneLinux64.zip` | Linux player |
 | `Dist\release-Android.zip` | APK(s), signed with the project's release keystore |
 | `Dist\release-StandaloneOSX.zip` | macOS app bundle (`.app`) |
@@ -33,6 +33,10 @@ error. Verified from the nightly side: the CI's Linux build produces a
 real bundle (`imperial-admiral.app/Contents/MacOS/<product>`).
 
 ## Parameters
+
+Version in the file names: the script reads `appVersion` from
+`DataStore.cs` (the same string the title screen shows) and appends it;
+`-Version 1.1.0` overrides for release cutting.
 
 ```powershell
 -Targets StandaloneWindows64,Android   # build a subset

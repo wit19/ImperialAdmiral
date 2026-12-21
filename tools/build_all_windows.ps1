@@ -24,7 +24,8 @@ param(
     [string[]]$Targets = @('StandaloneWindows64','StandaloneLinux64','StandaloneOSX','Android'),
     [string]$UnityVersion = '2020.3.49f1',
     [string]$UnityPath = '',
-    [string]$ProjectDir = 'ImperialCommander2'
+    [string]$ProjectDir = 'ImperialCommander2',
+    [string]$Version = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -59,6 +60,16 @@ if ($env:OS -eq 'Windows_NT' -and ($Targets -contains 'StandaloneOSX')) {
         $Targets = $Targets | Where-Object { $_ -ne 'StandaloneOSX' }
     }
 }
+
+# Version for the zip names: the appVersion line in DataStore.cs (single
+# source of truth, same string the game shows on the title screen).
+# Override with -Version 1.1.0 when you cut a release after bumping.
+$dsLine = Select-String -Path (Join-Path (Join-Path $repoRoot $ProjectDir) 'Assets\Scripts\GameCore\DataStore.cs') -Pattern 'appVersion = "([^"]+)"' | Select-Object -First 1
+if (-not $Version) {
+    if ($dsLine) { $Version = $dsLine.Matches[0].Groups[1].Value }
+    else { Write-Warning 'appVersion not found in DataStore.cs - zips will be unnamed'; $Version = '' }
+}
+$vTag = ($Version -replace '[^A-Za-z0-9._-]','_')
 
 $buildRoot = Join-Path $repoRoot 'Build'
 $logDir    = Join-Path $buildRoot 'logs'
@@ -119,7 +130,7 @@ foreach ($t in $Targets) {
     )
     $src = $srcCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
     if (-not $src) { Write-Host "no output dir (looked in: $($srcCandidates -join ' and '))" -ForegroundColor Red; $failed += $t; continue }
-    $zip = Join-Path $distDir "release-$t.zip"
+    $zip = Join-Path $distDir ("release-{0}-{1}.zip" -f $t, $vTag)
     Remove-Item $zip -ErrorAction SilentlyContinue
     Compress-Archive -Path (Join-Path $src '*') -DestinationPath $zip -CompressionLevel Optimal
     $mb = [math]::Round((Get-Item $zip).Length / 1MB, 1)

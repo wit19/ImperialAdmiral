@@ -105,3 +105,4 @@ docs/*
 !docs/images/
 
 ImperialCommander2/PLAYTEST_tactical-ai.md
+.hermes/plans/

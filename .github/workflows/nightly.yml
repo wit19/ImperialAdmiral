@@ -43,6 +43,10 @@ jobs:
           UNITY_LICENSE: "${{ secrets.UNITY_LICENSE }}"
           UNITY_EMAIL: "${{ secrets.UNITY_EMAIL }}"
           UNITY_PASSWORD: "${{ secrets.UNITY_PASSWORD }}"
+          # Android nightly signing (Android job reads these; desktop
+          # ignores). Throwaway nightly key, never the release keystore.
+          NIGHTLY_KEYSTORE_B64: "${{ secrets.NIGHTLY_KEYSTORE_B64 }}"
+          NIGHTLY_KEYSTORE_PASS: "${{ secrets.NIGHTLY_KEYSTORE_PASS }}"
         with:
           unityVersion: 2020.3.49f1
           targetPlatform: ${{ matrix.target }}

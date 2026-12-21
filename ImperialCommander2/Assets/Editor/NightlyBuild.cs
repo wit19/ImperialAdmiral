@@ -12,6 +12,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.AddressableAssets;
 using UnityEditor.AddressableAssets.Build;
+using UnityEditor.AddressableAssets.Settings;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
@@ -40,12 +41,41 @@ public static class NightlyBuild
         {
             case BuildTarget.Android:
                 location = Path.Combine(location, "imperial-admiral-nightly.apk");
-                // debug keystore only: CI must never hold release signing
-                // material, and an unsigned APK is exactly what a nightly is.
-                PlayerSettings.Android.keystoreName = string.Empty;
-                PlayerSettings.Android.keystorePass = string.Empty;
-                PlayerSettings.Android.keyaliasName = string.Empty;
-                PlayerSettings.Android.keyaliasPass = string.Empty;
+                // Stable NIGHTLY keystore (secret), never the release key
+                // and never the per-runner debug key: a fresh debug key per
+                // CI run means every nightly collides with yesterday's
+                // (same package id, different signature -> reinstall
+                // hell). NIGHTLY_KEYSTORE_B64/PASS are throwaway nightly
+                // credentials; without them we fall back to the old debug
+                // behaviour (nightly still builds, just cannot
+                // self-upgrade).
+                var ksB64 = Environment.GetEnvironmentVariable( "NIGHTLY_KEYSTORE_B64" );
+                var ksPass = Environment.GetEnvironmentVariable( "NIGHTLY_KEYSTORE_PASS" );
+                if ( !string.IsNullOrEmpty( ksB64 ) && !string.IsNullOrEmpty( ksPass ) )
+                {
+                    var ksPath = Path.Combine( Path.GetTempPath(), "nightly.keystore" );
+                    File.WriteAllBytes( ksPath, Convert.FromBase64String( ksB64 ) );
+                    PlayerSettings.Android.keystoreName = ksPath;
+                    PlayerSettings.Android.keystorePass = ksPass;
+                    PlayerSettings.Android.keyaliasName = "nightly";
+                    PlayerSettings.Android.keyaliasPass = ksPass;
+                    Debug.Log( "[NightlyBuild] Android: stable nightly keystore (self-updating nightlies)" );
+                }
+                else
+                {
+                    // debug keystore only: CI must never hold release signing
+                    // material, and an unsigned APK is exactly what a nightly is.
+                    PlayerSettings.Android.keystoreName = string.Empty;
+                    PlayerSettings.Android.keystorePass = string.Empty;
+                    PlayerSettings.Android.keyaliasName = string.Empty;
+                    PlayerSettings.Android.keyaliasPass = string.Empty;
+                    Debug.Log( "[NightlyBuild] Android: no NIGHTLY_KEYSTORE secrets - debug keystore (no self-update)" );
+                }
+                // Co-existence law (T. 21.12.): the nightly gets its OWN
+                // package id so it never displaces or collides with an
+                // installed official build on the same device.
+                PlayerSettings.SetApplicationIdentifier( BuildTargetGroup.Android,
+                    PlayerSettings.GetApplicationIdentifier( BuildTargetGroup.Android ) + ".nightly" );
                 break;
             case BuildTarget.StandaloneWindows64:
             case BuildTarget.StandaloneWindows:

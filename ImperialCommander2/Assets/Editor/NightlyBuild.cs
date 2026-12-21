@@ -2,8 +2,10 @@
 // Nightly CI build entry point (GitHub Actions, game-ci/unity-builder).
 // The workflow calls:  -executeMethod NightlyBuild.Build -buildTarget <t>
 // The scene list is the project's own EditorBuildSettings (enabled only) -
-// CI never hand-picks scenes. Android rides the debug keystore (no customer
-// signing material anywhere in CI); every desktop target builds as the
+// CI never hand-picks scenes. Android signs with the nightly-only
+// keystore dropped into the tree by the workflow (sibling-file route -
+// env never crosses into Unity's container); forks without the files
+// ride Unity's debug keystore. Every desktop target builds as the
 // project configures it. Failure exits non-zero so the runner marks the
 // job red - never a silent half-build artifact.
 using System;
@@ -47,28 +49,39 @@ public static class NightlyBuild
                 // guess which one to install). arm64 matches what the
                 // official release ships ("Imperial.Admiral.arm64-v8a.apk").
                 PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
-                // Keystore law: game-ci's docker ONLY forwards its own
-                // UNITY_* whitelist - the custom NIGHTLY_KEYSTORE_B64 env
-                // never reached Unity (run 50771237038 logged "no
-                // NIGHTLY_KEYSTORE secrets"). The file arrives decoded at
-                // the container path the workflow passes via
-                // UNITY_ANDROID_KEYSTORE_NAME. game-ci does NOT reliably
-                // apply those vars to PlayerSettings when a custom
-                // buildMethod runs (run 50793662843 still built with the
-                // project's user.keystore entry -> silent per-run debug
-                // key, APK cert "CN=Android Debug" proven). So apply them
-                // HERE; ProjectSettings' user.keystore fallback stays
-                // untouched when the vars are absent (forks, desktop).
-                var ksName = Environment.GetEnvironmentVariable( "UNITY_ANDROID_KEYSTORE_NAME" );
-                var ksPass2 = Environment.GetEnvironmentVariable( "UNITY_ANDROID_KEYSTORE_PASS" );
-                var ksAlias = Environment.GetEnvironmentVariable( "UNITY_ANDROID_KEYALIAS_NAME" );
-                if ( !string.IsNullOrEmpty( ksName ) && File.Exists( ksName ) )
+                // Keystore law (runs 50771237038, 50793662843, 50797276246):
+                // game-ci's docker forwards NOTHING custom to Unity - not
+                // even the documented UNITY_ANDROID_KEYSTORE_* set (each
+                // var appears exactly ONCE in the run log: the step env
+                // echo, never inside the container; buildMethod reads saw
+                // empty twice). The ONLY channel that provably crosses the
+                // boundary is the checked-out tree: the workflow decodes
+                // the nightly keystore to ImperialCommander2/nightly
+                // .keystore and its password to nightly.keystore.pass
+                // (container saw both, 2.7K listing, run 50797276246).
+                // Fixed filenames, applied HERE; absent (forks, desktop)
+                // -> ProjectSettings' user.keystore entry keeps the old
+                // behaviour untouched. CWD is NOT guaranteed to be the
+                // project root in game-ci's container, so probe both the
+                // CWD and the true project root (parent of Assets/).
+                string ksPath = null, passPath = null;
+                foreach (var ksRoot in new[]
                 {
-                    PlayerSettings.Android.keystoreName = ksName;
-                    PlayerSettings.Android.keystorePass = ksPass2;
-                    PlayerSettings.Android.keyaliasName = ksAlias;
-                    PlayerSettings.Android.keyaliasPass = Environment.GetEnvironmentVariable( "UNITY_ANDROID_KEYALIAS_PASS" );
-                    Debug.Log( $"[NightlyBuild] Android: nightly keystore applied: {ksName} (alias {ksAlias}) - self-updating nightlies" );
+                    Directory.GetCurrentDirectory(),
+                    Directory.GetParent(Application.dataPath).FullName
+                })
+                {
+                    var candKs = Path.Combine(ksRoot, "nightly.keystore");
+                    var candPass = Path.Combine(ksRoot, "nightly.keystore.pass");
+                    if (File.Exists(candKs) && File.Exists(candPass)) { ksPath = candKs; passPath = candPass; break; }
+                }
+                if (ksPath != null)
+                {
+                    PlayerSettings.Android.keystoreName = ksPath;
+                    PlayerSettings.Android.keystorePass = File.ReadAllText(passPath).Trim();
+                    PlayerSettings.Android.keyaliasName = "nightly";
+                    PlayerSettings.Android.keyaliasPass = PlayerSettings.Android.keystorePass;
+                    Debug.Log("[NightlyBuild] Android: nightly keystore applied from sibling files - self-updating nightlies");
                 }
                 else
                 {

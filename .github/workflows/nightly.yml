@@ -39,16 +39,19 @@ jobs:
       # if may NOT read its own env block - silently skipped decode step
       # in run 50793662843.)
       - name: Decode nightly Android keystore
-        # game-ci's docker forwards ONLY its UNITY_* whitelist - a custom
-        # env never reaches Unity (run 50771237038). So the keystore FILE
-        # goes into the checked-out tree here, and the documented
-        # UNITY_ANDROID_KEYSTORE_* vars below carry the credentials.
+        # game-ci's docker forwards NOTHING custom into Unity's container
+        # (runs 50771237038 + 50797276246: not even the documented
+        # UNITY_ANDROID_KEYSTORE_* vars cross the boundary - they appear
+        # once in the log, the step env echo, and NightlyBuild read empty).
+        # The only proven channel is the checked-out tree, so keystore AND
+        # password land as fixed-name files NightlyBuild picks up itself.
         # (secrets.X is NOT legal in step-if - GitHub 422'd the parse;
         # route through the job env instead.)
         if: matrix.target == 'Android' && env.NIGHTLY_KS != ''
         env:
           KS_B64: "${{ secrets.NIGHTLY_KEYSTORE_B64 }}"
-        run: printf '%s' "$KS_B64" | base64 -d > ImperialCommander2/nightly.keystore && ls -la ImperialCommander2/nightly.keystore
+          KS_PASS: "${{ secrets.NIGHTLY_KEYSTORE_PASS }}"
+        run: printf '%s' "$KS_B64" | base64 -d > ImperialCommander2/nightly.keystore && printf '%s' "$KS_PASS" > ImperialCommander2/nightly.keystore.pass && ls -la ImperialCommander2/nightly.keystore*
 
       - name: Build ${{ matrix.target }}
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == matrix.target
@@ -62,15 +65,6 @@ jobs:
           UNITY_LICENSE: "${{ secrets.UNITY_LICENSE }}"
           UNITY_EMAIL: "${{ secrets.UNITY_EMAIL }}"
           UNITY_PASSWORD: "${{ secrets.UNITY_PASSWORD }}"
-          # Android nightly signing (game-ci whitelist route): stable
-          # throwaway nightly key, never the release keystore. The file
-          # path is CONTAINER-side (/github/workspace), the decode step
-          # wrote the runner-side twin. Secret absent (forks) -> empty
-          # vars -> game-ci keeps the old Unity-debug-keystore behaviour.
-          UNITY_ANDROID_KEYSTORE_NAME: "${{ secrets.NIGHTLY_KEYSTORE_B64 != '' && '/github/workspace/ImperialCommander2/nightly.keystore' || '' }}"
-          UNITY_ANDROID_KEYSTORE_PASS: "${{ secrets.NIGHTLY_KEYSTORE_PASS }}"
-          UNITY_ANDROID_KEYALIAS_NAME: "${{ secrets.NIGHTLY_KEYSTORE_B64 != '' && 'nightly' || '' }}"
-          UNITY_ANDROID_KEYALIAS_PASS: "${{ secrets.NIGHTLY_KEYSTORE_PASS }}"
         with:
           unityVersion: 2020.3.49f1
           targetPlatform: ${{ matrix.target }}

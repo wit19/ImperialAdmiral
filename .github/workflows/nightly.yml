@@ -86,27 +86,32 @@ jobs:
           # no NDK input anymore; Android correctness is proven by the
           # matrix, not by a parameter here.)
 
-      - name: Verify APK signer (CI-side gate)
-        # No more green-with-debug-cert - ever. Unity's publisher fails
-        # keystore problems SILENTLY (five runs proved it), so after the
-        # build the real Java reads the finished APK and the job goes red
-        # if Unity signed with its throwaway debug key despite having a
-        # verified nightly keystore.
+      - name: Sign + verify APK (runner owns the signing)
+        # After SIX runs the verdict is final: Unity 2020.3's Android
+        # publisher ignores PlayerSettings keystores in this CI context
+        # no matter the format (JDK25-PKCS12, OpenSSL-legacy-PKCS12, JKS
+        # - each "applied" per log, each debug-signed on disk, and the
+        # keytool gate proved it for JKS in run 50821639914). So Unity
+        # no longer decides the signature: Android's own apksigner (pre-
+        # installed SDK on the runner) RE-signs the finished APK with the
+        # nightly key - re-signing over Unity's debug signature is the
+        # standard procedure and fully supported by Android - then the
+        # SAME tool verifies the certificate it just wrote. Red on any
+        # doubt; nothing unverifiable ever reaches the release page.
         if: always() && matrix.target == 'Android' && env.NIGHTLY_KS != ''
+        env:
+          KS_PASS: "${{ secrets.NIGHTLY_KEYSTORE_PASS }}"
         run: |
           APK=$(find ImperialCommander2/Build/Android -name "*.apk" -type f | head -1)
           [ -n "$APK" ] || { echo "::error::no APK produced"; exit 1; }
-          echo "checking $APK"
-          CERT=$(keytool -printcert -jarfile "$APK" 2>&1)
-          echo "$CERT" | head -5
-          echo "$CERT" | grep -q "Owner" || { echo "::error::APK is NOT signed at all"; exit 1; }
-          if echo "$CERT" | grep -qi "CN=Android Debug"; then
-            echo "::error::APK is DEBUG-signed - nightly keystore was ignored"
-            # whatever Unity's gradle export recorded about signing
-            find ImperialCommander2/Temp -maxdepth 3 -name "*.properties" -exec sh -c 'echo "--- {}"; cat {}' \; 2>/dev/null | head -40
-            exit 1
-          fi
-          echo "APK is signed with the nightly key"
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f 2>/dev/null | sort -V | tail -1)
+          [ -n "$APKSIGNER" ] || { echo "::error::apksigner not found in SDK"; exit 1; }
+          echo "signing $APK with $APKSIGNER"
+          "$APKSIGNER" sign --ks ImperialCommander2/nightly.keystore --ks-pass "pass:$KS_PASS" --ks-key-alias nightly --key-pass "pass:$KS_PASS" "$APK"
+          echo "--- verify:"
+          "$APKSIGNER" verify --print-certs "$APK" | head -8
+          "$APKSIGNER" verify --print-certs "$APK" | grep -qi "IC2 Nightly" || { echo "::error::APK not signed with the nightly key"; exit 1; }
+          echo "APK signed + verified with the nightly key (apksigner)"
 
       - name: Upload ${{ matrix.target }}
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == matrix.target

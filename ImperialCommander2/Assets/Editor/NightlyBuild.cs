@@ -111,13 +111,15 @@ public static class NightlyBuild
             EditorApplication.Exit( 2 );
             return;
         }
-        // 1.20 writes catalog.json into the PER-TARGET build folder
-        // (Addressables.BuildPath = StreamingAssets/aa/<BuildTarget>,
-        // BuildScriptPackedMode.cs:513), not flat under aa/ - a flat
-        // pre-BuildPipeline check failed a GREEN content build in run
-        // 50764448792 (exit 3 on all four platforms). Search the tree so
-        // the guard survives layout changes; demand catalog AND bundles.
-        var aaRoot = Path.Combine( Application.streamingAssetsPath, "aa" );
+        // Where does the content actually land? Addressables.LibraryPath is
+        // "Library/com.unity.addressables/" (Addressables.cs:523), so the
+        // EDITOR build output is Library/com.unity.addressables/aa/<target> -
+        // Assets/StreamingAssets stays EMPTY by design and only the player
+        // build's AddressablesPlayerBuildProcessor copies the tree into the
+        // package. A guard reading Assets/StreamingAssets exit-3'd two green
+        // content builds (runs 50764448792 + 50768489371). Ask Addressables
+        // itself for the build path and search that tree for catalog+bundles.
+        var aaRoot = UnityEngine.AddressableAssets.Addressables.BuildPath;
         var catalogs = Directory.Exists( aaRoot )
             ? Directory.GetFiles( aaRoot, "catalog.json", SearchOption.AllDirectories )
             : Array.Empty<string>();

@@ -8,8 +8,8 @@
 # Usage (PowerShell, run inside the repo root - the folder containing
 # ImperialCommander2\ and tools\):
 #   powershell -ExecutionPolicy Bypass -File tools\build_all_windows.ps1
-#       -> all 4 targets (StandaloneOSX is skipped on Windows: Unity
-#          cannot cross-build macOS from Windows; the CI covers it)
+#       -> all 4 targets (StandaloneOSX needs the macOS Build Support
+#          module in the Hub install; skipped with a hint if it is absent)
 #   ... -Targets StandaloneWindows64,Android          (custom selection)
 #   ... -UnityVersion 2020.3.49f1                     (which Hub install)
 #   ... -UnityPath "D:\Games\Unity\Editor\Unity.exe"  (explicit exe, wins over -UnityVersion)
@@ -43,11 +43,17 @@ if (-not (Test-Path $UnityPath)) {
 }
 Write-Host "Unity: $UnityPath" -ForegroundColor DarkGray
 
-# Unity cannot build a macOS player on Windows - drop it from the run
-# instead of burning a guaranteed-fail build, but say so loudly.
+# macOS on Windows IS supported (Unity 2020.3 manual: the macOS target is
+# only unavailable on LINUX editors) - but it needs the macOS Build Support
+# module in the used Hub install. Without the module Unity cannot switch
+# the target; pre-check so the reason lands as one clear line.
 if ($env:OS -eq 'Windows_NT' -and ($Targets -contains 'StandaloneOSX')) {
-    Write-Warning 'StandaloneOSX skipped: Unity cannot cross-build macOS from Windows. The nightly CI builds it.'
-    $Targets = $Targets | Where-Object { $_ -ne 'StandaloneOSX' }
+    $unityRoot = Split-Path (Split-Path $UnityPath)
+    $macMod = Join-Path $unityRoot 'Data\\PlaybackEngines\\MacStandaloneSupport'
+    if (-not (Test-Path $macMod)) {
+        Write-Warning ("macOS Build Support module missing in $unityRoot - Unity cannot switch to StandaloneOSX. Add it via Hub > Installed > gear > Add modules (or leave it to the nightly CI).")
+        $Targets = $Targets | Where-Object { $_ -ne 'StandaloneOSX' }
+    }
 }
 
 $buildRoot = Join-Path $repoRoot 'Build'

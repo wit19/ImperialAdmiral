@@ -22,12 +22,15 @@ zips in `Dist\`:
 | `Dist\release-StandaloneWindows64.zip` | Windows player |
 | `Dist\release-StandaloneLinux64.zip` | Linux player |
 | `Dist\release-Android.zip` | APK(s), signed with the project's release keystore |
-| `Dist\release-StandaloneOSX.zip` | macOS — only where Unity can build macOS |
+| `Dist\release-StandaloneOSX.zip` | macOS app bundle (`.app`) |
 
-macOS caveat: Unity cannot cross-build a macOS player from Windows. The
-script drops `StandaloneOSX` with a warning when it runs on Windows; the
-nightly CI (Linux containers) covers macOS. Run the same script on a Mac
-and all four targets build.
+macOS note: building the macOS target **from Windows is supported**
+(Unity 2020.3; the macOS target is only unavailable on Linux editors) —
+it just needs the **macOS Build Support** module in the used Hub install
+(Hub > Installed > gear > Add modules). Without that module the script
+drops `StandaloneOSX` with a one-line hint instead of a confusing Unity
+error. Verified from the nightly side: the CI's Linux build produces a
+real bundle (`imperial-admiral.app/Contents/MacOS/<product>`).
 
 ## Parameters
 

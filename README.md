@@ -42,7 +42,8 @@ The printed rules remain binding: the AI rolls no dice, changes no values, and d
 
 ### Downloads and docs for this fork
 [Latest fork release](https://github.com/wit19/ImperialAdmiral/releases/latest)<br>
-[Tactical AI guide](docs/WIKI_tactical_ai.md) (in this repo)
+[Tactical AI guide](docs/WIKI_tactical_ai.md) (in this repo)<br>
+[Local builds with tools/build_all_windows.ps1](docs/BUILD_lokal.md)
 
 Like upstream, this fork is a non-commercial fan project in no way affiliated with or endorsed by Lucasfilm Limited, Disney or Fantasy Flight Games.
 

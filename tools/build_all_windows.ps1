@@ -1,29 +1,29 @@
-# build_all_windows.ps1 - build all platforms locally (Windows client) and
-# produce the same nightly-<Target>.zip layout the GitHub nightly publishes.
+# build_all_windows.ps1 - build RELEASE targets locally (Windows client) and
+# zip them the way the official release zips are laid out.
 #
-# Mirrors the CI call exactly: Unity -batchmode -quit -nographics
-# -buildTarget <t> -executeMethod NightlyBuild.Build, run FROM THE REPO ROOT
-# so Build/<Target> lands where the CI puts it (NightlyBuild uses CWD/Build).
+# Calls ReleaseBuild.Build (NOT NightlyBuild): official package id, the
+# project's own signing keystore, no .nightly renames. Android ABORTS if the
+# release keystore is missing - a debug-signed "release" is never acceptable.
 #
 # Usage (PowerShell, run inside the repo root - the folder containing
 # ImperialCommander2\ and tools\):
 #   powershell -ExecutionPolicy Bypass -File tools\build_all_windows.ps1
-#   ... -Targets StandaloneWindows64,Android        (custom selection)
-#   ... -UnityPath "C:\Program Files\Unity\Hub\Editor\2020.3.49f1\Editor\Unity.exe"
+#       -> all 4 targets (StandaloneOSX is skipped on Windows: Unity
+#          cannot cross-build macOS from Windows; the CI covers it)
+#   ... -Targets StandaloneWindows64,Android          (custom selection)
+#   ... -UnityVersion 2020.3.49f1                     (which Hub install)
+#   ... -UnityPath "D:\Games\Unity\Editor\Unity.exe"  (explicit exe, wins over -UnityVersion)
 #
 # Notes:
-#  - StandaloneOSX CANNOT be built from Windows (Unity limitation) - the
-#    nightly CI covers it.
-#  - Android needs the Android module installed in Unity Hub for 2020.3.49f1.
-#    Without nightly.keystore + nightly.keystore.pass next to the project the
-#    build falls back to Unity's debug key (installs fine, but a nightly
-#    cannot update the previous nightly - same rules as the CI).
-#  - Requires an activated Unity license in this Editor (Hub is enough).
+#  - Requires an activated Unity license in the used Editor (Hub is enough).
+#  - Android needs the Android module installed in that Unity version.
 #  - Exit code 1 if any target failed; per-target Unity log in Build\logs\.
+#  - Outputs: Dist\release-<Target>.zip, players under Build\<Target>\.
 
 param(
-    [string[]]$Targets = @('StandaloneWindows64','StandaloneLinux64'),
-    [string]$UnityPath = 'C:\Program Files\Unity\Hub\Editor\2020.3.49f1\Editor\Unity.exe',
+    [string[]]$Targets = @('StandaloneWindows64','StandaloneLinux64','StandaloneOSX','Android'),
+    [string]$UnityVersion = '2020.3.49f1',
+    [string]$UnityPath = '',
     [string]$ProjectDir = 'ImperialCommander2'
 )
 
@@ -32,8 +32,22 @@ $repoRoot = (Get-Location).Path
 if (-not (Test-Path (Join-Path $ProjectDir 'ProjectSettings'))) {
     Write-Error "Run this from the repo root (must contain $ProjectDir\ProjectSettings). Current: $repoRoot"
 }
+
+# Unity picker: explicit -UnityPath wins, else the Hub install by -UnityVersion.
+if (-not $UnityPath) {
+    $UnityPath = "C:\Program Files\Unity\Hub\Editor\$UnityVersion\Editor\Unity.exe"
+}
 if (-not (Test-Path $UnityPath)) {
-    Write-Error "Unity not found: $UnityPath`nFind yours: Get-ChildItem 'C:\Program Files\Unity\Hub\Editor' | Select Name"
+    $found = (Get-ChildItem 'C:\Program Files\Unity\Hub\Editor' -ErrorAction SilentlyContinue | ForEach-Object { '  ' + $_.Name }) -join "`n"
+    Write-Error "Unity not found: $UnityPath`nInstalled Hub versions:`n$found`nUse -UnityVersion <name> or -UnityPath <full exe path>."
+}
+Write-Host "Unity: $UnityPath" -ForegroundColor DarkGray
+
+# Unity cannot build a macOS player on Windows - drop it from the run
+# instead of burning a guaranteed-fail build, but say so loudly.
+if ($env:OS -eq 'Windows_NT' -and ($Targets -contains 'StandaloneOSX')) {
+    Write-Warning 'StandaloneOSX skipped: Unity cannot cross-build macOS from Windows. The nightly CI builds it.'
+    $Targets = $Targets | Where-Object { $_ -ne 'StandaloneOSX' }
 }
 
 $buildRoot = Join-Path $repoRoot 'Build'
@@ -43,26 +57,25 @@ New-Item -ItemType Directory -Force -Path $logDir, $distDir | Out-Null
 
 $failed = @()
 foreach ($t in $Targets) {
-    Write-Host "`n=== building $t ===" -ForegroundColor Cyan
-    $log = Join-Path $logDir "$t.log"
+    Write-Host "`n=== release build: $t ===" -ForegroundColor Cyan
+    $log = Join-Path $logDir "release-$t.log"
     Remove-Item $log -ErrorAction SilentlyContinue
 
     $sw = [Diagnostics.Stopwatch]::StartNew()
-    # -WorkingDirectory is what NightlyBuild's CWD/Build actually follows -
-    # Start-Process would otherwise inherit the PS HOST process CWD.
+    # -WorkingDirectory is what ReleaseBuild's CWD/Build actually follows -
+    # Start-Process would otherwise inherit the PS host process CWD.
     $proc = Start-Process -FilePath $UnityPath -PassThru -Wait -WorkingDirectory $repoRoot -ArgumentList @(
         '-batchmode','-quit','-nographics',
         '-buildTarget', $t,
         '-projectPath', (Join-Path $repoRoot $ProjectDir),
-        '-executeMethod','NightlyBuild.Build',
+        '-executeMethod','ReleaseBuild.Build',
         '-logFile', $log
     )
     $sw.Stop()
 
-    # Unity batchmode is famous for returning 0 on failures - the exit
-    # code alone lies, so scan the log for hard errors too.
+    # Unity batchmode returns 0 on some failures - exit code AND log scan.
     $ok = ($proc.ExitCode -eq 0)
-    if ($ok -and (Test-Path $log) -and (Select-String -Path $log -Pattern 'Exception:|\[NightlyBuild\].*(refusing|aborting)' -Quiet -ErrorAction SilentlyContinue)) {
+    if ($ok -and (Test-Path $log) -and (Select-String -Path $log -Pattern 'Exception:|\[ReleaseBuild\].*(refusing|FAILED)' -Quiet -ErrorAction SilentlyContinue)) {
         $ok = $false
     }
     if (-not $ok) {
@@ -72,10 +85,10 @@ foreach ($t in $Targets) {
         continue
     }
 
-    # zip with the CI naming: contents of Build/<Target> -> Dist/nightly-<Target>.zip
+    # zip the player output for this target -> Dist/release-<Target>.zip
     $src = Join-Path $buildRoot $t
     if (-not (Test-Path $src)) { Write-Host "no output dir $src" -ForegroundColor Red; $failed += $t; continue }
-    $zip = Join-Path $distDir "nightly-$t.zip"
+    $zip = Join-Path $distDir "release-$t.zip"
     Remove-Item $zip -ErrorAction SilentlyContinue
     Compress-Archive -Path (Join-Path $src '*') -DestinationPath $zip -CompressionLevel Optimal
     $mb = [math]::Round((Get-Item $zip).Length / 1MB, 1)
@@ -87,4 +100,4 @@ if ($failed.Count) {
     Write-Host ("failed targets: " + ($failed -join ', ')) -ForegroundColor Red
     exit 1
 }
-Write-Host ("all built -> $distDir") -ForegroundColor Green
+Write-Host ("all release builds done -> $distDir") -ForegroundColor Green

@@ -77,43 +77,58 @@ public static class NightlyBuild
                 }
                 if (ksPath != null)
                 {
-                    // Fail LOUD on wrong credentials: run 50803010401
-                    // proved Unity swallows an unopenable keystore and
-                    // ships a debug-signed APK (log said "applied", cert
-                    // said CN=Android Debug). Load the PKCS12 with the
-                    // given password BEFORE building - wrong password
-                    // throws, job goes red, no lying green nightly.
-                    // Reflection because Roslyn shims lack the type and
-                    // Unity's .NET 4.x surface has it.
-                    var x509 = Type.GetType(
-                        "System.Security.Cryptography.X509Certificates.X509Certificate2, System.Security.Cryptography.X509Certificates");
-                    if (x509 == null)
+                    // Fail LOUD on wrong credentials (runs 50806025777 +
+                    // 50811552203 + 50816409006: Unity swallows ANY
+                    // unopenable/unreadable keystore and ships a
+                    // debug-signed APK - log said "applied" three times,
+                    // the cert said Android Debug three times).
+                    // Format law (5th layer): OpenSSL-PKCS12 opens fine
+                    // in Mono X509 yet Unity's own publisher still could
+                    // not use it - the era-native format is JKS, so the
+                    // v4 nightly keystore is JKS (magic 0xFEEDFEED). JKS
+                    // cannot be opened by X509Certificate2 at all, so JKS
+                    // files are validated RUNNER-side by keytool in the
+                    // workflow decode step (real Java sees the alias);
+                    // PKCS12 twins keep the in-build X509 pre-open test.
+                    byte[] head = new byte[4];
+                    using (var fs = File.OpenRead(ksPath)) { fs.Read(head, 0, 4); }
+                    bool isJks = head[0] == 0xFE && head[1] == 0xED && head[2] == 0xFE && head[3] == 0xED;
+                    if (!isJks)
                     {
-                        // assembly may not be loaded yet in a fresh editor domain
+                        var x509 = Type.GetType(
+                            "System.Security.Cryptography.X509Certificates.X509Certificate2, System.Security.Cryptography.X509Certificates");
+                        if (x509 == null)
+                        {
+                            // assembly may not be loaded yet in a fresh editor domain
+                            try
+                            {
+                                System.Reflection.Assembly.Load("System.Security.Cryptography.X509Certificates");
+                                x509 = Type.GetType("System.Security.Cryptography.X509Certificates.X509Certificate2");
+                            }
+                            catch (Exception) { }
+                        }
+                        if (x509 == null)
+                        {
+                            throw new Exception("[NightlyBuild] Android: X509Certificate2 type unavailable - cannot pre-verify keystore, refusing blind signing");
+                        }
                         try
                         {
-                            System.Reflection.Assembly.Load("System.Security.Cryptography.X509Certificates");
-                            x509 = Type.GetType("System.Security.Cryptography.X509Certificates.X509Certificate2");
+                            Activator.CreateInstance(x509, new object[] { ksPath, File.ReadAllText(passPath).Trim() });
                         }
-                        catch (Exception) { }
+                        catch (Exception e)
+                        {
+                            // mono's real complaint hides behind the reflection
+                            // wrapper - unwrap or the log is worthless (run
+                            // 50806025777: "target of an invocation" vs the
+                            // actual "Input data cannot be coded as a valid
+                            // certificate" = Mono cannot read JDK25 PKCS12)
+                            var real = e is System.Reflection.TargetInvocationException tie && tie.InnerException != null ? tie.InnerException : e;
+                            throw new Exception("[NightlyBuild] Android: nightly keystore does not open with nightly.keystore.pass - aborting instead of silently debug-signing: " + real.GetType().Name + ": " + real.Message);
+                        }
                     }
-                    if (x509 == null)
+                    else
                     {
-                        throw new Exception("[NightlyBuild] Android: X509Certificate2 type unavailable - cannot pre-verify keystore, refusing blind signing");
-                    }
-                    try
-                    {
-                        Activator.CreateInstance(x509, new object[] { ksPath, File.ReadAllText(passPath).Trim() });
-                    }
-                    catch (Exception e)
-                    {
-                        // mono's real complaint hides behind the reflection
-                        // wrapper - unwrap or the log is worthless (run
-                        // 50806025777: "target of an invocation" vs the
-                        // actual "Input data cannot be coded as a valid
-                        // certificate" = Mono cannot read JDK25 PKCS12)
-                        var real = e is System.Reflection.TargetInvocationException tie && tie.InnerException != null ? tie.InnerException : e;
-                        throw new Exception("[NightlyBuild] Android: nightly keystore does not open with nightly.keystore.pass - aborting instead of silently debug-signing: " + real.GetType().Name + ": " + real.Message);
+                        Debug.Log("[NightlyBuild] Android: JKS keystore detected - alias was keytool-verified runner-side in the workflow decode step");
                     }
                     PlayerSettings.Android.keystoreName = ksPath;
                     PlayerSettings.Android.keystorePass = File.ReadAllText(passPath).Trim();

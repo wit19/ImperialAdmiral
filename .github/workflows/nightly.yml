@@ -51,7 +51,19 @@ jobs:
         env:
           KS_B64: "${{ secrets.NIGHTLY_KEYSTORE_B64 }}"
           KS_PASS: "${{ secrets.NIGHTLY_KEYSTORE_PASS }}"
-        run: printf '%s' "$KS_B64" | base64 -d > ImperialCommander2/nightly.keystore && printf '%s' "$KS_PASS" > ImperialCommander2/nightly.keystore.pass && ls -la ImperialCommander2/nightly.keystore*
+        run: |
+          printf '%s' "$KS_B64" | base64 -d > ImperialCommander2/nightly.keystore
+          printf '%s' "$KS_PASS" > ImperialCommander2/nightly.keystore.pass
+          ls -la ImperialCommander2/nightly.keystore*
+          # Runner-side ground truth with REAL Java (Unity's own reader
+          # proved it silently rejects some formats - run 50816409006
+          # "applied + persisted" yet debug-signed again, this time with
+          # an OpenSSL PKCS12 that Mono happily opened. v4 is JKS, the
+          # era-native Android format. Java seeing the PrivateKeyEntry
+          # here is the credential gate; the APK-signature step below
+          # proves Unity actually USED it.)
+          keytool -list -keystore ImperialCommander2/nightly.keystore -storepass "$KS_PASS" | tee /tmp/ks_list.txt
+          grep -qi "PrivateKeyEntry" /tmp/ks_list.txt || { echo "::error::nightly keystore has no PrivateKeyEntry (alias nightly)"; exit 1; }
 
       - name: Build ${{ matrix.target }}
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == matrix.target
@@ -73,6 +85,28 @@ jobs:
           # (unity-builder v4 ships its own Android SDK/NDK image - there is
           # no NDK input anymore; Android correctness is proven by the
           # matrix, not by a parameter here.)
+
+      - name: Verify APK signer (CI-side gate)
+        # No more green-with-debug-cert - ever. Unity's publisher fails
+        # keystore problems SILENTLY (five runs proved it), so after the
+        # build the real Java reads the finished APK and the job goes red
+        # if Unity signed with its throwaway debug key despite having a
+        # verified nightly keystore.
+        if: always() && matrix.target == 'Android' && env.NIGHTLY_KS != ''
+        run: |
+          APK=$(find ImperialCommander2/Build/Android -name "*.apk" -type f | head -1)
+          [ -n "$APK" ] || { echo "::error::no APK produced"; exit 1; }
+          echo "checking $APK"
+          CERT=$(keytool -printcert -jarfile "$APK" 2>&1)
+          echo "$CERT" | head -5
+          echo "$CERT" | grep -q "Owner" || { echo "::error::APK is NOT signed at all"; exit 1; }
+          if echo "$CERT" | grep -qi "CN=Android Debug"; then
+            echo "::error::APK is DEBUG-signed - nightly keystore was ignored"
+            # whatever Unity's gradle export recorded about signing
+            find ImperialCommander2/Temp -maxdepth 3 -name "*.properties" -exec sh -c 'echo "--- {}"; cat {}' \; 2>/dev/null | head -40
+            exit 1
+          fi
+          echo "APK is signed with the nightly key"
 
       - name: Upload ${{ matrix.target }}
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == matrix.target

@@ -111,13 +111,26 @@ public static class NightlyBuild
             EditorApplication.Exit( 2 );
             return;
         }
-        var catalog = Path.Combine( Application.streamingAssetsPath, "aa", "catalog.json" );
-        if ( !File.Exists( catalog ) )
+        // 1.20 writes catalog.json into the PER-TARGET build folder
+        // (Addressables.BuildPath = StreamingAssets/aa/<BuildTarget>,
+        // BuildScriptPackedMode.cs:513), not flat under aa/ - a flat
+        // pre-BuildPipeline check failed a GREEN content build in run
+        // 50764448792 (exit 3 on all four platforms). Search the tree so
+        // the guard survives layout changes; demand catalog AND bundles.
+        var aaRoot = Path.Combine( Application.streamingAssetsPath, "aa" );
+        var catalogs = Directory.Exists( aaRoot )
+            ? Directory.GetFiles( aaRoot, "catalog.json", SearchOption.AllDirectories )
+            : Array.Empty<string>();
+        var bundles = Directory.Exists( aaRoot )
+            ? Directory.GetFiles( aaRoot, "*.bundle", SearchOption.AllDirectories )
+            : Array.Empty<string>();
+        if ( catalogs.Length == 0 || bundles.Length == 0 )
         {
-            Debug.LogError( $"[NightlyBuild] content build reported success but {catalog} is missing" );
+            Debug.LogError( $"[NightlyBuild] content build reported success but {aaRoot} holds {catalogs.Length} catalogs / {bundles.Length} bundles" );
             EditorApplication.Exit( 3 );
             return;
         }
+        Debug.Log( $"[NightlyBuild] addressables content: {catalogs.Length} catalogs, {bundles.Length} bundles under {aaRoot}" );
 
         var report = BuildPipeline.BuildPlayer(opts);
         var summary = report.summary;

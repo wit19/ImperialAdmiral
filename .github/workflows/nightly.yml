@@ -35,10 +35,14 @@ jobs:
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == matrix.target
         uses: game-ci/unity-builder@v4
         env:
-          # game-ci v4: license FILE (Unity Personal via the license client,
-          # see the repo README / game-ci docs) - email+password activation
-          # is not supported by v4 (proven by run 50752797614).
+          # game-ci v4 personal license: the .ulf FILE as UNITY_LICENSE
+          # (Hub > Preferences > Licenses > Add > free personal license ->
+          # C:/ProgramData/Unity/Unity_lic.ulf on Windows). EMAIL+PASSWORD
+          # ride along per GameCI docs: silent re-activation when the
+          # personal seat's license expires mid-flight.
           UNITY_LICENSE: "${{ secrets.UNITY_LICENSE }}"
+          UNITY_EMAIL: "${{ secrets.UNITY_EMAIL }}"
+          UNITY_PASSWORD: "${{ secrets.UNITY_PASSWORD }}"
         with:
           unityVersion: 2020.3.49f1
           targetPlatform: ${{ matrix.target }}

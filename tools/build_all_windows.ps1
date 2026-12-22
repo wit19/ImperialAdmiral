@@ -33,7 +33,8 @@ param(
     [string]$ProjectDir = 'ImperialCommander2',
     [string]$Version = '',
     [string]$KeystorePass = '',
-    [string]$KeystoreKeyPass = ''
+    [string]$KeystoreKeyPass = '',
+    [switch]$SkipBuild
 )
 
 $ErrorActionPreference = 'Stop'
@@ -115,6 +116,14 @@ foreach ($t in $Targets) {
     Remove-Item $log -ErrorAction SilentlyContinue
 
     $sw = [Diagnostics.Stopwatch]::StartNew()
+    if ($SkipBuild) {
+        # -SkipBuild: the player from a previous run is still on disk (a gate
+        # failure AFTER the build leaves a good APK - rebuilding 20 minutes of
+        # Unity to re-test a password was absurd). Verify the output exists,
+        # then jump straight to signing/zip.
+        Write-Host "SkipBuild: reusing existing player output, no Unity invocation" -ForegroundColor Yellow
+        $sw.Restart()
+    } else {
     # -WorkingDirectory is what ReleaseBuild's CWD/Build actually follows -
     # Start-Process would otherwise inherit the PS host process CWD.
     $proc = Start-Process -FilePath $UnityPath -PassThru -Wait -WorkingDirectory $repoRoot -ArgumentList @(
@@ -124,18 +133,21 @@ foreach ($t in $Targets) {
         '-executeMethod','ReleaseBuild.Build',
         '-logFile', $log
     )
+    }
     $sw.Stop()
 
-    # Unity batchmode returns 0 on some failures - exit code AND log scan.
-    $ok = ($proc.ExitCode -eq 0)
-    if ($ok -and (Test-Path $log) -and (Select-String -Path $log -Pattern 'Exception:|\[ReleaseBuild\].*(refusing|FAILED)' -Quiet -ErrorAction SilentlyContinue)) {
-        $ok = $false
-    }
-    if (-not $ok) {
-        Write-Host "FAILED ($t) - last log lines:" -ForegroundColor Red
-        if (Test-Path $log) { Get-Content $log -Tail 20 }
-        $failed += $t
-        continue
+    if (-not $SkipBuild) {
+        # Unity batchmode returns 0 on some failures - exit code AND log scan.
+        $ok = ($proc.ExitCode -eq 0)
+        if ($ok -and (Test-Path $log) -and (Select-String -Path $log -Pattern 'Exception:|\[ReleaseBuild\].*(refusing|FAILED)' -Quiet -ErrorAction SilentlyContinue)) {
+            $ok = $false
+        }
+        if (-not $ok) {
+            Write-Host "FAILED ($t) - last log lines:" -ForegroundColor Red
+            if (Test-Path $log) { Get-Content $log -Tail 20 }
+            $failed += $t
+            continue
+        }
     }
 
     # zip the player output -> Dist/release-<Target>.zip. Unity cds into
@@ -201,14 +213,28 @@ foreach ($t in $Targets) {
         # native call in this block runs under SilentlyContinue; only the
         # captured output and $LASTEXITCODE decide.
         function QuietNativ([scriptblock]$body) {
+            # 'Continue' is the ONLY setting under which `cmd 2>&1 | ...`
+            # keeps native stderr in the pipeline in PS 5.1: Stop throws the
+            # NativeCommandError away, SilentlyContinue DROPS the records
+            # outright (both lost the real message; T.'s rerun showed the
+            # SilentlyContinue failure mode). Continue neither throws nor
+            # drops - the text lands in $out, exit code still decides.
             $eap = $ErrorActionPreference
-            $ErrorActionPreference = 'SilentlyContinue'
+            $ErrorActionPreference = 'Continue'
             $out = try { & $body 2>&1 | Out-String } finally { $ErrorActionPreference = $eap }
             return $out
         }
+        function Show-NativDiag([string]$text) {
+            ($text -split "`r?`n" | Where-Object { $_.Trim() -and $_ -notmatch 'pass:' } |
+                Select-Object -First 6) | ForEach-Object { Write-Host ("    | " + $_) -ForegroundColor DarkYellow }
+        }
         $ksList = QuietNativ { & $kt -list -v -keystore $ks -alias $alias -storepass $KeystorePass -keypass $KeystoreKeyPass }
         $ksDn = (($ksList | Select-String 'Owner:').Line -replace '.*Owner:\s*','' | Select-Object -First 1).Trim()
-        if (-not $ksDn) { Write-Host "Android: cannot read certificate of alias '$alias' from $ks - wrong password or alias?" -ForegroundColor Red; $failed += $t; continue }
+        if (-not $ksDn) {
+            Write-Host "Android: keytool gave no certificate for alias '$alias' from $ks - its own words:" -ForegroundColor Red
+            Show-NativDiag $ksList
+            $failed += $t; continue
+        }
         Write-Host "release certificate: $ksDn" -ForegroundColor DarkGray
         foreach ($apkf in $apks) {
             Write-Host ("re-signing " + $apkf.Name)

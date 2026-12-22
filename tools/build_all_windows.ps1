@@ -17,6 +17,12 @@
 # Notes:
 #  - Requires an activated Unity license in the used Editor (Hub is enough).
 #  - Android needs the Android module installed in that Unity version.
+#  - Android is ALWAYS re-signed by this script with the project's release
+#    keystore (apksigner from Unity's SDK / ANDROID_HOME / PATH) and the
+#    apk certificate DN is compared against the keystore's own cert -
+#    Unity's own signing is not trusted (v1.0.7 official apk was
+#    debug-signed!). Prompts for the keystore password once per run,
+#    or pass -KeystorePass. The password is never stored anywhere.
 #  - Exit code 1 if any target failed; per-target Unity log in Build\logs\.
 #  - Outputs: Dist\release-<Target>.zip, players under <ProjectDir>\Build\<Target>\.
 
@@ -25,7 +31,8 @@ param(
     [string]$UnityVersion = '2020.3.49f1',
     [string]$UnityPath = '',
     [string]$ProjectDir = 'ImperialCommander2',
-    [string]$Version = ''
+    [string]$Version = '',
+    [string]$KeystorePass = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -130,6 +137,55 @@ foreach ($t in $Targets) {
     )
     $src = $srcCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
     if (-not $src) { Write-Host "no output dir (looked in: $($srcCandidates -join ' and '))" -ForegroundColor Red; $failed += $t; continue }
+
+    # Android: never trust Unity's signing - even with a real keystore in
+    # PlayerSettings it debug-signs silently (CI proved it six times; the
+    # official v1.0.7 apk turned out debug-signed the same way, T. 21.12.).
+    # So the SAME runner-owns-signing pattern as nightly.yml: re-sign every
+    # apk with the release keystore using apksigner, then compare the
+    # certificate DN written into the apk against the DN of the keystore's
+    # own alias. Debug-signed or unverifiable == failed release.
+    if ($t -eq 'Android') {
+        $apks = @(Get-ChildItem -Path $src -Recurse -Filter '*.apk' -File)
+        if ($apks.Count -eq 0) { Write-Host "Android: no apk files under $src" -ForegroundColor Red; $failed += $t; continue }
+        $ksName = (Select-String -Path (Join-Path (Join-Path $repoRoot $ProjectDir) 'ProjectSettings\ProjectSettings.asset') -Pattern '^\s*AndroidKeystoreName:\s*(\S+)' | Select-Object -First 1).Matches[0].Groups[1].Value
+        $alias  = (Select-String -Path (Join-Path (Join-Path $repoRoot $ProjectDir) 'ProjectSettings\ProjectSettings.asset') -Pattern '^\s*AndroidKeyaliasName:\s*(\S+)' | Select-Object -First 1).Matches[0].Groups[1].Value
+        $ks = Join-Path (Join-Path $repoRoot $ProjectDir) ($ksName -replace '^\./','')
+        if (-not (Test-Path $ks)) { Write-Host "Android: keystore $ks missing on this machine - aborting instead of debug-signing" -ForegroundColor Red; $failed += $t; continue }
+        if (-not $KeystorePass) {
+            $sp = Read-Host -Prompt "keystore password for $ksName (alias $alias)" -AsSecureString
+            $KeystorePass = [Net.NetworkCredential]::new('', $sp).Password
+        }
+        # apksigner: Unity's bundled Android SDK first, then ANDROID_HOME, then PATH
+        $editorDir = Split-Path $UnityPath
+        $signerCandidates = @()
+        $signerCandidates += Get-ChildItem (Join-Path $editorDir 'Data\PlaybackEngines\AndroidPlayer\SDK\build-tools') -Recurse -Filter 'apksigner.bat' -ErrorAction SilentlyContinue
+        if ($env:ANDROID_HOME) { $signerCandidates += Get-ChildItem (Join-Path $env:ANDROID_HOME 'build-tools') -Recurse -Filter 'apksigner.bat' -ErrorAction SilentlyContinue }
+        $cmd = Get-Command apksigner -ErrorAction SilentlyContinue; if ($cmd) { $signerCandidates += $cmd.Source }
+        $signer = $signerCandidates | Select-Object -Last 1   # newest build-tools wins
+        if (-not $signer) { Write-Host "Android: apksigner not found (Unity SDK / ANDROID_HOME / PATH all empty) - cannot guarantee signing, aborting target" -ForegroundColor Red; $failed += $t; continue }
+        # ground truth: the keystore's own certificate DN
+        $ktCandidates = @((Join-Path $editorDir 'Data\PlaybackEngines\AndroidPlayer\OpenJDK\bin\keytool.exe'))
+        $ktCmd = Get-Command keytool -ErrorAction SilentlyContinue; if ($ktCmd) { $ktCandidates += $ktCmd.Source }
+        $kt = $ktCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+        if (-not $kt) { Write-Host "Android: keytool not found - cannot establish the release certificate, aborting target" -ForegroundColor Red; $failed += $t; continue }
+        $ksDn = ((& $kt -list -v -keystore $ks -alias $alias -storepass $KeystorePass 2>$null | Select-String 'Owner:').Line -replace '.*Owner:\s*','' | Select-Object -First 1).Trim()
+        if (-not $ksDn) { Write-Host "Android: cannot read certificate of alias '$alias' from $ks - wrong password or alias?" -ForegroundColor Red; $failed += $t; continue }
+        Write-Host "release certificate: $ksDn" -ForegroundColor DarkGray
+        foreach ($apkf in $apks) {
+            Write-Host ("re-signing " + $apkf.Name)
+            & $signer sign --ks $ks --ks-pass "pass:$KeystorePass" --ks-key-alias $alias --key-pass "pass:$KeystorePass" $apkf.FullName
+            if ($LASTEXITCODE -ne 0) { Write-Host "apksigner sign FAILED for $($apkf.Name)" -ForegroundColor Red; $failed += $t; break }
+            $vout = & $signer verify --print-certs $apkf.FullName 2>&1 | Out-String
+            $apkDn = (($vout | Select-String 'certificate DN:').Line -replace '.*certificate DN:\s*','').Trim()
+            if ($apkDn -ne $ksDn) {
+                Write-Host "SIGNATURE MISMATCH on $($apkf.Name):`n  apk carries: $apkDn`n  release key:   $ksDn" -ForegroundColor Red
+                $failed += $t; break
+            }
+            Write-Host ("  signed + DN-verified: " + $apkDn) -ForegroundColor Green
+        }
+        if ($failed -contains $t) { continue }
+    }
     $zip = Join-Path $distDir ("release-{0}-{1}.zip" -f $t, $vTag)
     Remove-Item $zip -ErrorAction SilentlyContinue
     Compress-Archive -Path (Join-Path $src '*') -DestinationPath $zip -CompressionLevel Optimal

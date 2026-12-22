@@ -56,6 +56,15 @@ Installed Hub versions: `Get-ChildItem 'C:\Program Files\Unity\Hub\Editor'`
   **aborts (exit 2)** if `ProjectSettings > Publishing` points at a
   keystore file that is not on your machine: a debug-signed release must
   never exist, and Unity would otherwise fall back silently.
+  **And Unity's signing is not trusted even when the file exists:** the
+  script re-signs every apk itself with `apksigner` (Unity's bundled
+  Android SDK, else `ANDROID_HOME`, else PATH) using the project
+  keystore - it asks for the keystore password once per run - and then
+  compares the certificate DN inside each apk against the DN of the
+  keystore's own alias. Any mismatch or missing tool = target failed,
+  no zip. (Background: the OFFICIAL v1.0.7 apk was found debug-signed,
+  and CI nightlies proved Unity ignores keystores silently - so "file
+  present" alone never proved anything; see commit history 21.12.)
 - The nightly CI calls `NightlyBuild.Build` instead — same shape, plus the
   `.nightly` package id and the throwaway nightly keystore so nightlies
   can co-exist with and update themselves without touching your installed

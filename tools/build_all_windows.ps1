@@ -253,6 +253,9 @@ foreach ($t in $Targets) {
         # apk's one-line 'certificate DN' can then never match
         $dnLine = ($ksList -split "`r?`n" | Where-Object { $_ -match '^(?:\s)*(?:Owner|Eigent\S*mer):\s*(.+)$' } | Select-Object -First 1)
         $ksDn = if ($dnLine) { $Matches[1].Trim() } else { '' }
+        # the cryptographic ground truth: the keystore cert's SHA-256
+        $fpLine = ($ksList -split "`r?`n" | Where-Object { $_ -match 'SHA256:\s*([0-9A-Fa-f:]{64,})' } | Select-Object -First 1)
+        $ksSha = if ($fpLine) { ($Matches[1] -replace ':','').ToLower() } else { '' }
         if (-not $ksDn) {
             Write-Host "Android: keytool gave no certificate for alias '$alias' from $ks - its own words:" -ForegroundColor Red
             Show-NativDiag $ksList
@@ -269,12 +272,22 @@ foreach ($t in $Targets) {
                 $failed += $t; break
             }
             $vout = QuietNativ { & $signer verify --print-certs $apkf.FullName }
-            $apkDn = (($vout | Select-String 'certificate DN:').Line -replace '.*certificate DN:\s*','').Trim()
-            if ($apkDn -ne $ksDn) {
-                Write-Host "SIGNATURE MISMATCH on $($apkf.Name):`n  apk carries: $apkDn`n  release key:   $ksDn" -ForegroundColor Red
+            # line-wise (same trap as the keystore side): a multiline string
+            # piped to Select-String yields .Line = the WHOLE verify block -
+            # the DN compare then fails on two texts that are IDENTICAL
+            # (T.'s run 22.12.: 'apk carries: O=GlowPuff<digests>' vs
+            # 'release key: O=GlowPuff')
+            $vlines = $vout -split "`r?`n"
+            $dnL = ($vlines | Where-Object { $_ -match 'certificate DN:\s*(.+)$' } | Select-Object -First 1)
+            $apkDn = if ($dnL) { $Matches[1].Trim() } else { '' }
+            $shL = ($vlines | Where-Object { $_ -match 'SHA-256 digest:\s*([0-9a-fA-F:]{64,})' } | Select-Object -First 1)
+            $apkSha = if ($shL) { ($Matches[1] -replace ':','').ToLower() } else { '' }
+            $match = if ($ksSha -and $apkSha) { $apkSha -eq $ksSha } else { $apkDn -eq $ksDn -and $apkDn }
+            if (-not $match) {
+                Write-Host "SIGNATURE MISMATCH on $($apkf.Name):`n  apk carries: $apkDn  sha256=$apkSha`n  release key:   $ksDn  sha256=$ksSha" -ForegroundColor Red
                 $failed += $t; break
             }
-            Write-Host ("  signed + DN-verified: " + $apkDn) -ForegroundColor Green
+            Write-Host ("  signed + verified against release key: " + $apkDn + $(if ($ksSha) { '  (sha256 match)' } else { '' })) -ForegroundColor Green
         }
         if ($failed -contains $t) { continue }
     }

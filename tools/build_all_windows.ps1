@@ -184,14 +184,33 @@ foreach ($t in $Targets) {
         $ktCmd = Get-Command keytool -ErrorAction SilentlyContinue; if ($ktCmd) { $ktCandidates += $ktCmd.Source }
         $kt = $ktCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
         if (-not $kt) { Write-Host "Android: keytool not found - cannot establish the release certificate, aborting target" -ForegroundColor Red; $failed += $t; continue }
-        $ksDn = ((& $kt -list -v -keystore $ks -alias $alias -storepass $KeystorePass -keypass $KeystoreKeyPass 2>$null | Select-String 'Owner:').Line -replace '.*Owner:\s*','' | Select-Object -First 1).Trim()
+        # PS 5.1 + ErrorActionPreference Stop: ANY stderr write from a native
+        # tool (keytool's proprietary-format warning, apksigner's JDK notices)
+        # throws NativeCommandError mid-statement - the abort LOOKS like a
+        # password failure but dies before results are read (T.'s v1.0.9 run
+        # 22.12.; same quirk that killed check_keystore_passwords.ps1). Every
+        # native call in this block runs under SilentlyContinue; only the
+        # captured output and $LASTEXITCODE decide.
+        function QuietNativ([scriptblock]$body) {
+            $eap = $ErrorActionPreference
+            $ErrorActionPreference = 'SilentlyContinue'
+            $out = try { & $body 2>&1 | Out-String } finally { $ErrorActionPreference = $eap }
+            return $out
+        }
+        $ksList = QuietNativ { & $kt -list -v -keystore $ks -alias $alias -storepass $KeystorePass -keypass $KeystoreKeyPass }
+        $ksDn = (($ksList | Select-String 'Owner:').Line -replace '.*Owner:\s*','' | Select-Object -First 1).Trim()
         if (-not $ksDn) { Write-Host "Android: cannot read certificate of alias '$alias' from $ks - wrong password or alias?" -ForegroundColor Red; $failed += $t; continue }
         Write-Host "release certificate: $ksDn" -ForegroundColor DarkGray
         foreach ($apkf in $apks) {
             Write-Host ("re-signing " + $apkf.Name)
-            & $signer sign --ks $ks --ks-pass "pass:$KeystorePass" --ks-key-alias $alias --key-pass "pass:$KeystoreKeyPass" $apkf.FullName
-            if ($LASTEXITCODE -ne 0) { Write-Host "apksigner sign FAILED for $($apkf.Name)" -ForegroundColor Red; $failed += $t; break }
-            $vout = & $signer verify --print-certs $apkf.FullName 2>&1 | Out-String
+            $sout = QuietNativ { & $signer sign --ks $ks --ks-pass "pass:$KeystorePass" --ks-key-alias $alias --key-pass "pass:$KeystoreKeyPass" $apkf.FullName }
+            if ($LASTEXITCODE -ne 0) {
+                Write-Host "apksigner sign FAILED for $($apkf.Name):" -ForegroundColor Red
+                ($sout -split "`n" | Where-Object { $_ -notmatch 'pass:' } | Select-Object -First 5) | ForEach-Object { Write-Host "  $_" }
+                if ($sout -match 'Cannot recover key') { Write-Host "  -> that is the PRIVATE KEY password, not the store one" -ForegroundColor Yellow }
+                $failed += $t; break
+            }
+            $vout = QuietNativ { & $signer verify --print-certs $apkf.FullName }
             $apkDn = (($vout | Select-String 'certificate DN:').Line -replace '.*certificate DN:\s*','').Trim()
             if ($apkDn -ne $ksDn) {
                 Write-Host "SIGNATURE MISMATCH on $($apkf.Name):`n  apk carries: $apkDn`n  release key:   $ksDn" -ForegroundColor Red

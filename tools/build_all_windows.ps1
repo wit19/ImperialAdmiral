@@ -150,7 +150,13 @@ foreach ($t in $Targets) {
         if ($apks.Count -eq 0) { Write-Host "Android: no apk files under $src" -ForegroundColor Red; $failed += $t; continue }
         $ksName = (Select-String -Path (Join-Path (Join-Path $repoRoot $ProjectDir) 'ProjectSettings\ProjectSettings.asset') -Pattern '^\s*AndroidKeystoreName:\s*(\S+)' | Select-Object -First 1).Matches[0].Groups[1].Value
         $alias  = (Select-String -Path (Join-Path (Join-Path $repoRoot $ProjectDir) 'ProjectSettings\ProjectSettings.asset') -Pattern '^\s*AndroidKeyaliasName:\s*(\S+)' | Select-Object -First 1).Matches[0].Groups[1].Value
-        $ks = Join-Path (Join-Path $repoRoot $ProjectDir) ($ksName -replace '^\./','')
+        # Unity resolves a relative AndroidKeystoreName against ProjectSettings\ -
+        # the real user.keystore lives THERE (T.'s box, 22.12.), not at project root
+        $projAbs = Join-Path $repoRoot $ProjectDir
+        $ksClean = $ksName -replace '^\./',''
+        $ks = @((Join-Path (Join-Path $projAbs 'ProjectSettings') $ksClean), (Join-Path $projAbs $ksClean)) |
+              Where-Object { Test-Path $_ } | Select-Object -First 1
+        if (-not $ks) { $ks = (Join-Path $projAbs $ksClean) }
         if (-not (Test-Path $ks)) { Write-Host "Android: keystore $ks missing on this machine - aborting instead of debug-signing" -ForegroundColor Red; $failed += $t; continue }
         if (-not $KeystorePass) {
             $sp = Read-Host -Prompt "keystore password for $ksName (alias $alias)" -AsSecureString

@@ -52,14 +52,33 @@ public static class ReleaseBuild
             // at a REAL file, or the APK ships debug-signed and every
             // future release update breaks. Fail loud instead.
             var ksName = PlayerSettings.Android.keystoreName;
-            var ksReal = string.IsNullOrEmpty(ksName) ? null
-                : Path.IsPathRooted(ksName) ? ksName
-                : Path.Combine(Directory.GetParent(Application.dataPath).FullName, ksName);
+            // Unity's Publishing UI resolves a relative AndroidKeystoreName
+            // against ProjectSettings/, NOT the project root (found the
+            // real user.keystore in ProjectSettings/ on T.'s box 22.12. -
+            // the root-only probe here would have false-aborted his REAL
+            // release keystore). Check every candidate Unity might mean.
+            string ksReal = null;
+            if (!string.IsNullOrEmpty(ksName))
+            {
+                if (Path.IsPathRooted(ksName)) ksReal = ksName;
+                else
+                {
+                    var proj = Directory.GetParent(Application.dataPath).FullName;
+                    foreach (var cand in new[]
+                    {
+                        Path.Combine(Path.Combine(proj, "ProjectSettings"), ksName),
+                        Path.Combine(proj, ksName),
+                        Path.Combine(proj, Path.Combine("ProjectSettings", ksName))
+                    })
+                        if (File.Exists(cand)) { ksReal = cand; break; }
+                    ksReal = ksReal ?? Path.Combine(proj, ksName); // for the error message
+                }
+            }
             if (string.IsNullOrEmpty(ksReal) || !File.Exists(ksReal))
             {
                 Debug.LogError("[ReleaseBuild] Android: PlayerSettings keystore '" + ksName
                     + "' does not exist on this machine - refusing to build a debug-signed release. "
-                    + "Restore the release keystore next to the project or fix ProjectSettings > Publishing.");
+                    + "Restore the release keystore (ProjectSettings\\user.keystore is where Unity's UI puts it) or fix ProjectSettings > Publishing.");
                 EditorApplication.Exit(2);
                 return;
             }

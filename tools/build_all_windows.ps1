@@ -228,8 +228,13 @@ foreach ($t in $Targets) {
             ($text -split "`r?`n" | Where-Object { $_.Trim() -and $_ -notmatch 'pass:' } |
                 Select-Object -First 6) | ForEach-Object { Write-Host ("    | " + $_) -ForegroundColor DarkYellow }
         }
-        $ksList = QuietNativ { & $kt -list -v -keystore $ks -alias $alias -storepass $KeystorePass -keypass $KeystoreKeyPass }
-        $ksDn = (($ksList | Select-String 'Owner:').Line -replace '.*Owner:\s*','' | Select-Object -First 1).Trim()
+        # keytool speaks the OPERATING SYSTEM's language: on T.'s German
+        # Windows it printed 'Eigentümer: O=GlowPuff' - cert found, DN read,
+        # and the English-only 'Owner:' grep still called it missing
+        # (gate run 22.12.). -J-Duser.language=en pins English at the JVM
+        # level; the regex accepts the German label as second source.
+        $ksList = QuietNativ { & $kt '-J-Duser.language=en' '-J-Duser.country=US' -list -v -keystore $ks -alias $alias -storepass $KeystorePass -keypass $KeystoreKeyPass }
+        $ksDn = (($ksList | Select-String '(Owner|Eigent..mer):').Line -replace '.*(Owner|Eigent..mer):\s*','' | Select-Object -First 1).Trim()
         if (-not $ksDn) {
             Write-Host "Android: keytool gave no certificate for alias '$alias' from $ks - its own words:" -ForegroundColor Red
             Show-NativDiag $ksList

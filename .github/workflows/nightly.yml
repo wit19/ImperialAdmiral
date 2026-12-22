@@ -131,7 +131,7 @@ jobs:
           # the file but "Cannot recover key"; empty falls back to store pass,
           # so the old single-password throwaway layout still works)
           KEYPASS="${KS_KEYPASS:-$KS_PASS}"
-          KS_DN=$(keytool -list -v -keystore ImperialCommander2/nightly.keystore -alias "$ALIAS" -storepass "$KS_PASS" -keypass "$KEYPASS" 2>/dev/null | grep -m1 "Owner:" | sed "s/.*Owner:[[:space:]]*//")
+          KS_DN=$(keytool -J-Duser.language=en -list -v -keystore ImperialCommander2/nightly.keystore -alias "$ALIAS" -storepass "$KS_PASS" -keypass "$KEYPASS" 2>/dev/null | grep -m1 "Owner:" | sed "s/.*Owner:[[:space:]]*//")
           [ -n "$KS_DN" ] || { echo "::error::cannot read certificate DN of alias $ALIAS from the keystore"; exit 1; }
           echo "release certificate: $KS_DN"
           N=0

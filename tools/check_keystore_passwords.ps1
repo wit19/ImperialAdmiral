@@ -27,14 +27,19 @@ $ErrorActionPreference = 'Stop'
 if (-not (Test-Path $Keystore)) { Write-Error "Keystore nicht gefunden: $Keystore"; exit 1 }
 if (-not (Test-Path $Keytool))  { Write-Error "keytool nicht gefunden: $Keytool ( -Keytool <pfad> )"; exit 1 }
 
-function Test-Store([string]$pw) {
-    & $Keytool -list -keystore $Keystore -storepass $pw *> $null
+# keytool writes harmless WARNINGS (proprietary-format etc.) to stderr -
+# under ErrorActionPreference Stop PowerShell 5.1 turns any stderr write
+# into a NativeCommandError and aborts before the exit code is read
+# (T. run 22.12.: the very first password test died like this). Tests run
+# with the preference downgraded and restored; only the exit code counts.
+function Quiet([scriptblock]$body) {
+    $eap = $ErrorActionPreference
+    $ErrorActionPreference = 'SilentlyContinue'
+    try { & $body *> $null } finally { $ErrorActionPreference = $eap }
     return ($LASTEXITCODE -eq 0)
 }
-function Test-Key([string]$store, [string]$key) {
-    & $Keytool -list -v -keystore $Keystore -alias $Alias -storepass $store -keypass $key *> $null
-    return ($LASTEXITCODE -eq 0)
-}
+function Test-Store([string]$pw) { Quiet { & $Keytool -list -keystore $Keystore -storepass $pw } }
+function Test-Key([string]$store, [string]$key) { Quiet { & $Keytool -list -v -keystore $Keystore -alias $Alias -storepass $store -keypass $key } }
 
 Write-Host "Keystore: $Keystore"
 Write-Host "Alias:    $Alias"

@@ -32,7 +32,8 @@ param(
     [string]$UnityPath = '',
     [string]$ProjectDir = 'ImperialCommander2',
     [string]$Version = '',
-    [string]$KeystorePass = ''
+    [string]$KeystorePass = '',
+    [string]$KeystoreKeyPass = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -159,8 +160,16 @@ foreach ($t in $Targets) {
         if (-not $ks) { $ks = (Join-Path $projAbs $ksClean) }
         if (-not (Test-Path $ks)) { Write-Host "Android: keystore $ks missing on this machine - aborting instead of debug-signing" -ForegroundColor Red; $failed += $t; continue }
         if (-not $KeystorePass) {
-            $sp = Read-Host -Prompt "keystore password for $ksName (alias $alias)" -AsSecureString
+            $sp = Read-Host -Prompt "keystore (store) password for $ksName" -AsSecureString
             $KeystorePass = [Net.NetworkCredential]::new('', $sp).Password
+        }
+        # JKS layers: the store password opens the file, the PRIVATE KEY has
+        # its own (CI run 51006890335: 'Cannot recover key' with store pass
+        # only - Unity asks both too: Project Keystore / Private Key Password)
+        if (-not $KeystoreKeyPass) {
+            $kp = Read-Host -Prompt "private key password for alias $alias (ENTER = same as store)" -AsSecureString
+            $kpv = [Net.NetworkCredential]::new('', $kp).Password
+            if ($kpv) { $KeystoreKeyPass = $kpv } else { $KeystoreKeyPass = $KeystorePass }
         }
         # apksigner: Unity's bundled Android SDK first, then ANDROID_HOME, then PATH
         $editorDir = Split-Path $UnityPath
@@ -175,12 +184,12 @@ foreach ($t in $Targets) {
         $ktCmd = Get-Command keytool -ErrorAction SilentlyContinue; if ($ktCmd) { $ktCandidates += $ktCmd.Source }
         $kt = $ktCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
         if (-not $kt) { Write-Host "Android: keytool not found - cannot establish the release certificate, aborting target" -ForegroundColor Red; $failed += $t; continue }
-        $ksDn = ((& $kt -list -v -keystore $ks -alias $alias -storepass $KeystorePass 2>$null | Select-String 'Owner:').Line -replace '.*Owner:\s*','' | Select-Object -First 1).Trim()
+        $ksDn = ((& $kt -list -v -keystore $ks -alias $alias -storepass $KeystorePass -keypass $KeystoreKeyPass 2>$null | Select-String 'Owner:').Line -replace '.*Owner:\s*','' | Select-Object -First 1).Trim()
         if (-not $ksDn) { Write-Host "Android: cannot read certificate of alias '$alias' from $ks - wrong password or alias?" -ForegroundColor Red; $failed += $t; continue }
         Write-Host "release certificate: $ksDn" -ForegroundColor DarkGray
         foreach ($apkf in $apks) {
             Write-Host ("re-signing " + $apkf.Name)
-            & $signer sign --ks $ks --ks-pass "pass:$KeystorePass" --ks-key-alias $alias --key-pass "pass:$KeystorePass" $apkf.FullName
+            & $signer sign --ks $ks --ks-pass "pass:$KeystorePass" --ks-key-alias $alias --key-pass "pass:$KeystoreKeyPass" $apkf.FullName
             if ($LASTEXITCODE -ne 0) { Write-Host "apksigner sign FAILED for $($apkf.Name)" -ForegroundColor Red; $failed += $t; break }
             $vout = & $signer verify --print-certs $apkf.FullName 2>&1 | Out-String
             $apkDn = (($vout | Select-String 'certificate DN:').Line -replace '.*certificate DN:\s*','').Trim()

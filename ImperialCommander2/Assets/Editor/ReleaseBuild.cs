@@ -84,6 +84,35 @@ public static class ReleaseBuild
             }
             Debug.Log("[ReleaseBuild] Android: signing with release keystore " + ksName
                 + " (alias " + PlayerSettings.Android.keyaliasName + ")");
+
+            // versionCode auto-count (T. 22.12.): derived from
+            // DataStore.appVersion - the SAME single source the title badge
+            // and the update check read - instead of a hand-toggled
+            // ProjectSettings switch someone must remember. v<X>.<Y>.<Z>
+            // (any -dev.N suffix ignored) becomes X*10000+Y*100+Z: v1.0.9
+            // -> 10009, v1.0.10 -> 10010, v1.1.0 -> 11000, monotonically
+            // ordered like the versions themselves (valid while Y,Z<=99).
+            // Unity's split-APK scheme adds a 100000-per-ABI offset on top,
+            // our range stays far below it, and the old manual code 2
+            // (=200002 arm64) is cleanly below the derived 210009.
+            // A release whose version cannot be parsed must NOT silently
+            // reuse an old code (that is how update-blockers are born):
+            // fail loud, like every other signing law in this file.
+            var vm = System.Text.RegularExpressions.Regex.Match(
+                DataStore.appVersion, @"^v(\d+)\.(\d+)\.(\d+)");
+            if (!vm.Success)
+            {
+                Debug.LogError("[ReleaseBuild] Android: DataStore.appVersion '" + DataStore.appVersion
+                    + "' is not v<major>.<minor>.<patch> - refusing to guess a versionCode");
+                EditorApplication.Exit(4);
+                return;
+            }
+            var vcode = int.Parse(vm.Groups[1].Value) * 10000
+                      + int.Parse(vm.Groups[2].Value) * 100
+                      + int.Parse(vm.Groups[3].Value);
+            PlayerSettings.Android.bundleVersionCode = vcode;
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[ReleaseBuild] Android: versionCode {vcode} derived from {DataStore.appVersion}");
         }
 
         var opts = new BuildPlayerOptions

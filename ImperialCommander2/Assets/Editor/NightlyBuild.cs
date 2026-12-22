@@ -162,6 +162,26 @@ public static class NightlyBuild
                 // without ever losing a save. The old com.wit19.
                 // ImperialAdmiral.nightly installs become orphaned apps
                 // after this change (old saves live there until uninstalled).
+                // versionCode auto-count (T. 22.12., same law as
+                // ReleaseBuild): derived from DataStore.appVersion
+                // (v<X>.<Y>.<Z>, -dev.N suffix ignored) as X*10000+Y*100+Z,
+                // so a nightly of the UPCOMING release always carries that
+                // release's code - crossings nightly<->release stay
+                // installable (equal codes are allowed, only LOWER ones are
+                // refused) and no hand-toggled switch can rot. Unparseable
+                // version = abort loudly: a silent stale code would one day
+                // block the very update chain this whole saga fixed.
+                var vm = System.Text.RegularExpressions.Regex.Match(
+                    DataStore.appVersion, @"^v(\d+)\.(\d+)\.(\d+)");
+                if (!vm.Success)
+                    throw new Exception("[NightlyBuild] Android: DataStore.appVersion '"
+                        + DataStore.appVersion + "' is not v<major>.<minor>.<patch> - refusing to guess a versionCode");
+                var vcode = int.Parse(vm.Groups[1].Value) * 10000
+                          + int.Parse(vm.Groups[2].Value) * 100
+                          + int.Parse(vm.Groups[3].Value);
+                PlayerSettings.Android.bundleVersionCode = vcode;
+                AssetDatabase.SaveAssets();
+                Debug.Log($"[NightlyBuild] Android: versionCode {vcode} derived from {DataStore.appVersion}");
                 break;
             case BuildTarget.StandaloneWindows64:
             case BuildTarget.StandaloneWindows:

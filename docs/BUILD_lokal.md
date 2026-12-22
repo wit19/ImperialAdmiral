@@ -38,6 +38,15 @@ Version in the file names: the script reads `appVersion` from
 `DataStore.cs` (the same string the title screen shows) and appends it;
 `-Version 1.1.0` overrides for release cutting.
 
+Android `versionCode` is DERIVED, never hand-toggled (both
+`ReleaseBuild` and `NightlyBuild`): `vX.Y.Z` from `DataStore.appVersion`
+becomes `X*10000+Y*100+Z` (v1.0.9 -> 10009, v1.0.10 -> 10010, v1.1.0 ->
+11000; a `-dev.N` nightly simply carries its upcoming release's code -
+equal codes install fine over each other, only LOWER ones Android
+refuses). Bumping the version line therefore bumps the Android counter
+automatically; a release whose version cannot be parsed aborts instead
+of silently shipping a stale code.
+
 ```powershell
 -Targets StandaloneWindows64,Android   # build a subset
 -UnityVersion 2020.3.49f1              # pick a Hub install by version name

@@ -170,6 +170,30 @@ foreach ($t in $Targets) {
     if ($t -eq 'Android') {
         $apks = @(Get-ChildItem -Path $src -Recurse -Filter '*.apk' -File)
         if ($apks.Count -eq 0) { Write-Host "Android: no apk files under $src" -ForegroundColor Red; $failed += $t; continue }
+        # one-apk law (T. 22.12., mirrors the nightly): the release zip ships
+        # ONLY the arm64-v8a apk - same file the official release page has
+        # always shipped ("Imperial.Admiral.arm64-v8a.apk") and what the
+        # nightly emits (NightlyBuild forces ARM64). Any extra per-ABI apk
+        # Unity's split build left behind is moved OUT of the output folder
+        # (kept on disk under Build\android-other-abi, never silently
+        # deleted) so it can neither ride into the zip nor get signed.
+        $arm = @($apks | Where-Object { $_.Name -match 'arm64' })
+        if ($arm.Count -eq 0) {
+            $arm = @($apks | Sort-Object Name | Select-Object -Last 1)
+            Write-Host ("Android: no arm64 apk found - shipping highest-name apk instead: " + $arm[0].Name) -ForegroundColor Yellow
+        }
+        $drop = @($apks | Where-Object { $arm -notcontains $_ })
+        if ($drop.Count -gt 0) {
+            $park = Join-Path $buildRoot 'android-other-abi'
+            New-Item -ItemType Directory -Force -Path $park | Out-Null
+            foreach ($d in $drop) {
+                foreach ($f in @($d.FullName, ($d.FullName + '.idsig'))) {
+                    if (Test-Path $f) { Move-Item -Force $f (Join-Path $park (Split-Path $f -Leaf)) }
+                }
+                Write-Host ("  parked (not shipped): " + $d.Name) -ForegroundColor DarkGray
+            }
+            $apks = $arm
+        }
         $ksName = (Select-String -Path (Join-Path (Join-Path $repoRoot $ProjectDir) 'ProjectSettings\ProjectSettings.asset') -Pattern '^\s*AndroidKeystoreName:\s*(\S+)' | Select-Object -First 1).Matches[0].Groups[1].Value
         $alias  = (Select-String -Path (Join-Path (Join-Path $repoRoot $ProjectDir) 'ProjectSettings\ProjectSettings.asset') -Pattern '^\s*AndroidKeyaliasName:\s*(\S+)' | Select-Object -First 1).Matches[0].Groups[1].Value
         # Unity resolves a relative AndroidKeystoreName against ProjectSettings\ -

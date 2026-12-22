@@ -82,6 +82,13 @@ public static class ReleaseBuild
                 EditorApplication.Exit(2);
                 return;
             }
+            // one-apk law (T. 22.12., mirrors NightlyBuild): build arm64
+            // ONLY. The official release page has always shipped the single
+            // arm64-v8a apk, two apks in one zip only confuse the player,
+            // and the split folder wastes half the build. (Old 32-bit-only
+            // devices keep their last install - same as every release
+            // before, the release page never offered armv7.)
+            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             Debug.Log("[ReleaseBuild] Android: signing with release keystore " + ksName
                 + " (alias " + PlayerSettings.Android.keyaliasName + ")");
 

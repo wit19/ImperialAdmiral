@@ -51,9 +51,16 @@ jobs:
         env:
           KS_B64: "${{ secrets.NIGHTLY_KEYSTORE_B64 }}"
           KS_PASS: "${{ secrets.NIGHTLY_KEYSTORE_PASS }}"
+          KS_ALIAS: "${{ secrets.NIGHTLY_KEYSTORE_ALIAS }}"
         run: |
           printf '%s' "$KS_B64" | base64 -d > ImperialCommander2/nightly.keystore
           printf '%s' "$KS_PASS" > ImperialCommander2/nightly.keystore.pass
+          # One-game law: these secrets now carry the REAL release keystore
+          # (user.keystore, alias ic2tacai) - nightlies ARE the release app
+          # (same package id + same cert), users never lose saves crossing
+          # versions. NIGHTLY_KEYSTORE_ALIAS names the alias (empty = the
+          # old throwaway layout's "nightly").
+          printf '%s' "${KS_ALIAS:-nightly}" > ImperialCommander2/nightly.keystore.alias
           ls -la ImperialCommander2/nightly.keystore*
           # Runner-side ground truth with REAL Java (Unity's own reader
           # proved it silently rejects some formats - run 50816409006
@@ -63,7 +70,7 @@ jobs:
           # here is the credential gate; the APK-signature step below
           # proves Unity actually USED it.)
           keytool -list -keystore ImperialCommander2/nightly.keystore -storepass "$KS_PASS" | tee /tmp/ks_list.txt
-          grep -qi "PrivateKeyEntry" /tmp/ks_list.txt || { echo "::error::nightly keystore has no PrivateKeyEntry (alias nightly)"; exit 1; }
+          grep -qi "PrivateKeyEntry" /tmp/ks_list.txt || { echo "::error::keystore has no PrivateKeyEntry for alias ${KS_ALIAS:-nightly}"; exit 1; }
 
       - name: Build ${{ matrix.target }}
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == matrix.target
@@ -113,6 +120,13 @@ jobs:
           # ABI in a folder named *.apk - signing only the first would
           # leave the v7a build debug-signed on the release page).
           sudo chown -R "$(id -un)" ImperialCommander2/Build/Android
+          ALIAS=$(cat ImperialCommander2/nightly.keystore.alias 2>/dev/null || echo nightly)
+          # ground truth DN of the keystore's own certificate - the step
+          # no longer knows any CN by heart (release cert DN is whatever
+          # T.'s ic2tacai alias carries).
+          KS_DN=$(keytool -list -v -keystore ImperialCommander2/nightly.keystore -alias "$ALIAS" -storepass "$KS_PASS" 2>/dev/null | grep -m1 "Owner:" | sed "s/.*Owner:[[:space:]]*//")
+          [ -n "$KS_DN" ] || { echo "::error::cannot read certificate DN of alias $ALIAS from the keystore"; exit 1; }
+          echo "release certificate: $KS_DN"
           N=0
           # -print0/read -d'': Unity names the per-ABI apks "Imperial
           # Admiral.<abi>.apk" - a SPACE in the path (run 50850480265:
@@ -121,14 +135,15 @@ jobs:
           # process substitution, not a piped subshell.
           while IFS= read -r -d '' APK; do
             echo "signing $APK"
-            "$APKSIGNER" sign --ks ImperialCommander2/nightly.keystore --ks-pass "pass:$KS_PASS" --ks-key-alias nightly --key-pass "pass:$KS_PASS" "$APK"
+            "$APKSIGNER" sign --ks ImperialCommander2/nightly.keystore --ks-pass "pass:$KS_PASS" --ks-key-alias "$ALIAS" --key-pass "pass:$KS_PASS" "$APK"
             echo "--- verify:"
             "$APKSIGNER" verify --print-certs "$APK" | head -8
-            "$APKSIGNER" verify --print-certs "$APK" | grep -qi "IC2 Nightly" || { echo "::error::$APK not signed with the nightly key"; exit 1; }
+            APK_DN=$("$APKSIGNER" verify --print-certs "$APK" 2>/dev/null | grep -m1 "certificate DN:" | sed "s/.*certificate DN:[[:space:]]*//")
+            [ "$APK_DN" = "$KS_DN" ] || { echo "::error::$APK signed by $APK_DN, keystore says $KS_DN"; exit 1; }
             N=$((N+1))
           done < <(find ImperialCommander2/Build/Android -name "*.apk" -type f -print0)
           [ "$N" -gt 0 ] || { echo "::error::no APK produced"; exit 1; }
-          echo "all $N APKs signed + verified with the nightly key (apksigner)"
+          echo "all $N APKs signed + DN-verified against the keystore certificate (apksigner)"
 
       - name: Upload ${{ matrix.target }}
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == matrix.target

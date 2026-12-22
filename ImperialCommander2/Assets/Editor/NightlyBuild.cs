@@ -132,7 +132,10 @@ public static class NightlyBuild
                     }
                     PlayerSettings.Android.keystoreName = ksPath;
                     PlayerSettings.Android.keystorePass = File.ReadAllText(passPath).Trim();
-                    PlayerSettings.Android.keyaliasName = "nightly";
+                    var aliasPath = Path.Combine(Path.GetDirectoryName(ksPath), "nightly.keystore.alias");
+                        PlayerSettings.Android.keyaliasName = File.Exists(aliasPath)
+                            ? File.ReadAllText(aliasPath).Trim()   // release keystore: alias secret drops this file
+                            : "nightly";
                     PlayerSettings.Android.keyaliasPass = PlayerSettings.Android.keystorePass;
                     // PERSIST before BuildPipeline: run 50811552203 showed
                     // the player build RELOADS the app domain and RE-IMPORTS
@@ -151,12 +154,14 @@ public static class NightlyBuild
                         ? "[NightlyBuild] Android: NO keystore configured -> Unity debug keystore (rotates per runner, no self-update)"
                         : $"[NightlyBuild] Android keystore: {PlayerSettings.Android.keystoreName} (alias {PlayerSettings.Android.keyaliasName})" );
                 }
-                // Co-existence law (T. 21.12.): the nightly gets its OWN
-                // package id so it never displaces or collides with an
-                // installed official build on the same device. PROVEN in
-                // run 50771237038's APK manifest: com.wit19.ImperialAdmiral.nightly.
-                PlayerSettings.SetApplicationIdentifier( BuildTargetGroup.Android,
-                    PlayerSettings.GetApplicationIdentifier( BuildTargetGroup.Android ) + ".nightly" );
+                // One-game law (T. 22.12., supersedes the co-existence law
+                // of 21.12.): the nightly ships the RELEASE package id and
+                // the release keystore (via the workflow secrets) - nighty
+                // and release are one and the same app, like on desktop.
+                // Any user may cross nightly<->release in either direction
+                // without ever losing a save. The old com.wit19.
+                // ImperialAdmiral.nightly installs become orphaned apps
+                // after this change (old saves live there until uninstalled).
                 break;
             case BuildTarget.StandaloneWindows64:
             case BuildTarget.StandaloneWindows:

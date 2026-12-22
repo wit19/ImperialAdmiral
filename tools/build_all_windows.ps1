@@ -198,7 +198,17 @@ foreach ($t in $Targets) {
         $signerCandidates += Get-ChildItem (Join-Path $editorDir 'Data\PlaybackEngines\AndroidPlayer\SDK\build-tools') -Recurse -Filter 'apksigner.bat' -ErrorAction SilentlyContinue
         if ($env:ANDROID_HOME) { $signerCandidates += Get-ChildItem (Join-Path $env:ANDROID_HOME 'build-tools') -Recurse -Filter 'apksigner.bat' -ErrorAction SilentlyContinue }
         $cmd = Get-Command apksigner -ErrorAction SilentlyContinue; if ($cmd) { $signerCandidates += $cmd.Source }
-        $signer = $signerCandidates | Select-Object -Last 1   # newest build-tools wins
+        # Select the NEWEST build-tools entry, and keep its FULL PATH: the
+        # call operator stringifies a FileInfo to its bare Name
+        # ('apksigner.bat') which then looks like a broken command
+        # (T.'s run 22.12. - CommandNotFound on a file that exists).
+        $signer = $signerCandidates | Select-Object -Last 1
+        if ($signer) {
+            $signer = if ($signer.FullName) { $signer.FullName }
+                      elseif ($signer.Source) { $signer.Source }
+                      else { [string]$signer }
+            Write-Host ("  apksigner: " + $signer) -ForegroundColor DarkGray
+        }
         if (-not $signer) { Write-Host "Android: apksigner not found (Unity SDK / ANDROID_HOME / PATH all empty) - cannot guarantee signing, aborting target" -ForegroundColor Red; $failed += $t; continue }
         # ground truth: the keystore's own certificate DN
         $ktCandidates = @((Join-Path $editorDir 'Data\PlaybackEngines\AndroidPlayer\OpenJDK\bin\keytool.exe'))
@@ -221,7 +231,11 @@ foreach ($t in $Targets) {
             # drops - the text lands in $out, exit code still decides.
             $eap = $ErrorActionPreference
             $ErrorActionPreference = 'Continue'
-            $out = try { & $body 2>&1 | Out-String } finally { $ErrorActionPreference = $eap }
+            $out = try {
+                & $body 2>&1 | ForEach-Object {
+                    if ($_ -is [System.Management.Automation.ErrorRecord]) { $_.Exception.Message } else { $_ }
+                } | Out-String
+            } finally { $ErrorActionPreference = $eap }
             return $out
         }
         function Show-NativDiag([string]$text) {
@@ -234,7 +248,11 @@ foreach ($t in $Targets) {
         # (gate run 22.12.). -J-Duser.language=en pins English at the JVM
         # level; the regex accepts the German label as second source.
         $ksList = QuietNativ { & $kt '-J-Duser.language=en' '-J-Duser.country=US' -list -v -keystore $ks -alias $alias -storepass $KeystorePass -keypass $KeystoreKeyPass }
-        $ksDn = (($ksList | Select-String '(Owner|Eigent..mer):').Line -replace '.*(Owner|Eigent..mer):\s*','' | Select-Object -First 1).Trim()
+        # split to lines FIRST: Select-String over one multi-line string
+        # returns .Line = the ENTIRE listing, and a DN compare against the
+        # apk's one-line 'certificate DN' can then never match
+        $dnLine = ($ksList -split "`r?`n" | Where-Object { $_ -match '^(?:\s)*(?:Owner|Eigent\S*mer):\s*(.+)$' } | Select-Object -First 1)
+        $ksDn = if ($dnLine) { $Matches[1].Trim() } else { '' }
         if (-not $ksDn) {
             Write-Host "Android: keytool gave no certificate for alias '$alias' from $ks - its own words:" -ForegroundColor Red
             Show-NativDiag $ksList

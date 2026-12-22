@@ -65,11 +65,22 @@ Installed Hub versions: `Get-ChildItem 'C:\Program Files\Unity\Hub\Editor'`
   no zip. (Background: the OFFICIAL v1.0.7 apk was found debug-signed,
   and CI nightlies proved Unity ignores keystores silently - so "file
   present" alone never proved anything; see commit history 21.12.)
-- The nightly CI calls `NightlyBuild.Build` instead — same shape, plus the
-  `.nightly` package id and the throwaway nightly keystore so nightlies
-  can co-exist with and update themselves without touching your installed
-  release. Details: `docs/ANDROID_build.md` and the run history in the
-  repo commits.
+- The nightly CI calls `NightlyBuild.Build` instead — same player name
+  and the RELEASE package id (one-game law, 22.12.): nightlies are
+  signed with the release keystore from GitHub secrets and install over
+  the official app and back without save loss. Details:
+  `docs/ANDROID_build.md` and the run history in the repo commits.
+
+## Release-cut checklist (Android notes — REQUIRED)
+
+- **Until the first release cut after 2026-12-22:** every release note
+  must tell Android users that the signing key changed (older official
+  apks up to v1.0.8 were debug-signed — a packaging bug found 21.12.):
+  ONE uninstall + reinstall is required, saves on the device cannot
+  survive the uninstall. Wording for release notes: see the Android
+  paragraph of the nightly release page (generated from
+  `.github/workflows/nightly.yml`), which states this verbatim.
+- Once NO published install predates the switch anymore, drop the note.
 
 ## Failure behaviour
 

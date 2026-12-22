@@ -185,8 +185,8 @@ jobs:
           overwrite_files: true
           body: |-
             Automated nightly players (Windows, Linux, macOS, Android).
-            Android rides the nightly keystore; desktop builds are unsigned
-            and not notarized - by design for a nightly.
+            Android is signed with the official release key; desktop builds
+            are unsigned and not notarized - by design for a nightly.
 
             **Playing a campaign - which "tree" are you on?**
 
@@ -199,13 +199,18 @@ jobs:
             campaign matters to you, copy the save folder before nightly
             testing.
 
-            **Android:** the nightly is a SEPARATE app (package id
-            `com.wit19.ImperialAdmiral.nightly`). It can be installed next
-            to the official app, and it updates itself nightly. But its
-            saves live in its own sandbox: a campaign started in the
-            nightly STAYS in the nightly, a campaign started in the
-            official app STAYS there. A running campaign cannot be
-            migrated between nightly and release - pick your tree (nightly
-            or release) BEFORE starting a campaign and stay on it until
-            the campaign ends.
+            **Android:** the nightly IS the official app - same package id,
+            same signing key, same save data. Install a nightly over your
+            installed official build (or an official build over a nightly)
+            and your campaign continues right where it was, exactly like
+            on desktop. One exception, historical: builds up to and
+            including v1.0.8 (and Android nightlies before 2026-12-22)
+            were debug-signed by a packaging bug; Android refuses to
+            upgrade across signing keys, so those installs need ONE
+            uninstall + reinstall of anything newer. After that single
+            step, every future version installs over every other without
+            losing a save. Nightlies before 2026-12-22 were a separate
+            package (`*.ImperialAdmiral.nightly`); uninstalling them
+            removes their sandboxed saves - do it after migrating to the
+            unified build only if those old saves matter to nobody.
           files: dist/*.zip

@@ -52,6 +52,7 @@ jobs:
           KS_B64: "${{ secrets.NIGHTLY_KEYSTORE_B64 }}"
           KS_PASS: "${{ secrets.NIGHTLY_KEYSTORE_PASS }}"
           KS_ALIAS: "${{ secrets.NIGHTLY_KEYSTORE_ALIAS }}"
+          KS_KEYPASS: "${{ secrets.NIGHTLY_KEYSTORE_KEYPASS }}"
         run: |
           printf '%s' "$KS_B64" | base64 -d > ImperialCommander2/nightly.keystore
           printf '%s' "$KS_PASS" > ImperialCommander2/nightly.keystore.pass
@@ -108,6 +109,7 @@ jobs:
         if: always() && matrix.target == 'Android' && env.NIGHTLY_KS != ''
         env:
           KS_PASS: "${{ secrets.NIGHTLY_KEYSTORE_PASS }}"
+          KS_KEYPASS: "${{ secrets.NIGHTLY_KEYSTORE_KEYPASS }}"
         run: |
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f 2>/dev/null | sort -V | tail -1)
           [ -n "$APKSIGNER" ] || { echo "::error::apksigner not found in SDK"; exit 1; }
@@ -124,7 +126,12 @@ jobs:
           # ground truth DN of the keystore's own certificate - the step
           # no longer knows any CN by heart (release cert DN is whatever
           # T.'s ic2tacai alias carries).
-          KS_DN=$(keytool -list -v -keystore ImperialCommander2/nightly.keystore -alias "$ALIAS" -storepass "$KS_PASS" 2>/dev/null | grep -m1 "Owner:" | sed "s/.*Owner:[[:space:]]*//")
+          # separate key password if set (run 51006890335: user.keystore's
+          # PrivateKeyEntry has its OWN keypass - store password alone opens
+          # the file but "Cannot recover key"; empty falls back to store pass,
+          # so the old single-password throwaway layout still works)
+          KEYPASS="${KS_KEYPASS:-$KS_PASS}"
+          KS_DN=$(keytool -list -v -keystore ImperialCommander2/nightly.keystore -alias "$ALIAS" -storepass "$KS_PASS" -keypass "$KEYPASS" 2>/dev/null | grep -m1 "Owner:" | sed "s/.*Owner:[[:space:]]*//")
           [ -n "$KS_DN" ] || { echo "::error::cannot read certificate DN of alias $ALIAS from the keystore"; exit 1; }
           echo "release certificate: $KS_DN"
           N=0
@@ -135,7 +142,7 @@ jobs:
           # process substitution, not a piped subshell.
           while IFS= read -r -d '' APK; do
             echo "signing $APK"
-            "$APKSIGNER" sign --ks ImperialCommander2/nightly.keystore --ks-pass "pass:$KS_PASS" --ks-key-alias "$ALIAS" --key-pass "pass:$KS_PASS" "$APK"
+            "$APKSIGNER" sign --ks ImperialCommander2/nightly.keystore --ks-pass "pass:$KS_PASS" --ks-key-alias "$ALIAS" --key-pass "pass:$KEYPASS" "$APK"
             echo "--- verify:"
             "$APKSIGNER" verify --print-certs "$APK" | head -8
             APK_DN=$("$APKSIGNER" verify --print-certs "$APK" 2>/dev/null | grep -m1 "certificate DN:" | sed "s/.*certificate DN:[[:space:]]*//")

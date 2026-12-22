@@ -90,9 +90,18 @@ New-Item -ItemType Directory -Force -Path $logDir, $distDir | Out-Null
 # made the next start fail with "another instance is running".
 $orphans = Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" -ErrorAction SilentlyContinue |
     Where-Object { $_.CommandLine -match '-batchmode' -and $_.ExecutablePath -eq $UnityPath }
-if ($orphans) {
+# A CIM row can go stale between the query and the kill (process just
+# exited on its own): its Id reads null and Stop-Process -Id $null is a
+# PARAMETER BINDING error - not suppressable by -ErrorAction, so under
+# ErrorActionPreference Stop it killed the whole run mid-cleanup
+# (T.'s Android attempt 22.12.). Only living rows with a real Id are
+# killed, and a dying race row simply means "already gone - fine".
+$orphans = @($orphans | Where-Object { $null -ne $_.Id })
+if ($orphans.Count -gt 0) {
     Write-Warning ("terminating orphaned batchmode Unity: " + (($orphans | ForEach-Object Id) -join ', '))
-    $orphans | ForEach-Object { Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue }
+    $eap = $ErrorActionPreference
+    $ErrorActionPreference = 'SilentlyContinue'
+    try { $orphans | ForEach-Object { Stop-Process -Id $_.Id -Force } } finally { $ErrorActionPreference = $eap }
     Start-Sleep -Seconds 2
 }
 Remove-Item (Join-Path $repoRoot "$ProjectDir\Temp\UnityLockfile") -ErrorAction SilentlyContinue

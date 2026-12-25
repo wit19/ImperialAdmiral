@@ -5824,8 +5824,10 @@ namespace TacticalAI
             if (string.IsNullOrEmpty(label)) return null;
             // T. 25.12. (length ruling): one line per point - the reason
             // rides behind an en dash on the Befehl line ("Befehl: Angriff
-            // - Ausschalten entscheidet diese Mission."), the why texts
-            // start lowercase for exactly this seam.
+            // - Ausschalten entscheidet diese Mission."). QA pass same
+            // day: every why clause is a full sentence starting uppercase
+            // (mixed casing read sloppy) and carries no further dash
+            // (double-dash seams) - internal seams are colons.
             var outp = TF(L.ordCmdHead, label);
             if (!string.IsNullOrEmpty(why)) outp += " \u2013 " + why;
             if (_lageKeysRound.Contains("favor_" + p)

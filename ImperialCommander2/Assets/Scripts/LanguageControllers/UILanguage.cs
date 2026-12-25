@@ -231,6 +231,21 @@ public class UITacticalAI
 	// T. 02.11 (popup declutter): EXPLAIN section header + the focus
 	// target reasoning line that moved out of the action area.
 	public string ordExplainHead, ordExplainFocusWhy;
+	// CONCEPT_panel_klartext_v2 (T. 25.12.): the Klartext panel rows.
+	// Aktivierung: header {0}=group name {1}=rank; the efficiency sentence
+	// takes no argument; the tag sentences name no coordinates (Loch-Gesetz).
+	// Befehl: head {0}=direction label; the why/clause rows carry no
+	// argument. Primärziel: head/retaliation {0}=hero name; compare
+	// {0}=runner-up hero name.
+	public string ordActHead, ordActEfficiencyFirst, ordActEfficiencyOrder;
+	public string ordActTagBlocker, ordActTagBuff, ordActTagReceiver,
+	              ordActTagFinisher, ordActTagWindow;
+	public string ordCmdHead, ordCmdLabelHunt, ordCmdLabelStall,
+	              ordCmdLabelProtect;
+	public string ordCmdWhyHunt, ordCmdWhyHuntEnd, ordCmdWhyStall,
+	              ordCmdWhyStallEnd, ordCmdWhyProtect, ordCmdWhyProtectEnd;
+	public string ordCmdFavor, ordCmdAgainst, ordCmdGoal;
+	public string ordTargetHead, ordTargetRetaliation, ordTargetCompare;
 	// S-D (card t_c52dd34b): the section-space EXPLAIN chain lines
 	// (Ereignis -> Entscheidung). Wachzone {0}=hero {1}=section {2}=group;
 	// the WachzoneRel variant carries {0}=hero {1}=group (junk/absent name

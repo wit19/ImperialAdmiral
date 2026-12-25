@@ -5006,22 +5006,53 @@ namespace TacticalAI
                 }
                 var slot = _slots.FirstOrDefault(s => s.GroupId == groupId);
                 if (slot != null && UIx != null)
-                    // (append, not assign - the header row stays on top)
-                    line = (line == null ? "" : line + "\n")
-                           + TF(UIx.whyPrefix) + slot.Why + " " + TF(UIx.whyRank, slot.Rank + 1);
-                // M6: the threat-weighted risk POSITION for this group
-                // (concept 3.5.1). Localized label only - the sim-pinned
-                // German Why/Fallback texts stay in the Debug log, never in
-                // the player surface (no hardcoded game text, ui.json law).
-                if (_riskByGroup != null && UIx != null &&
-                    _riskByGroup.TryGetValue(groupId, out var rd))
                 {
-                    var label = RiskLabel(UIx, rd.Position);
-                    if (label != null)
-                        line = (line == null ? "" : line + "\n") + TF(UIx.ordRiskLabel, label);
+                    // CONCEPT_panel_klartext_v2 §3 (T. 25.12.): the
+                    // Aktivierung section speaks game language - who acts,
+                    // at which position, and why in plain sentences. The
+                    // sim-pinned German why string (efficiency value,
+                    // posture token, pattern name) stays on the Debug
+                    // channel for playtest forensics (concept L3).
+                    line = (line == null ? "" : line + "\n")
+                           + TF(UIx.ordActHead, GroupDisplay(groupId), slot.Rank + 1);
+                    var effLine = slot.Rank == 0 ? UIx.ordActEfficiencyFirst
+                                                 : UIx.ordActEfficiencyOrder;
+                    if (!string.IsNullOrEmpty(effLine)) line += "\n" + effLine;
+                    if (slot.Tags != null)
+                        foreach (var t in slot.Tags)
+                        {
+                            string tagLine;
+                            if (t == "blocker_before_attached_attack") tagLine = UIx.ordActTagBlocker;
+                            else if (t == "buff_before_receiver") tagLine = UIx.ordActTagBuff;
+                            else if (t == "receiver_before_buff"
+                                     || t == "sterbefenster_receiver_first") tagLine = UIx.ordActTagReceiver;
+                            else if (t == "finisher_last") tagLine = UIx.ordActTagFinisher;
+                            else if (t == "attack_window") tagLine = UIx.ordActTagWindow;
+                            else continue;   // remaining tags: Debug only
+                            if (!string.IsNullOrEmpty(tagLine)) line += "\n" + tagLine;
+                        }
+                    Debug.Log("TacticalAIBridge::why " + groupId
+                              + " pos=" + (slot.Rank + 1) + ": " + slot.Why
+                              + " tags=[" + string.Join(",", slot.Tags.ToArray()) + "]");
+                }
+                // M6: the threat-weighted risk POSITION for this group
+                // (concept 3.5.1). Since CONCEPT_panel_klartext_v2 §3 the
+                // group risk posture is a DEBUG-channel fact - the player
+                // surface shows the round-level BEFEHL instead (mission
+                // direction + its public reason), never a per-group token.
+                if (_riskByGroup != null &&
+                    _riskByGroup.TryGetValue(groupId, out var rd))
                     Debug.Log("TacticalAIBridge::risk " + groupId + ": " + rd.Position +
                               " why: " + rd.Why + " | fallback: " + rd.Fallback +
                               (string.IsNullOrEmpty(rd.Anchor) ? "" : " anchor: " + rd.Anchor));
+                // CONCEPT_panel_klartext_v2 §3: the Befehl section - the
+                // round's direction in one word plus the public reason the
+                // LAGE layer felt (clock x posture, numbers, goal pressure).
+                if (UIx != null)
+                {
+                    var cmd = CommandLines();
+                    if (cmd != null)
+                        line = (line == null ? "" : line + "\n") + cmd;
                 }
                 // Punkt-2: the phase flip is also explainable in-place.
                 if (UIx != null && !string.IsNullOrEmpty(UIx.ordPhaseExplain)
@@ -5042,49 +5073,67 @@ namespace TacticalAI
                 // (ActivationPlanData.DoctrineLine). The roll row keeps only
                 // the draw value: the name would be a double display, and the
                 // explain section must not contain the doctrine any more.
-                if (UIx != null && !string.IsNullOrEmpty(UIx.ordPatternRoll)
-                    && _patternRoll.TryGetValue(groupId, out var rolled))
-                {
-                    var bits = rolled.Split('|');
-                    if (bits.Length >= 2)
-                    {
-                        var rollLine = TF(UIx.ordPatternRoll, bits[1]);
-                        line = (line == null ? "" : line + "\n") + rollLine;
-                        Debug.Log("TacticalAIBridge::patternRoll " + groupId +
-                                  ": " + rolled + " planPosture=" + _doctrineEffective);
-                    }
-                }
+                // M13u transparency law untouched: the draw + the full
+                // effective distribution stay PUBLIC - since
+                // CONCEPT_panel_klartext_v2 §3 they ride the Debug channel
+                // (the player surface carries the Befehl outcome instead;
+                // T. reads Player.log as his forensic explain UI).
+                if (_patternRoll.TryGetValue(groupId, out var rolled))
+                    Debug.Log("TacticalAIBridge::patternRoll " + groupId +
+                              ": " + rolled + " planPosture=" + _doctrineEffective +
+                              " lage=[" + string.Join(",", _lageKeysRound.ToArray()) + "]");
                 // T. 02.11 (request 1): the focus-target reasoning moved
-                // out of the action area into this section (the line above
-                // the blocks now only names the target).
+                // out of the action area into this section - since
+                // CONCEPT_panel_klartext_v2 §3 the Primärziel section below
+                // owns that line (retaliation/compare/focus-reason).
+                // Noldorion direction reply 2.11 ("it just needs to be very
+                // transparent how exactly that power score is calculated"):
+                // the REAL round-focus computation - score, measure, basis,
+                // runner-up. Since CONCEPT_panel_klartext_v2 §3 this math
+                // rides the Debug channel (concept L2/L3: the popup names
+                // the target and its reason, no bare numbers); LogThreat-
+                // Accounting already prints the per-hero arithmetic.
+                if (_roundFocus != null && _roundFocus.Threat.HasValue)
+                    Debug.Log("TacticalAIBridge::focusDetail "
+                              + (_roundFocus.HeroId ?? "") + " threat=" + _roundFocus.Threat.Value
+                              + " measure=" + FocusMeasureName(_roundFocusPosture)
+                              + " basis=" + (_roundFocus.Basis ?? "")
+                              + " runnerUp=" + (_roundFocusRunnerUp != null &&
+                                  _roundFocusRunnerUp.Threat.HasValue
+                                  ? _roundFocusRunnerUp.HeroId + ":" + _roundFocusRunnerUp.Threat.Value
+                                  : "-"));
+                // CONCEPT_panel_klartext_v2 §3: the Primärziel section -
+                // the target plus at most two plain-language reasons. The
+                // retaliation basis OUTRANKS the threat order, and when it
+                // does, the panel says so openly (the rank-inversion case
+                // the old number soup hid).
                 if (UIx != null && plan != null && plan.HasTarget
+                    && !string.IsNullOrEmpty(UIx.ordTargetHead))
+                {
+                    line = (line == null ? "" : line + "\n")
+                           + TF(UIx.ordTargetHead, plan.TargetName);
+                    var basis = _roundFocus != null ? _roundFocus.Basis : null;
+                    var retali = basis == "reaktion" || basis == "vergeltung";
+                    if (retali && !string.IsNullOrEmpty(UIx.ordTargetRetaliation))
+                    {
+                        line += "\n" + TF(UIx.ordTargetRetaliation, plan.TargetName);
+                        if (_roundFocusRunnerUp != null && _roundFocus != null
+                            && _roundFocusRunnerUp.Threat.HasValue
+                            && _roundFocus.Threat.HasValue
+                            && _roundFocusRunnerUp.Threat.Value > _roundFocus.Threat.Value
+                            && !string.IsNullOrEmpty(UIx.ordTargetCompare))
+                            line += "\n" + TF(UIx.ordTargetCompare,
+                                HeroDisplay(_roundFocusRunnerUp.HeroId));
+                    }
+                    else if (!string.IsNullOrEmpty(plan.FocusReason)
+                             && !string.IsNullOrEmpty(UIx.ordExplainFocusWhy))
+                        line += "\n" + TF(UIx.ordExplainFocusWhy, plan.TargetName, plan.FocusReason);
+                }
+                else if (UIx != null && plan != null && plan.HasTarget
                     && !string.IsNullOrEmpty(plan.FocusReason)
                     && !string.IsNullOrEmpty(UIx.ordExplainFocusWhy))
                     line = (line == null ? "" : line + "\n")
                            + TF(UIx.ordExplainFocusWhy, plan.TargetName, plan.FocusReason);
-                // Noldorion direction reply 2.11 ("it just needs to be very
-                // transparent how exactly that power score is calculated"):
-                // EXPLAIN=VOLL discloses the REAL round-focus computation -
-                // the score, what it measures in this mission posture, the
-                // wound economy, the decision basis and the runner-up. All
-                // numbers are the fixture-pinned sim values; every input is
-                // a public table artifact (printed hero card + wound mark +
-                // mission goal). Round focus only - never the activation
-                // order (post_hoc leak law untouched).
-                if (UIx != null && !string.IsNullOrEmpty(UIx.ordFocusDetail)
-                    && _roundFocus != null && _roundFocus.Threat.HasValue)
-                {
-                    var focusLine = TF(UIx.ordFocusDetail,
-                        _roundFocus.HeroId ?? "",
-                        _roundFocus.Threat.Value.ToString(),
-                        FocusMeasureName(_roundFocusPosture),
-                        FocusBasisName(_roundFocus.Basis),
-                        _roundFocusRunnerUp != null && _roundFocusRunnerUp.Threat.HasValue
-                            ? _roundFocusRunnerUp.HeroId + " ("
-                              + _roundFocusRunnerUp.Threat.Value + ")"
-                            : "-");
-                    line = (line == null ? "" : line + "\n") + focusLine;
-                }
                 // Noldorion review 2.11 (PR #194): the class cards that move
                 // the planner's numbers become VISIBLE. Announce exactly when
                 // the strength/efficiency stage fires (OrderPlan cardsFire
@@ -5675,6 +5724,58 @@ namespace TacticalAI
                 for (int i = 0; i < n && i < 2; i++) keys.Add("goal_" + p);
             }
             return keys;
+        }
+
+        /// CONCEPT_panel_klartext_v2 §3: the popup's Befehl section - the
+        /// round's direction in one word plus the plain-language reason the
+        /// LAGE layer felt. Direction is read from the SAME sources the
+        /// dice used (effective doctrine posture + feed posture), so the
+        /// panel can never promise a direction the dice did not get. No
+        /// doctrine / no feed -> null (Null-Law: claim nothing).
+        static string CommandLines()
+        {
+            var L = UIx;
+            var fv = _lastFeedView;
+            if (L == null || fv == null) return null;
+            var doctrine = _doctrineEffective;
+            if (string.IsNullOrEmpty(doctrine)) return null;
+            string label, why;
+            var p = doctrine == "hunt" ? "eliminate"
+                  : doctrine == "defend"
+                      ? (fv.Posture == "protect" ? "protect" : "stall")
+                  : null;
+            if (p == null) return null;   // deny/unknown claims nothing
+            if (p == "eliminate")
+            {
+                label = L.ordCmdLabelHunt;
+                why = _lageKeysRound.Contains("eliminate_end")
+                      ? L.ordCmdWhyHuntEnd : L.ordCmdWhyHunt;
+            }
+            else if (p == "stall")
+            {
+                label = L.ordCmdLabelStall;
+                why = _lageKeysRound.Contains("stall_end")
+                      ? L.ordCmdWhyStallEnd : L.ordCmdWhyStall;
+            }
+            else
+            {
+                label = L.ordCmdLabelProtect;
+                why = _lageKeysRound.Contains("protect_end")
+                      ? L.ordCmdWhyProtectEnd : L.ordCmdWhyProtect;
+            }
+            if (string.IsNullOrEmpty(label)) return null;
+            var outp = TF(L.ordCmdHead, label);
+            if (!string.IsNullOrEmpty(why)) outp += "\n" + why;
+            if (_lageKeysRound.Contains("favor_" + p)
+                && !string.IsNullOrEmpty(L.ordCmdFavor))
+                outp += "\n" + L.ordCmdFavor;
+            if (_lageKeysRound.Contains("against_" + p)
+                && !string.IsNullOrEmpty(L.ordCmdAgainst))
+                outp += "\n" + L.ordCmdAgainst;
+            if (_lageKeysRound.Contains("goal_" + p)
+                && !string.IsNullOrEmpty(L.ordCmdGoal))
+                outp += "\n" + L.ordCmdGoal;
+            return outp;
         }
 
         /// Applies the LAGE rows for the round's keys additively (unknown

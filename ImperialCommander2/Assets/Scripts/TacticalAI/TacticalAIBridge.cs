@@ -264,6 +264,12 @@ namespace TacticalAI
         // the Debug channel; rewritten by ClassifyPattern every round.
         static readonly Dictionary<string, string> _patternRoll =
             new Dictionary<string, string>();
+        // CONCEPT_panel_klartext_v2 §2: the LAGE keys the CURRENT round's
+        // dice were bent with (round-level - every group shares the mission
+        // situation). Kept for the Befehl wording in ExplainFor and for the
+        // REPLAN-side Debug.Log.
+        static List<string> _lageKeysRound = new List<string>();
+        static int _lageLoggedRound = -1;
         // Punkt-2 block (T. + Noldorion 2.11): doctrine phase state.
         // _doctrineEffective is the per-round posture the classification
         // consumes (base defend -> hunt phase flip); the guard band holds
@@ -5611,6 +5617,92 @@ namespace TacticalAI
             catch { aggNoMassive = null; return null; }   // a hiccup never bends the dice
         }
 
+        // CONCEPT_panel_klartext_v2 §2 (T. ruling 25.12.): the LAGE layer.
+        // Clock x posture, board numbers and heroes at the mission goal bend
+        // the SAME pattern distribution additively - always in the direction
+        // the mission posture points (stall: the wall; eliminate: the hunt;
+        // protect: the shield wall). Public inputs ONLY: the victory-wiring
+        // clock (RoundLimit), the feed's own group counts, deployed heroes,
+        // ring knowledge. Each rule stands alone: a missing source selects
+        // no key and the dice stay bit-identical (Null-Law, P62-proven).
+        static List<string> LageKeys(string posture)
+        {
+            var keys = new List<string>();
+            var fv = _lastFeedView;
+            if (fv == null) return keys;
+            // DIRECTION = the EFFECTIVE doctrine posture the roll is running
+            // under, not the raw mission posture: DoctrinePhaseOnLimit is
+            // already win-wiring-aware (defend flips to hunt in the end
+            // phase ONLY when the public imperialWinBy says the kill ends
+            // the mission). The LAGE layer therefore AMPLIFIES the direction
+            // the phase law chose and never contradicts it; the defensive
+            // flavour splits on the feed posture: stall = the wall against
+            // the rebel race, protect = the shield around our own figure.
+            var p = posture == "hunt" ? "eliminate"
+                  : posture == "defend"
+                      ? (fv.Posture == "protect" ? "protect" : "stall")
+                  : null;
+            if (p == null) return keys;   // deny/unknown claims nothing
+            var roundNo = CurrentRound();
+            // Clock x posture: the LAST QUARTER of a timed mission. Without
+            // a clock there is no race - the layer stays silent.
+            if (fv.RoundLimit > 0 && (fv.RoundLimit - roundNo) * 4 <= fv.RoundLimit)
+                keys.Add(p + "_end");
+            // Board numbers: own fielded groups vs living deployed heroes
+            // (integer arithmetic, no float drift: 1.5 / 0.7 thresholds).
+            var heroes = DataStore.deployedHeroes;
+            var living = heroes == null ? 0
+                : heroes.Count(h => h.heroState == null || !h.heroState.isDefeated);
+            var mine = fv.Groups != null
+                ? fv.Groups.Count(g => g.Deployed && !g.Removed) : 0;
+            if (living > 0 && mine > 0)
+            {
+                if (mine * 10 >= living * 15) keys.Add("favor_" + p);
+                else if (mine * 10 <= living * 7) keys.Add("against_" + p);
+            }
+            // Heroes the ring feed believes at the mission goal (mined
+            // critical sections) or inside an escape zone: one row per
+            // believed zone, capped at two (+10 cap, concept §2).
+            var goal = new HashSet<string>();
+            if (LastCriticalSections != null)
+                foreach (var z in LastCriticalSections) goal.Add(z);
+            if (fv.EscapeSections != null)
+                foreach (var z in fv.EscapeSections) goal.Add(z);
+            if (goal.Count > 0 && LastSdZones != null &&
+                LastSdZones.RingZones != null)
+            {
+                int n = LastSdZones.RingZones.Count(z => goal.Contains(z));
+                for (int i = 0; i < n && i < 2; i++) keys.Add("goal_" + p);
+            }
+            return keys;
+        }
+
+        /// Applies the LAGE rows for the round's keys additively (unknown
+        /// key -> identity) and records what bent the dice this round - the
+        /// Befehl wording in ExplainFor reads _lageKeysRound, the playtest
+        /// log gets one `lage` line per round.
+        static Dictionary<string, int> ApplyLageRows(Tac.PatternWeightTable tbl,
+                                                     Dictionary<string, int> dist,
+                                                     string posture)
+        {
+            var keys = LageKeys(posture);
+            _lageKeysRound = keys;
+            if (keys.Count == 0) return dist;
+            if (_lageLoggedRound != CurrentRound())
+            {
+                _lageLoggedRound = CurrentRound();
+                Debug.Log("TacticalAIBridge::lage r" + CurrentRound()
+                          + " posture=" + posture
+                          + " keys=[" + string.Join(",", keys.ToArray()) + "]");
+            }
+            foreach (var k in keys)
+            {
+                var row = tbl.LageRow(k);
+                if (row != null) dist = tbl.Effective(dist, row);
+            }
+            return dist;
+        }
+
         /// M4 printed-trait x posture classification (fairness whitelist only:
         /// Id/Speed/AttackType/MiniSize/Keywords - all printed, all public).
         /// defend: immobile AND melee figures hold the objective zone (several
@@ -5683,7 +5775,9 @@ namespace TacticalAI
                     // applying to every group.
                     var skillMods = c.IsMassive ? _roundSkillModsNoMassive : _roundSkillMods;
                     var dist = Tac.PatternWeightTable.FilterIllegal(
-                        tbl.Effective(tbl.Effective(dist0, effPosture), skillMods),
+                        ApplyLageRows(tbl,
+                            tbl.Effective(tbl.Effective(dist0, effPosture), skillMods),
+                            posture),
                         c.IsMassive);
                     int draw;
                     var pat = tbl.Roll(dist, SessionSeed(), CurrentRound(), c.Id, out draw);

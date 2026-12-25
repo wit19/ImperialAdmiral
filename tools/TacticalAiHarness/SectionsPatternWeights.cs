@@ -99,6 +99,28 @@ namespace TacticalAiHarness
             var filt = PatternWeightTable.FilterIllegal(big, true);
             Check("massive_filter_drops_hunter", false, filt.ContainsKey("hunter"));
 
+            // ---------------------- LAGE rows (CONCEPT_panel_klartext_v2 §2)
+            Check("lage_key_count", 12L, (long)t.LageMods.Count);
+            foreach (var lk in new[] { "stall_end", "protect_end", "eliminate_end",
+                "favor_eliminate", "favor_stall", "favor_protect",
+                "against_eliminate", "against_stall", "against_protect",
+                "goal_eliminate", "goal_stall", "goal_protect" })
+                Check("lage_row[" + lk + "]", true, t.LageRow(lk) != null);
+            Check("lage_unknown_key_null", null, (object)t.LageRow("no_such_key"));
+            Check("lage_null_law_empty_table", null,
+                  (object)new PatternWeightTable().LageRow("stall_end"));
+            var ld = t.Effective(new Dictionary<string, int> {
+                { "aggressive", 55 }, { "hunter", 25 },
+                { "blocker", 10 }, { "guard", 10 } }, t.LageRow("stall_end"));
+            Check("lage_stall_end_math",
+                  "aggressive:45,blocker:20,guard:20,hunter:15",
+                  string.Join(",", new SortedDictionary<string, int>(ld)
+                      .Select(kv => kv.Key + ":" + kv.Value)));
+            foreach (var kv in t.LageMods)
+                foreach (var pk in kv.Value.Keys)
+                    Check("lage_pattern[" + kv.Key + "|" + pk + "]",
+                          true, Patterns.IsPattern(pk));
+
             // --------------------------------- determinism + replay (round)
             foreach (var rec in cards)
             {

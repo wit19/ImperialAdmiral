@@ -88,6 +88,25 @@ namespace TacticalAI.Core
         // (Null-Law).
         public Dictionary<string, Dictionary<string, int>> SkillMods =
             new Dictionary<string, Dictionary<string, int>>();
+
+        // CONCEPT_panel_klartext_v2 §2 (T. 25.12.): LAGE rows - the third
+        // additive modifier space next to postureModifiers/skillModifiers,
+        // keyed by LAGE scenario names (stall_end, eliminate_end,
+        // protect_end, favor_*/against_*, goal_*). Same free data-row space,
+        // same additive arithmetic through Effective(dist, mods). Absent key
+        // -> LageRow null -> identity copy: the Null-Law (no clock / no
+        // heroes / no ring knowledge simply never selects a key, and every
+        // pre-25.12. vector stays bit-identical).
+        public Dictionary<string, Dictionary<string, int>> LageMods =
+            new Dictionary<string, Dictionary<string, int>>();
+
+        /// Lage row lookup: null when the key is unknown (Null-Law).
+        public Dictionary<string, int> LageRow(string key)
+        {
+            Dictionary<string, int> row;
+            return string.IsNullOrEmpty(key) || !LageMods.TryGetValue(key, out row)
+                   ? null : row;
+        }
         // P64b (T. 02.12.): the skill ids whose rows carry the reserved
         // "$massiveExempt" flag. Printed Massive ignores area damage, so a
         // splash-hero penalty must not talk a Massive base out of the lane
@@ -330,6 +349,24 @@ namespace TacticalAI.Core
                             d[e.Key] = (int)Json.AsLong(e.Value);
                         }
                         t.PostureMods[kv.Key] = d;
+                    }
+                // CONCEPT_panel_klartext_v2 §2: lageModifiers - same shape,
+                // keyed by LAGE scenario. Missing key leaves LageMods empty
+                // = today's table, bit-identical (Null-Law).
+                object lageModsObj;
+                if (_doc.TryGetValue("lageModifiers", out lageModsObj) &&
+                    lageModsObj is Dictionary<string, object>)
+                    foreach (var kv in (Dictionary<string, object>)lageModsObj)
+                    {
+                        var row = kv.Value as Dictionary<string, object>;
+                        if (row == null) continue;
+                        var d = new Dictionary<string, int>();
+                        foreach (var e in row)
+                        {
+                            if (e.Value == null) continue;
+                            d[e.Key] = (int)Json.AsLong(e.Value);
+                        }
+                        t.LageMods[kv.Key] = d;
                     }
                 // P37b (§8 W8): dutyModifiers - the same free data-row space
                 // keyed by PATTERN id (Muster-Id). Loader-only in this hop

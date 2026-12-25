@@ -344,6 +344,24 @@ per round from **one single rule engine for every mission**:
    defend row shifts it: Advance −25, Hunter −10, Guard +20, Block +15 (clamped at 0;
    a positive shift can open a pattern the row never carried). No second code branch —
    the mission clock's final third switches the row off (hunt phase), announced once.
+   LAGE rows (CONCEPT_panel_klartext_v2, T. 25.12.): a third additive data-row space
+   `lageModifiers` bends the SAME distribution in the direction the mission's WIN
+   CONDITION points — `<posture>_end` in the last quarter of a timed mission (stall:
+   wall +10/block +10/advance −10/hunter −10; protect: hold +8/press −5; eliminate:
+   press +10/hunter +5 — "2 rounds left" means OPPOSITE things per win path, so the
+   clock never has its own direction), `favor_*`/`against_*` on the fielded-groups vs
+   living-heroes ratio (≥1.5 / ≤0.7), `goal_*` one row per escape/critical zone the
+   ring feed believes hero-occupied (cap two). Direction is the EFFECTIVE
+   doctrine posture after the phase law (hunt/defend) — the layer AMPLIFIES
+   the direction the phase system picked (which is itself win-wiring-aware:
+   defend flips to hunt in the end phase only when `imperialWinBy` says the
+   kill ends the mission) and never contradicts it; the defensive flavour
+   splits on the feed posture (stall = wall vs. the rebel race, protect =
+   shield around our own escort figure). Public inputs only (victory
+   wiring, feed counts, ring knowledge); missing source → no key → dice
+   bit-identical (Null-Law). The popup states the RESULT as the
+   plain-language `Befehl:` line — the raw draw value moved to the Debug
+   channel (see EXPLAIN panel §).
 4. **Per-round draw**: seed = mission session key ^ Fnv1a64(card id + round), so the
    doctrine is stable within a round, differs per mission, replays identically. The rolled
    doctrine NAME stands permanently on the doctrine line of

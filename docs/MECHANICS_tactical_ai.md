@@ -369,9 +369,10 @@ per round from **one single rule engine for every mission**:
    line (was: under it): the doctrine is the single most decision-relevant fact of an
    imperial activation (zone doctrines like Guard/Hunter/Block decide the attack more
    strongly than the target choice — the AI never sees the board, the player should read
-   the lever first), independent of EXPLAIN (M6p). EXPLAIN=FULL adds only the
-   draw value as "Muster-Wurf: N/100", plus the full effective distribution on the Debug
-   channel. Player-facing terminology (T. 21.11.): the internal focus target is called
+   the lever first), independent of EXPLAIN (M6p). (P82, 25.12.: the popup was
+   rebuilt - the raw draw value "Muster-Wurf: N/100", the Rang line, the risk line and
+   the focus-score detail moved OUT of the panel onto the forensic Debug channel; see
+   the P82 section at the end of this file.) Player-facing terminology (T. 21.11.): the internal focus target is called
    **„Primärziel“** in the German UI („Fokus-Ziel“ retired across all 11 language files;
    `focusZone`/„Fokuszone“ — the hunter's area brand — is UNAFFECTED and keeps its name),
    English surface: "Primary target". Soft-wish brackets (T. 24.11.): under the zone
@@ -3017,3 +3018,64 @@ rc=0 errors=0 files=295 / TESTS rc=0 files=10, warning CS on touched files
 empty. WIKI: two law paragraphs under their themes ("Landing points chase
 the objective that is still open", "The printed number is the number").
 Both version lines to v1.0.9-dev.3 (P35 lockstep).
+
+## P82 - 25.12.2026: Klartext-Panel v2 - every sentence names its fact (Thomas' panel playtest, six rounds)
+
+The activation popup stopped being a debug readout and became a
+one-point-per-sentence explanation. Concept CONCEPT_panel_klartext_v2.md,
+implemented in the ui.json uiTacticalAI group + TacticalAIBridge
+CommandLines/TargetLines/ActivationLines (all text via TF, Null-Law: an
+unset key or a missing feed fact drops the sentence, never a lie).
+
+Structure (three sections, no fourth):
+
+- AKTIVIERUNG: head "{name} · laut Plan Platz N dieser Runde" (plan slot,
+  NOT the activation count - ReactionOrder may push the real order; the
+  number is labelled for what it is). The efficiency line states ONLY
+  damage-per-round ("Sie bringt pro Runde am meisten Schaden ins Gefecht")
+  plus proximity - NEVER cost. Activation order never reads as a cost
+  claim: cost enters the round order only through the fixed +CostBias=10
+  unit preference (ReactionOrder), NOT a per-unit damage/cost quotient
+  (which is the ATTACK-target metric, ordTargetCost). WoundAll missions
+  replace the efficiency line with the mission's wound rule ("Diese
+  Mission zählt verwundete Helden - die Gesunden zuerst.").
+- BEFEHL: one line, the why rides the label behind an en dash. The why
+  clause is a full sentence, uppercase start, NO internal dash (internal
+  seams are colons). Doctrine never contradicts the order: the goal clause
+  is a bare fact ("Die Rebellen wollen ein Missionsziel erreichen."), not
+  an imperative - the Jaeger+Angriff "wir blockieren sie genau dort"
+  contradiction is dead. Mission-goal proximity is a BELIEF ("Helden werden
+  am Missionsziel vermutet" - goal_eliminate counts RING zones hitting
+  mined critical/escape zones, Last-Seen inference, not knowledge). The
+  raw "Muster-Wurf: N/100", "Rang", risk and focus-score lines moved OUT of
+  the popup onto the forensic debug channel ("[TacticalAI][Plan] group X:
+  ... (pat|draw|dist)", "focus score ... threat ... range ... rank") -
+  Thomas reads the Player.log, the panel stays clean.
+- Primärziel: NO header line (the permanent panel line already names the
+  target); the target section carries only its evidence sentences
+  (retaliation / threat / cost / guard-zone / objective-actor / axis /
+  wound rule). Rank inversion is disclosed for EVERY priority basis, not
+  just retaliation, and names the WINNING RULE via ordRule* keys (chip =
+  Wundregel der Mission, mark = Zielmarke, achse = Missionsachse,
+  wachzone = Wachzonen-Regel, objactor = Missionsziel-Vorrang,
+  economy = x2-Regel): "Drokkatta wäre gefährlicher - die Wundregel der
+  Mission steht darüber." A role clause explains doctrine choice ONLY when
+  the doctrine was NOT player-chosen (role_source "gewählt" = silent):
+  "Als Blockierer entscheidet sie, wo die Rebellen durchkommen." /
+  "Als Wache bleibt sie in ihrer Zone - wer sie betritt, wird beschossen."
+
+Language: EN base + DE overlay 1:1 across all 11 files; the chip sentence
+uses the mission's own words ("verwundete Helden", not "Chip"/"Wundmarker"
+- Thomas could not decode those); "verstellen" is not German - the panel
+text went through a critical DE proofread (final QA pass: casing
+uniform, no double-dash seams, no steht/steht echoes, EN hero pronouns
+de-gendered "their").
+
+Explain-line option default = ON (T. 25.12.): TacticalAISettingsUnity
+explain default 0 (off) -> 1 (full), persisted off stays off.
+
+QA: mcs APP+TESTS rc=0 errors=0, TacticalAiGate ALL PASS (language_parity
+759 pairs), harness ALL PASS 47994 checks. Commits (fork/main, 25.12.):
+first panel v2, doctrine contradiction fix, slim+Jäger pass, rank-slot +
+belief-goal + rule-names pass, final text-QA pass.
+Both version lines to v1.0.10-dev.1 (P35 lockstep; the six panel commits that rode plain v1.0.9 are recorded as a deviation in the DataStore history comment).

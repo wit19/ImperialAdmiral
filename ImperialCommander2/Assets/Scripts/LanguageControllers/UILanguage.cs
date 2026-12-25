@@ -261,6 +261,11 @@ public class UITacticalAI
 	// inversion disclosure for every priority basis (the retaliation case
 	// keeps its own compare wording).
 	public string ordTargetWound, ordTargetCompareBasis;
+	// short rule NAMES for the inversion disclosure (T. 25.12.: "eine
+	// Vorrangregel" named nothing - the sentence now carries WHICH rule):
+	// chip/mark/achse/wachzone/objactor/economy.
+	public string ordRuleChip, ordRuleMark, ordRuleAxis,
+	              ordRuleZone, ordRuleObjactor, ordRuleEconomy;
 	// S-D (card t_c52dd34b): the section-space EXPLAIN chain lines
 	// (Ereignis -> Entscheidung). Wachzone {0}=hero {1}=section {2}=group;
 	// the WachzoneRel variant carries {0}=hero {1}=group (junk/absent name

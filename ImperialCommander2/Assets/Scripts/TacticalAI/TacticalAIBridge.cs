@@ -5128,7 +5128,7 @@ namespace TacticalAI
                             && _roundFocus.Threat.HasValue
                             && _roundFocusRunnerUp.Threat.Value > _roundFocus.Threat.Value
                             && !string.IsNullOrEmpty(UIx.ordTargetCompare))
-                            why = (why ?? "") + "\n"
+                            why = (why ?? "") + " \u2013 "
                                   + TF(UIx.ordTargetCompare,
                                       HeroDisplay(_roundFocusRunnerUp.HeroId));
                     }
@@ -5152,7 +5152,10 @@ namespace TacticalAI
                         why = TF(UIx.ordTargetThreat, plan.TargetName);
                     // Honest rank inversion for EVERY priority basis (T. log
                     // 25.12.: chip beat Drokkatta 69>68 and the panel kept
-                    // silent - only the retaliation case disclosed it).
+                    // silent - only the retaliation case disclosed it). The
+                    // sentence names the WINNING RULE (T. 25.12.: "eine
+                    // Vorrangregel" decided nothing visible); bases without
+                    // a rule name keep silent (Null-Law).
                     if (!string.IsNullOrEmpty(why) &&
                         basis != "reaktion" && basis != "vergeltung" &&
                         _roundFocusRunnerUp != null && _roundFocus != null
@@ -5160,8 +5163,12 @@ namespace TacticalAI
                         && _roundFocus.Threat.HasValue
                         && _roundFocusRunnerUp.Threat.Value > _roundFocus.Threat.Value
                         && !string.IsNullOrEmpty(UIx.ordTargetCompareBasis))
-                        why += "\n" + TF(UIx.ordTargetCompareBasis,
-                            HeroDisplay(_roundFocusRunnerUp.HeroId));
+                    {
+                        var rule = RuleName(basis);
+                        if (!string.IsNullOrEmpty(rule))
+                            why += " \u2013 " + TF(UIx.ordTargetCompareBasis,
+                                HeroDisplay(_roundFocusRunnerUp.HeroId), rule);
+                    }
                     if (!string.IsNullOrEmpty(why))
                         line = (line == null ? "" : line + "\n") + why;
                 }
@@ -5757,6 +5764,26 @@ namespace TacticalAI
             return keys;
         }
 
+        /// Short NAME of the priority rule behind a focus basis (ui.json
+        /// keys) - the inversion sentence must say WHICH rule won
+        /// (T. 25.12.). Unknown/unnamed bases return null -> the sentence
+        /// stays silent (Null-Law).
+        static string RuleName(string basis)
+        {
+            var L = UIx;
+            if (L == null || string.IsNullOrEmpty(basis)) return null;
+            switch (basis)
+            {
+                case "chip":     return L.ordRuleChip;
+                case "mark":     return L.ordRuleMark;
+                case "achse":    return L.ordRuleAxis;
+                case "wachzone": return L.ordRuleZone;
+                case "objactor": return L.ordRuleObjactor;
+                case "economy":  return L.ordRuleEconomy;
+                default:         return null;
+            }
+        }
+
         /// CONCEPT_panel_klartext_v2 §3: the popup's Befehl section - the
         /// round's direction in one word plus the plain-language reason the
         /// LAGE layer felt. Direction is read from the SAME sources the
@@ -5795,8 +5822,12 @@ namespace TacticalAI
                       ? L.ordCmdWhyProtectEnd : L.ordCmdWhyProtect;
             }
             if (string.IsNullOrEmpty(label)) return null;
+            // T. 25.12. (length ruling): one line per point - the reason
+            // rides behind an en dash on the Befehl line ("Befehl: Angriff
+            // - Ausschalten entscheidet diese Mission."), the why texts
+            // start lowercase for exactly this seam.
             var outp = TF(L.ordCmdHead, label);
-            if (!string.IsNullOrEmpty(why)) outp += "\n" + why;
+            if (!string.IsNullOrEmpty(why)) outp += " \u2013 " + why;
             if (_lageKeysRound.Contains("favor_" + p)
                 && !string.IsNullOrEmpty(L.ordCmdFavor))
                 outp += "\n" + L.ordCmdFavor;

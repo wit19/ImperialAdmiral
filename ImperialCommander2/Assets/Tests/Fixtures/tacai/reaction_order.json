@@ -1,5 +1,5 @@
 {
-  "_comment": "R-C ReactionOrder golden vectors (concept eventreaktionen v1.2 par.2.2, T. decision 04.11.: per-click re-score of the REMAINING figures, IMMER, no switch). Expect blocks were cast once with --record and reviewed case by case (reaction_order_record.json is the raw record twin); the hand-pinned LAWS live at the bottom of SectionsReactionOrder.cs (class dominance, skill gates S1/S2/S3, unknown block + priority==1, fail-loud, finisher_last stays in the BASIS while the overlay overrules it, no-feed pure basis, R3 needs window AND round, multi-push shows the top class). ALT->NEU Begruendung: before R-C the pick was the first still-present slot of the cached round plan (order frozen at round start); these vectors pin the NEW law - events of the current round re-order the pick while the per-round dice (pattern roll, seeded missers via the round seed formula) stay bit-identical to the EnsureRound plan.",
+  "_comment": "R-C ReactionOrder golden vectors (concept eventreaktionen v1.2 par.2.2, T. decision 04.11.: per-click re-score of the REMAINING figures, IMMER, no switch). Expect blocks were cast once with --record and reviewed case by case (reaction_order_record.json is the raw record twin); the hand-pinned LAWS live at the bottom of SectionsReactionOrder.cs (class dominance, skill gates S1/S2/S3, unknown block + priority==1, fail-loud, finisher_last stays in the BASIS while the overlay overrules it, no-feed pure basis, R3 needs window AND round, multi-push shows the top class). ALT->NEU Begruendung: before R-C the pick was the first still-present slot of the cached round plan (order frozen at round start); these vectors pin the NEW law - events of the current round re-order the pick while the per-round dice (pattern roll, seeded missers via the round seed formula) stay bit-identical to the EnsureRound plan. T. 25.12 (CONCEPT_panel_klartext_v2 §1): rc_tie_break.basis re-pinned D,C,B,E,A -> D,B,C,E,A - the deploy_before_intercept law is DELETED (fresh C keeps its efficiency rank behind hunter B); pick and walk unchanged, only the PlanRound basis row moved. 47956 checks, this one diff, everything else bit-identical. ",
   "cases": [
     {
       "name": "rc_palpatine_case",
@@ -1470,8 +1470,8 @@
         "basis": {
           "order": [
             "D",
-            "C",
             "B",
+            "C",
             "E",
             "A"
           ],
@@ -2181,13 +2181,13 @@
       "expect": {
         "pick": "DT1",
         "why": "TACTICAL next r2 -> Todestruppler |Basis:0|basis:1| ; vor Anfuehrer |Basis:0|basis:0| — Kette: 1 Kettenziel noch aktivierbar",
-      "basis": {
-        "order": [
-          "HD1",
-          "DT1"
-        ],
-        "miss": "Aussetzer (Stufe S3): Rang 1/2 vertauscht"
-      }
+        "basis": {
+          "order": [
+            "HD1",
+            "DT1"
+          ],
+          "miss": "Aussetzer (Stufe S3): Rang 1/2 vertauscht"
+        }
       }
     },
     {
@@ -2259,15 +2259,19 @@
       ],
       "expect": {
         "pick": "DY1",
-      "basis": {
-        "order": [
+        "basis": {
+          "order": [
+            "DT2",
+            "HD1",
+            "DY1"
+          ],
+          "miss": "Aussetzer (Stufe S3): Rang 2/3 vertauscht"
+        },
+        "walk": [
+          "DY1",
           "DT2",
-          "HD1",
-          "DY1"
-        ],
-        "miss": "Aussetzer (Stufe S3): Rang 2/3 vertauscht"
-      },
-        "walk": ["DY1", "DT2", "HD1"]
+          "HD1"
+        ]
       }
     },
     {
@@ -2338,15 +2342,19 @@
       ],
       "expect": {
         "pick": "X1",
-      "basis": {
-        "order": [
-          "DT2",
+        "basis": {
+          "order": [
+            "DT2",
+            "X1",
+            "HD1"
+          ],
+          "miss": "Aussetzer (Stufe S3): Rang 1/2 vertauscht"
+        },
+        "walk": [
           "X1",
+          "DT2",
           "HD1"
-        ],
-        "miss": "Aussetzer (Stufe S3): Rang 1/2 vertauscht"
-      },
-        "walk": ["X1", "DT2", "HD1"]
+        ]
       }
     },
     {
@@ -2414,14 +2422,18 @@
       ],
       "expect": {
         "pick": "DT1",
-      "basis": {
-        "order": [
+        "basis": {
+          "order": [
+            "DT1",
+            "PL1"
+          ],
+          "miss": ""
+        },
+        "walk": [
           "DT1",
-          "PL1"
-        ],
-        "miss": ""
-      },
-        "walk": ["DT1", "PL1", "ST1"]
+          "PL1",
+          "ST1"
+        ]
       }
     },
     {
@@ -2490,23 +2502,27 @@
       ],
       "expect": {
         "pick": "DT1",
-      "basis": {
-        "order": [
+        "basis": {
+          "order": [
+            "DT1",
+            "HD1"
+          ],
+          "miss": ""
+        },
+        "walk": [
           "DT1",
-          "HD1"
-        ],
-        "miss": ""
-      },
-        "walk": ["DT1", "HD1", "ST1"]
+          "HD1",
+          "ST1"
+        ]
       }
     },
     {
-      "name": "p78_target_exhausted","round": 3,
+      "name": "p78_target_exhausted",
+      "round": 3,
       "skill": 3,
       "seed": 1059,
       "posture": "eliminate",
       "counter": null,
-      
       "events": [
         {
           "kind": "MissionStart",

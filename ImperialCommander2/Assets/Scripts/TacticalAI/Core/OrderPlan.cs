@@ -22,7 +22,6 @@
 // logged in the order card's why-text):
 //     buff_before_receiver            support before its attack receivers
 //     blocker_before_attached_attack  blocker before attackers it covers
-//     deploy_before_intercept         fresh arrival before its interceptors
 //     finisher_last                   highest damage potential activates last
 //                                     - EXCEPT the P50 attack-window law: a
 //                                       candidate with a hero ring believed
@@ -287,7 +286,7 @@ namespace TacticalAI.Core
         public static readonly string[] HardSlots =
             { "buff_before_receiver", "receiver_before_buff",
               "blocker_before_attached_attack",
-              "deploy_before_intercept", "finisher_last" };
+              "blocker_before_attached_attack", "finisher_last" };
 
         static bool IsAttackPattern(string pattern)
         {
@@ -548,7 +547,15 @@ namespace TacticalAI.Core
             {
                 ApplySlotBuff(order, tags, why, commandTiming);
                 ApplySlotBlocker(order, tags, why);
-                ApplySlotDeploy(order, tags, why, roundNo);
+                // deploy_before_intercept REMOVED (T. ruling 25.12.,
+                // CONCEPT_panel_klartext_v2 SS1): fresh arrivals keep their
+                // plain efficiency rank. The per-click re-evaluation law
+                // (4.11.) already re-plans hunter reactions on the REAL
+                // remaining board, and the P50 attack-window law shows why
+                // hauling a group forward costs the engaged groups an extra
+                // hero activation against them. The bridge keeps a
+                // consequence-free log marker ("lawRemoved") wherever the
+                // old condition would have fired.
             }
             if (prof != null && (level == "S4" || level == "S5"))
             {
@@ -859,22 +866,6 @@ namespace TacticalAI.Core
                              IsAttackPattern(x.Facts.Pattern) && x.Facts.Zone == b.Facts.Zone))
                     MoveBefore(order, b, a, tags, why, "blocker_before_attached_attack",
                                "Blockade vor dem angeh\u00e4ngten Angriff halten");
-        }
-
-        /// deploy_before_intercept: a group arriving this round activates
-        /// before the hunters that rely on it being on the board.
-        static void ApplySlotDeploy(List<GroupFactsWithEv> order,
-                                    Dictionary<string, List<string>> tags,
-                                    Dictionary<string, List<string>> why, int roundNo)
-        {
-            var fresh = Filter(order, x => x.Facts.ArrivedRound.HasValue &&
-                                           x.Facts.ArrivedRound.Value == roundNo);
-            if (fresh.Count == 0)
-                return;
-            foreach (var h in Filter(order, x => x.Facts.Pattern == "hunter"))
-                foreach (var f in fresh)
-                    MoveBefore(order, f, h, tags, why, "deploy_before_intercept",
-                               "Neue Ankunft vor den Intercepts einsetzen");
         }
 
         /// finisher_last: the highest damage potential sees the pre-damage and

@@ -1104,6 +1104,27 @@ namespace TacticalAI
             // M11 (T. 31.10.): the per-round order-card deal is GONE with
             // the decks (concept corpse). Nothing to reap, nothing to deal -
             // the round plan above is the only round-start state.
+
+            // CONCEPT_panel_klartext_v2 §1 (T. ruling 25.12.): the
+            // deploy_before_intercept law is deleted - this consequence-free
+            // marker shows every playtest log WHERE it would have fired
+            // (fresh arrival + hunter in the same plan), so the decision can
+            // be re-checked against evidence instead of memory.
+            {
+                var freshIds = facts.Where(f => f.ArrivedRound.HasValue &&
+                                                f.ArrivedRound.Value == roundNo)
+                                    .Select(f => f.GroupId).ToList();
+                if (freshIds.Count > 0)
+                {
+                    var hunterIds = facts.Where(f => f.Pattern == "hunter")
+                                         .Select(f => f.GroupId).ToList();
+                    if (hunterIds.Count > 0)
+                        Debug.Log("TacticalAIBridge::lawRemoved deploy_before_intercept"
+                                  + " r" + roundNo
+                                  + " fresh=[" + string.Join(",", freshIds.ToArray()) + "]"
+                                  + " hunters=[" + string.Join(",", hunterIds.ToArray()) + "]");
+                }
+            }
         }
 
         // ------------------------------------------------------ activation hook

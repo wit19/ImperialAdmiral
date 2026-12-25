@@ -898,7 +898,7 @@ while ANY receiver sits in its Sterbefenster, the chain re-anchors BEHIND
 that receiver instead of jumping ahead — support for a group that may not
 survive to its turn is wasted, tag `sterbefenster_receiver_first`, and the
 named-receiver "before" wish loses to the closing window too),
-`blocker_before_attached_attack`, `deploy_before_intercept`,
+`blocker_before_attached_attack`,
 `finisher_last` (highest damage potential activates last — CONDITIONAL since
 the P50 attack-window law, T. Nov 25: activations interleave with the heroes,
 so if the ring feed believes a hero ring around the CANDIDATE's own zone it
@@ -907,6 +907,12 @@ is attackable now and keeps its ring-lifted efficiency rank instead, tag
 bit-identical. NO VictoryCounter exempts the window (P51, T. Nov 25 — woundAll
 books wounds the moment damage lands, so its biggest damage source strikes as
 early as it can; the counter only colors the pull's why-text). Vectors: `attack_window.json`).
+`deploy_before_intercept` is DELETED (T. ruling Dec 25, CONCEPT_panel_klartext_v2
+§1): fresh arrivals keep their plain efficiency rank — the per-click
+re-evaluation law (Nov 4) re-plans hunter reactions on the REAL remaining
+board, and hauling arrivals forward costs engaged groups extra hero
+activations (P50 logic). The bridge logs `lawRemoved` wherever the old
+condition would have fired, so playtests can re-check the decision.
 The tempo law weights heavies/swarms (OrderPlan.cs:262,
 286). Every deviation is logged per slot: `OrderSlot.Why` is a
 public-safe German reason string carried in the order record

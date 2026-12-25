@@ -30,7 +30,7 @@ namespace TacticalAI
         // T. 02.11: plain AN/AUS toggle. "none" = AUS, "full" = AN (the
         // old VOLL per-activation explain block). The "post_hoc" ("NACHHER")
         // round-summary mode is removed; old saves carrying it are coerced
-        // to the default (AUS) by Validate on load - no throw, no crash.
+        // to the default by Validate on load - no throw, no crash.
         public static readonly string[] ExplainLevelValues = { "none", "full" };
 
         // ---- defaults (M6p, T. 02.11): ON at S5/Thrawn ----------------
@@ -43,9 +43,10 @@ namespace TacticalAI
         // M6p: difficulty default is S5 ("Thrawn") - T. wants the shipped
         // best public-information play out of the box; S1..S4 stay selectable.
         public const string DefaultSkillLevel = "S5";
-        // M13h (T. 28.10): default is 'none' - explanations must be asked
-        // for, not served unprompted. Post-hoc/full stay selectable per row.
-        public const string DefaultExplainLevel = "none";
+        // M13h (T. 28.10) set this to 'none'; T. FLIPPED IT TO 'full' on
+        // 25.12. (CONCEPT_panel_klartext_v2 §6): the Klartext panel is worth
+        // seeing unprompted. A stored player value still wins (Load).
+        public const string DefaultExplainLevel = "full";
         // M13c (T. 30.10): the general RR info block (attack/door/basic-
         // attack rule) under the action blocks gets its own switch, like the
         // explanation. DEFAULT ON: T. explicitly wants it visible by

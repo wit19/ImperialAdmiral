@@ -45,6 +45,16 @@ public static class ReleaseBuild
         var platform = target.ToString();
         var productName = PlayerSettings.productName;
         var location = Path.Combine(root, platform, productName);
+        // BuildPipeline takes locationPathName LITERALLY - it appends
+        // nothing. Handing it the bare product name on Windows shipped the
+        // v1.0.9 player as an extensionless "Imperial Admiral" (MZ header,
+        // valid exe, but no .exe - double-click does nothing and Explorer
+        // calls it "Datei"; T. 25.12.). NightlyBuild always wrote
+        // "...exe" for Windows - the release path now states the extension
+        // the same way. macOS appends its .app bundle itself (verified in
+        // the shipped v1.0.9 OSX zip), Linux wants no extension at all.
+        if (target == BuildTarget.StandaloneWindows64 || target == BuildTarget.StandaloneWindows)
+            location += ".exe";
 
         if (target == BuildTarget.Android)
         {

@@ -317,7 +317,16 @@ foreach ($t in $Targets) {
     }
     $zip = Join-Path $distDir ("release-{0}-{1}.zip" -f $t, $vTag)
     Remove-Item $zip -ErrorAction SilentlyContinue
-    Compress-Archive -Path (Join-Path $src '*') -DestinationPath $zip -CompressionLevel Optimal
+    # .NET ZipFile, NOT Compress-Archive: PS 5.1's Compress-Archive stores
+    # folder separators as BACKSLASHES (visible in the shipped v1.0.9 zips
+    # as 'Imperial Admiral_Data\\Managed\\...' entries). Backslashes
+    # violate the ZIP spec - Windows Explorer tolerates them, 7-Zip and
+    # every non-Windows unzipper produce one garbage file per entry.
+    # CreateFromDirectory writes spec-correct forward slashes, same
+    # Optimal level, same folder layout at the zip root.
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [System.IO.Compression.ZipFile]::CreateFromDirectory(
+        $src, $zip, [System.IO.Compression.CompressionLevel]::Optimal, $false)
     $mb = [math]::Round((Get-Item $zip).Length / 1MB, 1)
     Write-Host ("OK  {0}  ->  {1}  ({2} MB, {3:N0}s)" -f $t, $zip, $mb, $sw.Elapsed.TotalSeconds) -ForegroundColor Green
 }

@@ -459,8 +459,8 @@
   "personaRankColumn": "Rang je Mission",
   "personaCycleNote": "Klick auf die PERSONA-Schaltfläche wählt die Persona (KEINE = sachneutral).",
   "ordActHead": "{0} · {1}. Einheit dieser Runde",
-  "ordActEfficiencyFirst": "Sie bringt pro Kostenpunkt am meisten Schaden unter allen Einheiten, die diese Runde aktivieren dürfen — deshalb ist sie als Erste dran.",
-  "ordActEfficiencyOrder": "Die Reihenfolge dieser Runde folgt dem Schaden pro Kostenpunkt: Wer mehr Schaden bringt, ist früher dran.",
+  "ordActEfficiencyFirst": "Sie bringt pro Runde am meisten Schaden ins Gefecht – deshalb ist sie als Erste dran.",
+  "ordActEfficiencyOrder": "Die Reihenfolge folgt dem Schaden pro Runde; Nähe zu Helden zählt mit.",
   "ordActTagBlocker": "Sie hält die Blockade, bevor die angreifenden Einheiten ihrer Zone losschlagen.",
   "ordActTagBuff": "Sie unterstützt zuerst, damit die Stärkung sitzt, wenn die gestärkten Einheiten zuschlagen.",
   "ordActTagReceiver": "Sie handelt vor der Unterstützung, damit die Stärkung nicht verpufft.",
@@ -470,7 +470,7 @@
   "ordCmdLabelHunt": "Angriff",
   "ordCmdLabelStall": "Aufhalten",
   "ordCmdLabelProtect": "Schutz",
-  "ordCmdWhyHunt": "Einheiten gehen in Reichweite und schießen: der Kill entscheidet diese Mission.",
+  "ordCmdWhyHunt": "Einheiten gehen in Reichweite und schießen: Ausschalten entscheidet diese Mission.",
   "ordCmdWhyHuntEnd": "Die Uhr läuft ab: die Helden entkommen zu lassen wäre die Niederlage — mit Druck angreifen.",
   "ordCmdWhyStall": "Die Rebellen wollen ein Missionsziel erreichen: Wir blockieren die Zufahrten und halten Schussweite, statt einzelnen Helden hinterherzulaufen.",
   "ordCmdWhyStallEnd": "In den letzten Runden sprinten die Rebellen: Die Wand steht, niemand lässt sich weglocken.",
@@ -486,6 +486,10 @@
   "ordTargetZone": "{0} steht in unserer Wachzone oder an einem ihrer Missionsziele – wer in der Zone steht, gefährdet die Mission.",
   "ordTargetGoal": "{0} arbeitet am Missionsziel: Das aufzuhalten entscheidet die Mission.",
   "ordTargetCost": "{0} ist der teuerste Held auf dem Brett: sein Ausfall kostet die Rebellen am meisten.",
-  "ordTargetThreat": "{0} ist die größte offene Gefahr: mehr Würfel und mehr Tempo als der Rest."
+  "ordTargetThreat": "{0} ist die größte offene Gefahr: mehr Würfel und mehr Tempo als der Rest.",
+  "ordTargetWound": "Diese Mission zählt verwundete Helden: Auf einen bereits verwundeten zu zielen bringt nichts – die Gesunden werden zuerst verwundet.",
+  "ordTargetCompareBasis": "{0} wäre nach reiner Gefährlichkeit die größere Gefahr – hier entscheidet eine Vorrangregel.",
+  "ordCmdRoleBlocker": "Als Blockierer eröffnet sie den Kampf nicht – sie entscheidet, wo die Rebellen durchkommen.",
+  "ordCmdRoleGuard": "Als Wache verlässt sie ihre Zone nicht – wer sie betritt, wird beschossen."
  }
 }

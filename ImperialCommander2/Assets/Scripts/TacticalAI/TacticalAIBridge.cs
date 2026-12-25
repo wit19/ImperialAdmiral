@@ -5050,7 +5050,7 @@ namespace TacticalAI
                 // LAGE layer felt (clock x posture, numbers, goal pressure).
                 if (UIx != null)
                 {
-                    var cmd = CommandLines();
+                    var cmd = CommandLines(plan != null ? plan.CardId : null);
                     if (cmd != null)
                         line = (line == null ? "" : line + "\n") + cmd;
                 }
@@ -5135,8 +5135,13 @@ namespace TacticalAI
                     else if (basis == "mark") why = TF(UIx.ordTargetMark, plan.TargetName);
                     else if (basis == "achse") why = TF(UIx.ordTargetAxis, plan.TargetName);
                     else if (basis == "wachzone") why = TF(UIx.ordTargetZone, plan.TargetName);
-                    else if (basis == "objactor" || basis == "chip")
-                        why = TF(UIx.ordTargetGoal, plan.TargetName);
+                    else if (basis == "objactor") why = TF(UIx.ordTargetGoal, plan.TargetName);
+                    // chip is the wound-objective law, NOT objective work
+                    // (T. ruling 25.12.): the mission END counts wounded
+                    // heroes, so a shot on an already-wounded hero earns
+                    // zero - the healthy rank first. The sentence speaks
+                    // the mission's own wound words (word law 06.11.).
+                    else if (basis == "chip") why = TF(UIx.ordTargetWound);
                     else if (basis == "economy") why = TF(UIx.ordTargetCost, plan.TargetName);
                     else if (basis == "basis" || basis == "proxy"
                              || string.IsNullOrEmpty(basis))
@@ -5145,6 +5150,18 @@ namespace TacticalAI
                         // carried the pick; empty basis (legacy paths) rides
                         // the same honest sentence.
                         why = TF(UIx.ordTargetThreat, plan.TargetName);
+                    // Honest rank inversion for EVERY priority basis (T. log
+                    // 25.12.: chip beat Drokkatta 69>68 and the panel kept
+                    // silent - only the retaliation case disclosed it).
+                    if (!string.IsNullOrEmpty(why) &&
+                        basis != "reaktion" && basis != "vergeltung" &&
+                        _roundFocusRunnerUp != null && _roundFocus != null
+                        && _roundFocusRunnerUp.Threat.HasValue
+                        && _roundFocus.Threat.HasValue
+                        && _roundFocusRunnerUp.Threat.Value > _roundFocus.Threat.Value
+                        && !string.IsNullOrEmpty(UIx.ordTargetCompareBasis))
+                        why += "\n" + TF(UIx.ordTargetCompareBasis,
+                            HeroDisplay(_roundFocusRunnerUp.HeroId));
                     if (!string.IsNullOrEmpty(why))
                         line = (line == null ? "" : line + "\n") + why;
                 }
@@ -5746,7 +5763,7 @@ namespace TacticalAI
         /// dice used (effective doctrine posture + feed posture), so the
         /// panel can never promise a direction the dice did not get. No
         /// doctrine / no feed -> null (Null-Law: claim nothing).
-        static string CommandLines()
+        static string CommandLines(string cardId)
         {
             var L = UIx;
             var fv = _lastFeedView;
@@ -5789,6 +5806,19 @@ namespace TacticalAI
             if (_lageKeysRound.Contains("goal_" + p)
                 && !string.IsNullOrEmpty(L.ordCmdGoal))
                 outp += "\n" + L.ordCmdGoal;
+            // Role clause when the ROLLED pattern reads defensive under an
+            // attack direction (T. Nexu screenshot 25.12.: "Blockierer" +
+            // "Befehl: Angriff" reads as a contradiction without it - the
+            // two layers are mission direction vs this card's rolled role).
+            if (p == "eliminate" && !string.IsNullOrEmpty(cardId) &&
+                _patternByCard != null &&
+                _patternByCard.TryGetValue(cardId, out var pat))
+            {
+                if (pat == "blocker" && !string.IsNullOrEmpty(L.ordCmdRoleBlocker))
+                    outp += "\n" + L.ordCmdRoleBlocker;
+                else if (pat == "guard" && !string.IsNullOrEmpty(L.ordCmdRoleGuard))
+                    outp += "\n" + L.ordCmdRoleGuard;
+            }
             return outp;
         }
 

@@ -245,12 +245,22 @@ public class UITacticalAI
 	public string ordCmdWhyHunt, ordCmdWhyHuntEnd, ordCmdWhyStall,
 	              ordCmdWhyStallEnd, ordCmdWhyProtect, ordCmdWhyProtectEnd;
 	public string ordCmdFavor, ordCmdAgainst, ordCmdGoal;
+	// role clause when the rolled group pattern reads defensive while the
+	// round direction is the attack (T. Nexu screenshot 25.12.: "Blockierer"
+	// + "Befehl: Angriff" reads as a contradiction without it).
+	public string ordCmdRoleBlocker, ordCmdRoleGuard;
 	public string ordTargetRetaliation, ordTargetCompare;
 	// one honest sentence per OverlordFocus lexicon slot that can carry
 	// the target pick (mark/achse/wachzone/objactor+chip/economy/threat
 	// fallback); slots without a player sentence stay silent (Null-Law).
 	public string ordTargetMark, ordTargetAxis, ordTargetZone,
 	              ordTargetGoal, ordTargetCost, ordTargetThreat;
+	// chip = the wound-objective law (mission END counts wounded heroes,
+	// T. ruling 25.12.: chip is NOT objective work - the sentence speaks
+	// the mission's own wound words). compareBasis = the honest rank
+	// inversion disclosure for every priority basis (the retaliation case
+	// keeps its own compare wording).
+	public string ordTargetWound, ordTargetCompareBasis;
 	// S-D (card t_c52dd34b): the section-space EXPLAIN chain lines
 	// (Ereignis -> Entscheidung). Wachzone {0}=hero {1}=section {2}=group;
 	// the WachzoneRel variant carries {0}=hero {1}=group (junk/absent name

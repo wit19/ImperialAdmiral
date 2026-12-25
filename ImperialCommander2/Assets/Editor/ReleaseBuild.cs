@@ -56,6 +56,21 @@ public static class ReleaseBuild
         if (target == BuildTarget.StandaloneWindows64 || target == BuildTarget.StandaloneWindows)
             location += ".exe";
 
+        // Same trap, second victim (T. 25.12.: "die alte Datei ohne .exe
+        // ist auch noch da"): BuildPipeline never deletes an OUTDATED
+        // player at a neighbouring path - the v1.0.9-era extensionless
+        // "<productName>" file survived the locationPathName fix and rode
+        // into the next zip right next to the correct .exe. Sweep it.
+        if (target == BuildTarget.StandaloneWindows64 || target == BuildTarget.StandaloneWindows)
+        {
+            var stale = Path.Combine(root, platform, productName);
+            if (File.Exists(stale))
+            {
+                File.Delete(stale);
+                Debug.Log($"[ReleaseBuild] swept stale extensionless player {stale}");
+            }
+        }
+
         if (target == BuildTarget.Android)
         {
             // Release signing law: the project's keystore entry must point

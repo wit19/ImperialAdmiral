@@ -479,8 +479,13 @@
   "ordCmdFavor": "We outnumber them on the board - more pressure.",
   "ordCmdAgainst": "The heroes outnumber our fielded units - stay together, do not overextend.",
   "ordCmdGoal": "Heroes stand at the mission objective: block them exactly there.",
-  "ordTargetHead": "Primary target: {0}",
   "ordTargetRetaliation": "{0} shot at this unit this round - whoever shoots at us gets shot at first.",
-  "ordTargetCompare": "{0} would be the greater danger by pure threat - more dice, faster. Retaliation outranks the threat order."
+  "ordTargetCompare": "{0} would be the greater danger by pure threat - more dice, faster. Retaliation outranks the threat order.",
+  "ordTargetMark": "The marked hero carries the mission objective: watching {0} decides the mission.",
+  "ordTargetAxis": "The mission files single {0} out as the goal: watching that figure decides the mission.",
+  "ordTargetZone": "{0} stands in our guard zone or at one of its objectives - whoever stands in the zone endangers the mission.",
+  "ordTargetGoal": "{0} is working the mission objective: stopping them decides the mission.",
+  "ordTargetCost": "{0} is the most expensive hero on the board: losing them costs the rebels the most.",
+  "ordTargetThreat": "{0} is the biggest open threat: more dice and more tempo than the rest."
  }
 }

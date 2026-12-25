@@ -245,7 +245,12 @@ public class UITacticalAI
 	public string ordCmdWhyHunt, ordCmdWhyHuntEnd, ordCmdWhyStall,
 	              ordCmdWhyStallEnd, ordCmdWhyProtect, ordCmdWhyProtectEnd;
 	public string ordCmdFavor, ordCmdAgainst, ordCmdGoal;
-	public string ordTargetHead, ordTargetRetaliation, ordTargetCompare;
+	public string ordTargetRetaliation, ordTargetCompare;
+	// one honest sentence per OverlordFocus lexicon slot that can carry
+	// the target pick (mark/achse/wachzone/objactor+chip/economy/threat
+	// fallback); slots without a player sentence stay silent (Null-Law).
+	public string ordTargetMark, ordTargetAxis, ordTargetZone,
+	              ordTargetGoal, ordTargetCost, ordTargetThreat;
 	// S-D (card t_c52dd34b): the section-space EXPLAIN chain lines
 	// (Ereignis -> Entscheidung). Wachzone {0}=hero {1}=section {2}=group;
 	// the WachzoneRel variant carries {0}=hero {1}=group (junk/absent name

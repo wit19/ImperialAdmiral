@@ -5103,37 +5103,51 @@ namespace TacticalAI
                                   ? _roundFocusRunnerUp.HeroId + ":" + _roundFocusRunnerUp.Threat.Value
                                   : "-"));
                 // CONCEPT_panel_klartext_v2 §3: the Primärziel section -
-                // the target plus at most two plain-language reasons. The
-                // retaliation basis OUTRANKS the threat order, and when it
-                // does, the panel says so openly (the rank-inversion case
-                // the old number soup hid).
-                if (UIx != null && plan != null && plan.HasTarget
-                    && !string.IsNullOrEmpty(UIx.ordTargetHead))
+                // plain-language reasons ONLY. The target name itself is
+                // already the permanent focus line ABOVE the action blocks
+                // (plan.TargetWhy, T. 29.10.); repeating it here read as a
+                // duplicate (T. Nexu screenshot 25.12.). The retaliation
+                // basis OUTRANKS the threat order, and when it does, the
+                // section says so openly (the rank-inversion case the old
+                // number soup hid). Every other basis gets the ONE honest
+                // sentence for the lexicon slot that carried the pick
+                // (OverlordFocus Compare law); slots with no honest
+                // player sentence (maskenvertrauen, card, pattern names)
+                // claim nothing (Null-Law). The raw FocusReason string
+                // (Bedrohung numbers, sim-internal German) never surfaces
+                // in the popup - it is on the focusDetail Debug line.
+                if (UIx != null && plan != null && plan.HasTarget)
                 {
-                    line = (line == null ? "" : line + "\n")
-                           + TF(UIx.ordTargetHead, plan.TargetName);
                     var basis = _roundFocus != null ? _roundFocus.Basis : null;
-                    var retali = basis == "reaktion" || basis == "vergeltung";
-                    if (retali && !string.IsNullOrEmpty(UIx.ordTargetRetaliation))
+                    string why = null;
+                    if (basis == "reaktion" || basis == "vergeltung")
                     {
-                        line += "\n" + TF(UIx.ordTargetRetaliation, plan.TargetName);
+                        why = TF(UIx.ordTargetRetaliation, plan.TargetName);
                         if (_roundFocusRunnerUp != null && _roundFocus != null
                             && _roundFocusRunnerUp.Threat.HasValue
                             && _roundFocus.Threat.HasValue
                             && _roundFocusRunnerUp.Threat.Value > _roundFocus.Threat.Value
                             && !string.IsNullOrEmpty(UIx.ordTargetCompare))
-                            line += "\n" + TF(UIx.ordTargetCompare,
-                                HeroDisplay(_roundFocusRunnerUp.HeroId));
+                            why = (why ?? "") + "\n"
+                                  + TF(UIx.ordTargetCompare,
+                                      HeroDisplay(_roundFocusRunnerUp.HeroId));
                     }
-                    else if (!string.IsNullOrEmpty(plan.FocusReason)
-                             && !string.IsNullOrEmpty(UIx.ordExplainFocusWhy))
-                        line += "\n" + TF(UIx.ordExplainFocusWhy, plan.TargetName, plan.FocusReason);
+                    else if (basis == "mark") why = TF(UIx.ordTargetMark, plan.TargetName);
+                    else if (basis == "achse") why = TF(UIx.ordTargetAxis, plan.TargetName);
+                    else if (basis == "wachzone") why = TF(UIx.ordTargetZone, plan.TargetName);
+                    else if (basis == "objactor" || basis == "chip")
+                        why = TF(UIx.ordTargetGoal, plan.TargetName);
+                    else if (basis == "economy") why = TF(UIx.ordTargetCost, plan.TargetName);
+                    else if (basis == "basis" || basis == "proxy"
+                             || string.IsNullOrEmpty(basis))
+                        // "basis"/"proxy" = the printed-values fallback
+                        // rows (no card, no curation) - the threat ladder
+                        // carried the pick; empty basis (legacy paths) rides
+                        // the same honest sentence.
+                        why = TF(UIx.ordTargetThreat, plan.TargetName);
+                    if (!string.IsNullOrEmpty(why))
+                        line = (line == null ? "" : line + "\n") + why;
                 }
-                else if (UIx != null && plan != null && plan.HasTarget
-                    && !string.IsNullOrEmpty(plan.FocusReason)
-                    && !string.IsNullOrEmpty(UIx.ordExplainFocusWhy))
-                    line = (line == null ? "" : line + "\n")
-                           + TF(UIx.ordExplainFocusWhy, plan.TargetName, plan.FocusReason);
                 // Noldorion review 2.11 (PR #194): the class cards that move
                 // the planner's numbers become VISIBLE. Announce exactly when
                 // the strength/efficiency stage fires (OrderPlan cardsFire

@@ -3079,3 +3079,46 @@ QA: mcs APP+TESTS rc=0 errors=0, TacticalAiGate ALL PASS (language_parity
 first panel v2, doctrine contradiction fix, slim+Jäger pass, rank-slot +
 belief-goal + rule-names pass, final text-QA pass.
 Both version lines to v1.0.10-dev.1 (P35 lockstep; the six panel commits that rode plain v1.0.9 are recorded as a deviation in the DataStore history comment).
+
+## P83 - 25.12.2026: the AP trees shed their duplication (T. "-40%" ruling)
+
+The activation popups' instruction block (between AKTIONSPUNKTE and
+ERKLÄRUNG) was halved of duplication, rules intact, in one tranche
+(fork/main 0331ea4c..9a4b64f8):
+
+- movement rule stated once as "Bewegung (Regel): ..." at the bottom of
+  each tree; both former branches reference it ("Bewegung (Regel
+  unten)") - T. approved the reference pattern ("Regel unten ist
+  in Ordnung, das kann man gut lesen");
+- officer AP-cost sentence hoisted into the command question; elite
+  preamble defines Bewegung-oder-Angriff once, answer lines became menus;
+- keep-tree emergency block: emergency DEFINITION moved into the
+  "Notfall?" branch (first use = first explanation), ban+position
+  program live on the "Kein Notfall?" line in execution order;
+- line-of-sight blocker fallback completed in the last four attack-
+  bearing keys (officer aggressive x2, support x2, elite support menu) -
+  no attack point forfeited outside zone doctrines;
+- ordAbilitiesLane became T.'s dictated instruction, explanation cut
+  ("Gedruckte Sonderfähigkeiten (wenn sinnvoll) eigenständig aktivieren
+  - AI schlägt nur Bewegung und Angriff vor.");
+- lengths: DE trees 37195->~24.3k chars (-35%, playtest guard tree
+  1016->616 = -40%), EN -36%; AI-slop audits run over the final texts
+  (upstream EN detector: score 0 Clean; DE overlay pass - one double-
+  dash seam found in the tripod branch and fixed to a colon).
+
+OfficerTextGate followed the new shape with three honest adjustments,
+each commented at the pin: AP-cost asserted on the choice preamble
+(not the answer line), group-leash count 3->2 (the two movement tails
+became one rule - engine-law words verbatim in both carriers),
+abilities pin = the instruction opening. All engine-law sentences the
+gate pins (emergency conditions, leash, "nur eines von beiden, nie
+beides", guard-zone definition) survived verbatim - the compression
+happened AROUND them.
+
+Nightly release law (same day, e8e412e1, see BUILD_lokal.md): the
+release job deletes + recreates the nightly release and force-moves the
+tag to the built commit - created_at is immutable and GitHub sorts by
+it; the tag move re-points the source archives. Version lines to
+v1.0.10-dev.2 (P35 lockstep; this docs hop records the tranche, the
+counter last moved with the dedup commit); this docs hop carries the
+version to v1.0.10-dev.3 (P35 lockstep).

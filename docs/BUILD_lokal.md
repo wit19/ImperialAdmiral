@@ -79,6 +79,14 @@ Installed Hub versions: `Get-ChildItem 'C:\Program Files\Unity\Hub\Editor'`
   signed with the release keystore from GitHub secrets and install over
   the official app and back without save loss. Details:
   `docs/ANDROID_build.md` and the run history in the repo commits.
+- The nightly release READS as rolling (T. ruling 25.12.): the release
+  job first deletes the old `nightly` release (tag survives) and
+  force-moves tag `nightly` to the commit it just built, then creates a
+  fresh release. GitHub refuses to edit a release's created_at and sorts
+  by it, so delete-and-recreate is the only honest way to keep the
+  nightly above fresh version releases - and the tag move re-points the
+  auto source archives (`Source code.zip/tar.gz`) at the tree actually
+  built. Cost: the release is absent for a few seconds mid-run.
 
 ## Release-cut checklist (Android notes — REQUIRED)
 

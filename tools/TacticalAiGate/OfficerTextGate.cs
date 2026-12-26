@@ -131,10 +131,14 @@ public static class OfficerTextGate
             Ok(!string.IsNullOrEmpty(lane) && lane.IndexOf("pieler") < 0 &&
                lane.ToLowerInvariant().IndexOf("player") < 0,
                tag + "/ordAbilitiesLane has no player/Spieler subject");
-            // De reference pin: grammatical, subject = das Imperium
+            // De reference pin follows the canon opening. 25.12. second
+            // ruling (T.): the lane became an INSTRUCTION ("selbst
+            // einsetzen") without an in-sentence explanation, so the old
+            // "subject = das Imperium" wording pin is replaced by the
+            // instruction opening; the no-player-subject law (above) stays.
             if (de)
                 Ok(lane != null && lane.StartsWith(
-                       "\u00dcber gedruckte Sonderf\u00e4higkeiten entscheidet das Imperium:"),
+                       "Gedruckte Sonderf\u00e4higkeiten (wenn sinnvoll) eigenst\u00e4ndig aktivieren"),
                    tag + "/ordAbilitiesLane De subject is 'das Imperium'");
         }
 
@@ -215,11 +219,14 @@ public static class OfficerTextGate
                    choice.Contains(de ? "Angriffspunkt" : "attack point") &&
                    low.Contains(de ? "verbrauch" : "spends"),
                    name + " choice line: one per command, never both, AP cost (C1)");
-                // Bewegung answer - printed move form, no attack inside
+                // Bewegung answer - printed move form, no attack inside.
+                // 25.12. tree dedup (T. "-40%" ruling): the AP-cost sentence
+                // is hoisted into the choice preamble ONCE per tree - the
+                // cost law is asserted there (choice-line check below), so
+                // the answer line no longer repeats it.
                 Ok(mv.Contains(de ? ZweiFelder : "up to 2 spaces") &&
-                   mv.Contains(de ? ZiehtSich : "it moves") &&
-                   mv.Contains(de ? "verbrauch" : "spends"),
-                   name + " movement answer: move up to the printed 2 + AP cost");
+                   mv.Contains(de ? ZiehtSich : "it moves"),
+                   name + " movement answer: move up to the printed 2");
                 Ok(!mv.Contains(ZielFuerSie) &&
                    mv.IndexOf(TargetForIt) < 0 &&
                    mv.ToLowerInvariant().IndexOf("attacks which") < 0 &&
@@ -333,12 +340,15 @@ public static class OfficerTextGate
         // The leash clause in the exact engine-law words. EN reads "than you
         // are right now" (was "than it is right now" - a calque of De "als er
         // gerade entfernt ist" whose EN "it" had no antecedent). De untouched.
+        // 25.12. tree dedup: the keep branch + the ONE movement rule (the
+        // two former movement tails became a single referenced rule) - the
+        // engine-law words survive verbatim in both carriers, so 2 not 3.
         var core = de
             ? "nie weiter vom n\u00e4chsten imperialen Verb\u00fcndeten weg als du gerade entfernt bist"
             : "farther from your nearest Imperial ally than you are right now";
         int n = 0, i = 0;
         while ((i = v.IndexOf(core, i)) >= 0) { n++; i += core.Length; }
-        Ok(n == 3, name + " group leash on the keep branch AND both movement tails (" + n + "/3)");
+        Ok(n == 2, name + " group leash on the keep branch AND the single movement rule (" + n + "/2)");
     }
 
     // The elite keep tree drops the Angriff receiver branch entirely (M6n's

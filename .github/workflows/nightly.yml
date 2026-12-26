@@ -169,6 +169,24 @@ jobs:
     permissions:
       contents: write   # default GITHUB_TOKEN is read-only -> 403 on release create (run 50754378024)
     steps:
+      - uses: actions/checkout@v4
+      # The rolling release must READ as rolling (T. 25.12.): a reused tag
+      # kept the ORIGINAL creation date - the nightly sank below fresh
+      # version releases in the list - and the tag's auto source archive
+      # shipped the first night's stale tree. GitHub refuses to edit a
+      # release's created_at, so the honest refresh is: delete the release
+      # (tag survives), force-move the tag to the commit this run built
+      # (that also re-points the source archives), and let the step below
+      # create a brand-new release - new date, new tag target, top of the
+      # list again. A few seconds of "nightly not found" mid-run is the
+      # only cost; nothing links to old nightly asset IDs anyway.
+      - name: Refresh nightly tag + release date
+        env:
+          GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+        run: |
+          gh release delete nightly --yes 2>/dev/null || true
+          git tag -f nightly "$GITHUB_SHA"
+          git push --force origin refs/tags/nightly
       - uses: actions/download-artifact@v4
         with:
           pattern: nightly-*

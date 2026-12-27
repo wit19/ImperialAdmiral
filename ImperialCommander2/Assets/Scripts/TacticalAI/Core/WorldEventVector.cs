@@ -513,17 +513,18 @@ namespace TacticalAI.Core
             // knows objective PROGRESS (ObjectiveChange) and WHO ACTIVATED
             // (HeroActivated) - never cell positions. Pure replay state -
             // same events, same attribution, resync-safe.
-            // Player-19 revision (T. 03.11): the credit is TERMINAL at
-            // the moment of the change. The captor is the hero whose
-            // activation WINDOW is open (HeroActivationStart ... 
-            // HeroActivated); when the change arrives between turns (mission
-            // events fired during the imperial phase - HOTH11's Face Off),
-            // the hero who acted LAST before it keeps the credit. The old
-            // law let the NEXT activator overwrite the provisional one -
-            // that stole Lokaku's door credit onto MHD-19 in Player-19.
-            string lastActivator = null;
+            // Player-19 revision (T. 03.11) -> P84 revision (T. ruling
+            // 27.12., playtest 27.12.): the credit is CAUSAL or it is
+            // NOBODY'S. Only the hero whose activation WINDOW is open at the
+            // change is credited. The old terminal fallback ("the hero who
+            // acted LAST before it keeps the credit") named the right-most
+            // deployed hero (Shyla Varad) objective worker for a whole
+            // mission whenever the briefing set the objective text after the
+            // round-1 chips had flipped - a guess wearing a fact's clothes.
+            // The M10b retro channel (attributionPending: "the next flipper
+            // did it") is deleted by the same ruling: history != causation,
+            // the strike law already buries pending credits at RoundEnd.
             string heroWindow = null;
-            bool attributionPending = false;
             // Player-19 M6s-B7 strike channel: damage on the objective-named
             // figure that could not credit an open window arms a pending
             // strike; the hero whose turn CLOSES next (causal - the checkbox
@@ -592,26 +593,28 @@ namespace TacticalAI.Core
                         ApplyDesignation(v, v.Objective, e.Round);
                         v.ObjectiveChanged = true;             // Player-21-b: from here on
                         v.ObjectiveSinceRound = e.Round;       // fresh spawns = the phase's garrison
-                        // Player-19: terminal credit - open window first,
-                        // else the hero who acted just before the change.
-                        v.ObjectiveActor = heroWindow ?? lastActivator ?? "";
+                        // P84 (T. ruling 27.12., playtest 27.12.): an
+                        // ObjectiveChange credits ONLY an open hero window -
+                        // the one channel this event has that names a hero.
+                        // Without a window the change is authored/event-
+                        // driven: NOBODY worked it, so the credit becomes
+                        // empty AND a stale strike-carrier of the old phase
+                        // is cleared here (P43's own reading: the phase
+                        // change ends the old phase's engagement; with the
+                        // terminal fallback deleted nothing may survive the
+                        // change without proof). The M10b retro channel is
+                        // deleted by the same ruling (see HeroActivated).
+                        v.ObjectiveActor = heroWindow ?? "";
                         v.ObjectiveActorRound = string.IsNullOrEmpty(v.ObjectiveActor)
                                                 ? 0 : e.Round;
-                        // M10b retro channel (kept, see HeroActivated): logs
-                        // WITHOUT activation-start events still let the hero
-                        // finishing his turn after the change overwrite the
-                        // provisional credit; logs WITH a window trust the
-                        // window (Player-19: open window first).
-                        attributionPending = true;
                         // R-B Last-Seen-Ledger: the OPEN-WINDOW branch of the
                         // public attribution law anchors the actor at the
                         // objective itself (zone "obj:<text>", kind FACT -
-                        // the M10b/M6s-B6 law places him there). The legacy
-                        // provisional/retro channel is deliberately NOT
-                        // mirrored into the ledger: its provisional credit
-                        // can still be overwritten, and an anchor written
-                        // from a guess-then-overwrite channel would violate
-                        // the never-from-absence law.
+                        // the M10b/M6s-B6 law places him there). A window-
+                        // less change (P84) credits nobody and writes NO
+                        // anchor: never-from-absence would be broken by an
+                        // anchor from a turn-order guess - and there is no
+                        // guess left to mirror.
                         if (heroWindow != null)
                         {
                             var actor = Hero(v, heroWindow);
@@ -628,11 +631,13 @@ namespace TacticalAI.Core
                         // engaged boolean (hv.Strikes > 0 in TacticalAIBridge)
                         // pins a phase-1 striker as objective actor (focus key
                         // 2b + the +1 Bedrohung) for the REST of the mission -
-                        // a target that belongs to the OLD objective. The
-                        // terminal credit above SURVIVES the reset: it rides
-                        // the view-level ObjectiveActor (a separate channel,
-                        // never read from Strikes), exactly like the Player-19
-                        // law wants it. strikePending is dropped with the
+                        // a target that belongs to the OLD objective. A
+                        // window credit of THIS change SURVIVES the reset: it
+                        // is causal and rides the view-level ObjectiveActor
+                        // (a separate channel, never read from Strikes); an
+                        // OLD carrier does not survive it - the window-only
+                        // law above (P84) clears it together with the strikes.
+                        // strikePending is dropped with the
                         // phase: it armed on damage against the OLD phase's
                         // named figure, so its closer must not be credited
                         // anymore (history != causation, same law as the
@@ -905,25 +910,18 @@ namespace TacticalAI.Core
                             var h = Hero(v, e.Str("hero"));
                             h.Activations++;
                             h.LastActivatedRound = e.Round;
-                            lastActivator = e.Str("hero");
                             if (heroWindow == e.Str("hero"))
                             {
                                 heroWindow = null;   // HIS turn ends - window closed
                             }
-                            else if (heroWindow == null && attributionPending)
-                            {
-                                // M10b (EMPIRE6, pinned by vectors) - the
-                                // legacy channel: no window events in this
-                                // log, so the hero who FINISHES his turn
-                                // after the change is the one who did it.
-                                // A log that carries HeroActivationStart
-                                // never lands here, so Player-19's "open
-                                // window first" law wins whenever the App
-                                // knows who was in turn.
-                                v.ObjectiveActor = lastActivator;
-                                v.ObjectiveActorRound = e.Round;
-                                attributionPending = false;
-                            }
+                            // P84 (T. ruling 27.12.): the M10b retro channel
+                            // ("the hero who FINISHES his turn after the
+                            // change did it") is DELETED - it was a turn-
+                            // order guess, and the playtest showed what it
+                            // pays out when a briefing text lands between
+                            // chips: the right-most deployed hero worked the
+                            // objective for a whole mission. Damage-causal
+                            // strike credits below are untouched.
                             // A late closure for a DIFFERENT hero than the
                             // open window is a drain race (the App noticed
                             // the next activation start before the previous

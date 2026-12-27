@@ -1,0 +1,3 @@
+{
+  "_law": "P86 engagement freshness (T. ruling 27.12.): a credit earned in round R carries in R and in the next imperial round R+1; from R+2 it is expired unless re-earned. creditRound 0 (never earned) never carries. Section: SectionsEngagement.cs (hand-pinned truth table - this file carries the law note only)."
+}

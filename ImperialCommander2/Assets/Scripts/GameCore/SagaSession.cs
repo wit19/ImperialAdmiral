@@ -130,6 +130,14 @@ namespace Saga
 			gameVars.deploymentModifier = 0;
 			if ( setupOptions.difficulty == Difficulty.Hard )
 				gameVars.deploymentModifier = 2;
+			// P85 (T. ruling 27.12., playtest log 27.12.: "Wir halten uns an
+			// die Referenzregeln und nicht an die Cheating Regeln aus Imperial
+			// Commander 2"): the deployment modifier does not exist in tactical
+			// missions - the printed rules have no Calm/Reinforcement/Landing
+			// roll and no modifier. Hard 0 at init, the popup handlers never
+			// touch it while tactical is on, ImperialPopup hides the row.
+			if ( TacticalAI.TacticalAIBridge.TacticalMissionActive() )
+				gameVars.deploymentModifier = 0;
 
 			gameVars.pauseDeployment = false;
 			gameVars.pauseThreatIncrease = false;

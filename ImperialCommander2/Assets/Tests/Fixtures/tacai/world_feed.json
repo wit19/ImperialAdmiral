@@ -668,10 +668,10 @@
     }
    ],
    "expect": {
-    "canon": "mission=vector|aim_retro_and_explicit\nround=5\nposture=protect\nobjective=Kill Jabba the Hutt\nobjective_actor=Jabba the Hutt\nthreat=0\nthreatseen=0\nseq=5\nH|Grand Moff Tarkin|Grand Moff Tarkin|0|0|1|5|1|4\nH|Jabba the Hutt|Jabba the Hutt|0|0|1|3|1|3\n",
+    "canon": "mission=vector|aim_retro_and_explicit\nround=5\nposture=protect\nobjective=Kill Jabba the Hutt\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=5\nH|Grand Moff Tarkin|Grand Moff Tarkin|0|0|1|5|1|4\nH|Jabba the Hutt|Jabba the Hutt|0|0|1|3|1|3\n",
     "hash": "3ebb0ace3bcb3c3e9001219d95161e66e452c052ca52ae04448b22dc09bcabc3",
     "objective": "Kill Jabba the Hutt",
-    "objective_actor": "Jabba the Hutt",
+    "objective_actor": "",
     "posture": "protect",
     "round": 5,
     "seq": 5,
@@ -894,10 +894,10 @@
     }
    ],
    "expect": {
-    "canon": "mission=vector|m10b_actor_follows_capture\nround=2\nposture=eliminate\nobjective=1/4 terminals claimed\nobjective_actor=Han Solo\nthreat=0\nthreatseen=0\nseq=3\nH|Han Solo|Han Solo|0|0|1|2|0|0\n",
+    "canon": "mission=vector|m10b_actor_follows_capture\nround=2\nposture=eliminate\nobjective=1/4 terminals claimed\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=3\nH|Han Solo|Han Solo|0|0|1|2|0|0\n",
     "hash": "a2230efed196b1e2a06e364d7fc2fc9d9347dc33b17d05b749d2f5aa6a75f1e7",
     "objective": "1/4 terminals claimed",
-    "objective_actor": "Han Solo",
+    "objective_actor": "",
     "posture": "eliminate",
     "round": 2,
     "seq": 3,
@@ -934,10 +934,10 @@
     }
    ],
    "expect": {
-    "canon": "mission=vector|m10b_actor_fallback_previous\nround=2\nposture=eliminate\nobjective=1/4 terminals claimed\nobjective_actor=Leia Organa\nthreat=0\nthreatseen=0\nseq=3\nH|Leia Organa|Leia Organa|0|0|1|1|0|0\n",
+    "canon": "mission=vector|m10b_actor_fallback_previous\nround=2\nposture=eliminate\nobjective=1/4 terminals claimed\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=3\nH|Leia Organa|Leia Organa|0|0|1|1|0|0\n",
     "hash": "db7154fb23dd9e69f51f3fcb6b2ae93229599a3f6e50a97171c8885bb7d3cee3",
     "objective": "1/4 terminals claimed",
-    "objective_actor": "Leia Organa",
+    "objective_actor": "",
     "posture": "eliminate",
     "round": 2,
     "seq": 3,
@@ -1665,10 +1665,10 @@
     }
    ],
    "expect": {
-    "canon": "mission=vector|p22_ambient_spawn_inert\nround=2\nposture=stall\nobjective=Sucht im Diner nach dem Duros.\nobjective_actor=CT-1701\nthreat=0\nthreatseen=0\nseq=8\nG|GAMB|GAMB|1|0|3|3|2|5|14/15|name=Sturmtruppen-Verstaerkung|crit=0|shot=Biv Bodhrik|7|2\nG|GGARR|GGARR|1|0|2|2|2|0|1|name=Imperiale Ordnungssoldaten|crit=1\nH|Biv Bodhrik|Biv Bodhrik|0|0|1|2|0|0\nseen=Biv Bodhrik zone=at:GAMB kind=hypothesis seq=7 round=2\nH|CT-1701|CT-1701|0|0|1|1|0|0\n",
+    "canon": "mission=vector|p22_ambient_spawn_inert\nround=2\nposture=stall\nobjective=Sucht im Diner nach dem Duros.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=8\nG|GAMB|GAMB|1|0|3|3|2|5|14/15|name=Sturmtruppen-Verstaerkung|crit=0|shot=Biv Bodhrik|7|2\nG|GGARR|GGARR|1|0|2|2|2|0|1|name=Imperiale Ordnungssoldaten|crit=1\nH|Biv Bodhrik|Biv Bodhrik|0|0|1|2|0|0\nseen=Biv Bodhrik zone=at:GAMB kind=hypothesis seq=7 round=2\nH|CT-1701|CT-1701|0|0|1|1|0|0\n",
     "hash": "7c9a8e78c3b04ae0d4e28b201ee55b84d6b3397b6acb2c91f1659e5bf82f8460",
     "objective": "Sucht im Diner nach dem Duros.",
-    "objective_actor": "CT-1701",
+    "objective_actor": "",
     "posture": "stall",
     "round": 2,
     "seq": 8,

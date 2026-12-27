@@ -3241,8 +3241,11 @@ namespace TacticalAI
                          (view.Posture == "protect" || view.Posture == "stall" ? "defend" : ""));
 
                 long threat = gv.currentThreat < 0 ? 0 : gv.currentThreat;
-                int gain = (session.setupOptions != null ? session.setupOptions.threatLevel : 0)
-                         + (reinforcementMode ? 0 : 1);
+                // P85 (T. ruling 27.12.): fixed round income in tactical -
+                // the Spar-Regel's affordability horizon projects exactly
+                // +threat level next round (the old +1 landing bonus rode the
+                // dice-driven mode that no longer exists there).
+                int gain = (session.setupOptions != null ? session.setupOptions.threatLevel : 0);
 
                 var actions = new List<Tac.BudgetAction>();
                 var byAction = new Dictionary<Tac.BudgetAction, ProcurementPick>();
@@ -4160,10 +4163,21 @@ namespace TacticalAI
                     // EngagedRound breaks ties inside the tier (most recent
                     // engagement leads); the +1 econ bump is per-tier, so a
                     // hero with both credits still carries it exactly once.
+                    // P86 (T. ruling 27.12.): BOTH credits are FRESHNESS-
+                    // GATED (OverlordFocus.EngagementFresh): earned this
+                    // round or last round. The unaged flags pinned a hero
+                    // the whole mission after ONE observation - the playtest
+                    // Shyla-target 8 rounds after her only window. The
+                    // strikes check was "Strikes > 0" - a phase-scoped
+                    // COUNT that never falls; it reads the last strike's
+                    // ROUND now (P43's own note named this boolean as the
+                    // pinning channel).
                     ObjectiveActor =
                         (view != null && !string.IsNullOrEmpty(view.ObjectiveActor)
-                            && System.StringComparer.Ordinal.Equals(view.ObjectiveActor, id))
-                        || (hv != null && hv.Strikes > 0),
+                            && System.StringComparer.Ordinal.Equals(view.ObjectiveActor, id)
+                            && Tac.OverlordFocus.EngagementFresh(view.ObjectiveActorRound, CurrentRound()))
+                        || (hv != null && hv.Strikes > 0
+                            && Tac.OverlordFocus.EngagementFresh(hv.StrikeRound, CurrentRound())),
                     EngagedRound = System.Math.Max(
                         hv != null ? hv.StrikeRound : 0,
                         view != null && System.StringComparer.Ordinal.Equals(

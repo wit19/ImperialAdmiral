@@ -147,13 +147,15 @@ namespace TacticalAiHarness
             Check("ledger.spawn_outside_window", "", SpawnedFields(vSpawn));
             Check("ledger.spawn_row_unchanged", false, vSpawn.Canon().Contains("|in_window"));
 
-            // P43 law 5 (T. 15.11): STRIKE CREDIT IS PHASE-SCOPED. The
-            // p19 window-strike events arm Jyn's counter FIRST (fail-closed
-            // belt - the reset checks below must never pass vacuously), the
-            // ObjectiveChange then resets EVERY hero's Strikes/StrikeRound,
-            // while the Player-19 terminal credit survives on its separate
-            // view-level channel (the bridge's engaged boolean keeps the
-            // change-carrier, never the stale phase-1 striker).
+            // P43 law 5 (T. 15.11) -> P84 (T. ruling 27.12.): STRIKE CREDIT
+            // IS PHASE-SCOPED. The p19 window-strike events arm Jyn's
+            // counter FIRST (fail-closed belt - the reset checks below must
+            // never pass vacuously), the ObjectiveChange then resets EVERY
+            // hero's Strikes/StrikeRound - and since P84 the stale strike-
+            // CARRIER too: Jyn acted with a closed window at the moment of
+            // the change, so the window-only law clears her name together
+            // with her strikes. An old-phase actor never rides into the new
+            // phase without proof.
             var f6 = new WorldEventFeed("law");
             f6.Append("MissionStart", 1, new Dictionary<string, object> {
                 { "objective", "Defeat Ivan Talos." }, { "priorityTarget", "Rebel" },
@@ -166,18 +168,20 @@ namespace TacticalAiHarness
             f6.Append("HeroActivated", 2, P("hero", "Jyn Odan"));
             var vPre = WorldEventVector.Project(f6.Events, "law", f6.Hash());
             Check("p43.strike_armed_before_change", 1L, StrikeOf(vPre, "Jyn Odan"));
+            Check("p43.window_strike_credits", "Jyn Odan", vPre.ObjectiveActor);
             f6.Append("ObjectiveChange", 2, P("objective", "Secure the canteen."));
             var vPost = WorldEventVector.Project(f6.Events, "law", f6.Hash());
             Check("p43.strikes_reset_at_change", 0L, StrikeOf(vPost, "Jyn Odan"));
             Check("p43.strike_round_reset", 0L, StrikeRoundOf(vPost, "Jyn Odan"));
-            Check("p43.terminal_credit_survives", "Jyn Odan", vPost.ObjectiveActor);
+            Check("p84.stale_carrier_cleared_at_change", "", vPost.ObjectiveActor);
 
             // P43 law 6: a PENDING closer for the old phase's named figure
             // dies with the change (history != causation, the RoundEnd law
             // applied to the phase boundary): the hero closing his turn
-            // AFTER the change gains no strike. The M10b retro PROGRESS
-            // credit is a different channel and stays honest - Han carries
-            // the objective credit, not the shot.
+            // AFTER the change gains no strike. P84 (T. 27.12.): the M10b
+            // retro PROGRESS credit is deleted with the same ruling - Han
+            // carries NOTHING from a change his flip did not cause. The
+            // shooter channel (LastShotHero, damage-causal) is untouched.
             var f7 = new WorldEventFeed("law");
             f7.Append("MissionStart", 1, new Dictionary<string, object> {
                 { "objective", "Defeat Ivan Talos." }, { "priorityTarget", "Rebel" },
@@ -190,7 +194,31 @@ namespace TacticalAiHarness
             f7.Append("HeroActivated", 2, P("hero", "Han"));
             var vBur = WorldEventVector.Project(f7.Events, "law", f7.Hash());
             Check("p43.pending_closer_no_strike", 0L, StrikeOf(vBur, "Han"));
-            Check("p43.retro_progress_credit", "Han", vBur.ObjectiveActor);
+            Check("p84.windowless_change_no_actor", "", vBur.ObjectiveActor);
+
+            // P84 root vector (T. playtest 27.12., CORE12 + both JABBA14
+            // runs): the briefing sets the objective text AFTER the round-1
+            // chips flipped. Old law: "lastActivator" = the last flipper
+            // (deploy order right edge = Shyla Varad) owned the objective for
+            // the WHOLE mission (+1 threat, focus basis objactor, every
+            // guard targeted her). New law: nobody. And the causal half of
+            // the same law: a change INSIDE an open window credits the
+            // window hero - that channel stays.
+            var f8 = new WorldEventFeed("law");
+            f8.Append("MissionStart", 1, new Dictionary<string, object> {
+                { "objective", "" }, { "priorityTarget", "" },
+                { "roundLimit", -1L }, { "mission", "law" } });
+            foreach (var flip in new[] { "Jyn Odan", "Verena Talos",
+                                         "Vinto Hreeda", "Shyla Varad" })
+                f8.Append("HeroActivated", 1, P("hero", flip));
+            f8.Append("ObjectiveChange", 1, P("objective", "Find the lab."));
+            var vBrief = WorldEventVector.Project(f8.Events, "law", f8.Hash());
+            Check("p84.briefing_after_chips_no_actor", "", vBrief.ObjectiveActor);
+            f8.Append("HeroActivationStart", 2, P("hero", "Shyla Varad"));
+            f8.Append("ObjectiveChange", 2, P("objective", "Reach the terminal."));
+            var vWin = WorldEventVector.Project(f8.Events, "law", f8.Hash());
+            Check("p84.window_change_credits_actor", "Shyla Varad",
+                  vWin.ObjectiveActor);
 
             if (Record)
             {

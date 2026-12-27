@@ -368,18 +368,24 @@ namespace Saga
 			/*
 			Threat +Threat Level
 			No deployment
-			DM +2
+	DM +2
 			*/
 			int threatGain = DataStore.sagaSessionData.setupOptions.threatLevel;
 			int depMod = 2;
-			if ( Utils.IsRoundLimitReachedWithSetting( 2 ) )
+			// P85 (T. ruling 27.12.): tactical fixed round income = +threat
+			// level, printed rules only. No danger-mode doubling, no
+			// deployment-modifier drift (the roll never runs there, so the
+			// modifier must never move either). Legacy stays as it was.
+			bool tac85 = TacticalAI.TacticalAIBridge.TacticalMissionActive();
+			if ( !tac85 && Utils.IsRoundLimitReachedWithSetting( 2 ) )
 			{
 				Debug.Log( "HandleCalm()::Danger Mode, Threat Gain*2 and Modifier+2" );
 				threatGain *= 2;
 				depMod += 2;
 			}
 			DataStore.sagaSessionData.ModifyThreat( threatGain );
-			DataStore.sagaSessionData.UpdateDeploymentModifier( depMod );
+			if ( !tac85 )
+				DataStore.sagaSessionData.UpdateDeploymentModifier( depMod );
 		}
 
 		void HandleReinforcements()
@@ -391,14 +397,18 @@ namespace Saga
 			*/
 			int threatGain = DataStore.sagaSessionData.setupOptions.threatLevel;
 			int depMod = 1;
-			if ( Utils.IsRoundLimitReachedWithSetting( 2 ) )
+			// P85: tactical fixed round income (see HandleCalm) - printed
+			// rules only, no danger doubling, no modifier drift.
+			bool tac85 = TacticalAI.TacticalAIBridge.TacticalMissionActive();
+			if ( !tac85 && Utils.IsRoundLimitReachedWithSetting( 2 ) )
 			{
 				threatGain *= 2;
 				depMod += 2;
 			}
 
 			DataStore.sagaSessionData.ModifyThreat( threatGain );
-			DataStore.sagaSessionData.UpdateDeploymentModifier( depMod );
+			if ( !tac85 )
+				DataStore.sagaSessionData.UpdateDeploymentModifier( depMod );
 
 			// P33-H5 (T. 08.11, CONCEPT_drohungsbudget Sec.2 Stufe 2):
 			// the Beschaffungs-Ranking replaces the strict reinforce-then-buy
@@ -539,16 +549,47 @@ namespace Saga
 			landingPanel.SetActive( true );
 		}
 
+		// P86 (T. ruling 27.12., playtest 27.12.: "Mache das Beschaffungspopup
+		// dynamisch statt auf 2 Plätze limitiert"): the ranked lane no longer
+		// cuts at two actions - and the fixed top/bottom slots cannot SHOW
+		// three, so a longer run moves whole onto the Onslaught SCROLL grid
+		// (depGrid + depPrefab - the app's existing dynamic-row mechanic,
+		// HandleOnslaught uses it for "deploy as many as possible"): one row
+		// per action, unlimited, scrollable, rows .8 like every other grid
+		// row. Runs of two or fewer keep the familiar fixed slots exactly as
+		// playtested; legacy never enters the ranked lane at all (Null-Law,
+		// the TryRankProcurement gate). The popup's completion path already
+		// destroys the grid rows (the Onslaught icon sweep) and the Show()
+		// entry resets the panels - the grid borrows a lifecycle that
+		// exists.
+		void AddProcurementGridRow( DeploymentCard show, int add )
+		{
+			if ( !bottomOnslaught.activeSelf )
+			{
+				topPanel.SetActive( false );
+				bottomPanel.SetActive( false );
+				reinforcePanel.SetActive( false );
+				landingPanel.SetActive( false );
+				topLanding.SetActive( false );
+				bottomLanding.SetActive( false );
+				onslaughtPanel.SetActive( true );
+				bottomOnslaught.SetActive( true );
+			}
+			var go = Instantiate( depPrefab, depGrid.transform );
+			go.GetComponent<ReinforcePrefab>().Init( show, add );
+			go.transform.localScale = new Vector3( .8f, .8f, .8f );
+		}
+
 		// ------------------------------------------------------------ P33-H5
 
 		/// <summary>
 		/// P33-H5 (T. 08.11, CONCEPT_drohungsbudget Sec.2 Stufe 2): execute
-		/// the ranked round-end actions of the Reinforcements popup. The TABLE
-		/// laws stay untouched: max 2 actions per round; every action is
-		/// re-checked against the SAME legality the strict sequence reads, at
-		/// the CURRENT threat (the first action's bill can make the second one
-		/// unaffordable - then it is skipped, exactly like the strict second
-		/// pick). All bills are verbatim copies of the strict branches
+		/// the ranked round-end actions of the Reinforcements popup. The
+		/// legality laws stay untouched; the P33 max-2 cap is REPLACED
+		/// (P86, T. 27.12.): every pick runs the SAME legality the strict
+		/// sequence reads against the budget its predecessors left (the
+		/// first action's bill makes a later one unaffordable - then it is
+		/// skipped, exactly like the strict second pick). All bills are verbatim copies of the strict branches
 		/// (rcost/DeployCost/override laws UNANTASTBAR). Presentation law
 		/// (P33-H1 extended): ANY bought group makes the popup wear the
 		/// landing outfit - a pure reinforcement run keeps the native slots
@@ -573,30 +614,63 @@ namespace Saga
 			var gv = DataStore.sagaSessionData.gameVars;
 			var run = new List<TacticalAI.TacticalAIBridge.ProcurementPick>();
 			if ( picks != null )
+			{
+				// P86 (T. ruling 27.12.: "Mache das Beschaffungspopup
+				// dynamisch statt auf 2 Plätze limitiert"): the cap of 2 is
+				// GONE in the ranked lane - what the planner ranked as
+				// worth buying gets executed. That makes the legality
+				// check SEQUENTIAL for real: the old line tested every
+				// pick against the UNSPENT threat (the 2-cap had quietly
+				// made that harmless; uncapped it would overspend). Each
+				// pick is now tested against the budget its predecessors
+				// left, using the SAME arithmetic the execution loop bills
+				// - sim and bill cannot diverge. A card never reinforces
+				// more often than it lost figures.
+				int budget = gv.currentThreat;
+				var reinforced = new Dictionary<string, int>();
 				foreach ( var p in picks )
 				{
-					if ( run.Count >= 2 ) break;//the TABLE law: max 2 actions
 					if ( p == null || p.Card == null ) continue;
 					if ( p.IsBuy )
 					{
+						int cost = DataStore.DeployCost( p.Card, false );
 						if ( DataStore.deploymentHand != null
 							&& DataStore.deploymentHand.Contains( p.Card )
-							&& DataStore.DeployCost( p.Card, false ) <= gv.currentThreat )
-							run.Add( p );
+							&& cost <= budget )
+						{ run.Add( p ); budget -= cost; }
 					}
 					else
 					{
 						var ovrd = gv.GetDeploymentOverride( p.Card.id );
-						if ( p.Card.rcost >= 0 && p.Card.currentSize < p.Card.size
-							&& Mathf.Max( 1, p.Card.rcost ) <= gv.currentThreat
+						int again = 0;
+						if ( p.Card.id != null ) reinforced.TryGetValue( p.Card.id, out again );
+						if ( p.Card.rcost >= 0
+							&& p.Card.currentSize + again < p.Card.size
+							&& Mathf.Max( 1, p.Card.rcost ) <= budget
 							&& ( ovrd == null || ovrd.canReinforce ) )
+						{
 							run.Add( p );
+							budget -= Mathf.Max( 0, TacticalAI.PersonaState.CostFor( p.Card, p.Card.rcost ) );
+							if ( p.Card.id != null ) reinforced[p.Card.id] = again + 1;
+						}
 					}
 				}
+			}
+			// P86: more than two actions do not fit the fixed top/bottom
+			// slots - the whole procurement rides the Onslaught scroll
+			// grid instead (one row per action, no cap). Two or fewer
+			// keep the familiar fixed slots exactly as playtested.
+			bool gridMode = run.Count > 2;
 
 			bool anyBuy = false;
 			foreach ( var p in run )
 				if ( p.IsBuy ) { anyBuy = true; break; }
+			// P86: the P33-H1 presentation law ("any bought group makes the
+			// popup wear the landing outfit") rides the grid too - the
+			// outfit's panels stay hidden there, its TITLE is the visible
+			// half of the law.
+			if ( gridMode && anyBuy )
+				depTypeText.text = DataStore.uiLanguage.uiMainApp.deployModeLanding;
 
 			int landingSlot = 0, reinforceSlot = 0;
 			foreach ( var p in run )
@@ -608,10 +682,14 @@ namespace Saga
 					//consumed elite), the same override billing branch.
 					var deploy = TacticalAI.PersonaState.SwapDeployCandidate( p.Card );
 					deploy.ResetWoundTracker();
+					if ( gridMode ) AddProcurementGridRow( deploy, 3 );
+					else
+					{
 					PresentFallbackAsLanding();
 					if ( landingSlot == 0 ) { topLanding.SetActive( true ); landing1.Init( deploy, 3 ); }
 					else { bottomLanding.SetActive( true ); landing2.Init( deploy, 3 ); }
 					landingSlot++;
+					}
 					groupsToDeploy.Add( deploy );
 					DataStore.deploymentHand.Remove( p.Card );
 					DataStore.deploymentHand.Remove( deploy );
@@ -636,7 +714,12 @@ namespace Saga
 				}
 				else
 				{
-					if ( anyBuy )
+					if ( gridMode )
+						//P86 grid row: the reinforced veteran shows its +1
+						//thumb exactly like the panel path below (canon
+						//order kept: increment happens AFTER the render).
+						AddProcurementGridRow( p.Card, 1 );
+					else if ( anyBuy )
 					{
 						//mixed run: the landing gear carries both actions
 						PresentFallbackAsLanding();
@@ -680,7 +763,7 @@ namespace Saga
 		}
 
 		/// <summary>P33-H5: execute the ranked Landings (ordinary round-end
-		/// Landing popup only). Same re-check + max-2 law; the bills mirror
+		/// Landing popup only). Same re-check, no cap (P86); the bills mirror
 		/// the strict d1/d2 branches (deploymentOverride is null by the
 		/// caller's gate - the override branch is kept for safety). Empty run
 		/// WITHOUT candidates => the ordinary deployment warning; empty run
@@ -690,19 +773,40 @@ namespace Saga
 		                        bool hadCandidates )
 		{
 			var gv = DataStore.sagaSessionData.gameVars;
+			// P86 (T. ruling 27.12.): the max-2 landing cap is GONE in the
+			// ranked lane. The execution loop is already sequential (its
+			// live threat check runs between the bills), so it needs no
+			// re-modelling - only the PRESENTATION decision: a pre-scan
+			// with the same sequential arithmetic says whether more than
+			// two rows will show; if so, everything rides the scroll grid.
+			int planned = 0, simBudget = gv.currentThreat;
+			if ( picks != null )
+				foreach ( var p in picks )
+				{
+					if ( p == null || p.Card == null || !p.IsBuy ) continue;
+					if ( DataStore.deploymentHand == null
+						|| !DataStore.deploymentHand.Contains( p.Card ) ) continue;
+					int cost = DataStore.DeployCost( p.Card, false );
+					if ( cost > simBudget ) continue;
+					planned++; simBudget -= cost;
+				}
+			bool gridMode = planned > 2;
 			int slot = 0;
 			if ( picks != null )
 				foreach ( var p in picks )
 				{
-					if ( slot >= 2 ) break;//the TABLE law: max 2 landings
 					if ( p == null || p.Card == null || !p.IsBuy ) continue;
 					if ( DataStore.deploymentHand == null
 						|| !DataStore.deploymentHand.Contains( p.Card ) ) continue;
 					if ( DataStore.DeployCost( p.Card, false ) > gv.currentThreat ) continue;
 					var deploy = TacticalAI.PersonaState.SwapDeployCandidate( p.Card );
 					deploy.ResetWoundTracker();
+					if ( gridMode ) AddProcurementGridRow( deploy, 3 );
+					else
+					{
 					if ( slot == 0 ) { topLanding.SetActive( true ); landing1.Init( deploy, 3 ); }
 					else { bottomLanding.SetActive( true ); landing2.Init( deploy, 3 ); }
+					}
 					slot++;
 					groupsToDeploy.Add( deploy );
 					DataStore.deploymentHand.Remove( p.Card );
@@ -744,9 +848,14 @@ namespace Saga
 				landingMessage.SetActive( false );
 			else// if ( !skipThreatIncrease )
 			{
-				int threatGain = DataStore.sagaSessionData.setupOptions.threatLevel + 1;
+				// P85: tactical never reaches this branch (the mode roll is
+				// gated in SagaController.DoDeployment); the uniform law for
+				// completeness - fixed +threat level, no bonuses, no drift.
+				bool tac85 = TacticalAI.TacticalAIBridge.TacticalMissionActive();
+				int threatGain = DataStore.sagaSessionData.setupOptions.threatLevel
+				                 + ( tac85 ? 0 : 1 );
 				int depMod = 1;
-				if ( Utils.IsRoundLimitReachedWithSetting( 2 ) )
+				if ( !tac85 && Utils.IsRoundLimitReachedWithSetting( 2 ) )
 				{
 					Debug.Log( "HandleLanding()::Danger Mode, Threat Gain*2 and Modifier+2" );
 					threatGain *= 2;
@@ -754,7 +863,8 @@ namespace Saga
 				}
 
 				DataStore.sagaSessionData.ModifyThreat( threatGain );
-				DataStore.sagaSessionData.UpdateDeploymentModifier( depMod );
+				if ( !tac85 )
+					DataStore.sagaSessionData.UpdateDeploymentModifier( depMod );
 				landingMessage.SetActive( true );
 			}
 
@@ -874,8 +984,12 @@ namespace Saga
 				onslaughtMessage.SetActive( false );
 			else
 			{
-				int threatGain = DataStore.sagaSessionData.setupOptions.threatLevel + 2;
-				if ( Utils.IsRoundLimitReachedWithSetting( 2 ) )
+				// P85: uniform tactical law (see HandleCalm) - the mode roll
+				// never reaches this handler in tactical missions.
+				bool tac85 = TacticalAI.TacticalAIBridge.TacticalMissionActive();
+				int threatGain = DataStore.sagaSessionData.setupOptions.threatLevel
+				                 + ( tac85 ? 0 : 2 );
+				if ( !tac85 && Utils.IsRoundLimitReachedWithSetting( 2 ) )
 				{
 					Debug.Log( "HandleOnslaught()::Danger Mode, Threat Gain*2" );
 					threatGain *= 2;
@@ -886,7 +1000,10 @@ namespace Saga
 			}
 
 			//set deployment modifier to -2, regardless of skipThreatIncrease
-			DataStore.sagaSessionData.SetDeploymentModifier( -2 );
+			//(P85: not in tactical - the modifier does not exist there; a DM
+			// deployment-event rail must not resurrect it on the ledger)
+			if ( !TacticalAI.TacticalAIBridge.TacticalMissionActive() )
+				DataStore.sagaSessionData.SetDeploymentModifier( -2 );
 
 			DeploymentCard r1 = DataStore.GetReinforcement( DataStore.sagaSessionData.gameVars.currentThreat, true );
 			if ( r1 != null )

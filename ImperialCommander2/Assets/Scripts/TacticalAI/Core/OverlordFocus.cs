@@ -304,6 +304,23 @@ namespace TacticalAI.Core
 
     public static class OverlordFocus
     {
+        /// P86 (T. ruling 27.12., playtest 27.12.: "bleibt er solange Ziel,
+        /// bis ein anderer direkt dran arbeitet. Das waren hier 7 Runden"):
+        /// an engagement credit ("works at the objective", "engaged the
+        /// named figure") is a PRESENT-TENSE statement - it is true only
+        /// while the public observation that earned it still counts as
+        /// fresh. Law: a credit earned in round R carries in round R (the
+        /// turn-order fact, ReactionOrder's own reading) and in the NEXT
+        /// imperial round (the empire acts one step behind the table: its
+        /// popup at the start of R+1 sees the change that fell in R). From
+        /// R+2 on it is EXPIRED unless re-earned by a new observation -
+        /// nobody inherits last week's engagement. creditRound 0 = never
+        /// earned (the Null-Law default) is never fresh.
+        public static bool EngagementFresh(int creditRound, int currentRound)
+        {
+            return creditRound > 0 && currentRound >= creditRound
+                 && currentRound - creditRound <= 1;
+        }
         /// Wound economy: the engagement to FINISH a wounded hero costs about
         /// half (the table tracker says so - public), while his printed threat
         /// keeps projecting until he is out. Danger-per-shot density x2, exact

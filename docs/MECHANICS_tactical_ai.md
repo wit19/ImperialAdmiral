@@ -3122,3 +3122,93 @@ it; the tag move re-points the source archives. Version lines to
 v1.0.10-dev.2 (P35 lockstep; this docs hop records the tranche, the
 counter last moved with the dedup commit); this docs hop carries the
 version to v1.0.10-dev.3 (P35 lockstep).
+
+P84 (T. playtest 27.12., Player.log CORE12+JABBA14): objective-actor
+credit is CAUSAL or NOBODY'S. The two guess channels are gone from
+WorldEventVector: the ObjectiveChange terminal fallback ("the hero who
+acted LAST before the change keeps the credit") and the M10b retro
+channel ("the hero who FINISHES his turn after the change did it").
+The playtest fingerprint: every briefing that set the objective text
+after the round-1 chips had flipped named the right-most deployed hero
+(Shyla Varad, all three runs) objective worker for the WHOLE mission -
++1 Bedrohung, focus basis objactor, every guard zone targeting her
+while she never touched an objective. New law: an ObjectiveChange
+credits ONLY an open hero window (fixture-representable, causal), and
+it CLEARS a stale strike-carrier of the old phase (P43's own reading:
+the phase change ends the old phase's engagement - with the terminal
+fallback deleted nothing survives the change without proof). Damage-
+causal strike credits (window strike, strikePending closer, Player-25-B
+shooter LastShotHero) and the window ledger anchor are untouched.
+Harness: p43.terminal_credit_survives -> p84.stale_carrier_cleared_at_change
+(""), p43.retro_progress_credit -> p84.windowless_change_no_actor (""),
+new root vector p84.briefing_after_chips_no_actor + p84.window_change_
+credits_actor + p43.window_strike_credits; 7 world_feed/hero_ledger
+vectors re-recorded (aim_retro_and_explicit, m10b_actor_follows_capture,
+m10b_actor_fallback_previous, p22_ambient_spawn_inert, rb_shot_is_
+hypothesis, p43_strike_credit_resets_at_change, p43_pending_closer_
+dies_with_phase - each delta reviewed case-by-case, all seven were the
+deleted channels paying out guesses); version lines to v1.0.10-dev.4
+(P35 lockstep). QA: harness ALL PASS 47997, TacticalAiGate ALL PASS,
+compile APP+TESTS rc=0 errors=0.
+
+P85 (T. ruling 27.12., same push wave - version stays v1.0.10-dev.4):
+tactical deployment economy goes printed-rules-only ("Wir halten uns an
+die Referenzregeln und nicht an die Cheating Regeln aus Imperial
+Commander 2"). The 2D6+modifier mode roll (Calm/Reinforcement/Landing/
+Onslaught bands) is the app's own layer: SagaController.DoDeployment now
+opens the full-procurement Reinforcements popup directly while tactical
+is on - legacy keeps the roll byte-identical (Null-Law + Mode-Gate).
+Round income is fixed at +threat level (T.: "Also nur +Bedrohungsstufe"):
+every popup handler drops the +1/+2 mode bonuses, the danger-mode
+doubling and ALL deployment-modifier writes behind one TacticalMission-
+Active gate (SagaSession.InitGameVars additionally forces the modifier
+to hard 0 - the playtest menu had shown -2 left over from an Onslaught
+round). The Spar-Regel horizon in TryRankProcurement projects exactly
++threat level (the old +1 landing bonus rode the deleted roll). Saving
+stays legal ("Sparen ist erlaubt"); the FINAL-ROUND THREAT DUMP chain is
+untouched and still spends everything ("nur in der letzten Runde soll
+alles ausgegeben werden"). Imperium menu: the Aufstellungs-Modifikator
+row (label + value) is hidden in tactical - a number that never moves
+and never acts. This also explains the two playtest spawn findings
+away: the Ansturm cost-decreases let a 7-cost Loth-cat+droid group out
+of 6 threat (JABBA14 r7) and the +2/+4 mode gains armed the round-2
+sentry spawn (JABBA14) - both bonus sources are gone in tactical.
+Side hop (T. question 3): the SD explain line says what the fact IS,
+not a riddle - DE "Nächste Aktivierung: {0} — sie stehen direkt am
+Geschehen." (named-zone variant "... {1} liegt direkt am Geschehen."),
+EN "Next activation: {0} — they are right at the action." across all 11
+ui.json (no gate pinned the old "Nächste Reaktion"/"Next to react"
+wording; the line fires when the group sits 1 zone from the threat
+zone - the old text never said whose position was meant). QA: compile
+UI/TMP/APP/TESTS rc=0 errors=0, harness ALL PASS 47997 (Core untouched
+this hop), TacticalAiGate ALL PASS.
+
+P86 (T. rulings 27.12., same playtest): two follow-ups. (1) ENGAGEMENT
+FRESHNESS: "works at the objective" / "engaged the named figure" is a
+present-tense statement - the P84 fix made the FIRST credit causal but the
+credit still pinned its hero until someone else earned it (playtest: one
+round-2 window = Shyla as primary target through round 8). New Core law
+OverlordFocus.EngagementFresh: a credit earned in round R carries in R
+(ReactionOrder's own ==vround reading) and in the NEXT imperial round (the
+empire plans one step behind the table); from R+2 it is expired unless
+re-earned. The bridge's candidate flag - the single point feeding the +1
+Bedrohung, the focus basis and the guard targeting - now ages BOTH
+channels: the feed's ObjectiveActorRound and, replacing "Strikes > 0"
+(a phase-scoped count that never falls - P43 named it the pinning
+channel), the last strike's StrikeRound. Harness: new hand-pinned section
+engagement_fresh.json (truth table, null-law 0-never, no backwards read,
+the Shyla replay r2->r3 fresh / r4..r8 not, re-earning, the round-1
+edge). (2) DYNAMIC PROCUREMENT POPUP (T.: "Mache das Beschaffungspopup
+dynamisch statt auf 2 Plätze limitiert"): the ranked lane's max-2 cap is
+gone - what the planner ranks as worth it gets executed. That made the
+legality check SEQUENTIAL for real (the old collection tested every pick
+against the UNSPENT threat, harmless under the cap, overspending without
+it; each pick now faces the budget its predecessors left, same arithmetic
+as the bills; a card never reinforces more often than it lost figures).
+Presentation: two or fewer actions keep the familiar fixed slots; more
+ride the Onslaught SCROLL grid (depGrid+depPrefab - the app's existing
+dynamic-row mechanic), one row per action, the landing outfit's title
+law rides along, the popup's existing icon sweep cleans the rows.
+version v1.0.10-dev.5 (P35 lockstep - this hop also RE-PAIRS the pair:
+P84/P85 had moved the DataStore line to dev.4 while the stamp stayed
+dev.3, recorded in the history comment).

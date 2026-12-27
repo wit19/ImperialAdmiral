@@ -1,4 +1,4 @@
-namespace TacticalAI
+﻿namespace TacticalAI
 {
     /// <summary>P34-FU (Player-35 forensics): every shipped TacticalAI build
     /// stamps itself into the boot log and the producer session line, so a
@@ -8,6 +8,6 @@ namespace TacticalAI
     /// release section). No game behavior reads it; log-only.</summary>
     public static class TacticalAiBuildStamp
     {
-        public const string Value = "v1.0.10-dev.3";
+        public const string Value = "v1.0.10-dev.5";
     }
 }

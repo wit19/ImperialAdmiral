@@ -771,6 +771,26 @@ namespace Saga
 		void DoDeployment( bool skipThreatIncrease, Action callback = null )
 		{
 			EventSystem.current.SetSelectedGameObject( null );
+
+			// P85 (T. ruling 27.12., playtest 27.12.: "Wir halten uns an die
+			// Referenzregeln und nicht an die Cheating Regeln aus Imperial
+			// Commander 2"): the 2D6+modifier mode roll is the app's own
+			// deployment layer - Calm/Reinforcement/Landing/Onslaught bands,
+			// mode bonuses and the Ansturm discounts are not printed rules.
+			// In tactical missions EVERY round is a full procurement round:
+			// fixed income (+threat level, HandleReinforcements law), the
+			// ranked budget decides what is worth buying, saving is allowed,
+			// the final-round dump still spends everything. The legacy path
+			// below stays byte-identical (Null-Law + Mode-Gate).
+			if ( TacticalAI.TacticalAIBridge.TacticalMissionActive() )
+			{
+				deploymentPopup.Show( DeployMode.Reinforcements, skipThreatIncrease, false, () =>
+				{
+					DoEvent( callback );
+				} );
+				return;
+			}
+
 			int[] rnd = GlowEngine.GenerateRandomNumbers( 6 );
 			int roll1 = rnd[0] + 1;
 

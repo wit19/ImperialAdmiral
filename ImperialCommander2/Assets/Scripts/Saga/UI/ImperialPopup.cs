@@ -22,6 +22,14 @@ namespace Saga
 			titleText.text = DataStore.uiLanguage.sagaMainApp.imperialMenu;
 			threat.text = DataStore.uiLanguage.uiMainApp.debugThreatUC;
 			threatValue.text = DataStore.sagaSessionData.gameVars.currentThreat.ToString();
+			// P85 (T. ruling 27.12.): the deployment modifier does not exist
+			// in tactical missions (no mode roll, hard 0) - showing a number
+			// that never moves and never acts would only confuse the table.
+			// The whole row (label + value) leaves the menu there; legacy
+			// keeps it exactly as before.
+			bool tac85row = TacticalAI.TacticalAIBridge.TacticalMissionActive();
+			depMod.gameObject.SetActive( !tac85row );
+			depmodValue.gameObject.SetActive( !tac85row );
 			depMod.text = DataStore.uiLanguage.uiMainApp.debugDepModUC;
 			depmodValue.text = DataStore.sagaSessionData.gameVars.deploymentModifier.ToString();
 			closeButtonText.text = DataStore.uiLanguage.uiSetup.continueBtn;

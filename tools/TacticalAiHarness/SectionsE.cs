@@ -155,14 +155,26 @@ namespace TacticalAiHarness
                             // pass bit-identical (Canon test, not a new rule).
                             RoundsCompleted = h.ContainsKey("runden") && h["runden"] != null
                                 ? (int?)Json.AsLong(h["runden"]) : 0,
+                            // P87 (T. rulings 27.12., B6-B8): optional per-hero
+                            // reach state (0/1/2; ABSENT -> -1 = no partition,
+                            // every pre-P87 case bit-identical) and Ballung
+                            // count (ABSENT -> 0 = neutral).
+                            Reach = h.ContainsKey("reach") ? (int)Json.AsLong(h["reach"]) : -1,
+                            Ballung = h.ContainsKey("ballung") ? (int)Json.AsLong(h["ballung"]) : 0,
                         });
                     }
                     return list;
                 }
 
+                // P87: case-level "rung" (the skill rung of the activation) -
+                // ABSENT -> 0 = the pinned pre-P87 head-slot law; >= 4 = the
+                // new law (reach partition + Vergeltungs-/Ballungs-Zuschlag).
+                int focusRung = c.ContainsKey("rung") && c["rung"] != null
+                    ? (int)Json.AsLong(c["rung"]) : 0;
+
                 // replay twice: the layer is a pure function (determinism law)
-                var d1 = OverlordFocus.Rank(Build(), posture, counter, defender, 0, null, null, reactionKey);
-                var d2 = OverlordFocus.Rank(Build(), posture, counter, defender, 0, null, null, reactionKey);
+                var d1 = OverlordFocus.Rank(Build(), posture, counter, defender, 0, null, null, reactionKey, null, null, null, focusRung);
+                var d2 = OverlordFocus.Rank(Build(), posture, counter, defender, 0, null, null, reactionKey, null, null, null, focusRung);
                 Check(name + ".replay",
                       d1.Select(x => (object)x.AsDict()).ToList(),
                       d2.Select(x => (object)x.AsDict()).ToList());

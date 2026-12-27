@@ -176,6 +176,22 @@ namespace TacticalAI.Core
         // printed basis = today's proxy row, bit-identical (Null-Law).
         public List<string> BasisDice;      // printed attack dice colours
         public int BasisSpeed = -1;         // printed speed, -1 = unknown
+        // P87 (T. rulings 27.12., CONCEPT_primarmauswahl_angreifbar_v2 B8):
+        // Angreifbarkeits-Zustand fuer DIESE Aktivierung: 0 = nachweislich
+        // angreifbar (Fakt-Anker in der Sektion der aktivierenden Figur -
+        // P50s eigene Angriffsfenster-Lesart, hier als Fakt, nicht als Ring),
+        // 1 = eventuell angreifbar (Fakt-Anker im bewiesenen Nachbar bei
+        // Band >= 2 - P68-Spiegelgesetz), 2 = nicht nachweisbar, -1 = keine
+        // Reichweiten-Rechnung gelaufen (Default: kein Sektions-Raum, Rung < 4
+        // oder Resolver-Ausfall). -1 auf jeder Zeile = Partitions-Slot inert =
+        // jeder Bestands-Vektor bit-identisch (Null-Law).
+        public int Reach = -1;
+        // P87 (B3/B4/B6): wie viele Aktivierungen DIESER Runde den Helden
+        // schon als nachweislich angreifbares Primaerziel waehlten - die
+        // eigene Zielwahl-Protokoll der App, ein Tafelfakt wie _roundFocus.
+        // +5 je Angriff auf der Oekonomie-Stufe, ungedeckelt (B7), Reset auf 0
+        // beim Wund-Flip (B4). Default 0 = neutral auf jedem Bestands-Vektor.
+        public int Ballung;
 
         public bool Marked { get { return Marks > 0; } }
     }
@@ -256,6 +272,13 @@ namespace TacticalAI.Core
         // appears ONLY where true - every pre-H4b canon row stays byte-
         // identical (record discipline).
         public bool Achse;
+        // P87 (T. rulings 27.12., B6-B8): the reach state this row carried
+        // (0 nachweislich / 1 eventuell / 2 nicht nachweisbar, -1 = keine
+        // Partition gelaufen) and the Ballung count it carried into the econ
+        // key. AsDict keys appear ONLY where active - every pre-P87 row stays
+        // byte-identical (record discipline).
+        public int Reach = -1;
+        public int Ballung;
 
         /// Comparable vector row (harness/NUnit pin), exact string fields.
         /// The strain_druck key appears ONLY on rows where the pressure
@@ -298,6 +321,8 @@ namespace TacticalAI.Core
             if (Vergeltung) d["vergeltung"] = true;
             if (Maskenvertrauen) d["maskenvertrauen"] = true;
             if (Achse) d["achse"] = true;
+            if (Reach >= 0) d["reach"] = Reach.ToString();
+            if (Ballung > 0) d["ballung"] = Ballung.ToString();
             return d;
         }
     }
@@ -408,7 +433,18 @@ namespace TacticalAI.Core
                                                string reactionHero = null,
                                                string wachzoneHero = null,
                                                string vergeltungHero = null,
-                                               string supporterTrustHero = null)
+                                               string supporterTrustHero = null,
+                                               // P87 (T. rulings 27.12., B9):
+                                               // the skill rung of THIS
+                                               // activation. >= 4 runs the new
+                                               // law (reach partition B8 +
+                                               // Vergeltungs-/Ballungs-Zuschlag
+                                               // B2/B3); the default 0 keeps
+                                               // every pre-P87 caller (the
+                                               // whole harness canon) on the
+                                               // old head-slot law
+                                               // bit-identical (Null-Law).
+                                               int focusRung = 0)
         {
             var list = candidates == null ? new List<FocusCandidate>()
                                            : candidates.ToList();
@@ -543,7 +579,31 @@ namespace TacticalAI.Core
                         r.Econ = r.Econ.Value + cardSurcharge;
                     }
 
-            var ranked = StableSort(rows, (x, y) => Compare(x, y, woundAll));
+            // P87 VERGELTUNGS- UND BALLUNGS-ZUSCHLAG (T. rulings 27.12.,
+            // B2/B3/B5/B6/B7, CONCEPT_primarmauswahl_angreifbar_v2): ab
+            // focusRung 4 (ORD-Schiene, B9) fuehrt die Vergeltung nicht mehr
+            // als Spitzen-Slot, sie wirkt als Punkt-Zuschlag auf der
+            // Oekonomie-Stufe: der Fakt-Schuetze (reactionHero, ueber
+            // ReactionHeroFor aufgeloest) traegt +10, der Masken-Verdacht
+            // (vergeltungHero, der Resolver nennt ihn nur ohne Fakt) die
+            // Haelfte +5 (B5). Ballung zaehlt +5 je Angriff dieser Runde.
+            // UNGEDECKELT (B7): die Summe laeuft mit den bisherigen flachen
+            // Zuschlaegen (Explosion, Druck) und darf in Ausnahmen die
+            // Prozentgesetz-Bande ueberholen - dokumentierte Grenze, Playtest
+            // justiert. Die Gewichte sind Schatzungen, hier als ground truth
+            // gepinnt. focusRung < 4 = alte Spitzen-Slot-Law, jeder
+            // Bestands-Vektor bit-identisch (Null-Law: beide Signale lesen 0).
+            if (focusRung >= 4)
+                foreach (var r in rows)
+                {
+                    int vz = (r.Reaktion ? 10 : 0) + (r.Vergeltung ? 5 : 0)
+                             + r.C.Ballung * 5;
+                    if (vz > 0 && r.Econ.HasValue)
+                        r.Econ = r.Econ.Value + vz;
+                }
+
+            var ranked = StableSort(rows, (x, y) => Compare(x, y, woundAll,
+                                                            focusRung >= 4));
 
             return ranked.Select(x => new FocusPick
             {
@@ -594,6 +654,10 @@ namespace TacticalAI.Core
                 Wachzone = x.Wachzone,
                 Vergeltung = x.Vergeltung,
                 Maskenvertrauen = x.Maskenvertrauen,
+                // P87: the row's own reach state and Ballung count (AsDict
+                // emits both ONLY where active, see the FocusPick fields).
+                Reach = x.C.Reach,
+                Ballung = x.C.Ballung,
                 // R-D: "reaktion" rides behind "mark" (the designation stays
                 // king) and pre-empts chip/economy - the lexicographic law the
                 // Compare slot enforces; null-key rows never see the token.
@@ -613,11 +677,16 @@ namespace TacticalAI.Core
                 // DIFFERENT source honestly. ui.json labels are the
                 // controller's follow-up; per the TF law an unlabelled
                 // token stays visible raw, never silently relabelled.
+                // P87 (B2): from focusRung 4 the reaktion/vergeltung tokens
+                // can no longer carry the win - the pair left the head-slot
+                // chain and rides the econ surcharge, so the basis names the
+                // key that actually decided (the tokens stay live below rung 4,
+                // where the old slot law runs).
                 Basis = x.C.Marked ? "mark"
                         : (x.C.AxisHunt ? "achse"
-                        : (x.Reaktion ? "reaktion"
+                        : (x.Reaktion && focusRung < 4 ? "reaktion"
                         : (x.Wachzone ? "wachzone"
-                        : (x.Vergeltung ? "vergeltung"
+                        : (x.Vergeltung && focusRung < 4 ? "vergeltung"
                         : (x.Maskenvertrauen ? "maskenvertrauen"
                         // M10b's boolean key (Compare key 2) rides ABOVE chip
                         // and threat - Player-27 (T. 05.11): the label
@@ -783,7 +852,12 @@ namespace TacticalAI.Core
 
         /// Lexicographic compare of two rows, DESC (a before b => -1).
         /// woundAll = the counter-law flag (wounded-focus fix): healthy-first.
-        static int Compare(Row a, Row b, bool woundAll)
+        /// p87 = the new-law era (focusRung >= 4, T. rulings 27.12.): the reach
+        /// partition leads the block and the reaktion/vergeltung head slots
+        /// step down to the econ surcharge (the surcharge math runs in Rank,
+        /// the slots here simply stay closed). false = the pinned old chain,
+        /// every Bestands-Vektor bit-identical (Null-Law).
+        static int Compare(Row a, Row b, bool woundAll, bool p87)
         {
             // 1. aim mark (public designation): marked first, then the most
             //    recently marked (the CURRENT designation, not an old one).
@@ -804,13 +878,23 @@ namespace TacticalAI.Core
             //     candidate -> both rows false, slot inert, every pre-H4b
             //     vector byte-identical (Null-Law).
             if (a.C.AxisHunt != b.C.AxisHunt) return a.C.AxisHunt ? -1 : 1;
-            // 1b. R-D REAKTION (concept v1.2 §2.3, T.-Punkt 3a): the hero
-            //     who shot THIS activating figure inside an open window THIS
-            //     round leads right behind the aim mark (the human's
-            //     designation at the throne stays king) and BEFORE the
-            //     counter law. No reactionHero passed -> both rows false,
-            //     slot inert, pre-R-D canon byte-identical.
-            if (a.Reaktion != b.Reaktion) return a.Reaktion ? -1 : 1;
+            // 1b. P87 REICHWEITEN-PARTITION (B8, T. rulings 27.12.): zuerst die
+            //     nachweislich angreifbaren Helden, dann die eventuell
+            //     angreifbaren, dann der Rest - innerhalb jedes Blocks laeuft
+            //     die unveraenderte Kette. Nichts wird gestrichen, nur
+            //     bewertet (Permutations-Gesetz). Ein Zeilenpaar mit
+            //     (eine Seite -1) spaltet den Slot nie
+            //     (fail-closed). p87 = false (fuer jede Rung < 4 und JEDEN
+            //     Bestands-Vektor) laesst den Slot zu und oeffnet die alten
+            //     Spitzen-Slots 1b/1d unten (Null-Law, bit-identisch).
+            if (p87 && a.C.Reach >= 0 && b.C.Reach >= 0 && a.C.Reach != b.C.Reach)
+                return a.C.Reach < b.C.Reach ? -1 : 1;
+            // 1b-alt. R-D REAKTION (concept v1.2 §2.3, T.-Punkt 3a) — ab P87
+            //     nur noch unterhalb von Rung 4 (B2): der Schuetze dieser Figur
+            //     fuehrte hier direkt hinter Zielmarke und Achse; ab focusRung
+            //     4 wirkt er als Oekonomie-Zuschlag (Rank, P87-Block). Ohne
+            //     reactionHero: beide Zeilen false, Slot ohnehin inert.
+            if (!p87 && a.Reaktion != b.Reaktion) return a.Reaktion ? -1 : 1;
             // 1c. S-D WACHZONE (concept positionierung v1 §10: "Wachzonen-
             //     Schluessel ... Ausnahme-Aktivierung laeuft auf der
             //     Reihenfolge-Ebene, das Ziel auf der Rank-Ebene"; §13.4
@@ -819,13 +903,12 @@ namespace TacticalAI.Core
             //     the activating guard's mask leads behind the fact-track
             //     reaktion, ahead of the counter law. Null key => inert.
             if (a.Wachzone != b.Wachzone) return a.Wachzone ? -1 : 1;
-            // 1d. S-D VERGELTUNG, mask track (concept §10 "C(Schuetze)":
-            //     candidate from argmax(mask ∩ victim ring); the FACT track
-            //     (window attribution, slot 1b) already beat it by standing
-            //     above - and the resolver only ever names ONE unambiguous
-            //     candidate, else the key stays off. Suspicion ranks behind
-            //     fact, never alone above it. Null key => inert.
-            if (a.Vergeltung != b.Vergeltung) return a.Vergeltung ? -1 : 1;
+            // 1d-alt. S-D VERGELTUNG, mask track — ab P87 nur noch unterhalb
+            //     von Rung 4 (B2/B5): der Masken-Verdacht fuehrte hier; ab
+            //     focusRung 4 wirkt er als halber Oekonomie-Zuschlag (Rank).
+            //     Der Fakt-Kanal steht eh immer nur allein (Resolver-Law:
+            //     FAKT > MASKE), beide Signale sind im P87-Block Zuschlaege.
+            if (!p87 && a.Vergeltung != b.Vergeltung) return a.Vergeltung ? -1 : 1;
             // 1e. S-E SUPPORTER-MASKEN-VERTRAUEN (Z6, card t_9dd56737): the
             //     supporter fires into his trust-gated own section - the hero
             //     factually anchored there leads the mask track. It rides

@@ -96,6 +96,13 @@ public class UITacticalAI
 	// tail-clause law for the two section bases; {0} = the activated
 	// figure's name, pronoun-free like the reaktion tail above.
 	public string ordFocusWachzone, ordFocusVergeltung, ordFocusFokuszone;
+	// P87 (T. rulings 27.12., CONCEPT_primarmauswahl_angreifbar_v2 B6-B8): the
+	// reach-state tails on the focus line (nachweislich / moeglicherweise in
+	// Reichweite) and the Ballung disclosure ({0} = hero name, {1} = attacks
+	// this round - the app's own target choices, a board-visible fact). The
+	// Vergeltung-Zuschlag reuses ordFocusReaktion verbatim (same public fact,
+	// never a parallel wording).
+	public string ordFocusAngreifbar, ordFocusEventuell, ordFocusBallung;
 	// S-E (card t_9dd56737, concept positionierung v1 Z6/D4): the supporter's
 	// mask-trust focus tail ({0} = activated figure's name, pronoun-free),
 	// its basis label, and the two EXPLAIN why-lines (strike: {0} group +

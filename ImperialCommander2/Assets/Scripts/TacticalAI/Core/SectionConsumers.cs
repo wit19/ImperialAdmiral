@@ -806,6 +806,53 @@ namespace TacticalAI.Core
             return n;
         }
 
+        // ---- Baustein P87: REICHWEITEN-PARTITION (T. rulings 27.12.) ------
+        // B6/B8, CONCEPT_primarmauswahl_angreifbar_v2: wie angreifbar ist
+        // jeder Held fuer die aktivierende Figur in ihrem eigenen Reichweiten-
+        // band (Bewegungsband + Angriffsband inkl. Zielgenauigkeit - die
+        // AccGate-Law aus Dice.cs: die Distanz, auf die der gedruckte Pool im
+        // Durchschnitt noch trifft)? Die App sieht keine Felder, sie
+        // entscheidet ehrlich auf dem Sektionsgraphen (Null-Law, Leak-
+        // Invariante: Ringe sind Baender, nie Punkte):
+        //  0 = nachweislich angreifbar: der FAKT-Anker des Helden liegt in der
+        //      eigenen Sektion der Figur. Das ist P50s eigene
+        //      Angriffsfenster-Lesart ("targets are within reach NOW"), hier
+        //      sogar als Fakt, nicht als Ring.
+        //  1 = eventuell angreifbar: der Fakt-Anker liegt im bewiesenen
+        //      Nachbar und das Band der Figur ist >= 2 - das
+        //      P68-Spiegelgesetz ("bewiesener Nachbar nur bei RangeMax >= 2").
+        //      Verdacht, keine Behauptung.
+        //  2 = nicht nachweisbar: Anker irgendwo anders oder kein Anker.
+        // Kein Space, keine Figuresektion, kein Graph => leere Dict - der
+        // Aufrufer laesst Reach = -1 auf allen Zeilen: Partition inert,
+        // Bestands-Kette bit-identisch (Null-Law). Der Aufrufer zahlt nur
+        // Rung >= 4 ein (B9, die Verbraucher-Seite dokumentiert das).
+        public static Dictionary<string, int> ReachStatesFor(
+            SectionSpace space, IEnumerable<string> heroes,
+            string figureSection, int bandCells)
+        {
+            var states = new Dictionary<string, int>(StringComparer.Ordinal);
+            if (space == null || string.IsNullOrEmpty(figureSection)
+                || space.Graph == null || heroes == null)
+                return states;
+            var nb = space.Graph.NeighborsOf(figureSection);
+            var neighbours = nb == null ? new HashSet<string>(StringComparer.Ordinal)
+                                        : new HashSet<string>(nb, StringComparer.Ordinal);
+            foreach (var hero in heroes)
+            {
+                if (string.IsNullOrEmpty(hero)) continue;
+                var anchor = space.HeroInSection(hero);
+                if (string.IsNullOrEmpty(anchor)) { states[hero] = 2; continue; }
+                if (string.Equals(anchor, figureSection, StringComparison.Ordinal))
+                    states[hero] = 0;
+                else if (bandCells >= 2 && neighbours.Contains(anchor))
+                    states[hero] = 1;
+                else
+                    states[hero] = 2;
+            }
+            return states;
+        }
+
         // ---- Baustein 5: POSTURE-CLAMP (skill-gated at its consumer) -------
         // Concept 10 fallback ladder + 13.9: "Durchbruchs-Clamp als neuer
         // Eingang; Jitter=0-Regel; niedrigste Stufe bit-identisch". The

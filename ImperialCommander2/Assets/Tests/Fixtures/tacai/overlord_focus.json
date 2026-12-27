@@ -1,294 +1,259 @@
 {
- "comment": "M6 overlord focus pins; expect recorded via harness --record (reviewed, never hand-written). Layer inputs are feed facts + the PRINTED hero cards (tactical_hero_cards.json, M11b) + the curated fallback table for rows outside the 21-hero roster only - fairness canon. Case-level \"defense\" (M11b) = the engaging imperial figure's printed defense dice.",
  "cases": [
   {
-   "name": "eliminate_economy",
-   "posture": "eliminate",
    "counter": null,
-   "heroes": [
-    {
-     "hero": "Han Solo",
-     "row": 0,
-     "profile": "Han Solo",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 3,
-     "health": 6
-    },
-    {
-     "hero": "Gaarkhan",
-     "row": 1,
-     "profile": "Gaarkhan",
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 4,
-     "health": 6
-    },
-    {
-     "hero": "Fenn Signis",
-     "row": 2,
-     "profile": "Fenn Signis",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6
-    },
-    {
-     "hero": "Squad Stranger",
-     "row": 3,
-     "profile": null,
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 5,
-     "health": 4
-    }
-   ],
-   "expect": [
-     {
-      "basis": "economy",
-      "hero": "Han Solo",
-      "marked": false,
-      "threat": "7/2",
-      "threat_econ": "7/2",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Fenn Signis",
-      "marked": false,
-      "threat": "19/10",
-      "threat_econ": "19/10",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Gaarkhan",
-      "marked": false,
-      "threat": "5/6",
-      "threat_econ": "5/3",
-      "wounded": true
-     },
-     {
-      "basis": "proxy",
-      "hero": "Squad Stranger",
-      "marked": false,
-      "threat": null,
-      "threat_econ": null,
-      "wounded": true
-     }
-    ]
-  },
-  {
-   "name": "woundall_chip_law",
-   "posture": "eliminate",
-   "counter": "woundAll",
-   "heroes": [
-    {
-     "hero": "Han Solo",
-     "row": 0,
-     "profile": "Han Solo",
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 3,
-     "health": 6
-    },
-    {
-     "hero": "Gaarkhan",
-     "row": 1,
-     "profile": "Gaarkhan",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 4,
-     "health": 6
-    },
-    {
-     "hero": "Fenn Signis",
-     "row": 2,
-     "profile": "Fenn Signis",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6
-    },
-    {
-     "hero": "Squad Stranger",
-     "row": 3,
-     "profile": null,
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 5,
-     "health": 4
-    }
-   ],
-   "expect": [
-     {
-      "basis": "chip",
-      "hero": "Fenn Signis",
-      "marked": false,
-      "threat": "19/10",
-      "threat_econ": "19/10",
-      "wounded": false
-     },
-     {
-      "basis": "chip",
-      "hero": "Gaarkhan",
-      "marked": false,
-      "threat": "5/6",
-      "threat_econ": "5/6",
-      "wounded": false
-     },
-     {
-      "basis": "chip",
-      "hero": "Han Solo",
-      "marked": false,
-      "threat": "7/2",
-      "threat_econ": "7/2",
-      "wounded": true
-     },
-     {
-      "basis": "proxy",
-      "hero": "Squad Stranger",
-      "marked": false,
-      "threat": null,
-      "threat_econ": null,
-      "wounded": true
-     }
-    ]
-  },
-  {
-   "name": "mark_beats_economy",
-   "posture": "eliminate",
-   "counter": null,
-   "heroes": [
-    {
-     "hero": "Han Solo",
-     "row": 0,
-     "profile": "Han Solo",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 3,
-     "health": 6
-    },
-    {
-     "hero": "Gaarkhan",
-     "row": 1,
-     "profile": "Gaarkhan",
-     "wounded": false,
-     "marks": 1,
-     "marked_round": 4,
-     "attack_dice": 4,
-     "health": 6
-    }
-   ],
    "expect": [
     {
-     "hero": "Gaarkhan",
-     "marked": true,
-     "wounded": false,
-     "threat": "5/6",
-     "threat_econ": "5/6",
-     "basis": "mark"
-    },
-    {
+     "basis": "economy",
      "hero": "Han Solo",
      "marked": false,
-     "wounded": false,
      "threat": "7/2",
      "threat_econ": "7/2",
-     "basis": "economy"
-    }
-   ]
-  },
-  {
-   "name": "mark_recency",
-   "posture": "eliminate",
-   "counter": null,
-   "heroes": [
-    {
-     "hero": "Han Solo",
-     "row": 0,
-     "profile": "Han Solo",
-     "wounded": false,
-     "marks": 1,
-     "marked_round": 3,
-     "attack_dice": 3,
-     "health": 6
+     "wounded": false
     },
     {
+     "basis": "card",
+     "hero": "Fenn Signis",
+     "marked": false,
+     "threat": "19/10",
+     "threat_econ": "19/10",
+     "wounded": false
+    },
+    {
+     "basis": "card",
      "hero": "Gaarkhan",
-     "row": 1,
-     "profile": "Gaarkhan",
-     "wounded": false,
-     "marks": 2,
-     "marked_round": 5,
-     "attack_dice": 4,
-     "health": 6
+     "marked": false,
+     "threat": "5/6",
+     "threat_econ": "5/3",
+     "wounded": true
+    },
+    {
+     "basis": "proxy",
+     "hero": "Squad Stranger",
+     "marked": false,
+     "threat": null,
+     "threat_econ": null,
+     "wounded": true
     }
    ],
+   "heroes": [
+    {
+     "attack_dice": 3,
+     "health": 6,
+     "hero": "Han Solo",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Han Solo",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 4,
+     "health": 6,
+     "hero": "Gaarkhan",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Gaarkhan",
+     "row": 1,
+     "wounded": true
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Fenn Signis",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Fenn Signis",
+     "row": 2,
+     "wounded": false
+    },
+    {
+     "attack_dice": 5,
+     "health": 4,
+     "hero": "Squad Stranger",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": null,
+     "row": 3,
+     "wounded": true
+    }
+   ],
+   "name": "eliminate_economy",
+   "posture": "eliminate"
+  },
+  {
+   "counter": "woundAll",
    "expect": [
     {
+     "basis": "chip",
+     "hero": "Fenn Signis",
+     "marked": false,
+     "threat": "19/10",
+     "threat_econ": "19/10",
+     "wounded": false
+    },
+    {
+     "basis": "chip",
      "hero": "Gaarkhan",
-     "marked": true,
-     "wounded": false,
+     "marked": false,
      "threat": "5/6",
      "threat_econ": "5/6",
-     "basis": "mark"
+     "wounded": false
     },
     {
+     "basis": "chip",
      "hero": "Han Solo",
-     "marked": true,
-     "wounded": false,
+     "marked": false,
      "threat": "7/2",
      "threat_econ": "7/2",
-     "basis": "mark"
-    }
-   ]
-  },
-  {
-   "name": "protect_runner_value",
-   "posture": "protect",
-   "counter": null,
-   "heroes": [
-    {
-     "hero": "Han Solo",
-     "row": 0,
-     "profile": "Han Solo",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 3,
-     "health": 6
+     "wounded": true
     },
     {
-     "hero": "Gaarkhan",
-     "row": 1,
-     "profile": "Gaarkhan",
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 4,
-     "health": 6
-    },
-    {
-     "hero": "Diala Passil",
-     "row": 2,
-     "profile": "Diala Passil",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 4,
-     "health": 6
+     "basis": "proxy",
+     "hero": "Squad Stranger",
+     "marked": false,
+     "threat": null,
+     "threat_econ": null,
+     "wounded": true
     }
    ],
+   "heroes": [
+    {
+     "attack_dice": 3,
+     "health": 6,
+     "hero": "Han Solo",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Han Solo",
+     "row": 0,
+     "wounded": true
+    },
+    {
+     "attack_dice": 4,
+     "health": 6,
+     "hero": "Gaarkhan",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Gaarkhan",
+     "row": 1,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Fenn Signis",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Fenn Signis",
+     "row": 2,
+     "wounded": false
+    },
+    {
+     "attack_dice": 5,
+     "health": 4,
+     "hero": "Squad Stranger",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": null,
+     "row": 3,
+     "wounded": true
+    }
+   ],
+   "name": "woundall_chip_law",
+   "posture": "eliminate"
+  },
+  {
+   "counter": null,
+   "expect": [
+    {
+     "basis": "mark",
+     "hero": "Gaarkhan",
+     "marked": true,
+     "threat": "5/6",
+     "threat_econ": "5/6",
+     "wounded": false
+    },
+    {
+     "basis": "economy",
+     "hero": "Han Solo",
+     "marked": false,
+     "threat": "7/2",
+     "threat_econ": "7/2",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 3,
+     "health": 6,
+     "hero": "Han Solo",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Han Solo",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 4,
+     "health": 6,
+     "hero": "Gaarkhan",
+     "marked_round": 4,
+     "marks": 1,
+     "profile": "Gaarkhan",
+     "row": 1,
+     "wounded": false
+    }
+   ],
+   "name": "mark_beats_economy",
+   "posture": "eliminate"
+  },
+  {
+   "counter": null,
+   "expect": [
+    {
+     "basis": "mark",
+     "hero": "Gaarkhan",
+     "marked": true,
+     "threat": "5/6",
+     "threat_econ": "5/6",
+     "wounded": false
+    },
+    {
+     "basis": "mark",
+     "hero": "Han Solo",
+     "marked": true,
+     "threat": "7/2",
+     "threat_econ": "7/2",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 3,
+     "health": 6,
+     "hero": "Han Solo",
+     "marked_round": 3,
+     "marks": 1,
+     "profile": "Han Solo",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 4,
+     "health": 6,
+     "hero": "Gaarkhan",
+     "marked_round": 5,
+     "marks": 2,
+     "profile": "Gaarkhan",
+     "row": 1,
+     "wounded": false
+    }
+   ],
+   "name": "mark_recency",
+   "posture": "eliminate"
+  },
+  {
+   "counter": null,
    "expect": [
     {
      "basis": "economy",
@@ -322,138 +287,108 @@
      "threat_range": "1",
      "wounded": true
     }
-   ]
-  },
-  {
-   "name": "deny_proxy_fallback",
-   "posture": "deny",
-   "counter": null,
+   ],
    "heroes": [
     {
-     "hero": "Han Solo",
-     "row": 0,
-     "profile": null,
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
      "attack_dice": 3,
-     "health": 6
+     "health": 6,
+     "hero": "Han Solo",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Han Solo",
+     "row": 0,
+     "wounded": false
     },
     {
+     "attack_dice": 4,
+     "health": 6,
      "hero": "Gaarkhan",
-     "row": 1,
-     "profile": null,
-     "wounded": true,
-     "marks": 0,
      "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6
+     "marks": 0,
+     "profile": "Gaarkhan",
+     "row": 1,
+     "wounded": true
     },
     {
-     "hero": "Fenn Signis",
-     "row": 2,
-     "profile": null,
-     "wounded": false,
-     "marks": 0,
+     "attack_dice": 4,
+     "health": 6,
+     "hero": "Diala Passil",
      "marked_round": 0,
-     "attack_dice": 2,
-     "health": 5
+     "marks": 0,
+     "profile": "Diala Passil",
+     "row": 2,
+     "wounded": false
     }
    ],
+   "name": "protect_runner_value",
+   "posture": "protect"
+  },
+  {
+   "counter": null,
    "expect": [
     {
+     "basis": "proxy",
      "hero": "Gaarkhan",
      "marked": false,
-     "wounded": true,
      "threat": null,
      "threat_econ": null,
-     "basis": "proxy"
+     "wounded": true
     },
     {
+     "basis": "proxy",
      "hero": "Han Solo",
      "marked": false,
-     "wounded": false,
      "threat": null,
      "threat_econ": null,
-     "basis": "proxy"
+     "wounded": false
     },
     {
+     "basis": "proxy",
      "hero": "Fenn Signis",
      "marked": false,
-     "wounded": false,
      "threat": null,
      "threat_econ": null,
-     "basis": "proxy"
-    }
-   ]
-  },
-  {
-   "name": "m10a_campaign_loadout_breaks_row_queue",
-   "comment": "M26-REBASE 06.11.: Zeilenqueue-Stabilitaets-Pin ueber alle vier Zeilen (Drokkatta 166, CT 84, Davith 72, Biv 53) - Werte aus dem Harness-Record, per Port verifiziert (tools/m19_band_average_verify.py, 0 fails). Kein Gekauftes im Feld; verschiebt sich hier etwas, ist die Queue-Brechung (M10a Urprung) zurueck.",
-   "posture": "stall",
-   "counter": null,
-   "heroes": [
-    {
-     "hero": "Biv Bodhrik",
-     "row": 0,
-     "profile": "Biv Bodhrik",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 0,
-     "health": 0,
-     "loadout": {
-      "items": [],
-      "skills": []
-     }
-    },
-    {
-     "hero": "Davith Elso",
-     "row": 1,
-     "profile": "Davith Elso",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 0,
-     "health": 0,
-     "loadout": {
-      "items": [],
-      "skills": []
-     }
-    },
-    {
-     "hero": "CT-1701",
-     "row": 2,
-     "profile": "CT-1701",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 0,
-     "health": 0,
-     "loadout": {
-      "items": [],
-      "skills": []
-     }
-    },
-    {
-     "hero": "Drokkatta",
-     "row": 3,
-     "profile": "Drokkatta",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 0,
-     "health": 0,
-     "loadout": {
-      "items": [
-       "item328"
-      ],
-      "skills": [
-       "drokkata05"
-      ]
-     }
+     "wounded": false
     }
    ],
+   "heroes": [
+    {
+     "attack_dice": 3,
+     "health": 6,
+     "hero": "Han Solo",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": null,
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Gaarkhan",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": null,
+     "row": 1,
+     "wounded": true
+    },
+    {
+     "attack_dice": 2,
+     "health": 5,
+     "hero": "Fenn Signis",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": null,
+     "row": 2,
+     "wounded": false
+    }
+   ],
+   "name": "deny_proxy_fallback",
+   "posture": "deny"
+  },
+  {
+   "comment": "M26-REBASE 06.11.: Zeilenqueue-Stabilitaets-Pin ueber alle vier Zeilen (Drokkatta 166, CT 84, Davith 72, Biv 53) - Werte aus dem Harness-Record, per Port verifiziert (tools/m19_band_average_verify.py, 0 fails). Kein Gekauftes im Feld; verschiebt sich hier etwas, ist die Queue-Brechung (M10a Urprung) zurueck.",
+   "counter": null,
    "expect": [
     {
      "basis": "card",
@@ -504,59 +439,75 @@
      "threat_range": "3",
      "wounded": false
     }
-   ]
-  },
-  {
-   "name": "m15_wounded_loses_to_firepower",
-   "comment": "M26-REBASE 06.11.: Verwundet verliert gegen reine Feuerkraft (CT 84 > Saska 57 > Biv 53) - Rank-Pin aus dem Record, port-verifiziert. Saskas Drift aus der M25-Aera bleibt korrekt: Grundtreffer 1/6 + 1 gedruckter Accuracy = 1/2.",
-   "posture": "stall",
-   "counter": null,
+   ],
    "heroes": [
     {
-     "hero": "Biv Bodhrik",
-     "row": 0,
-     "profile": "Biv Bodhrik",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
      "attack_dice": 0,
      "health": 0,
+     "hero": "Biv Bodhrik",
+     "loadout": {
+      "items": [],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Biv Bodhrik",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "Davith Elso",
+     "loadout": {
+      "items": [],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Davith Elso",
+     "row": 1,
+     "wounded": false
+    },
+    {
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "CT-1701",
+     "loadout": {
+      "items": [],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "CT-1701",
+     "row": 2,
+     "wounded": false
+    },
+    {
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "Drokkatta",
      "loadout": {
       "items": [
-       "item315"
+       "item328"
       ],
-      "skills": []
-     }
-    },
-    {
-     "hero": "Saska Teft",
-     "row": 1,
-     "profile": "Saska Teft",
-     "wounded": true,
-     "marks": 0,
+      "skills": [
+       "drokkata05"
+      ]
+     },
      "marked_round": 0,
-     "attack_dice": 0,
-     "health": 0,
-     "loadout": {
-      "items": [],
-      "skills": []
-     }
-    },
-    {
-     "hero": "CT-1701",
-     "row": 2,
-     "profile": "CT-1701",
-     "wounded": false,
      "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 0,
-     "health": 0,
-     "loadout": {
-      "items": [],
-      "skills": []
-     }
+     "profile": "Drokkatta",
+     "row": 3,
+     "wounded": false
     }
    ],
+   "name": "m10a_campaign_loadout_breaks_row_queue",
+   "posture": "stall"
+  },
+  {
+   "comment": "M26-REBASE 06.11.: Verwundet verliert gegen reine Feuerkraft (CT 84 > Saska 57 > Biv 53) - Rank-Pin aus dem Record, port-verifiziert. Saskas Drift aus der M25-Aera bleibt korrekt: Grundtreffer 1/6 + 1 gedruckter Accuracy = 1/2.",
+   "counter": null,
    "expect": [
     {
      "basis": "card",
@@ -594,46 +545,58 @@
      "threat_range": "3",
      "wounded": false
     }
-   ]
-  },
-  {
-   "name": "m10a_equal_investment_keeps_row",
-   "posture": "stall",
-   "counter": null,
+   ],
    "heroes": [
     {
-     "hero": "Biv Bodhrik",
-     "row": 0,
-     "profile": "Biv Bodhrik",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
      "attack_dice": 0,
      "health": 0,
+     "hero": "Biv Bodhrik",
      "loadout": {
       "items": [
-       "item328"
+       "item315"
       ],
       "skills": []
-     }
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Biv Bodhrik",
+     "row": 0,
+     "wounded": false
     },
     {
-     "hero": "Davith Elso",
-     "row": 1,
-     "profile": "Davith Elso",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
      "attack_dice": 0,
      "health": 0,
+     "hero": "Saska Teft",
      "loadout": {
-      "items": [
-       "item328"
-      ],
+      "items": [],
       "skills": []
-     }
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Saska Teft",
+     "row": 1,
+     "wounded": true
+    },
+    {
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "CT-1701",
+     "loadout": {
+      "items": [],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "CT-1701",
+     "row": 2,
+     "wounded": false
     }
    ],
+   "name": "m15_wounded_loses_to_firepower",
+   "posture": "stall"
+  },
+  {
+   "counter": null,
    "expect": [
     {
      "basis": "card",
@@ -661,36 +624,46 @@
      "threat_range": "6",
      "wounded": false
     }
-   ]
-  },
-  {
-   "name": "m10b_actor_plus1_pure",
-   "posture": "stall",
-   "counter": null,
+   ],
    "heroes": [
     {
-     "hero": "Han Solo",
-     "row": 0,
-     "profile": "Han Solo",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
      "attack_dice": 0,
      "health": 0,
-     "objective_actor": false
+     "hero": "Biv Bodhrik",
+     "loadout": {
+      "items": [
+       "item328"
+      ],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Biv Bodhrik",
+     "row": 0,
+     "wounded": false
     },
     {
-     "hero": "Han Solo Two",
-     "row": 1,
-     "profile": "Han Solo",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
      "attack_dice": 0,
      "health": 0,
-     "objective_actor": true
+     "hero": "Davith Elso",
+     "loadout": {
+      "items": [
+       "item328"
+      ],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Davith Elso",
+     "row": 1,
+     "wounded": false
     }
    ],
+   "name": "m10a_equal_investment_keeps_row",
+   "posture": "stall"
+  },
+  {
+   "counter": null,
    "expect": [
     {
      "basis": "objactor",
@@ -708,126 +681,162 @@
      "threat_econ": "105",
      "wounded": false
     }
-   ]
+   ],
+   "heroes": [
+    {
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "Han Solo",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": false,
+     "profile": "Han Solo",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "Han Solo Two",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": true,
+     "profile": "Han Solo",
+     "row": 1,
+     "wounded": false
+    }
+   ],
+   "name": "m10b_actor_plus1_pure",
+   "posture": "stall"
   },
   {
-   "name": "m11b_mixed_roster_common_basis",
-   "posture": "eliminate",
    "counter": null,
    "defense": [
     "White"
    ],
+   "expect": [
+    {
+     "basis": "card",
+     "hero": "MHD-19",
+     "marked": false,
+     "threat": "191/36",
+     "threat_econ": "191/36",
+     "wounded": false
+    },
+    {
+     "basis": "card",
+     "hero": "Fenn Signis",
+     "marked": false,
+     "threat": "17/15",
+     "threat_econ": "17/15",
+     "wounded": false
+    },
+    {
+     "basis": "card",
+     "hero": "Biv Bodhrik",
+     "marked": false,
+     "threat": "4/9",
+     "threat_econ": "4/9",
+     "wounded": false
+    },
+    {
+     "basis": "card",
+     "hero": "Gaarkhan",
+     "marked": false,
+     "threat": "0",
+     "threat_econ": "0",
+     "wounded": true
+    }
+   ],
    "heroes": [
     {
-     "hero": "Fenn Signis",
-     "row": 0,
-     "profile": "Fenn Signis",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6
-    },
-    {
-     "hero": "Gaarkhan",
-     "row": 1,
-     "profile": "Gaarkhan",
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6
-    },
-    {
-     "hero": "Biv Bodhrik",
-     "row": 2,
-     "profile": "Biv Bodhrik",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6
-    },
-    {
-     "hero": "MHD-19",
-     "row": 3,
-     "profile": "MHD-19",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
      "attack_dice": 2,
      "health": 6,
+     "hero": "Fenn Signis",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Fenn Signis",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Gaarkhan",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Gaarkhan",
+     "row": 1,
+     "wounded": true
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Biv Bodhrik",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Biv Bodhrik",
+     "row": 2,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "MHD-19",
      "loadout": {
       "items": [
        "item328"
       ],
       "skills": []
-     }
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "MHD-19",
+     "row": 3,
+     "wounded": false
     }
    ],
-   "expect": [
-     {
-      "basis": "card",
-      "hero": "MHD-19",
-      "marked": false,
-      "threat": "191/36",
-      "threat_econ": "191/36",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Fenn Signis",
-      "marked": false,
-      "threat": "17/15",
-      "threat_econ": "17/15",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Biv Bodhrik",
-      "marked": false,
-      "threat": "4/9",
-      "threat_econ": "4/9",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Gaarkhan",
-      "marked": false,
-      "threat": "0",
-      "threat_econ": "0",
-      "wounded": true
-     }
-    ]
+   "name": "m11b_mixed_roster_common_basis",
+   "posture": "eliminate"
   },
   {
-   "name": "m11b_equal_threat_investment_tie",
-   "p44_note": "P44 RE-RECORD (handverifiziert: Murne traegt item315 +3 Health, H=12 -> Faktor 12/15; 13/30*4/5=26/75 exakt, Fenn fuehrt weiter, Tie-Kette bleibt Fall-Kern. Vor P44 war die Zeile 13/30, Lebens-Abweichung war unbepreist.)",
-   "posture": "eliminate",
    "counter": null,
    "defense": [
     "Black"
    ],
-   "heroes": [
+   "expect": [
     {
+     "basis": "card",
      "hero": "Fenn Signis",
-     "row": 0,
-     "profile": "Fenn Signis",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6
+     "marked": false,
+     "threat": "14/15",
+     "threat_econ": "14/15",
+     "wounded": false
     },
     {
+     "basis": "card",
      "hero": "Murne Rin",
-     "row": 1,
-     "profile": "Murne Rin",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
+     "marked": false,
+     "threat": "26/75",
+     "threat_econ": "26/75",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
      "attack_dice": 2,
      "health": 6,
+     "hero": "Fenn Signis",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Fenn Signis",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Murne Rin",
      "loadout": {
       "items": [
        "item315"
@@ -835,67 +844,21 @@
       "skills": [
        "murne03"
       ]
-     }
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Murne Rin",
+     "row": 1,
+     "wounded": false
     }
    ],
-   "expect": [
-     {
-      "basis": "card",
-      "hero": "Fenn Signis",
-      "marked": false,
-      "threat": "14/15",
-      "threat_econ": "14/15",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Murne Rin",
-      "marked": false,
-      "threat": "26/75",
-      "threat_econ": "26/75",
-      "wounded": false
-     }
-    ]
+   "name": "m11b_equal_threat_investment_tie",
+   "p44_note": "P44 RE-RECORD (handverifiziert: Murne traegt item315 +3 Health, H=12 -> Faktor 12/15; 13/30*4/5=26/75 exakt, Fenn fuehrt weiter, Tie-Kette bleibt Fall-Kern. Vor P44 war die Zeile 13/30, Lebens-Abweichung war unbepreist.)",
+   "posture": "eliminate"
   },
   {
-   "name": "m11b_real_wound_runner",
    "comment": "M29 (T.-Ruling 06.11., Zwei-Ökonomien-Bande): jede Distanz = EIN Angriff mit der einen Waffe, die dort kämpfen kann - nie zwei Waffen in einem Angriff, aber auch nicht eine Waffe für alle Distanzen, wenn eine andere dort stärker ist. Diala traegt das Antike Lichtschwert (item303, Einsicht-Pool): Zelle 1 = Schwertschwung (mit +3 Aufpreis), Zelle 2 = ihr gedruckter GY+Reach-Schlag. Verwundet (gedruckte Schwertwürfel tauschen auf Blue+Red+Green): Operand 55/12 -> Bedrohung 116; gesund (Blue+Green+Yellow): 47/12 -> 115. best_pool druckt den Gewinner der Zelle 1 (Schwert). alt M27 (94/12er-Welt): Ein-Waffen-Gesetz las ihre Fäuste auf Zelle 2 ganz weg - zu unehrlich; alt M26 (116/115, gleiche Zahlen!): dort mischten ZUSÄTZLICH die Gewehre pro Zelle - Waffentausch ist tot, die Zwei-Ökonomien-Zellen bleiben.",
-   "posture": "protect",
    "counter": null,
-   "heroes": [
-    {
-     "hero": "Diala Passil",
-     "row": 0,
-     "profile": "Diala Passil",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6,
-     "loadout": {
-      "items": [
-       "item303"
-      ],
-      "skills": []
-     }
-    },
-    {
-     "hero": "Diala Passil",
-     "row": 1,
-     "profile": "Diala Passil",
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6,
-     "loadout": {
-      "items": [
-       "item303"
-      ],
-      "skills": []
-     }
-    }
-   ],
    "expect": [
     {
      "basis": "card",
@@ -923,99 +886,99 @@
      "threat_range": "2",
      "wounded": false
     }
-   ]
+   ],
+   "heroes": [
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Diala Passil",
+     "loadout": {
+      "items": [
+       "item303"
+      ],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Diala Passil",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Diala Passil",
+     "loadout": {
+      "items": [
+       "item303"
+      ],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Diala Passil",
+     "row": 1,
+     "wounded": true
+    }
+   ],
+   "name": "m11b_real_wound_runner",
+   "posture": "protect"
   },
   {
-   "name": "m11d_strain_full_flips_tie",
    "comment": "M11d flip pin: SAME two heroes as m11b_equal_threat_investment_tie (card threat 5/6 each, defense Black). Murne carries his FULL printed buffer (Foresight-like reactions cost 2 strain -> budget 2) -> he cannot pay his reactions this window: +8 (48/6) on the econ key ONLY makes him 53/6 and flips the 5/6 tie away from squad row. The empty half of the same-hero pair is the untouched canon: with strain absent (live-app state) the OLD case still ranks Murne-first by row, byte-identical (m11b_equal_threat_investment_tie unchanged). Threat itself stays 5/6 - the surcharge lands on threat_econ, after the objective-actor +1 slot, before the deterministic tie-chain.",
-   "posture": "eliminate",
    "counter": null,
    "defense": [
     "Black"
    ],
-   "heroes": [
+   "expect": [
     {
-     "hero": "Fenn Signis",
-     "row": 0,
-     "profile": "Fenn Signis",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6
+     "basis": "card",
+     "hero": "Murne Rin",
+     "marked": false,
+     "strain_druck": "8",
+     "threat": "13/30",
+     "threat_econ": "253/30",
+     "wounded": false
     },
     {
-     "hero": "Murne Rin",
-     "row": 1,
-     "profile": "Murne Rin",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6,
-     "strain_markers": 2
+     "basis": "card",
+     "hero": "Fenn Signis",
+     "marked": false,
+     "threat": "14/15",
+     "threat_econ": "14/15",
+     "wounded": false
     }
    ],
-   "expect": [
-     {
-      "basis": "card",
-      "hero": "Murne Rin",
-      "marked": false,
-      "strain_druck": "8",
-      "threat": "13/30",
-      "threat_econ": "253/30",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Fenn Signis",
-      "marked": false,
-      "threat": "14/15",
-      "threat_econ": "14/15",
-      "wounded": false
-     }
-    ]
+   "heroes": [
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Fenn Signis",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Fenn Signis",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Murne Rin",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Murne Rin",
+     "row": 1,
+     "strain_markers": 2,
+     "wounded": false
+    }
+   ],
+   "name": "m11d_strain_full_flips_tie",
+   "posture": "eliminate"
   },
   {
-   "name": "m11d_strain_below_buffer_and_capped",
    "comment": "M11d Signalform-Pins (defense None -> eliminate = Banden-Mittel operand): Biv unter Puffer -> kein strain_druck; CT-1701 am vollen Puffer -> strain_druck 8 gekappt. M25/M26-REBASE 06.11.: Werte aus dem Harness-Record (CT 23/9 = Banden-Mittel Gate 3 + gedruckte Barrage-Zusatzanteile M25; Drokkatta/Biv 7/6), unabhaengig per Port verifiziert (tools/m19_band_average_verify.py). Rangordnung unveraendert.",
-   "posture": "eliminate",
    "counter": null,
    "defense": null,
-   "heroes": [
-    {
-     "hero": "Drokkatta",
-     "row": 0,
-     "profile": "Drokkatta",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6
-    },
-    {
-     "hero": "Biv Bodhrik",
-     "row": 1,
-     "profile": "Biv Bodhrik",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6,
-     "strain_markers": 2
-    },
-    {
-     "hero": "CT-1701",
-     "row": 2,
-     "profile": "CT-1701",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6,
-     "strain_markers": 2
-    }
-   ],
    "expect": [
     {
      "basis": "card",
@@ -1042,292 +1005,302 @@
      "threat_econ": "7/6",
      "wounded": false
     }
-   ]
-  },
-  {
-   "name": "m11d_marks_and_wounded_outrank_pressure",
-   "comment": "M29: dieselbe gemischte Zellenrechnung wie m11b - und die Rangordnung bleibt das Gesetz: die MARKIERTE gesunde Zeile (115) führt vor der unmarkierten verwundeten (116), weil Markierung und Druck (strain_druck 8) vor der nackten Zahl stehen. Fenn traegt dasselbe Lichtschwert: Zelle 1 = Einsicht-Schwung, Zellen 2-5 = seine Blue+Green-Pistole -> Operand 5/2 -> Bedrohung 83 = exakt der alte M26-Wert: Das Zwei-Ökonomien-Gesetz steckte schon in M26, nur unsauber (dort tauschten auch die Gewehre pro Zelle - M19-Artefakt, tot).",
-   "posture": "protect",
-   "counter": null,
-   "defense": null,
+   ],
    "heroes": [
     {
-     "hero": "Diala Passil",
-     "row": 0,
-     "profile": "Diala Passil",
-     "wounded": false,
-     "marks": 1,
-     "marked_round": 3,
      "attack_dice": 2,
      "health": 6,
-     "loadout": {
-      "items": [
-       "item303"
-      ],
-      "skills": []
-     },
-     "strain_markers": 3
-    },
-    {
-     "hero": "Diala Passil",
-     "row": 1,
-     "profile": "Diala Passil",
-     "wounded": true,
-     "marks": 0,
+     "hero": "Drokkatta",
      "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6,
-     "loadout": {
-      "items": [
-       "item303"
-      ],
-      "skills": []
-     }
+     "marks": 0,
+     "profile": "Drokkatta",
+     "row": 0,
+     "wounded": false
     },
     {
-     "hero": "Fenn Signis",
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Biv Bodhrik",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Biv Bodhrik",
+     "row": 1,
+     "strain_markers": 2,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "CT-1701",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "CT-1701",
      "row": 2,
-     "profile": "Fenn Signis",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
+     "strain_markers": 2,
+     "wounded": false
+    }
+   ],
+   "name": "m11d_strain_below_buffer_and_capped",
+   "posture": "eliminate"
+  },
+  {
+   "comment": "M29: dieselbe gemischte Zellenrechnung wie m11b - und die Rangordnung bleibt das Gesetz: die MARKIERTE gesunde Zeile (115) führt vor der unmarkierten verwundeten (116), weil Markierung und Druck (strain_druck 8) vor der nackten Zahl stehen. Fenn traegt dasselbe Lichtschwert: Zelle 1 = Einsicht-Schwung, Zellen 2-5 = seine Blue+Green-Pistole -> Operand 5/2 -> Bedrohung 83 = exakt der alte M26-Wert: Das Zwei-Ökonomien-Gesetz steckte schon in M26, nur unsauber (dort tauschten auch die Gewehre pro Zelle - M19-Artefakt, tot).",
+   "counter": null,
+   "defense": null,
+   "expect": [
+    {
+     "basis": "mark",
+     "best_pool": "Blue+Green+Yellow",
+     "hero": "Diala Passil",
+     "marked": true,
+     "strain_druck": "8",
+     "threat": "115",
+     "threat_band": "2",
+     "threat_damage": "47/12",
+     "threat_econ": "123",
+     "threat_energy": "3/2",
+     "threat_range": "2",
+     "wounded": false
+    },
+    {
+     "basis": "card",
+     "best_pool": "Blue+Red+Green",
+     "hero": "Diala Passil",
+     "marked": false,
+     "threat": "116",
+     "threat_band": "1",
+     "threat_damage": "55/12",
+     "threat_econ": "116",
+     "threat_energy": "3/2",
+     "threat_range": "2",
+     "wounded": true
+    },
+    {
+     "basis": "card",
+     "best_pool": "Blue+Green",
+     "hero": "Fenn Signis",
+     "marked": false,
+     "threat": "83",
+     "threat_band": "2",
+     "threat_damage": "5/2",
+     "threat_econ": "83",
+     "threat_energy": "3/5",
+     "threat_explosion": "1/2",
+     "threat_range": "5",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
      "attack_dice": 2,
      "health": 6,
+     "hero": "Diala Passil",
      "loadout": {
       "items": [
        "item303"
       ],
       "skills": []
-     }
+     },
+     "marked_round": 3,
+     "marks": 1,
+     "profile": "Diala Passil",
+     "row": 0,
+     "strain_markers": 3,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Diala Passil",
+     "loadout": {
+      "items": [
+       "item303"
+      ],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Diala Passil",
+     "row": 1,
+     "wounded": true
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Fenn Signis",
+     "loadout": {
+      "items": [
+       "item303"
+      ],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Fenn Signis",
+     "row": 2,
+     "wounded": false
     }
    ],
-   "expect": [
-     {
-      "basis": "mark",
-      "best_pool": "Blue+Green+Yellow",
-      "hero": "Diala Passil",
-      "marked": true,
-      "strain_druck": "8",
-      "threat": "115",
-      "threat_band": "2",
-      "threat_damage": "47/12",
-      "threat_econ": "123",
-      "threat_energy": "3/2",
-      "threat_range": "2",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "best_pool": "Blue+Red+Green",
-      "hero": "Diala Passil",
-      "marked": false,
-      "threat": "116",
-      "threat_band": "1",
-      "threat_damage": "55/12",
-      "threat_econ": "116",
-      "threat_energy": "3/2",
-      "threat_range": "2",
-      "wounded": true
-     },
-     {
-      "basis": "card",
-      "best_pool": "Blue+Green",
-      "hero": "Fenn Signis",
-      "marked": false,
-      "threat": "83",
-      "threat_band": "2",
-      "threat_damage": "5/2",
-      "threat_econ": "83",
-      "threat_energy": "3/5",
-      "threat_explosion": "1/2",
-      "threat_range": "5",
-      "wounded": false
-     }
-    ]
+   "name": "m11d_marks_and_wounded_outrank_pressure",
+   "posture": "protect"
   },
   {
-   "name": "m11h_prior_rounds_flip_the_tie",
    "comment": "M11h flip pin (a): SAME pair as m11d_strain_full_flips_tie, but the prior is ROUND math, not marker knowledge - Murne has completed 2 activations (r = his printed buffer B = 2, healthy endurance 4 -> reachable ceiling U = min(2,4) = 2). Aggressive play spends ~1 strain reaction per round, so his reaction budget is PROBABLY spent: +8 on the econ key (5/6 -> 53/6) flips the tie away from squad row - the same one-place lift as the M11d full-buffer flip, WITHOUT any marker being tracked. The strain_druck key is ABSENT (no marker source); strain_druck_unscharf is the honest, fuzzy stamp.",
-   "posture": "eliminate",
    "counter": null,
    "defense": [
     "Black"
    ],
-   "heroes": [
+   "expect": [
     {
-     "hero": "Fenn Signis",
-     "row": 0,
-     "profile": "Fenn Signis",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6
+     "basis": "card",
+     "hero": "Murne Rin",
+     "marked": false,
+     "strain_druck_unscharf": "8",
+     "threat": "13/30",
+     "threat_econ": "253/30",
+     "wounded": false
     },
     {
-     "hero": "Murne Rin",
-     "row": 1,
-     "profile": "Murne Rin",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6,
-     "runden": 2
+     "basis": "card",
+     "hero": "Fenn Signis",
+     "marked": false,
+     "threat": "14/15",
+     "threat_econ": "14/15",
+     "wounded": false
     }
    ],
-   "expect": [
-     {
-      "basis": "card",
-      "hero": "Murne Rin",
-      "marked": false,
-      "strain_druck_unscharf": "8",
-      "threat": "13/30",
-      "threat_econ": "253/30",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Fenn Signis",
-      "marked": false,
-      "threat": "14/15",
-      "threat_econ": "14/15",
-      "wounded": false
-     }
-    ]
+   "heroes": [
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Fenn Signis",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Fenn Signis",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Murne Rin",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Murne Rin",
+     "row": 1,
+     "runden": 2,
+     "wounded": false
+    }
+   ],
+   "name": "m11h_prior_rounds_flip_the_tie",
+   "posture": "eliminate"
   },
   {
-   "name": "m11h_prior_half_stage_lifts_tie",
    "comment": "M11h half stage: r=1 of Murne's U=2 ceiling (>= ceil(2/2), < 2) -> +4 only: 5/6 -> 29/6, which already flips THIS tie (the +8 M11d case pins the full stage; the +4 still never outranks a >8 econ gap - lighter than the exact rule's full fire, exactly as designed). Key strain_druck_unscharf = 4, strain_druck stays absent.",
-   "posture": "eliminate",
    "counter": null,
    "defense": [
     "Black"
    ],
-   "heroes": [
+   "expect": [
     {
-     "hero": "Fenn Signis",
-     "row": 0,
-     "profile": "Fenn Signis",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6
+     "basis": "card",
+     "hero": "Murne Rin",
+     "marked": false,
+     "strain_druck_unscharf": "4",
+     "threat": "13/30",
+     "threat_econ": "133/30",
+     "wounded": false
     },
     {
-     "hero": "Murne Rin",
-     "row": 1,
-     "profile": "Murne Rin",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6,
-     "runden": 1
+     "basis": "card",
+     "hero": "Fenn Signis",
+     "marked": false,
+     "threat": "14/15",
+     "threat_econ": "14/15",
+     "wounded": false
     }
    ],
-   "expect": [
-     {
-      "basis": "card",
-      "hero": "Murne Rin",
-      "marked": false,
-      "strain_druck_unscharf": "4",
-      "threat": "13/30",
-      "threat_econ": "133/30",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Fenn Signis",
-      "marked": false,
-      "threat": "14/15",
-      "threat_econ": "14/15",
-      "wounded": false
-     }
-    ]
+   "heroes": [
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Fenn Signis",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Fenn Signis",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Murne Rin",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Murne Rin",
+     "row": 1,
+     "runden": 1,
+     "wounded": false
+    }
+   ],
+   "name": "m11h_prior_half_stage_lifts_tie",
+   "posture": "eliminate"
   },
   {
-   "name": "m11h_round_zero_is_today",
    "comment": "M11h canon pin (b): r = 0 for BOTH heroes (mission round 1 / no completed activation) -> prior level 0 emits NO dict key: this is byte-identical to the pre-M11h tie canon (same pair, same rows as m11d_strain_full_flips_tie's untouched half) - squad row orders it. Every EXISTING case in this file carries no runden and defaults to r=0, so the whole pre-M11h canon passing untouched is the mechanized bit-identity proof.",
-   "posture": "eliminate",
    "counter": null,
    "defense": [
     "Black"
    ],
-   "heroes": [
+   "expect": [
     {
+     "basis": "card",
      "hero": "Fenn Signis",
-     "row": 0,
-     "profile": "Fenn Signis",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6,
-     "runden": 0
+     "marked": false,
+     "threat": "14/15",
+     "threat_econ": "14/15",
+     "wounded": false
     },
     {
+     "basis": "card",
      "hero": "Murne Rin",
-     "row": 1,
-     "profile": "Murne Rin",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6,
-     "runden": 0
+     "marked": false,
+     "threat": "13/30",
+     "threat_econ": "13/30",
+     "wounded": false
     }
    ],
-   "expect": [
-     {
-      "basis": "card",
-      "hero": "Fenn Signis",
-      "marked": false,
-      "threat": "14/15",
-      "threat_econ": "14/15",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Murne Rin",
-      "marked": false,
-      "threat": "13/30",
-      "threat_econ": "13/30",
-      "wounded": false
-     }
-    ]
+   "heroes": [
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Fenn Signis",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Fenn Signis",
+     "row": 0,
+     "runden": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Murne Rin",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Murne Rin",
+     "row": 1,
+     "runden": 0,
+     "wounded": false
+    }
+   ],
+   "name": "m11h_round_zero_is_today",
+   "posture": "eliminate"
   },
   {
-   "name": "m11h_no_buffer_pair_stays_silent",
    "comment": "M11h silence pin (c): Onar Koma and Tress Hacnua print NO strain reactions (budget 0) - after 5/3 completed activations the prior STILL does not fire (null = no buffer, never a stage): no strain key on either row, pure printed-card economy ranks them, exactly the pre-M11h values.",
-   "posture": "eliminate",
    "counter": null,
    "defense": null,
-   "heroes": [
-    {
-     "hero": "Onar Koma",
-     "row": 0,
-     "profile": "Onar Koma",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6,
-     "runden": 5
-    },
-    {
-     "hero": "Tress Hacnua",
-     "row": 1,
-     "profile": "Tress Hacnua",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6,
-     "runden": 3
-    }
-   ],
    "expect": [
     {
      "basis": "card",
@@ -1345,122 +1318,112 @@
      "threat_econ": "1/3",
      "wounded": false
     }
-   ]
+   ],
+   "heroes": [
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Onar Koma",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Onar Koma",
+     "row": 0,
+     "runden": 5,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Tress Hacnua",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Tress Hacnua",
+     "row": 1,
+     "runden": 3,
+     "wounded": false
+    }
+   ],
+   "name": "m11h_no_buffer_pair_stays_silent",
+   "posture": "eliminate"
   },
   {
-   "name": "m11h_max_not_sum",
    "comment": "M11h combination law pin (d): the app today has ONE strain source at a time (markers are not tracked), so this simultaneity is the future-clean definition: exact M11d rule AND fuzzy prior fire on the same hero -> the econ surcharge is MAX, never the sum. Row 1: markers 2 = full buffer AND r=2 = full ceiling -> strain_druck 8 + strain_druck_unscharf 8, econ 53/6 (a sum would print 61/6 - it must not). Row 2: exact full buffer + fuzzy HALF stage -> strain_druck 8 + strain_druck_unscharf 4, econ STILL 53/6 (the exact fire subsumes the prior, no double count). Rows then order by the untouched tie chain (row 1 before row 2).",
-   "posture": "eliminate",
    "counter": null,
    "defense": [
     "Black"
    ],
-   "heroes": [
+   "expect": [
     {
+     "basis": "card",
+     "hero": "Murne Rin",
+     "marked": false,
+     "strain_druck": "8",
+     "strain_druck_unscharf": "8",
+     "threat": "13/30",
+     "threat_econ": "253/30",
+     "wounded": false
+    },
+    {
+     "basis": "card",
+     "hero": "Murne Rin",
+     "marked": false,
+     "strain_druck": "8",
+     "strain_druck_unscharf": "4",
+     "threat": "13/30",
+     "threat_econ": "253/30",
+     "wounded": false
+    },
+    {
+     "basis": "card",
      "hero": "Fenn Signis",
-     "row": 0,
-     "profile": "Fenn Signis",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6
-    },
-    {
-     "hero": "Murne Rin",
-     "row": 1,
-     "profile": "Murne Rin",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6,
-     "runden": 2,
-     "strain_markers": 2
-    },
-    {
-     "hero": "Murne Rin",
-     "row": 2,
-     "profile": "Murne Rin",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6,
-     "runden": 1,
-     "strain_markers": 2
+     "marked": false,
+     "threat": "14/15",
+     "threat_econ": "14/15",
+     "wounded": false
     }
    ],
-   "expect": [
-     {
-      "basis": "card",
-      "hero": "Murne Rin",
-      "marked": false,
-      "strain_druck": "8",
-      "strain_druck_unscharf": "8",
-      "threat": "13/30",
-      "threat_econ": "253/30",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Murne Rin",
-      "marked": false,
-      "strain_druck": "8",
-      "strain_druck_unscharf": "4",
-      "threat": "13/30",
-      "threat_econ": "253/30",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Fenn Signis",
-      "marked": false,
-      "threat": "14/15",
-      "threat_econ": "14/15",
-      "wounded": false
-     }
-    ]
+   "heroes": [
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Fenn Signis",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Fenn Signis",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Murne Rin",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Murne Rin",
+     "row": 1,
+     "runden": 2,
+     "strain_markers": 2,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Murne Rin",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Murne Rin",
+     "row": 2,
+     "runden": 1,
+     "strain_markers": 2,
+     "wounded": false
+    }
+   ],
+   "name": "m11h_max_not_sum",
+   "posture": "eliminate"
   },
   {
-   "name": "p19_engaged_round_tiebreak",
-   "posture": "eliminate",
-   "counter": null,
    "comment": "Player-19: two ENGAGED heroes (feed actor + strike credits both raise the tier) - the more recent engagement leads, whatever the row order says (Lokaku sat in the counter slot; Jyn just struck the mission figure).",
-   "heroes": [
-    {
-     "hero": "Jyn Odan",
-     "row": 2,
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 3,
-     "health": 6,
-     "objective_actor": true,
-     "engaged_round": 5
-    },
-    {
-     "hero": "Lokaku",
-     "row": 0,
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 3,
-     "health": 6,
-     "objective_actor": true,
-     "engaged_round": 3
-    },
-    {
-     "hero": "Verena Talos",
-     "row": 1,
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 3,
-     "health": 6,
-     "objective_actor": false
-    }
-   ],
+   "counter": null,
    "expect": [
     {
      "basis": "objactor",
@@ -1486,472 +1449,478 @@
      "threat_econ": "1",
      "wounded": false
     }
-   ]
-  },
-  {
-   "name": "p19_equal_dice_dearer_gear_leads",
-   "comment": "M27 haertet den Fall ehrlich aus: Verena kauft item108, MHD-19 item109 - BEIDE GY-Gewehre (Typ O). Der Argmax ueber {Grundwaffe Blue+Yellow (Reiche 4), GY-Kauf} rechnet fuer beide Helden denselben Sieger: die gedruckte BY-Standardwaffe - GYs hohe Schadenwuerfel bezahlt das Paarungsgesetz mit der schwachen Genauigkeit, ueber das Band gemittelt verliert sie gegen beide gekauften Gewehre. threat = 1 fuer beide -> reicher Gleichstand; der eqIndex/Preis-Key haelt Verena (die teuere Investition) vorn. alt (M22/M26): 51/40 vs 73/80 - der Preisanteil entschied ueber den Waffenschnitt, nicht die Waffe selbst. Kasus-Beweis bleibt: Gleichstand -> Preisordnung.",
-   "posture": "eliminate",
-   "counter": null,
+   ],
    "heroes": [
     {
-     "hero": "Verena Talos",
-     "row": 1,
-     "profile": "Verena Talos",
-     "wounded": false,
-     "marks": 0,
+     "attack_dice": 3,
+     "engaged_round": 5,
+     "health": 6,
+     "hero": "Jyn Odan",
      "marked_round": 0,
+     "marks": 0,
+     "objective_actor": true,
+     "row": 2,
+     "wounded": false
+    },
+    {
+     "attack_dice": 3,
+     "engaged_round": 3,
+     "health": 6,
+     "hero": "Lokaku",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": true,
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 3,
+     "health": 6,
+     "hero": "Verena Talos",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": false,
+     "row": 1,
+     "wounded": false
+    }
+   ],
+   "name": "p19_engaged_round_tiebreak",
+   "posture": "eliminate"
+  },
+  {
+   "comment": "M27 haertet den Fall ehrlich aus: Verena kauft item108, MHD-19 item109 - BEIDE GY-Gewehre (Typ O). Der Argmax ueber {Grundwaffe Blue+Yellow (Reiche 4), GY-Kauf} rechnet fuer beide Helden denselben Sieger: die gedruckte BY-Standardwaffe - GYs hohe Schadenwuerfel bezahlt das Paarungsgesetz mit der schwachen Genauigkeit, ueber das Band gemittelt verliert sie gegen beide gekauften Gewehre. threat = 1 fuer beide -> reicher Gleichstand; der eqIndex/Preis-Key haelt Verena (die teuere Investition) vorn. alt (M22/M26): 51/40 vs 73/80 - der Preisanteil entschied ueber den Waffenschnitt, nicht die Waffe selbst. Kasus-Beweis bleibt: Gleichstand -> Preisordnung.",
+   "counter": null,
+   "expect": [
+    {
+     "basis": "card",
+     "hero": "Verena Talos",
+     "marked": false,
+     "threat": "1",
+     "threat_econ": "1",
+     "wounded": false
+    },
+    {
+     "basis": "card",
+     "hero": "MHD-19",
+     "marked": false,
+     "threat": "1",
+     "threat_econ": "1",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
      "attack_dice": 0,
      "health": 0,
+     "hero": "Verena Talos",
      "loadout": {
       "items": [
        "item108"
       ],
       "skills": []
-     }
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Verena Talos",
+     "row": 1,
+     "wounded": false
     },
     {
-     "hero": "MHD-19",
-     "row": 0,
-     "profile": "MHD-19",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
      "attack_dice": 0,
      "health": 0,
+     "hero": "MHD-19",
      "loadout": {
       "items": [
        "item109"
       ],
       "skills": []
-     }
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "MHD-19",
+     "row": 0,
+     "wounded": false
     }
    ],
-   "expect": [
-    {
-     "basis": "card",
-     "hero": "Verena Talos",
-     "marked": false,
-     "threat": "1",
-     "threat_econ": "1",
-     "wounded": false
-    },
-    {
-     "basis": "card",
-     "hero": "MHD-19",
-     "marked": false,
-     "threat": "1",
-     "threat_econ": "1",
-     "wounded": false
-    }
-   ]
+   "name": "p19_equal_dice_dearer_gear_leads",
+   "posture": "eliminate"
   },
   {
-   "name": "reaction_on",
    "_comment": "R-D reaction_on (Konzept eventreaktionen v1.2 par.2.3, T.-Punkt 3a; alt->neu: alt lief Gaarkhan als verwundeter Economy-Dritter, neu fuehrt er - sein Schuss auf die aktivierte Gruppe fiel in DIESER Runde in ein offenes Heldenfenster (R-A Feed-Attribution LastShotHero/LastShotRound), also setzt der Kern den reaktion-Key genau fuer diese Aktivierung. Der Key reiht NACH mark (Designierung des Menschen am Thron bleibt Koenig - hier unmarkiert) und VOR der counter/Economy-Ebene. Basis-Token 'reaktion' + AsDict-Key 'reaktion' reiten NUR auf dieser Zeile (record discipline); alle andern Zeilen canon-idential. Skill rung 2 = S2 (Key laeuft ab S2 wie R1). expect via --record, reviewed.",
-   "posture": "eliminate",
    "counter": null,
-   "reaction": {
-    "skill": 2,
-    "view_round": 4,
-    "objective": "Defeat the rebels.",
-    "group_id": "DG031",
-    "display": "Reinforced Patrol",
-    "shot_hero": "Gaarkhan",
-    "shot_round": 4,
-    "pattern": "hunter",
-    "key": "Gaarkhan"
-   },
-   "heroes": [
+   "expect": [
     {
-     "hero": "Han Solo",
-     "row": 0,
-     "profile": "Han Solo",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 3,
-     "health": 6
-    },
-    {
+     "basis": "reaktion",
      "hero": "Gaarkhan",
-     "row": 1,
-     "profile": "Gaarkhan",
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 4,
-     "health": 6
+     "marked": false,
+     "reaktion": true,
+     "threat": "5/6",
+     "threat_econ": "5/3",
+     "wounded": true
     },
     {
+     "basis": "economy",
+     "hero": "Han Solo",
+     "marked": false,
+     "threat": "7/2",
+     "threat_econ": "7/2",
+     "wounded": false
+    },
+    {
+     "basis": "card",
      "hero": "Fenn Signis",
-     "row": 2,
-     "profile": "Fenn Signis",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6
+     "marked": false,
+     "threat": "19/10",
+     "threat_econ": "19/10",
+     "wounded": false
     },
     {
+     "basis": "proxy",
      "hero": "Squad Stranger",
-     "row": 3,
-     "profile": null,
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 5,
-     "health": 4
+     "marked": false,
+     "threat": null,
+     "threat_econ": null,
+     "wounded": true
     }
    ],
-   "expect": [
-     {
-      "basis": "reaktion",
-      "hero": "Gaarkhan",
-      "marked": false,
-      "reaktion": true,
-      "threat": "5/6",
-      "threat_econ": "5/3",
-      "wounded": true
-     },
-     {
-      "basis": "economy",
-      "hero": "Han Solo",
-      "marked": false,
-      "threat": "7/2",
-      "threat_econ": "7/2",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Fenn Signis",
-      "marked": false,
-      "threat": "19/10",
-      "threat_econ": "19/10",
-      "wounded": false
-     },
-     {
-      "basis": "proxy",
-      "hero": "Squad Stranger",
-      "marked": false,
-      "threat": null,
-      "threat_econ": null,
-      "wounded": true
-     }
-    ]
+   "heroes": [
+    {
+     "attack_dice": 3,
+     "health": 6,
+     "hero": "Han Solo",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Han Solo",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 4,
+     "health": 6,
+     "hero": "Gaarkhan",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Gaarkhan",
+     "row": 1,
+     "wounded": true
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Fenn Signis",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Fenn Signis",
+     "row": 2,
+     "wounded": false
+    },
+    {
+     "attack_dice": 5,
+     "health": 4,
+     "hero": "Squad Stranger",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": null,
+     "row": 3,
+     "wounded": true
+    }
+   ],
+   "name": "reaction_on",
+   "posture": "eliminate",
+   "reaction": {
+    "display": "Reinforced Patrol",
+    "group_id": "DG031",
+    "key": "Gaarkhan",
+    "objective": "Defeat the rebels.",
+    "pattern": "hunter",
+    "shot_hero": "Gaarkhan",
+    "shot_round": 4,
+    "skill": 2,
+    "view_round": 4
+   }
   },
   {
-   "name": "reaction_guard_exception",
    "_comment": "R-D reaction_guard_exception (WACH-AUSNAHME, T.-Formulierung): gleiche Schuss-Lage wie reaction_on, aber die aktivierte Gruppe IST Wach-Ankergruppe am Missionsziel - Guardhold-Deskriptor: der Missionsziel-Text nennt die Figur ('Besiegt Ivan Talos.', Player-19-Gesetz, Wiederverwendung statt Parallelgesetz). Kein reaktion-Key; die Gruppe schaetzt stattdessen die groesste Bedrohung FUERS MISSIONSZIEL - der normale Rank-Kopf (Han Solo, Economy) fuehrt wie in eliminate_economy (expect zahlgleich zu dem Canon-Fall, Begruendung alt->neu: Null-Key == Altpfad).",
-   "posture": "eliminate",
    "counter": null,
+   "expect": [
+    {
+     "basis": "economy",
+     "hero": "Han Solo",
+     "marked": false,
+     "threat": "7/2",
+     "threat_econ": "7/2",
+     "wounded": false
+    },
+    {
+     "basis": "card",
+     "hero": "Fenn Signis",
+     "marked": false,
+     "threat": "19/10",
+     "threat_econ": "19/10",
+     "wounded": false
+    },
+    {
+     "basis": "card",
+     "hero": "Gaarkhan",
+     "marked": false,
+     "threat": "5/6",
+     "threat_econ": "5/3",
+     "wounded": true
+    },
+    {
+     "basis": "proxy",
+     "hero": "Squad Stranger",
+     "marked": false,
+     "threat": null,
+     "threat_econ": null,
+     "wounded": true
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 3,
+     "health": 6,
+     "hero": "Han Solo",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Han Solo",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 4,
+     "health": 6,
+     "hero": "Gaarkhan",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Gaarkhan",
+     "row": 1,
+     "wounded": true
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Fenn Signis",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Fenn Signis",
+     "row": 2,
+     "wounded": false
+    },
+    {
+     "attack_dice": 5,
+     "health": 4,
+     "hero": "Squad Stranger",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": null,
+     "row": 3,
+     "wounded": true
+    }
+   ],
+   "name": "reaction_guard_exception",
+   "posture": "eliminate",
    "reaction": {
-    "skill": 3,
-    "view_round": 4,
-    "objective": "Besiegt Ivan Talos. Er darf nicht entkommen.",
-    "group_id": "DG055",
     "display": "Ivan Talos",
+    "group_id": "DG055",
+    "key": null,
+    "objective": "Besiegt Ivan Talos. Er darf nicht entkommen.",
+    "pattern": "hunter",
     "shot_hero": "Gaarkhan",
     "shot_round": 4,
-    "pattern": "hunter",
-    "key": null
-   },
-   "heroes": [
-    {
-     "hero": "Han Solo",
-     "row": 0,
-     "profile": "Han Solo",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 3,
-     "health": 6
-    },
-    {
-     "hero": "Gaarkhan",
-     "row": 1,
-     "profile": "Gaarkhan",
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 4,
-     "health": 6
-    },
-    {
-     "hero": "Fenn Signis",
-     "row": 2,
-     "profile": "Fenn Signis",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6
-    },
-    {
-     "hero": "Squad Stranger",
-     "row": 3,
-     "profile": null,
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 5,
-     "health": 4
-    }
-   ],
-   "expect": [
-     {
-      "basis": "economy",
-      "hero": "Han Solo",
-      "marked": false,
-      "threat": "7/2",
-      "threat_econ": "7/2",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Fenn Signis",
-      "marked": false,
-      "threat": "19/10",
-      "threat_econ": "19/10",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Gaarkhan",
-      "marked": false,
-      "threat": "5/6",
-      "threat_econ": "5/3",
-      "wounded": true
-     },
-     {
-      "basis": "proxy",
-      "hero": "Squad Stranger",
-      "marked": false,
-      "threat": null,
-      "threat_econ": null,
-      "wounded": true
-     }
-    ]
+    "skill": 3,
+    "view_round": 4
+   }
   },
   {
-   "name": "reaction_s1_blind",
    "_comment": "R-D reaction_s1_blind (Skill-Gate analog R-C, T.-Begrundung 04.11.: Fokus ist KEIN Reihenfolge-Thema - der Key bekommt kein eigenes Gate, er reitet exakt R1s Boden: die ganze Reaktionsschicht startet ab S2, S1 bleibt blind = offengelegtes Handicap). Schuss-Lage wie reaction_on, rung 1 -> Key null -> canon Reihenfolge wie eliminate_economy (expect zahlgleich; Begruendung alt->neu: blinder Modus == Altpfad).",
-   "posture": "eliminate",
    "counter": null,
-   "reaction": {
-    "skill": 1,
-    "view_round": 4,
-    "objective": "Defeat the rebels.",
-    "group_id": "DG031",
-    "display": "Reinforced Patrol",
-    "shot_hero": "Gaarkhan",
-    "shot_round": 4,
-    "pattern": "hunter",
-    "key": null
-   },
-   "heroes": [
+   "expect": [
     {
+     "basis": "economy",
      "hero": "Han Solo",
-     "row": 0,
-     "profile": "Han Solo",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 3,
-     "health": 6
+     "marked": false,
+     "threat": "7/2",
+     "threat_econ": "7/2",
+     "wounded": false
     },
     {
-     "hero": "Gaarkhan",
-     "row": 1,
-     "profile": "Gaarkhan",
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 4,
-     "health": 6
-    },
-    {
+     "basis": "card",
      "hero": "Fenn Signis",
-     "row": 2,
-     "profile": "Fenn Signis",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6
+     "marked": false,
+     "threat": "19/10",
+     "threat_econ": "19/10",
+     "wounded": false
     },
     {
+     "basis": "card",
+     "hero": "Gaarkhan",
+     "marked": false,
+     "threat": "5/6",
+     "threat_econ": "5/3",
+     "wounded": true
+    },
+    {
+     "basis": "proxy",
      "hero": "Squad Stranger",
-     "row": 3,
-     "profile": null,
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 5,
-     "health": 4
+     "marked": false,
+     "threat": null,
+     "threat_econ": null,
+     "wounded": true
     }
    ],
-   "expect": [
-     {
-      "basis": "economy",
-      "hero": "Han Solo",
-      "marked": false,
-      "threat": "7/2",
-      "threat_econ": "7/2",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Fenn Signis",
-      "marked": false,
-      "threat": "19/10",
-      "threat_econ": "19/10",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Gaarkhan",
-      "marked": false,
-      "threat": "5/6",
-      "threat_econ": "5/3",
-      "wounded": true
-     },
-     {
-      "basis": "proxy",
-      "hero": "Squad Stranger",
-      "marked": false,
-      "threat": null,
-      "threat_econ": null,
-      "wounded": true
-     }
-    ]
+   "heroes": [
+    {
+     "attack_dice": 3,
+     "health": 6,
+     "hero": "Han Solo",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Han Solo",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 4,
+     "health": 6,
+     "hero": "Gaarkhan",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Gaarkhan",
+     "row": 1,
+     "wounded": true
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Fenn Signis",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Fenn Signis",
+     "row": 2,
+     "wounded": false
+    },
+    {
+     "attack_dice": 5,
+     "health": 4,
+     "hero": "Squad Stranger",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": null,
+     "row": 3,
+     "wounded": true
+    }
+   ],
+   "name": "reaction_s1_blind",
+   "posture": "eliminate",
+   "reaction": {
+    "display": "Reinforced Patrol",
+    "group_id": "DG031",
+    "key": null,
+    "objective": "Defeat the rebels.",
+    "pattern": "hunter",
+    "shot_hero": "Gaarkhan",
+    "shot_round": 4,
+    "skill": 1,
+    "view_round": 4
+   }
   },
   {
-   "name": "canon_null",
    "_comment": "R-D canon_null (Byte-Identitaets-Nachweis gegen den alten Fixture-Hash): identischer Canon-Fall eliminate_economy, diesmal ABER durch den R-D Codepfad - reaction-Key aktiv aufgebaut (Schuss in Runde 3, view.Runde 4 -> Key mit dieser Aktivierung konsumiert, kein Nachzieh-Effekt) und Rank explizit mit null-Key aufgerufen. expect = eliminate_economy expect WORTLICH (kein Feld geruehrt); zusaetzlich beweist der Git-Diff, dass alle 23 Altfaelle unveraendert durch die neue 8-Argument-Rufstelle laufen (Default null = Altpfad).",
-   "posture": "eliminate",
    "counter": null,
+   "expect": [
+    {
+     "basis": "economy",
+     "hero": "Han Solo",
+     "marked": false,
+     "threat": "7/2",
+     "threat_econ": "7/2",
+     "wounded": false
+    },
+    {
+     "basis": "card",
+     "hero": "Fenn Signis",
+     "marked": false,
+     "threat": "19/10",
+     "threat_econ": "19/10",
+     "wounded": false
+    },
+    {
+     "basis": "card",
+     "hero": "Gaarkhan",
+     "marked": false,
+     "threat": "5/6",
+     "threat_econ": "5/3",
+     "wounded": true
+    },
+    {
+     "basis": "proxy",
+     "hero": "Squad Stranger",
+     "marked": false,
+     "threat": null,
+     "threat_econ": null,
+     "wounded": true
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 3,
+     "health": 6,
+     "hero": "Han Solo",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Han Solo",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 4,
+     "health": 6,
+     "hero": "Gaarkhan",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Gaarkhan",
+     "row": 1,
+     "wounded": true
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Fenn Signis",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Fenn Signis",
+     "row": 2,
+     "wounded": false
+    },
+    {
+     "attack_dice": 5,
+     "health": 4,
+     "hero": "Squad Stranger",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": null,
+     "row": 3,
+     "wounded": true
+    }
+   ],
+   "name": "canon_null",
+   "posture": "eliminate",
    "reaction": {
-    "skill": 2,
-    "view_round": 4,
-    "objective": "Defeat the rebels.",
-    "group_id": "DG031",
     "display": "Reinforced Patrol",
+    "group_id": "DG031",
+    "key": null,
+    "objective": "Defeat the rebels.",
+    "pattern": "hunter",
     "shot_hero": "Gaarkhan",
     "shot_round": 3,
-    "pattern": "hunter",
-    "key": null
-   },
-   "heroes": [
-    {
-     "hero": "Han Solo",
-     "row": 0,
-     "profile": "Han Solo",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 3,
-     "health": 6
-    },
-    {
-     "hero": "Gaarkhan",
-     "row": 1,
-     "profile": "Gaarkhan",
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 4,
-     "health": 6
-    },
-    {
-     "hero": "Fenn Signis",
-     "row": 2,
-     "profile": "Fenn Signis",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 6
-    },
-    {
-     "hero": "Squad Stranger",
-     "row": 3,
-     "profile": null,
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 5,
-     "health": 4
-    }
-   ],
-   "expect": [
-     {
-      "basis": "economy",
-      "hero": "Han Solo",
-      "marked": false,
-      "threat": "7/2",
-      "threat_econ": "7/2",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Fenn Signis",
-      "marked": false,
-      "threat": "19/10",
-      "threat_econ": "19/10",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "hero": "Gaarkhan",
-      "marked": false,
-      "threat": "5/6",
-      "threat_econ": "5/3",
-      "wounded": true
-     },
-     {
-      "basis": "proxy",
-      "hero": "Squad Stranger",
-      "marked": false,
-      "threat": null,
-      "threat_econ": null,
-      "wounded": true
-     }
-    ]
+    "skill": 2,
+    "view_round": 4
+   }
   },
   {
-   "name": "m19_band_switch_stall",
    "comment": "M26/M27-REBASE 06.11. (T.-Ruling zu Player-29 'Jyn hat den DL-44'; M27: 'die Rechnung muss bestimmen was die beste Waffe ist'): der Argmax-Bandvergleich (jede Waffe als einzige im Holster gerechnet) waehlt fuer Jyn die DL-44 gegen Green+Green und lasst MHD bei der gedruckten Blue+Yellow - kein Dekret, kein 1:Green+Green-Schalter mehr; der Aufpreis laeuft als Energie-Operand der ausgewaehlten Waffe mit. Jyn Odan (DL-44 Blue+Yellow, Acc 4, Green-Bonus 1/2): Zellen d1..d4 = 2 + 2 + 1,5 + 0,5 -> Schnitt 3/2 (war 19/12) -> Bedrohung 74 (war 76). Loku (keine Gueter, Base Gate = Reiche 5): 13/6 Banden-Schnitt + 1/2 Gedruckter-Scout-Bonus (M25) = 8/3 -> Band 3 erfuellt -> 100. alt (M19/M24): Jyns bedruckte 4 liessen Zelle 5 sterben (76) und das 1:Green+Green winning-Team stellte 19/12.",
-   "posture": "stall",
    "counter": null,
-   "heroes": [
-    {
-     "hero": "Jyn Odan",
-     "row": 0,
-     "profile": "Jyn Odan",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 0,
-     "health": 0,
-     "loadout": {
-      "items": [
-       "item110"
-      ],
-      "skills": []
-     }
-    },
-    {
-     "hero": "Loku Kanoloa",
-     "row": 1,
-     "profile": "Loku Kanoloa",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 0,
-     "health": 0
-    }
-   ],
    "expect": [
     {
      "basis": "card",
@@ -1979,41 +1948,41 @@
      "threat_range": "4",
      "wounded": false
     }
-   ]
-  },
-  {
-   "name": "m19_band_switch_eliminate",
-   "comment": "M26-REBASE: dieselbe Verschiebung im Eliminate-Fenster (threat = Schaden operand pur): Loku 8/3 (13/6 Schnitt + 1/2 M25-Scout-Bonus), Jyn 3/2 (DL-44 erhaelt Zelle 1 zurueck: 2+2+1,5+0,5 geteilt durch 4; war 19/12 mit 1:Green+Green in Zelle 1). Banden-Durchschnitt bleibt Nenner-Neutralitaet (M19): ein weiter Gekaufter verlaengert nicht, er verlagert nur.",
-   "posture": "eliminate",
-   "counter": null,
+   ],
    "heroes": [
     {
-     "hero": "Jyn Odan",
-     "row": 0,
-     "profile": "Jyn Odan",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
      "attack_dice": 0,
      "health": 0,
+     "hero": "Jyn Odan",
      "loadout": {
       "items": [
        "item110"
       ],
       "skills": []
-     }
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Jyn Odan",
+     "row": 0,
+     "wounded": false
     },
     {
-     "hero": "Loku Kanoloa",
-     "row": 1,
-     "profile": "Loku Kanoloa",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
      "attack_dice": 0,
-     "health": 0
+     "health": 0,
+     "hero": "Loku Kanoloa",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Loku Kanoloa",
+     "row": 1,
+     "wounded": false
     }
    ],
+   "name": "m19_band_switch_stall",
+   "posture": "stall"
+  },
+  {
+   "comment": "M26-REBASE: dieselbe Verschiebung im Eliminate-Fenster (threat = Schaden operand pur): Loku 8/3 (13/6 Schnitt + 1/2 M25-Scout-Bonus), Jyn 3/2 (DL-44 erhaelt Zelle 1 zurueck: 2+2+1,5+0,5 geteilt durch 4; war 19/12 mit 1:Green+Green in Zelle 1). Banden-Durchschnitt bleibt Nenner-Neutralitaet (M19): ein weiter Gekaufter verlaengert nicht, er verlagert nur.",
+   "counter": null,
    "expect": [
     {
      "basis": "card",
@@ -2031,31 +2000,41 @@
      "threat_econ": "3/2",
      "wounded": false
     }
-   ]
-  },
-  {
-   "name": "m29_band_melee_overlay",
-   "comment": "M29 (T.-Ruling 06.11.: 'die Panzerhandschuhe sind wirklich gut - Nahkampf und Fernkampf müssen verschieden gerechnet werden'): Verena Talos + item101 (Green+Yellow Nahkampf, Aufschlag +3/10). Zelle 1: Handschuhe 2 + 3/10 = 23/10 schlagen den Blaster (3/2) STRENG -> sie besetzen Zelle 1. Zellen 2-4: wie bisher das Blue+Yellow-Gewehr (3/2, 1, 0 - die Paarungsregel bezahlt Genauigkeit für Distanz). Operand 6/5 -> Bedrohung 54, Energie 3/40 (der Aufpreis reitet nur auf der einen Zelle, die ihn abfeuert). Der alte Fallname 'melee_inert' (M26/M27: Nahkampf gewinnt nie etwas) ist überholt: Nahkampf gewinnt genau die Zellen, in denen es nach SEINEM Gesetz (ohne Distanzabzug) streng stärker ist - und nur die. Kein zweiter Name: der Fall heißt jetzt m29_band_melee_overlay.",
-   "posture": "stall",
-   "counter": null,
+   ],
    "heroes": [
     {
-     "hero": "Verena Talos",
-     "row": 0,
-     "profile": "Verena Talos",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
      "attack_dice": 0,
      "health": 0,
+     "hero": "Jyn Odan",
      "loadout": {
       "items": [
-       "item101"
+       "item110"
       ],
       "skills": []
-     }
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Jyn Odan",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "Loku Kanoloa",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Loku Kanoloa",
+     "row": 1,
+     "wounded": false
     }
    ],
+   "name": "m19_band_switch_eliminate",
+   "posture": "eliminate"
+  },
+  {
+   "comment": "M29 (T.-Ruling 06.11.: 'die Panzerhandschuhe sind wirklich gut - Nahkampf und Fernkampf müssen verschieden gerechnet werden'): Verena Talos + item101 (Green+Yellow Nahkampf, Aufschlag +3/10). Zelle 1: Handschuhe 2 + 3/10 = 23/10 schlagen den Blaster (3/2) STRENG -> sie besetzen Zelle 1. Zellen 2-4: wie bisher das Blue+Yellow-Gewehr (3/2, 1, 0 - die Paarungsregel bezahlt Genauigkeit für Distanz). Operand 6/5 -> Bedrohung 54, Energie 3/40 (der Aufpreis reitet nur auf der einen Zelle, die ihn abfeuert). Der alte Fallname 'melee_inert' (M26/M27: Nahkampf gewinnt nie etwas) ist überholt: Nahkampf gewinnt genau die Zellen, in denen es nach SEINEM Gesetz (ohne Distanzabzug) streng stärker ist - und nur die. Kein zweiter Name: der Fall heißt jetzt m29_band_melee_overlay.",
+   "counter": null,
    "expect": [
     {
      "basis": "card",
@@ -2070,84 +2049,71 @@
      "threat_range": "4",
      "wounded": false
     }
-   ]
-  },
-  {   "name": "m29_saber_and_blaster",
-   "comment": "M29-Beweisfall (T.-Frage 06.11.: 'Ich habe ein Lichtschwert und einen Blaster - das Lichtschwert soll gewinnen und nicht der Blaster wegen der Distanz'): Diala traegt item303 (Antikes Lichtschwert, Einsicht-Pool) UND item110 (DL-44). Kein Entweder-oder: Zelle 1 fuehrt der Schwert-Schwung (Einsicht-Wuerfel + 3 Aufpreis, Nahkampf-Gesetz ohne Distanzabzug - streng hoeher als der Gewehrschuss), Zellen 2-4 fuehrt der DL-44 mit der Paarungsregel inklusive Distanzabzug. Der Blaster wird nicht bestraft, wo er kann, und das Schwert nicht entlaesst, wo es muss. best_pool = Gewinner Zelle 1 (Schwert-Pool). Ein reines Wuerfel-Item wie Verenas Panzerhandschuhe gewinnt dasselbe Gesetz fuer seine eine Zelle - 'die sind wirklich gut'.",
-   "posture": "stall",
-   "counter": null,
+   ],
    "heroes": [
     {
-     "hero": "Diala Passil",
-     "row": 0,
-     "profile": "Diala Passil",
-     "wounded": false,
-     "marks": 0,
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "Verena Talos",
+     "loadout": {
+      "items": [
+       "item101"
+      ],
+      "skills": []
+     },
      "marked_round": 0,
+     "marks": 0,
+     "profile": "Verena Talos",
+     "row": 0,
+     "wounded": false
+    }
+   ],
+   "name": "m29_band_melee_overlay",
+   "posture": "stall"
+  },
+  {
+   "comment": "M29-Beweisfall (T.-Frage 06.11.: 'Ich habe ein Lichtschwert und einen Blaster - das Lichtschwert soll gewinnen und nicht der Blaster wegen der Distanz'): Diala traegt item303 (Antikes Lichtschwert, Einsicht-Pool) UND item110 (DL-44). Kein Entweder-oder: Zelle 1 fuehrt der Schwert-Schwung (Einsicht-Wuerfel + 3 Aufpreis, Nahkampf-Gesetz ohne Distanzabzug - streng hoeher als der Gewehrschuss), Zellen 2-4 fuehrt der DL-44 mit der Paarungsregel inklusive Distanzabzug. Der Blaster wird nicht bestraft, wo er kann, und das Schwert nicht entlaesst, wo es muss. best_pool = Gewinner Zelle 1 (Schwert-Pool). Ein reines Wuerfel-Item wie Verenas Panzerhandschuhe gewinnt dasselbe Gesetz fuer seine eine Zelle - 'die sind wirklich gut'.",
+   "counter": null,
+   "expect": [
+    {
+     "basis": "card",
+     "best_pool": "Blue+Green+Yellow",
+     "hero": "Diala Passil",
+     "marked": false,
+     "threat": "82",
+     "threat_band": "2",
+     "threat_damage": "59/24",
+     "threat_econ": "82",
+     "threat_energy": "9/8",
+     "threat_range": "4",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
      "attack_dice": 2,
      "health": 6,
+     "hero": "Diala Passil",
      "loadout": {
       "items": [
        "item303",
        "item110"
       ],
       "skills": []
-     }
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Diala Passil",
+     "row": 0,
+     "wounded": false
     }
    ],
-   "expect": [
- {
-  "basis": "card",
-  "best_pool": "Blue+Green+Yellow",
-  "hero": "Diala Passil",
-  "marked": false,
-  "threat": "82",
-  "threat_band": "2",
-  "threat_damage": "59/24",
-  "threat_econ": "82",
-  "threat_energy": "9/8",
-  "threat_range": "4",
-  "wounded": false
- }
-]
+   "name": "m29_saber_and_blaster",
+   "posture": "stall"
   },
   {
-   "name": "m20_reach_not_a_bonus",
    "comment": "M20-Gesetz + M25/M26-REBASE: Reichweite zahlt genau einmal - im Banden-Mittel ueber die Gate-Zellen (M19/M26 poolGate = wirksame Blaster-Reiche des Helden). Shyla/CT/Jarrod ohne Gueter: Bandschnitte ihrer Basiswuerfel; CT 84 traegt zusaetzlich die gedruckten Barrage-Anteile (M25) und den vollen Puffer-druck. Kein Held bekommt Bedrohung fuer eine Reichweitenziffer allein - Reihenfolge bleibt.",
-   "posture": "stall",
    "counter": null,
-   "heroes": [
-    {
-     "hero": "CT-1701",
-     "row": 0,
-     "profile": "CT-1701",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 0,
-     "health": 0
-    },
-    {
-     "hero": "Jarrod Kelvin",
-     "row": 1,
-     "profile": "Jarrod Kelvin",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 0,
-     "health": 0
-    },
-    {
-     "hero": "Shyla Varad",
-     "row": 2,
-     "profile": "Shyla Varad",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 0,
-     "health": 0
-    }
-   ],
    "expect": [
     {
      "basis": "card",
@@ -2185,784 +2151,1208 @@
      "threat_range": "1",
      "wounded": false
     }
-   ]
+   ],
+   "heroes": [
+    {
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "CT-1701",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "CT-1701",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "Jarrod Kelvin",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Jarrod Kelvin",
+     "row": 1,
+     "wounded": false
+    },
+    {
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "Shyla Varad",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Shyla Varad",
+     "row": 2,
+     "wounded": false
+    }
+   ],
+   "name": "m20_reach_not_a_bonus",
+   "posture": "stall"
   },
   {
+   "counter": "woundAll",
+   "expect": [
+    {
+     "basis": "chip",
+     "hero": "MHD-19",
+     "marked": false,
+     "threat": "1",
+     "threat_econ": "1",
+     "wounded": false
+    },
+    {
+     "basis": "chip",
+     "hero": "Han Solo",
+     "marked": false,
+     "threat": "7/2",
+     "threat_econ": "7/2",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Han Solo",
+     "loadout": {
+      "items": [],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Han Solo",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "MHD-19",
+     "loadout": {
+      "items": [],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "MHD-19",
+     "row": 1,
+     "wounded": false
+    }
+   ],
    "name": "m22_supporter_chip_first",
-   "posture": "eliminate",
-   "counter": "woundAll",
-   "heroes": [
-    {
-      "attack_dice": 2,
-      "health": 6,
-      "hero": "Han Solo",
-      "loadout": {
-       "items": [],
-       "skills": []
-      },
-      "marked_round": 0,
-      "marks": 0,
-      "profile": "Han Solo",
-      "row": 0,
-      "wounded": false
-     },
-    {
-      "attack_dice": 2,
-      "health": 6,
-      "hero": "MHD-19",
-      "loadout": {
-       "items": [],
-       "skills": []
-      },
-      "marked_round": 0,
-      "marks": 0,
-      "profile": "MHD-19",
-      "row": 1,
-      "wounded": false
-     }
-   ],
-   "expect": [
-     {
-      "basis": "chip",
-      "hero": "MHD-19",
-      "marked": false,
-      "threat": "1",
-      "threat_econ": "1",
-      "wounded": false
-     },
-     {
-      "basis": "chip",
-      "hero": "Han Solo",
-      "marked": false,
-      "threat": "7/2",
-      "threat_econ": "7/2",
-      "wounded": false
-     }
-    ]
+   "posture": "eliminate"
   },
   {
+   "counter": "woundAll",
+   "expect": [
+    {
+     "basis": "chip",
+     "hero": "Diala Passil",
+     "marked": false,
+     "threat": "2",
+     "threat_econ": "2",
+     "wounded": false
+    },
+    {
+     "basis": "chip",
+     "hero": "Han Solo",
+     "marked": false,
+     "threat": "7/2",
+     "threat_econ": "7/2",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Han Solo",
+     "loadout": {
+      "items": [],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Han Solo",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Diala Passil",
+     "loadout": {
+      "items": [],
+      "skills": [
+       "diala02"
+      ]
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Diala Passil",
+     "row": 1,
+     "wounded": false
+    }
+   ],
    "name": "m22_diala_supporter_pin",
-   "posture": "eliminate",
-   "counter": "woundAll",
-   "heroes": [
-    {
-      "attack_dice": 2,
-      "health": 6,
-      "hero": "Han Solo",
-      "loadout": {
-       "items": [],
-       "skills": []
-      },
-      "marked_round": 0,
-      "marks": 0,
-      "profile": "Han Solo",
-      "row": 0,
-      "wounded": false
-     },
-    {
-      "attack_dice": 2,
-      "health": 6,
-      "hero": "Diala Passil",
-      "loadout": {
-       "items": [],
-       "skills": [
-        "diala02"
-       ]
-      },
-      "marked_round": 0,
-      "marks": 0,
-      "profile": "Diala Passil",
-      "row": 1,
-      "wounded": false
-     }
-   ],
-   "expect": [
-     {
-      "basis": "chip",
-      "hero": "Diala Passil",
-      "marked": false,
-      "threat": "2",
-      "threat_econ": "2",
-      "wounded": false
-     },
-     {
-      "basis": "chip",
-      "hero": "Han Solo",
-      "marked": false,
-      "threat": "7/2",
-      "threat_econ": "7/2",
-      "wounded": false
-     }
-    ]
+   "posture": "eliminate"
   },
   {
+   "counter": "woundAll",
+   "expect": [
+    {
+     "basis": "chip",
+     "hero": "Han Solo",
+     "marked": false,
+     "threat": "7/2",
+     "threat_econ": "7/2",
+     "wounded": false
+    },
+    {
+     "basis": "chip",
+     "hero": "Diala Passil",
+     "marked": false,
+     "threat": "2",
+     "threat_econ": "2",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Han Solo",
+     "loadout": {
+      "items": [],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Han Solo",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Diala Passil",
+     "loadout": {
+      "items": [],
+      "skills": [
+       "diala04"
+      ]
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Diala Passil",
+     "row": 1,
+     "wounded": false
+    }
+   ],
    "name": "m22_diala_support_inert",
-   "posture": "eliminate",
-   "counter": "woundAll",
-   "heroes": [
-    {
-      "attack_dice": 2,
-      "health": 6,
-      "hero": "Han Solo",
-      "loadout": {
-       "items": [],
-       "skills": []
-      },
-      "marked_round": 0,
-      "marks": 0,
-      "profile": "Han Solo",
-      "row": 0,
-      "wounded": false
-     },
-    {
-      "attack_dice": 2,
-      "health": 6,
-      "hero": "Diala Passil",
-      "loadout": {
-       "items": [],
-       "skills": [
-        "diala04"
-       ]
-      },
-      "marked_round": 0,
-      "marks": 0,
-      "profile": "Diala Passil",
-      "row": 1,
-      "wounded": false
-     }
-   ],
-   "expect": [
-     {
-      "basis": "chip",
-      "hero": "Han Solo",
-      "marked": false,
-      "threat": "7/2",
-      "threat_econ": "7/2",
-      "wounded": false
-     },
-     {
-      "basis": "chip",
-      "hero": "Diala Passil",
-      "marked": false,
-      "threat": "2",
-      "threat_econ": "2",
-      "wounded": false
-     }
-    ]
+   "posture": "eliminate"
   },
   {
+   "counter": null,
+   "expect": [
+    {
+     "basis": "card",
+     "best_pool": "Green+Yellow",
+     "hero": "Diala Passil",
+     "marked": false,
+     "threat": "85",
+     "threat_band": "3",
+     "threat_damage": "2",
+     "threat_econ": "85",
+     "threat_range": "2",
+     "wounded": false
+    },
+    {
+     "basis": "card",
+     "best_pool": "Green+Yellow",
+     "hero": "Diala Passil",
+     "marked": false,
+     "threat": "72",
+     "threat_band": "2",
+     "threat_damage": "2",
+     "threat_econ": "72",
+     "threat_range": "2",
+     "wounded": true
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Diala Passil",
+     "loadout": {
+      "items": [],
+      "skills": [
+       "diala05"
+      ]
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Diala Passil",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Diala Passil",
+     "loadout": {
+      "items": [],
+      "skills": [
+       "diala05"
+      ]
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Diala Passil",
+     "row": 1,
+     "wounded": true
+    }
+   ],
    "name": "m22_diala_speed_pin",
-   "posture": "protect",
-   "counter": null,
-   "heroes": [
-    {
-      "attack_dice": 2,
-      "health": 6,
-      "hero": "Diala Passil",
-      "loadout": {
-       "items": [],
-       "skills": [
-        "diala05"
-       ]
-      },
-      "marked_round": 0,
-      "marks": 0,
-      "profile": "Diala Passil",
-      "row": 0,
-      "wounded": false
-     },
-    {
-      "attack_dice": 2,
-      "health": 6,
-      "hero": "Diala Passil",
-      "loadout": {
-       "items": [],
-       "skills": [
-        "diala05"
-       ]
-      },
-      "marked_round": 0,
-      "marks": 0,
-      "profile": "Diala Passil",
-      "row": 1,
-      "wounded": true
-     }
-   ],
-   "expect": [
-     {
-      "basis": "card",
-      "best_pool": "Green+Yellow",
-      "hero": "Diala Passil",
-      "marked": false,
-      "threat": "85",
-      "threat_band": "3",
-      "threat_damage": "2",
-      "threat_econ": "85",
-      "threat_range": "2",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "best_pool": "Green+Yellow",
-      "hero": "Diala Passil",
-      "marked": false,
-      "threat": "72",
-      "threat_band": "2",
-      "threat_damage": "2",
-      "threat_econ": "72",
-      "threat_range": "2",
-      "wounded": true
-     }
-    ]
+   "posture": "protect"
   },
   {
+   "counter": "woundAll",
+   "expect": [
+    {
+     "basis": "chip",
+     "hero": "MHD-19",
+     "marked": false,
+     "threat": "1",
+     "threat_econ": "1",
+     "wounded": false
+    },
+    {
+     "basis": "chip",
+     "hero": "Fenn Signis",
+     "marked": false,
+     "threat": "19/10",
+     "threat_econ": "19/10",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Fenn Signis",
+     "loadout": {
+      "items": [],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Fenn Signis",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "MHD-19",
+     "loadout": {
+      "items": [],
+      "skills": [
+       "mhd07"
+      ]
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "MHD-19",
+     "row": 1,
+     "wounded": false
+    }
+   ],
    "name": "m24_healer_hammer_first",
-   "posture": "eliminate",
-   "counter": "woundAll",
-   "heroes": [
-    {
-      "attack_dice": 2,
-      "health": 6,
-      "hero": "Fenn Signis",
-      "loadout": {
-       "items": [],
-       "skills": []
-      },
-      "marked_round": 0,
-      "marks": 0,
-      "profile": "Fenn Signis",
-      "row": 0,
-      "wounded": false
-     },
-    {
-      "attack_dice": 2,
-      "health": 6,
-      "hero": "MHD-19",
-      "loadout": {
-       "items": [],
-       "skills": [
-        "mhd07"
-       ]
-      },
-      "marked_round": 0,
-      "marks": 0,
-      "profile": "MHD-19",
-      "row": 1,
-      "wounded": false
-     }
-   ],
-      "expect": [
-     {
-      "basis": "chip",
-      "hero": "MHD-19",
-      "marked": false,
-      "threat": "1",
-      "threat_econ": "1",
-      "wounded": false
-     },
-     {
-      "basis": "chip",
-      "hero": "Fenn Signis",
-      "marked": false,
-      "threat": "19/10",
-      "threat_econ": "19/10",
-      "wounded": false
-     }
-   ]
+   "posture": "eliminate"
   },
   {
+   "counter": "woundAll",
+   "expect": [
+    {
+     "basis": "chip",
+     "hero": "Fenn Signis",
+     "marked": false,
+     "threat": "19/10",
+     "threat_econ": "19/10",
+     "wounded": false
+    },
+    {
+     "basis": "chip",
+     "hero": "MHD-19",
+     "marked": false,
+     "threat": "1",
+     "threat_econ": "1",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Fenn Signis",
+     "loadout": {
+      "items": [],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Fenn Signis",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "MHD-19",
+     "loadout": {
+      "items": [],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "MHD-19",
+     "row": 1,
+     "wounded": false
+    }
+   ],
    "name": "m24_healer_pin_flip_baseline",
-   "posture": "eliminate",
-   "counter": "woundAll",
-   "heroes": [
-    {
-      "attack_dice": 2,
-      "health": 6,
-      "hero": "Fenn Signis",
-      "loadout": {
-       "items": [],
-       "skills": []
-      },
-      "marked_round": 0,
-      "marks": 0,
-      "profile": "Fenn Signis",
-      "row": 0,
-      "wounded": false
-     },
-    {
-      "attack_dice": 2,
-      "health": 6,
-      "hero": "MHD-19",
-      "loadout": {
-       "items": [],
-       "skills": []
-      },
-      "marked_round": 0,
-      "marks": 0,
-      "profile": "MHD-19",
-      "row": 1,
-      "wounded": false
-     }
-   ],
-      "expect": [
-     {
-      "basis": "chip",
-      "hero": "Fenn Signis",
-      "marked": false,
-      "threat": "19/10",
-      "threat_econ": "19/10",
-      "wounded": false
-     },
-     {
-      "basis": "chip",
-      "hero": "MHD-19",
-      "marked": false,
-      "threat": "1",
-      "threat_econ": "1",
-      "wounded": false
-     }
-   ]
+   "posture": "eliminate"
   },
   {
+   "counter": "woundAll",
+   "expect": [
+    {
+     "basis": "chip",
+     "hero": "MHD-19",
+     "marked": false,
+     "threat": "1",
+     "threat_econ": "1",
+     "wounded": false
+    },
+    {
+     "basis": "chip",
+     "hero": "Gaarkhan",
+     "marked": false,
+     "threat": "5/6",
+     "threat_econ": "5/6",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "MHD-19",
+     "loadout": {
+      "items": [],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "MHD-19",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Gaarkhan",
+     "loadout": {
+      "items": [],
+      "skills": [
+       "gaarkhan01"
+      ]
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Gaarkhan",
+     "row": 1,
+     "wounded": false
+    }
+   ],
    "name": "m24_selfheal_not_healer",
-   "posture": "eliminate",
-   "counter": "woundAll",
-   "heroes": [
-    {
-      "attack_dice": 2,
-      "health": 6,
-      "hero": "MHD-19",
-      "loadout": {
-       "items": [],
-       "skills": []
-      },
-      "marked_round": 0,
-      "marks": 0,
-      "profile": "MHD-19",
-      "row": 0,
-      "wounded": false
-     },
-    {
-      "attack_dice": 2,
-      "health": 6,
-      "hero": "Gaarkhan",
-      "loadout": {
-       "items": [],
-       "skills": [
-        "gaarkhan01"
-       ]
-      },
-      "marked_round": 0,
-      "marks": 0,
-      "profile": "Gaarkhan",
-      "row": 1,
-      "wounded": false
-     }
-   ],
-      "expect": [
-     {
-      "basis": "chip",
-      "hero": "MHD-19",
-      "marked": false,
-      "threat": "1",
-      "threat_econ": "1",
-      "wounded": false
-     },
-     {
-      "basis": "chip",
-      "hero": "Gaarkhan",
-      "marked": false,
-      "threat": "5/6",
-      "threat_econ": "5/6",
-      "wounded": false
-     }
-   ]
+   "posture": "eliminate"
   },
   {
-   "name": "finale26_woundall_healthy_leads_wounded_carriers",
-   "posture": "protect",
-   "counter": "woundAll",
    "comment": "PlayerFinale 15.11 EMPIRE1 r9 (T. playtest): Verena/MHD-19/Jyn wounded, Loku Kanoloa the LAST HEALTHY hero - all three top rows are objective actors and Verena carries the NEWEST engagement round. Pre-fix the Player-19 carrier-recency key ranked Verena first (log basis=objactor) and the empire beat wounded heroes forever instead of taking the fourth wound that ENDS the mission. The 03.11 header always documented healthy-first as the FIRST counter slot; the reorder restores exactly that - win condition over threat estimation.",
-   "heroes": [
+   "counter": "woundAll",
+   "expect": [
     {
-     "hero": "Verena Talos",
-     "row": 0,
-     "profile": "Verena Talos",
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 3,
-     "health": 6,
-     "objective_actor": true,
-     "engaged_round": 9
-    },
-    {
+     "basis": "objactor",
+     "best_pool": "Blue+Green",
      "hero": "Loku Kanoloa",
-     "row": 1,
-     "profile": "Loku Kanoloa",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 4,
-     "health": 5,
-     "objective_actor": true,
-     "engaged_round": 7
+     "marked": false,
+     "threat": "101",
+     "threat_band": "3",
+     "threat_bonus": "1/2",
+     "threat_damage": "8/3",
+     "threat_econ": "101",
+     "threat_range": "5",
+     "wounded": false
     },
     {
+     "basis": "objactor",
+     "best_pool": "Blue+Yellow",
+     "hero": "Verena Talos",
+     "marked": false,
+     "threat": "37",
+     "threat_band": "1",
+     "threat_damage": "1",
+     "threat_econ": "37",
+     "threat_range": "4",
+     "wounded": true
+    },
+    {
+     "basis": "objactor",
+     "best_pool": "Blue+Yellow",
      "hero": "MHD-19",
-     "row": 2,
-     "profile": "MHD-19",
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 3,
-     "health": 4,
-     "objective_actor": true,
-     "engaged_round": 8
+     "marked": false,
+     "threat": "37",
+     "threat_band": "1",
+     "threat_damage": "1",
+     "threat_econ": "37",
+     "threat_range": "4",
+     "wounded": true
     },
     {
+     "basis": "chip",
+     "best_pool": "Green+Green",
      "hero": "Jyn Odan",
-     "row": 3,
-     "profile": "Jyn Odan",
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 5,
-     "objective_actor": false
+     "marked": false,
+     "threat": "57",
+     "threat_band": "2",
+     "threat_damage": "4/3",
+     "threat_econ": "57",
+     "threat_range": "3",
+     "wounded": true
     }
    ],
-   "expect": [
-     {
-      "basis": "objactor",
-      "best_pool": "Blue+Green",
-      "hero": "Loku Kanoloa",
-      "marked": false,
-      "threat": "101",
-      "threat_band": "3",
-      "threat_bonus": "1/2",
-      "threat_damage": "8/3",
-      "threat_econ": "101",
-      "threat_range": "5",
-      "wounded": false
-     },
-     {
-      "basis": "objactor",
-      "best_pool": "Blue+Yellow",
-      "hero": "Verena Talos",
-      "marked": false,
-      "threat": "37",
-      "threat_band": "1",
-      "threat_damage": "1",
-      "threat_econ": "37",
-      "threat_range": "4",
-      "wounded": true
-     },
-     {
-      "basis": "objactor",
-      "best_pool": "Blue+Yellow",
-      "hero": "MHD-19",
-      "marked": false,
-      "threat": "37",
-      "threat_band": "1",
-      "threat_damage": "1",
-      "threat_econ": "37",
-      "threat_range": "4",
-      "wounded": true
-     },
-     {
-      "basis": "chip",
-      "best_pool": "Green+Green",
-      "hero": "Jyn Odan",
-      "marked": false,
-      "threat": "57",
-      "threat_band": "2",
-      "threat_damage": "4/3",
-      "threat_econ": "57",
-      "threat_range": "3",
-      "wounded": true
-     }
-   ]
+   "heroes": [
+    {
+     "attack_dice": 3,
+     "engaged_round": 9,
+     "health": 6,
+     "hero": "Verena Talos",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": true,
+     "profile": "Verena Talos",
+     "row": 0,
+     "wounded": true
+    },
+    {
+     "attack_dice": 4,
+     "engaged_round": 7,
+     "health": 5,
+     "hero": "Loku Kanoloa",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": true,
+     "profile": "Loku Kanoloa",
+     "row": 1,
+     "wounded": false
+    },
+    {
+     "attack_dice": 3,
+     "engaged_round": 8,
+     "health": 4,
+     "hero": "MHD-19",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": true,
+     "profile": "MHD-19",
+     "row": 2,
+     "wounded": true
+    },
+    {
+     "attack_dice": 2,
+     "health": 5,
+     "hero": "Jyn Odan",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": false,
+     "profile": "Jyn Odan",
+     "row": 3,
+     "wounded": true
+    }
+   ],
+   "name": "finale26_woundall_healthy_leads_wounded_carriers",
+   "posture": "protect"
   },
   {
-   "name": "finale26_nullcounter_carrier_recency_stands",
-   "posture": "protect",
-   "counter": null,
    "comment": "Null-Law guard for the finale reorder: the SAME rows without the woundAll counter keep the Player-19 canon bit-identical - the wounded newest carrier (Verena, engaged_round 9) leads; the moved slot does not exist under a null counter (finisher doctrine untouched).",
-   "heroes": [
+   "counter": null,
+   "expect": [
     {
+     "basis": "objactor",
+     "best_pool": "Blue+Yellow",
      "hero": "Verena Talos",
-     "row": 0,
-     "profile": "Verena Talos",
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 3,
-     "health": 6,
-     "objective_actor": true,
-     "engaged_round": 9
+     "marked": false,
+     "threat": "37",
+     "threat_band": "1",
+     "threat_damage": "1",
+     "threat_econ": "37",
+     "threat_range": "4",
+     "wounded": true
     },
     {
-     "hero": "Loku Kanoloa",
-     "row": 1,
-     "profile": "Loku Kanoloa",
-     "wounded": false,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 4,
-     "health": 5,
-     "objective_actor": true,
-     "engaged_round": 7
-    },
-    {
+     "basis": "objactor",
+     "best_pool": "Blue+Yellow",
      "hero": "MHD-19",
-     "row": 2,
-     "profile": "MHD-19",
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 3,
-     "health": 4,
-     "objective_actor": true,
-     "engaged_round": 8
+     "marked": false,
+     "threat": "37",
+     "threat_band": "1",
+     "threat_damage": "1",
+     "threat_econ": "37",
+     "threat_range": "4",
+     "wounded": true
     },
     {
+     "basis": "objactor",
+     "best_pool": "Blue+Green",
+     "hero": "Loku Kanoloa",
+     "marked": false,
+     "threat": "101",
+     "threat_band": "3",
+     "threat_bonus": "1/2",
+     "threat_damage": "8/3",
+     "threat_econ": "101",
+     "threat_range": "5",
+     "wounded": false
+    },
+    {
+     "basis": "card",
+     "best_pool": "Green+Green",
      "hero": "Jyn Odan",
-     "row": 3,
-     "profile": "Jyn Odan",
-     "wounded": true,
-     "marks": 0,
-     "marked_round": 0,
-     "attack_dice": 2,
-     "health": 5,
-     "objective_actor": false
+     "marked": false,
+     "threat": "57",
+     "threat_band": "2",
+     "threat_damage": "4/3",
+     "threat_econ": "57",
+     "threat_range": "3",
+     "wounded": true
     }
    ],
+   "heroes": [
+    {
+     "attack_dice": 3,
+     "engaged_round": 9,
+     "health": 6,
+     "hero": "Verena Talos",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": true,
+     "profile": "Verena Talos",
+     "row": 0,
+     "wounded": true
+    },
+    {
+     "attack_dice": 4,
+     "engaged_round": 7,
+     "health": 5,
+     "hero": "Loku Kanoloa",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": true,
+     "profile": "Loku Kanoloa",
+     "row": 1,
+     "wounded": false
+    },
+    {
+     "attack_dice": 3,
+     "engaged_round": 8,
+     "health": 4,
+     "hero": "MHD-19",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": true,
+     "profile": "MHD-19",
+     "row": 2,
+     "wounded": true
+    },
+    {
+     "attack_dice": 2,
+     "health": 5,
+     "hero": "Jyn Odan",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": false,
+     "profile": "Jyn Odan",
+     "row": 3,
+     "wounded": true
+    }
+   ],
+   "name": "finale26_nullcounter_carrier_recency_stands",
+   "posture": "protect"
+  },
+  {
+   "_comment": "P43 (T.-Ruling 21.11.): Fearless Leader (personal06, Kanal unterstuetzer_chip) an Han statt Gideon - Supporter-Klasse und Chip-Reihenfolge folgen der KARTE, nicht dem Aufdruck-Helden (Abweichler-Umwahl wirkt mechanisch, kein Held-Code). Bedrohungszahlen bleiben unangetastet (Chip-Gesetz ist einziger Consumer, M22-Gesetz). expect gemessen (--record), nie handgeschrieben.",
+   "counter": "woundAll",
    "expect": [
-     {
-      "basis": "objactor",
-      "best_pool": "Blue+Yellow",
-      "hero": "Verena Talos",
-      "marked": false,
-      "threat": "37",
-      "threat_band": "1",
-      "threat_damage": "1",
-      "threat_econ": "37",
-      "threat_range": "4",
-      "wounded": true
+    {
+     "basis": "chip",
+     "hero": "Han Solo",
+     "marked": false,
+     "threat": "7/2",
+     "threat_econ": "7/2",
+     "wounded": false
+    },
+    {
+     "basis": "chip",
+     "hero": "Gideon Argus",
+     "marked": false,
+     "threat": "1",
+     "threat_econ": "1",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Gideon Argus",
+     "loadout": {
+      "items": [],
+      "rewards": [],
+      "skills": []
      },
-     {
-      "basis": "objactor",
-      "best_pool": "Blue+Yellow",
-      "hero": "MHD-19",
-      "marked": false,
-      "threat": "37",
-      "threat_band": "1",
-      "threat_damage": "1",
-      "threat_econ": "37",
-      "threat_range": "4",
-      "wounded": true
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Gideon Argus",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Han Solo",
+     "loadout": {
+      "items": [],
+      "rewards": [
+       "personal06"
+      ],
+      "skills": []
      },
-     {
-      "basis": "objactor",
-      "best_pool": "Blue+Green",
-      "hero": "Loku Kanoloa",
-      "marked": false,
-      "threat": "101",
-      "threat_band": "3",
-      "threat_bonus": "1/2",
-      "threat_damage": "8/3",
-      "threat_econ": "101",
-      "threat_range": "5",
-      "wounded": false
-     },
-     {
-      "basis": "card",
-      "best_pool": "Green+Green",
-      "hero": "Jyn Odan",
-      "marked": false,
-      "threat": "57",
-      "threat_band": "2",
-      "threat_damage": "4/3",
-      "threat_econ": "57",
-      "threat_range": "3",
-      "wounded": true
-     }
-   ]
-  },
- {
-  "_comment": "P43 (T.-Ruling 21.11.): Fearless Leader (personal06, Kanal unterstuetzer_chip) an Han statt Gideon - Supporter-Klasse und Chip-Reihenfolge folgen der KARTE, nicht dem Aufdruck-Helden (Abweichler-Umwahl wirkt mechanisch, kein Held-Code). Bedrohungszahlen bleiben unangetastet (Chip-Gesetz ist einziger Consumer, M22-Gesetz). expect gemessen (--record), nie handgeschrieben.",
-  "counter": "woundAll",
-  "expect":  [
-  {
-   "basis": "chip",
-   "hero": "Han Solo",
-   "marked": false,
-   "threat": "7/2",
-   "threat_econ": "7/2",
-   "wounded": false
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Han Solo",
+     "row": 1,
+     "wounded": false
+    }
+   ],
+   "name": "p43_supporter_chip_follows_card",
+   "posture": "eliminate"
   },
   {
-   "basis": "chip",
-   "hero": "Gideon Argus",
-   "marked": false,
-   "threat": "1",
-   "threat_econ": "1",
-   "wounded": false
+   "_comment": "P44 (T.-Ruling 21.11.): Shyla traegt Life Debt (+2 Health, H=12) -> ihr Chip-EV-Term ist 1*6/7, Tress nackter Term bleibt 1. Beide Vektoren [1,10,*] (Klasse+Runner gleich) - OHNE Gesetz echte Krawatte mit Shyla zuerst nach row 0; MIT Gesetz ordnet der Comparator echt: Tress zuerst (6/7 < 1, handgenagelt). Angezeigte threat = Chip-Wert mal Held-Letalitaets-Gewicht (gemessen; Handverifikation Shyla 12/7 = 6/7*2, Tress 13/6 = 1*13/6).",
+   "counter": "woundAll",
+   "expect": [
+    {
+     "basis": "chip",
+     "hero": "Tress Hacnua",
+     "marked": false,
+     "threat": "13/6",
+     "threat_econ": "13/6",
+     "wounded": false
+    },
+    {
+     "basis": "chip",
+     "hero": "Shyla Varad",
+     "marked": false,
+     "threat": "12/7",
+     "threat_econ": "12/7",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Shyla Varad",
+     "loadout": {
+      "items": [],
+      "rewards": [
+       "personal11"
+      ],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Shyla Varad",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Tress Hacnua",
+     "loadout": {
+      "items": [],
+      "rewards": [],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Tress Hacnua",
+     "row": 1,
+     "wounded": false
+    }
+   ],
+   "name": "p44_health_later_chip",
+   "posture": "eliminate"
+  },
+  {
+   "_comment": "P44 umgekehrte Richtung: Onars item206 druckt -2 Health (H=20) -> Chip-EV-Term 20/18 = 10/9 ueber Bivs nackter 1, OBWOHL Onar auf row 1 steht - echter Flip gegen die Zeilenreihenfolge (Comparator handgenagelt: 10/9 > 1). Angezeigte threat = Chip-Wert mal Held-Gewicht (gemessen; Handverifikation Onar 10/27 = 10/9*1/3, Biv 7/6 = 1*7/6).",
+   "counter": "woundAll",
+   "expect": [
+    {
+     "basis": "chip",
+     "hero": "Onar Koma",
+     "marked": false,
+     "threat": "10/27",
+     "threat_econ": "10/27",
+     "wounded": false
+    },
+    {
+     "basis": "chip",
+     "hero": "Biv Bodhrik",
+     "marked": false,
+     "threat": "7/6",
+     "threat_econ": "7/6",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Biv Bodhrik",
+     "loadout": {
+      "items": [],
+      "rewards": [],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Biv Bodhrik",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Onar Koma",
+     "loadout": {
+      "items": [
+       "item206"
+      ],
+      "rewards": [],
+      "skills": []
+     },
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Onar Koma",
+     "row": 1,
+     "wounded": false
+    }
+   ],
+   "name": "p44_thinner_hero_chips_first",
+   "posture": "eliminate"
+  },
+  {
+   "_comment": "P87 B8 (CONCEPT_primarmauswahl_angreifbar_v2, T.-Ruling 27.12.): Reichweiten-Partition steht VOR dem Objekt-Trager-Schluessel 2b - Han Solo (reach 0 = nachweislich angreifbar) fuehrt trotz 105 < 106 des Tragers. alt->neu: alt fuehrte der Trager (2b ueber der Oekonomie). Handverifikation: 105/106 zahlgleich zu m10b_actor_plus1_pure, nur die Partitions-Spalter greift.",
+   "counter": null,
+   "expect": [
+    {
+     "basis": "economy",
+     "hero": "Han Solo",
+     "marked": false,
+     "reach": "0",
+     "threat": "105",
+     "threat_econ": "105",
+     "wounded": false
+    },
+    {
+     "basis": "objactor",
+     "hero": "Han Solo Two",
+     "marked": false,
+     "reach": "2",
+     "threat": "106",
+     "threat_econ": "106",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "Han Solo",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": false,
+     "profile": "Han Solo",
+     "reach": 0,
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "Han Solo Two",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": true,
+     "profile": "Han Solo",
+     "reach": 2,
+     "row": 1,
+     "wounded": false
+    }
+   ],
+   "name": "p87_block_a_vor_objaktor",
+   "posture": "stall",
+   "rung": 4
+  },
+  {
+   "_comment": "P87 B9: dieselbe reach-Lage wie p87_block_a_vor_objaktor OHNE rung (= Rung 0, REF-Schiene/S1) -> alte Law, Traeger fuehrt weiter; die reach-Keys erscheinen als Rohdaten auf den Zeilen (record discipline), aber die Partition laeuft nicht. Null-Law-Nachweis der Gate-Seite.",
+   "counter": null,
+   "expect": [
+    {
+     "basis": "objactor",
+     "hero": "Han Solo Two",
+     "marked": false,
+     "reach": "2",
+     "threat": "106",
+     "threat_econ": "106",
+     "wounded": false
+    },
+    {
+     "basis": "economy",
+     "hero": "Han Solo",
+     "marked": false,
+     "reach": "0",
+     "threat": "105",
+     "threat_econ": "105",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "Han Solo",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": false,
+     "profile": "Han Solo",
+     "reach": 0,
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "Han Solo Two",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": true,
+     "profile": "Han Solo",
+     "reach": 2,
+     "row": 1,
+     "wounded": false
+    }
+   ],
+   "name": "p87_gesetz_gated_rung_klein_4",
+   "posture": "stall"
+  },
+  {
+   "_comment": "P87 B8 mittlere Stufe: Han Solo reach 1 (eventuell - Ring beruehrt das Band, Anker unklar) gegen den Trager reach 2 -> Block B fuehrt vor Block C, Zahlwerte 105/106 bleiben unangetastet (die Partition ist eine Reihenfolge-Ebene, keine Bewertung).",
+   "counter": null,
+   "expect": [
+    {
+     "basis": "economy",
+     "hero": "Han Solo",
+     "marked": false,
+     "reach": "1",
+     "threat": "105",
+     "threat_econ": "105",
+     "wounded": false
+    },
+    {
+     "basis": "objactor",
+     "hero": "Han Solo Two",
+     "marked": false,
+     "reach": "2",
+     "threat": "106",
+     "threat_econ": "106",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "Han Solo",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": false,
+     "profile": "Han Solo",
+     "reach": 1,
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "Han Solo Two",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": true,
+     "profile": "Han Solo",
+     "reach": 2,
+     "row": 1,
+     "wounded": false
+    }
+   ],
+   "name": "p87_eventuell_vor_rest",
+   "posture": "stall",
+   "rung": 4
+  },
+  {
+   "_comment": "P87 B8 Fail-closed: nur eine Zeile traegt einen Reichweiten-Zustand, die andere -1 (kein Resolver-Lauf) -> das Zeilenpaar wird NIE durch den Slot gespalten, die alte Kette entscheidet (Traeger fuehrt). Der Einzel-Key bleibt als Rohdaten-Zeile sichtbar. alt->neu: zahlgleich zu m10b.",
+   "counter": null,
+   "expect": [
+    {
+     "basis": "objactor",
+     "hero": "Han Solo Two",
+     "marked": false,
+     "reach": "0",
+     "threat": "106",
+     "threat_econ": "106",
+     "wounded": false
+    },
+    {
+     "basis": "economy",
+     "hero": "Han Solo",
+     "marked": false,
+     "threat": "105",
+     "threat_econ": "105",
+     "wounded": false
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "Han Solo",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": false,
+     "profile": "Han Solo",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 0,
+     "health": 0,
+     "hero": "Han Solo Two",
+     "marked_round": 0,
+     "marks": 0,
+     "objective_actor": true,
+     "profile": "Han Solo",
+     "reach": 0,
+     "row": 1,
+     "wounded": false
+    }
+   ],
+   "name": "p87_reich_gemischt_inert",
+   "posture": "stall",
+   "rung": 4
+  },
+  {
+   "_comment": "P87 B3/B7: Kanon-Lage (kein reaction-Block), rung 4: Gaarkhan traegt Ballung 1 (eine Aktivierung dieser Runde hatte ihn schon als nachweislich angreifbares Ziel) -> Oekonomie-Zuschlag +5: 5/3 + 5 = 20/3 ueberholt Han Solos 7/2 - deterministischer Flip, kein Wuerfel. Ohne Ballung fuehrte Han Solo (Kanon reaction_on-Reihenfolge ohne Key). UNGEDECKELT ist durch die lineare Formel konstruiert; Groessenordnung +5/Angriff ist die geschaetzte ground truth dieses Pins (T.: Playtest justiert).",
+   "counter": null,
+   "expect": [
+    {
+     "ballung": "1",
+     "basis": "card",
+     "hero": "Gaarkhan",
+     "marked": false,
+     "threat": "5/6",
+     "threat_econ": "20/3",
+     "wounded": true
+    },
+    {
+     "basis": "economy",
+     "hero": "Han Solo",
+     "marked": false,
+     "threat": "7/2",
+     "threat_econ": "7/2",
+     "wounded": false
+    },
+    {
+     "basis": "card",
+     "hero": "Fenn Signis",
+     "marked": false,
+     "threat": "19/10",
+     "threat_econ": "19/10",
+     "wounded": false
+    },
+    {
+     "basis": "proxy",
+     "hero": "Squad Stranger",
+     "marked": false,
+     "threat": null,
+     "threat_econ": null,
+     "wounded": true
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 3,
+     "health": 6,
+     "hero": "Han Solo",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Han Solo",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 4,
+     "ballung": 1,
+     "health": 6,
+     "hero": "Gaarkhan",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Gaarkhan",
+     "row": 1,
+     "wounded": true
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Fenn Signis",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Fenn Signis",
+     "row": 2,
+     "wounded": false
+    },
+    {
+     "attack_dice": 5,
+     "health": 4,
+     "hero": "Squad Stranger",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": null,
+     "row": 3,
+     "wounded": true
+    }
+   ],
+   "name": "p87_ballung_hebt_wundpaar",
+   "posture": "eliminate",
+   "rung": 4
+  },
+  {
+   "_comment": "P87 B2/B5: reaction_on unveraendert, aber rung 4 -> der Fakt-Schuetze fuehrt NICHT mehr als Spitzen-Slot, er traegt +10 auf der Oekonomie-Stufe: 5/3 + 10 = 35/3. Der reaktion-Key bleibt als Signal auf der Zeile (record discipline), das basis-Token faellt auf den Kanal der Zeile zurueck - Gaarkhan traegt eine Heldenkarte, also card (kanon-null-Naht: unter dem reaktion-Slot verbarg sich immer schon der card-Kanal). alt->neu: basis reaktion -> card, threat_econ 5/3 -> 35/3, Reihenfolge zahlgleich (hier gewinnt der Schuetze auch mit Zuschlag).",
+   "counter": null,
+   "expect": [
+    {
+     "basis": "card",
+     "hero": "Gaarkhan",
+     "marked": false,
+     "reaktion": true,
+     "threat": "5/6",
+     "threat_econ": "35/3",
+     "wounded": true
+    },
+    {
+     "basis": "economy",
+     "hero": "Han Solo",
+     "marked": false,
+     "threat": "7/2",
+     "threat_econ": "7/2",
+     "wounded": false
+    },
+    {
+     "basis": "card",
+     "hero": "Fenn Signis",
+     "marked": false,
+     "threat": "19/10",
+     "threat_econ": "19/10",
+     "wounded": false
+    },
+    {
+     "basis": "proxy",
+     "hero": "Squad Stranger",
+     "marked": false,
+     "threat": null,
+     "threat_econ": null,
+     "wounded": true
+    }
+   ],
+   "heroes": [
+    {
+     "attack_dice": 3,
+     "health": 6,
+     "hero": "Han Solo",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Han Solo",
+     "row": 0,
+     "wounded": false
+    },
+    {
+     "attack_dice": 4,
+     "health": 6,
+     "hero": "Gaarkhan",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Gaarkhan",
+     "row": 1,
+     "wounded": true
+    },
+    {
+     "attack_dice": 2,
+     "health": 6,
+     "hero": "Fenn Signis",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": "Fenn Signis",
+     "row": 2,
+     "wounded": false
+    },
+    {
+     "attack_dice": 5,
+     "health": 4,
+     "hero": "Squad Stranger",
+     "marked_round": 0,
+     "marks": 0,
+     "profile": null,
+     "row": 3,
+     "wounded": true
+    }
+   ],
+   "name": "p87_vergeltung_zuschlag_rung_vier",
+   "posture": "eliminate",
+   "reaction": {
+    "display": "Reinforced Patrol",
+    "group_id": "DG031",
+    "key": "Gaarkhan",
+    "objective": "Defeat the rebels.",
+    "pattern": "hunter",
+    "shot_hero": "Gaarkhan",
+    "shot_round": 4,
+    "skill": 2,
+    "view_round": 4
+   },
+   "rung": 4
   }
  ],
-  "heroes": [
-   {
-    "attack_dice": 2,
-    "health": 6,
-    "hero": "Gideon Argus",
-    "loadout": {
-     "items": [],
-     "rewards": [],
-     "skills": []
-    },
-    "marked_round": 0,
-    "marks": 0,
-    "profile": "Gideon Argus",
-    "row": 0,
-    "wounded": false
-   },
-   {
-    "attack_dice": 2,
-    "health": 6,
-    "hero": "Han Solo",
-    "loadout": {
-     "items": [],
-     "rewards": [
-      "personal06"
-     ],
-     "skills": []
-    },
-    "marked_round": 0,
-    "marks": 0,
-    "profile": "Han Solo",
-    "row": 1,
-    "wounded": false
-   }
-  ],
-  "name": "p43_supporter_chip_follows_card",
-  "posture": "eliminate"
- },
- {
-  "_comment": "P44 (T.-Ruling 21.11.): Shyla traegt Life Debt (+2 Health, H=12) -> ihr Chip-EV-Term ist 1*6/7, Tress nackter Term bleibt 1. Beide Vektoren [1,10,*] (Klasse+Runner gleich) - OHNE Gesetz echte Krawatte mit Shyla zuerst nach row 0; MIT Gesetz ordnet der Comparator echt: Tress zuerst (6/7 < 1, handgenagelt). Angezeigte threat = Chip-Wert mal Held-Letalitaets-Gewicht (gemessen; Handverifikation Shyla 12/7 = 6/7*2, Tress 13/6 = 1*13/6).",
-  "counter": "woundAll",
-  "expect": [
-   {
-    "basis": "chip",
-    "hero": "Tress Hacnua",
-    "marked": false,
-    "threat": "13/6",
-    "threat_econ": "13/6",
-    "wounded": false
-   },
-   {
-    "basis": "chip",
-    "hero": "Shyla Varad",
-    "marked": false,
-    "threat": "12/7",
-    "threat_econ": "12/7",
-    "wounded": false
-   }
-  ],
-  "heroes": [
-   {
-    "attack_dice": 2,
-    "health": 6,
-    "hero": "Shyla Varad",
-    "loadout": {
-     "items": [],
-     "rewards": [
-      "personal11"
-     ],
-     "skills": []
-    },
-    "marked_round": 0,
-    "marks": 0,
-    "profile": "Shyla Varad",
-    "row": 0,
-    "wounded": false
-   },
-   {
-    "attack_dice": 2,
-    "health": 6,
-    "hero": "Tress Hacnua",
-    "loadout": {
-     "items": [],
-     "rewards": [],
-     "skills": []
-    },
-    "marked_round": 0,
-    "marks": 0,
-    "profile": "Tress Hacnua",
-    "row": 1,
-    "wounded": false
-   }
-  ],
-  "name": "p44_health_later_chip",
-  "posture": "eliminate"
- },
- {
-  "_comment": "P44 umgekehrte Richtung: Onars item206 druckt -2 Health (H=20) -> Chip-EV-Term 20/18 = 10/9 ueber Bivs nackter 1, OBWOHL Onar auf row 1 steht - echter Flip gegen die Zeilenreihenfolge (Comparator handgenagelt: 10/9 > 1). Angezeigte threat = Chip-Wert mal Held-Gewicht (gemessen; Handverifikation Onar 10/27 = 10/9*1/3, Biv 7/6 = 1*7/6).",
-  "counter": "woundAll",
-  "expect": [
-   {
-    "basis": "chip",
-    "hero": "Onar Koma",
-    "marked": false,
-    "threat": "10/27",
-    "threat_econ": "10/27",
-    "wounded": false
-   },
-   {
-    "basis": "chip",
-    "hero": "Biv Bodhrik",
-    "marked": false,
-    "threat": "7/6",
-    "threat_econ": "7/6",
-    "wounded": false
-   }
-  ],
-  "heroes": [
-   {
-    "attack_dice": 2,
-    "health": 6,
-    "hero": "Biv Bodhrik",
-    "loadout": {
-     "items": [],
-     "rewards": [],
-     "skills": []
-    },
-    "marked_round": 0,
-    "marks": 0,
-    "profile": "Biv Bodhrik",
-    "row": 0,
-    "wounded": false
-   },
-   {
-    "attack_dice": 2,
-    "health": 6,
-    "hero": "Onar Koma",
-    "loadout": {
-     "items": [
-      "item206"
-     ],
-     "rewards": [],
-     "skills": []
-    },
-    "marked_round": 0,
-    "marks": 0,
-    "profile": "Onar Koma",
-    "row": 1,
-    "wounded": false
-   }
-  ],
-  "name": "p44_thinner_hero_chips_first",
-  "posture": "eliminate"
- }
- ]
+ "comment": "M6 overlord focus pins; expect recorded via harness --record (reviewed, never hand-written). Layer inputs are feed facts + the PRINTED hero cards (tactical_hero_cards.json, M11b) + the curated fallback table for rows outside the 21-hero roster only - fairness canon. Case-level \"defense\" (M11b) = the engaging imperial figure's printed defense dice."
 }

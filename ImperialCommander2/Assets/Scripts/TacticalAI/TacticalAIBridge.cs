@@ -258,6 +258,37 @@ namespace TacticalAI
         // disclosure; localization happens in ExplainFor, never here.
         static Tac.FocusPick _roundFocusRunnerUp;
         static string _roundFocusPosture;
+        // P87 (T. rulings 27.12., B3/B4/B6): Runden-Protokoll der FEUERBALLUNG -
+        // wie viele Aktivierungen DIESER Runde den Helden schon als
+        // nachweislich angreifbares Primaerziel waehlten. Eigene Zielwahl ist
+        // ein Tafelfakt (jeder Spieler sah die Schuesse), rechtlich wie
+        // _roundFocus. Reset bei Rundenwechsel; je Held Reset auf 0 beim
+        // Wund-Flip (B4 - Nachschiessen auf Verwundete bringt keine Zuschlaege
+        // mehr). Ehrliche Grenze (v1): Session-Zustand - ein App-Neustart
+        // mitten in der Runde setzt die Zahl auf null, die Welt-Fakten aus
+        // world-events.jsonl ueberleben, eigene Entscheidungen nicht.
+        static readonly Dictionary<string, int> _focusAttacksThisRound =
+            new Dictionary<string, int>();
+        static int _focusAttacksRound = -1;
+
+        /// P87: Runden-Reset + Wund-Reset des Ballungs-Protokolls (B4).
+        /// Hero key = h.name ?? h.id - dieselbe Id wie FocusCandidate.HeroId
+        /// (BuildFocusCandidates), damit Zaehler und Kandidat dieselbe Zeile
+        /// treffen. Wunde Helden fallen auf 0 zurueck, auch wenn der Zaehler
+        /// spaeter wieder gelesen wird (Reset, nicht Lese-Maske: ein Geheilter
+        /// sammelt erst mit NEUEN Angriffen wieder).
+        static void BallungTouch(int round, List<global::DeploymentCard> living)
+        {
+            if (round != _focusAttacksRound)
+            {
+                _focusAttacksRound = round;
+                _focusAttacksThisRound.Clear();
+            }
+            if (living == null) return;
+            foreach (var h in living)
+                if (h.heroState != null && h.heroState.isWounded)
+                    _focusAttacksThisRound.Remove(h.name ?? h.id);
+        }
 
         // M13u (variante c): last rolled doctrine per group
         // ("pattern|drawPct|dist tokens") for the EXPLAIN disclosure and
@@ -3726,13 +3757,66 @@ namespace TacticalAI
                                              "(canon rank): " + e.Message);
                         }
                     }
+                    // P87 REICHWEITEN-PARTITION + BALLUNG einzeichen (B6/B8/B9,
+                    // T. rulings 27.12.): nur ORD-Schiene Rung >= 4, auf
+                    // denselben Daten-Schienen wie die S-D-Schluessel.
+                    // Figuresektion = Fakten-Zone des Standort-Ledgers (der
+                    // sdFact-Path oben uebergibt bewusst zone: null - hier
+                    // steht die Zone als Fakt zur Verfuegung); Band =
+                    // gedruckte Geschwindigkeit + AccGate des gedruckten
+                    // Angriffs-Pools (Angriffsreichweite inkl. Zielgenauigkeit,
+                    // Dice.AccGate-Law: Distanz, auf die der Pool im Schnitt
+                    // noch trifft). Resolver-Ausfall => Reach bleibt -1 auf
+                    // allen Zeilen => Partition inert, Bestands-Kette
+                    // bit-identisch (Null-Law).
+                    BallungTouch(ordView.Round, living);
+                    Dictionary<string, int> reachStates = null;
+                    if (rdRung >= 4)
+                    {
+                        foreach (var c0 in cands)
+                            if (_focusAttacksThisRound.TryGetValue(c0.HeroId,
+                                    out int n0) && n0 > 0)
+                                c0.Ballung = n0;
+                        try
+                        {
+                            var figSec = LastSdZones != null
+                                ? LastSdZones.ZoneOf(cd.id) : null;
+                            if (sdSpace != null && !string.IsNullOrEmpty(figSec))
+                            {
+                                int band = cd.speed;
+                                if (cd.attacks != null && cd.attacks.Length > 0)
+                                {
+                                    var pool = new List<string>();
+                                    foreach (var dci in cd.attacks)
+                                        pool.Add(dci.ToString());
+                                    band += Tac.Dice.BuildAttackStats(
+                                        pool, null, true).AccGate;
+                                }
+                                var ids = new List<string>();
+                                foreach (var c0 in cands) ids.Add(c0.HeroId);
+                                reachStates = Tac.SectionConsumers.ReachStatesFor(
+                                    sdSpace, ids, figSec, band);
+                                foreach (var c0 in cands)
+                                    c0.Reach = reachStates.TryGetValue(
+                                        c0.HeroId, out int st) ? st : 2;
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            reachStates = null;
+                            Debug.LogWarning("TacticalAIBridge::reach " +
+                                             "partition failed (canon rank): " +
+                                             e.Message);
+                        }
+                    }
                     var ranked = Tac.OverlordFocus.Rank(cands,
                         ClampPosture(string.IsNullOrEmpty(ordView.Posture) ? "eliminate" : ordView.Posture, rdSkill),
                         MissionCounter(),
                         // M11b: threat v2 runs against THIS figure's printed
                         // defense pool (public deployment-card data).
                         DefenseOf(cd), 0, null, AttackEvOf(cd), reactionHero,
-                        wachzoneHero, vergeltungHero, supporterTrustHero);
+                        wachzoneHero, vergeltungHero, supporterTrustHero,
+                        rdRung);   // P87: >= 4 schaaltet die neue Law (B9)
                     var dec = ranked[0];
                     _roundFocus = dec;
                     _roundFocusHero = dec.HeroId;
@@ -3884,6 +3968,54 @@ namespace TacticalAI
                                           + " [public mission-file text; explain=full]");
                             }
                             else why = BuildOverlordWhy(L0, dec, heroName);
+                        }
+                        // P87 ZAehlung (B6): nur das tatsaechlich genannte
+                        // End-Ziel zaehlt, und nur, wenn es nachweislich in
+                        // Reichweite lag (= Schuss hochwahrscheinlich).
+                        // Bewegungsziel, OBJEKT-Zeile, Fokuszonen-Ueberschrei-
+                        // bung und kein Ziel zaehlen nicht.
+                        if (rdRung >= 4 && fokuszoneHero == null &&
+                            reachStates != null && heroName != null &&
+                            heroName == dec.HeroId &&
+                            reachStates.TryGetValue(heroName, out int rsHit) &&
+                            rsHit == 0)
+                            _focusAttacksThisRound[heroName] =
+                                (_focusAttacksThisRound.TryGetValue(heroName,
+                                    out int now) ? now : 0) + 1;
+                        // P87 Grundzeilen (11 Sprachen, Offenlegungs-Gesetz:
+                        // nur Tafelfakten - eigene Angriffs-Zaehlung, eigene
+                        // Reichweiten-Rechnung, oeffentlich sichtbare Schuesse;
+                        // nie interne Mechanik). Nur auf der Kanon-Zielzeile:
+                        // heroName == dec.HeroId (Fokuszonen-Ueberschreitung und
+                        // OBJEKT-Plan-Zeile fuehren das Protokoll nicht).
+                        if (rdRung >= 4 && fokuszoneHero == null &&
+                            !string.IsNullOrEmpty(heroName) &&
+                            heroName == dec.HeroId)
+                        {
+                            var p87Tails = new List<string>();
+                            if (reachStates != null &&
+                                reachStates.TryGetValue(heroName, out int rsShow))
+                            {
+                                if (rsShow == 0 && !string.IsNullOrEmpty(L0.ordFocusAngreifbar))
+                                    p87Tails.Add(TF(L0.ordFocusAngreifbar));
+                                else if (rsShow == 1 && !string.IsNullOrEmpty(L0.ordFocusEventuell))
+                                    p87Tails.Add(TF(L0.ordFocusEventuell));
+                            }
+                            if (dec.Ballung > 0 && !string.IsNullOrEmpty(L0.ordFocusBallung))
+                                p87Tails.Add(TF(L0.ordFocusBallung, heroName,
+                                                 dec.Ballung.ToString()));
+                            // Disclosure law same as the old reaktion tail
+                            // (the shot at this figure is a board fact; the
+                            // shipped 11-language text carries it - reused,
+                            // never a parallel wording).
+                            if ((reactionHero == heroName || vergeltungHero == heroName)
+                                && !string.IsNullOrEmpty(L0.ordFocusReaktion))
+                                p87Tails.Add(TF(L0.ordFocusReaktion,
+                                                cd.name ?? cd.id));
+                            if (p87Tails.Count > 0)
+                                reactionTail = string.IsNullOrEmpty(reactionTail)
+                                    ? string.Join("", p87Tails)
+                                    : reactionTail + string.Join("", p87Tails);
                         }
                         Debug.Log("TacticalAIBridge::target " + cd.id + " -> " +
                                   (fokuszoneHero != null ? fokuszoneHero : dec.HeroId) +

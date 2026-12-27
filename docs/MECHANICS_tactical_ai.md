@@ -211,10 +211,37 @@ activation from the same keys). The shipped comparator (`Compare`, keys in order
    escort figure and hunting him would be the polarity misread. No parsed wiring ⇒
    both rows false, slot inert, every pre-H4b vector byte-identical (Null-Law). Log
    basis token `achse`, riding directly behind `mark` in the `basis=` chain.
-0b. **Reaction keys** (chain R-D/S-D/S-E): `Reaktion` (the hero who shot THIS
-   activating figure inside an open window this round), then `Wachzone`, then
-   `Vergeltung`, then `Maskenvertrauen` — fact-track before suspicion-track,
-   each null-inert when its card/module is not in play.
+0b. **Reach partition (P87, T. rulings 27.12.; ORD track only — live from skill
+   rung 4, `focusRung >= 4` in `OverlordFocus.Rank`; vectors `p87_*` in
+   `overlord_focus.json`)**: candidates split into three blocks by what the
+   activating figure can PROVE about attackability — its own printed speed plus
+   the accuracy gate of its printed attack pool (the distance the pool still
+   hits on average) form a reach BAND over the section graph. **Block A**: the
+   hero's FACT anchor sits in the figure's own section (provably attackable —
+   P50's attack-window reading, as a fact). **Block B**: anchor in a PROVEN
+   neighbour and band >= 2 (possibly attackable — the P68 mirror law).
+   **Block C**: everything else. A > B > C; inside each block the whole chain
+   below runs unchanged (the partition orders, it never filters — permutation
+   law). In this era the two retaliation keys below LEAVE the head chain and
+   ride the threat number (key 1) as flat surcharges: fact shooter +10, mask
+   suspect +5 (B5 half), and **Ballung** +5 per activation THIS round that
+   already named the hero a provable primary target — the app's own
+   target-choice ledger (board-visible; session-scoped like `_roundFocus`,
+   honest limit recorded). UNGEDECKELT (B7): the surcharges may overtake the
+   percent law in exceptions — playtest tunes, no cap. Ballung resets at round
+   end and a hero's counter falls to 0 the moment his wound flips (B4: no
+   follow-up fire credit on a wounded hero). Fail-closed: a row-pair with a
+   side at -1 never splits; no section space or figure zone => every row -1 =>
+   the whole chain is bit-identical to the pre-P87 law (Null-Law). Below rung
+   4 (the REF track S1-S3) the old chain below runs untouched.
+0b-alt. **Reaction keys** (era < rung 4 — chain R-D/S-D/S-E): `Reaktion` (the
+   hero who shot THIS activating figure inside an open window this round), then
+   `Wachzone`, then `Vergeltung`, then `Maskenvertrauen` — fact-track before
+   suspicion-track, each null-inert when its card/module is not in play. In the
+   P87 era only `Wachzone` and `Maskenvertrauen` stay head slots (fact-track
+   before suspicion-track still holds); `Reaktion`/`Vergeltung` act as the
+   surcharges of 0b instead. The activation-ORDER exception R1 "Vergeltung"
+   (`ReactionOrder`, all skill levels) is untouched by all of this.
 0c. **Objective actor** (M10b): the hero credited with the last mission-objective
    progress (activation-window attribution from the world feed, never a position
    read) OUTRANKS the entire counter/role doctrine below; two objective actors
@@ -3212,3 +3239,50 @@ law rides along, the popup's existing icon sweep cleans the rows.
 version v1.0.10-dev.5 (P35 lockstep - this hop also RE-PAIRS the pair:
 P84/P85 had moved the DataStore line to dev.4 while the stamp stayed
 dev.3, recorded in the history comment).
+
+## P87 - 27.12.2026: Primärzielwahl mit Angreifbarkeits-Vorfilter (T. Konzept + Rulings 27.12.)
+
+T. Ausgangsanfrage: die Primärziel-Auswahl soll ZUERST prüfen, welche Rebellen
+überhaupt angreifbar sind (Bewegungsreichweite + Angriffsreichweite inkl.
+Zielgenauigkeit), und die Priorisierung Held am Missionsziel / wenigste Leben /
+Vergeltung / Bedrohungslogik nur innerhalb dieses Felds anwenden. Konzept:
+CONCEPT_primarmauswahl_angreifbar_v2.md (Beschlüsse B1-B9 dort, hier die
+Umsetzung).
+
+- **Vorfilter = Partition, kein Filter** (B8): Block A nachweislich angreifbar
+  (Fakt-Anker in der eigenen Sektion) > B eventuell (Anker im bewiesenen
+  Nachbar, Band >= 2) > C Rest; innerhalb jedes Blocks die unveränderte Kette.
+  Band = gedruckter Speed + AccGate des gedruckten Angriffs-Pools (Dice-Law:
+  Distanz, auf die der Pool im Schnitt noch trifft) - bandgenau, nicht
+  feldgenau (Leak-Invariante: Bänder, nie Punkte). Der Popup-Pfad, der für
+  S-D bewusst zone: null übergab, liest die Figuresektion jetzt aus dem
+  Standort-Ledger (LastSdZones.ZoneOf); ohne Sektionsraum/Zone bleibt jede
+  Zeile bei -1 = Partition inert = Alle Altdaten bit-identisch (Null-Law).
+- **Vergeltung wird Zuschlag** (B2/B5): Slots 1b/1d verlassen die Spitze ab
+  rung 4 (ORD-Schiene, B9 - REF S1-S3 bleibt bit-genau die alte Kette,
+  Harness-Pin p87_gesetz_gated_rung_klein_4); Fakt-Schütze +10, Masken-Verdacht
+  +5 auf der Ökonomie-Stufe. Die R1-Ausnahme der AKTIVIERUNGSREIHENFOLGE
+  (ReactionOrder) bleibt auf allen Stufen, wie sie ist.
+- **Ballung** (B3/B4/B6/B7): Runden-Akkumulator _focusAttacksThisRound über die
+  EIGENEN Block-A-Entscheidungen (Zählregel B6: nur das genannte Endziel mit
+  Reach 0 zählt; Bewegungsziel/OBJEKT-Zeile/Fokuszonen-Ueberschreitung zählen
+  nicht), +5 je Angriff, UNGEDECKELT, Reset bei Rundenwechsel und je Held beim
+  Wund-Flip (B4: Nachschießen auf Verwundete bringt keinen Zuschlag mehr -
+  Reset, nicht Lese-Maske: ein Geheilter sammelt erst mit neuen Angriffen
+  wieder). Ehrliche Grenze v1: Session-Zustand (Neustart mitten in der Runde
+  startet bei null; Welt-Fakten überleben, eigene Entscheidungen nicht).
+- **"Wenigste Leben" = Wund-Mark** (B1): die App sieht keine Helden-HP; das
+  Wundzähler-Gesetz (gesund-zuerst bei 'alle Helden verwunden') bleibt in
+  diesen Missionen Vorrang (Kette 0d unverändert).
+- **Offenlegung**: neue Grundzeilen auf der Fokus-Zeile in 11 Sprachen
+  (ordFocusAngreifbar / ordFocusEventuell / ordFocusBallung) - nur Tafelfakten
+  (Reichweiten-Rechnung der eigenen Karte, eigene Zielwahl, public
+  Reaktions-Signal via ordFocusReaktion wie bisher). AsDict-Keys reach/ballung
+  reiten nur, wo aktiv (record discipline).
+- **Vektoren**: 6 neue Pins in overlord_focus.json (Block A vor Objekt-Träger,
+  Gate rung<4, eventuell vor Rest, gemischt-inert, Ballung +5-Flip 5/3+5=20/3,
+  Vergeltungs-Zuschlag 5/3+10=35/3), expect --record-published und
+  handverifiziert. Bestand: alle 44 Altfälle zahlgleich. Harness 48036 checks
+  ALL PASS, Gate ALL PASS, build APP 295/TESTS 10 rc=0.
+version v1.0.11-dev.1 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
+diesem Hop; DataStore-Zeile und Build-Stamp paarweise gesetzt).

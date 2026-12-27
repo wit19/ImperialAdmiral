@@ -586,8 +586,10 @@ namespace TacticalAI.Core
             // Oekonomie-Stufe: der Fakt-Schuetze (reactionHero, ueber
             // ReactionHeroFor aufgeloest) traegt +10, der Masken-Verdacht
             // (vergeltungHero, der Resolver nennt ihn nur ohne Fakt) die
-            // Haelfte +5 (B5). Ballung zaehlt +5 je Angriff dieser Runde.
-            // UNGEDECKELT (B7): die Summe laeuft mit den bisherigen flachen
+            // Haelfte +5 (B5). Ballung zaehlt +12 je Angriff dieser Runde
+            // (P87-dev.2, T. 27.12.: +5 -> +12 - ein Angriff soll sichtbar
+            // nachziehen, nicht nur mitreden). UNGEDECKELT (B7): die Summe
+            // laeuft mit den bisherigen flachen
             // Zuschlaegen (Explosion, Druck) und darf in Ausnahmen die
             // Prozentgesetz-Bande ueberholen - dokumentierte Grenze, Playtest
             // justiert. Die Gewichte sind Schatzungen, hier als ground truth
@@ -597,7 +599,7 @@ namespace TacticalAI.Core
                 foreach (var r in rows)
                 {
                     int vz = (r.Reaktion ? 10 : 0) + (r.Vergeltung ? 5 : 0)
-                             + r.C.Ballung * 5;
+                             + r.C.Ballung * 12;
                     if (vz > 0 && r.Econ.HasValue)
                         r.Econ = r.Econ.Value + vz;
                 }

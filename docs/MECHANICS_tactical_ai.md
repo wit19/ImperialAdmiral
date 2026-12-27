@@ -224,8 +224,9 @@ activation from the same keys). The shipped comparator (`Compare`, keys in order
    below runs unchanged (the partition orders, it never filters — permutation
    law). In this era the two retaliation keys below LEAVE the head chain and
    ride the threat number (key 1) as flat surcharges: fact shooter +10, mask
-   suspect +5 (B5 half), and **Ballung** +5 per activation THIS round that
-   already named the hero a provable primary target — the app's own
+   suspect +5 (B5 half), and **Ballung** +12 per activation THIS round that
+   (dev.2, T. 27.12.: was +5 — one attack shall visibly pull fire, not merely
+   participate) already named the hero a provable primary target — the app's own
    target-choice ledger (board-visible; session-scoped like `_roundFocus`,
    honest limit recorded). UNGEDECKELT (B7): the surcharges may overtake the
    percent law in exceptions — playtest tunes, no cap. Ballung resets at round
@@ -3284,5 +3285,11 @@ Umsetzung).
   Vergeltungs-Zuschlag 5/3+10=35/3), expect --record-published und
   handverifiziert. Bestand: alle 44 Altfälle zahlgleich. Harness 48036 checks
   ALL PASS, Gate ALL PASS, build APP 295/TESTS 10 rc=0.
-version v1.0.11-dev.1 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
+- **dev.2 (27.12., T.-Direktive)**: Ballungs-Gewicht +5 → **+12** pro
+  Angriff („Der bonus für Feuerballung soll von +5 auf +12 geändert werden").
+  Nur das Gewicht, die Struktur bleibt (B7 ungedeckelt, B4-Resets, B6-Zählregel
+  unberührt; Vergeltung +10/+5 unverändert). Pin p87_ballung_hebt_wundpaar
+  erwartet seither 5/3+12=41/3 (Spitzenplatz unverändert, Zahl neu); alle
+  übrigen Pins ballung-frei und damit zahlgleich.
+version v1.0.11-dev.2 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
 diesem Hop; DataStore-Zeile und Build-Stamp paarweise gesetzt).

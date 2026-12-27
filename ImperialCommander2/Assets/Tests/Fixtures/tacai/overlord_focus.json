@@ -3174,7 +3174,7 @@
    "rung": 4
   },
   {
-   "_comment": "P87 B3/B7: Kanon-Lage (kein reaction-Block), rung 4: Gaarkhan traegt Ballung 1 (eine Aktivierung dieser Runde hatte ihn schon als nachweislich angreifbares Ziel) -> Oekonomie-Zuschlag +5: 5/3 + 5 = 20/3 ueberholt Han Solos 7/2 - deterministischer Flip, kein Wuerfel. Ohne Ballung fuehrte Han Solo (Kanon reaction_on-Reihenfolge ohne Key). UNGEDECKELT ist durch die lineare Formel konstruiert; Groessenordnung +5/Angriff ist die geschaetzte ground truth dieses Pins (T.: Playtest justiert).",
+   "_comment": "P87 B3/B7: Kanon-Lage (kein reaction-Block), rung 4: Gaarkhan traegt Ballung 1 (eine Aktivierung dieser Runde hatte ihn schon als nachweislich angreifbares Ziel) -> Oekonomie-Zuschlag +12: 5/3 + 12 = 41/3 ueberholt Han Solos 7/2 - deterministischer Flip, kein Wuerfel. Ohne Ballung fuehrte Han Solo (Kanon reaction_on-Reihenfolge ohne Key). UNGEDECKELT ist durch die lineare Formel konstruiert; +12/Angriff ist die gewichtete ground truth dieses Pins (dev.2, T. 27.12.: +5 -> +12).",
    "counter": null,
    "expect": [
     {
@@ -3183,7 +3183,7 @@
      "hero": "Gaarkhan",
      "marked": false,
      "threat": "5/6",
-     "threat_econ": "20/3",
+     "threat_econ": "41/3",
      "wounded": true
     },
     {

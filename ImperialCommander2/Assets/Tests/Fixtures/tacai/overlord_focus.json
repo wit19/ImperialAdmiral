@@ -3261,7 +3261,7 @@
   },
   {
    "_comment": "P87 B2/B5: reaction_on unveraendert, aber rung 4 -> der Fakt-Schuetze fuehrt NICHT mehr als Spitzen-Slot, er traegt +10 auf der Oekonomie-Stufe: 5/3 + 10 = 35/3. Der reaktion-Key bleibt als Signal auf der Zeile (record discipline), das basis-Token faellt auf den Kanal der Zeile zurueck - Gaarkhan traegt eine Heldenkarte, also card (kanon-null-Naht: unter dem reaktion-Slot verbarg sich immer schon der card-Kanal). alt->neu: basis reaktion -> card, threat_econ 5/3 -> 35/3, Reihenfolge zahlgleich (hier gewinnt der Schuetze auch mit Zuschlag).",
-   "comment": "dev.6 28.12. (T. Variante A): Vergeltungs-Fakt +2 (Maske +1) statt +10/+5 - die alten Gewichte waren das 4-10-fache der Bedrohungs-Klammer. Der verwundete Fakt-Schütze Gaarkhan trägt (5/6+2) x 1/3 x 20/23 = 170/207 (Handrechnung deckungsgleich) und bleibt hinter Han Solo (7/2) und Fenn (19/10): Vergeltung priorisiert innerhalb der Ökonomie, sie überlebt mehrfache Bedrohungsvorteile und niemals den Rückzug. Ein GESUNDER Fakt-Schütze mit gleicher Bedrohung wird dagegen deutlich nach vorn gehoben (Fall reaktion_on: +2 auf der Klammer).",
+   "comment": "dev.7 28.12. (T.: \"die Vergeltung ist mir noch zu hoch\"): Vergeltungs-Fakt +3/2 (Maske +3/4); dev.6 hatte +2/+1, P87-Originale +10/+5 - die alten Gewichte waren das 4-10-fache der Bedrohungs-Klammer. Der verwundete Fakt-Schütze Gaarkhan trägt (5/6+3/2) x 1/3 x 20/23 = 140/207 (Handrechnung deckungsgleich) und bleibt hinter Han Solo (7/2) und Fenn (19/10): Vergeltung priorisiert innerhalb der Ökonomie, sie überlebt mehrfache Bedrohungsvorteile und niemals den Rückzug. Ein GESUNDER Fakt-Schütze mit gleicher Bedrohung wird dagegen deutlich nach vorn gehoben (Fall reaktion_on: +3/2 auf der Klammer).",
    "counter": null,
    "expect": [
     {
@@ -3286,7 +3286,7 @@
      "marked": false,
      "reaktion": true,
      "threat": "5/6",
-     "threat_econ": "170/207",
+     "threat_econ": "140/207",
      "wounded": true
     },
     {

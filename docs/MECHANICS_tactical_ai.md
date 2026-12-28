@@ -223,13 +223,14 @@ activation from the same keys). The shipped comparator (`Compare`, keys in order
    **Block C**: everything else. A > B > C; inside each block the whole chain
    below runs unchanged (the partition orders, it never filters — permutation
    law). In this era the two retaliation keys below LEAVE the head chain and
-   ride the threat number (key 1) as flat surcharges: fact shooter +2, mask
-   suspect +1 (B5 half), and **Ballung** +1 per activation THIS round that
-   (dev.6, T. 28.12., scale ruling: the old +10/+5/+12 sat at 4-10x the
-   typical threat bracket of 0.5..3 damage/round and drowned threat, wounds
-   and hardness alike - the weights now ride the bracket's own scale: a
-   retaliation fact doubles a typical value, one Ballung attack visibly
-   pulls fire (earlier eras: +10/+5/+12, dev.2 briefly raised Ballung to
+   ride the threat number (key 1) as flat surcharges: fact shooter +3/2, mask
+   suspect +3/4 (B5 half), and **Ballung** +1 per activation THIS round that
+   (dev.7, T. 28.12., second scale ruling: "die Vergeltung ist mir noch zu
+   hoch" - +2/+1 came down to +3/2/+3/4; dev.6 had established the bracket
+   scale itself: the original +10/+5/+12 sat at 4-10x the typical threat
+   bracket of 0.5..3 damage/round and drowned threat, wounds
+   and hardness alike - the weights now ride the bracket's own scale;
+   earlier eras: +10/+5/+12, dev.2 briefly raised Ballung to
    +12)) already named the hero a provable primary target — the app's own
    target-choice ledger (board-visible; session-scoped like `_roundFocus`,
    honest limit recorded). UNGEDECKELT (B7): the surcharges may overtake the
@@ -3338,7 +3339,7 @@ dort, hier die Umsetzung).
   unberührt). personal_rewards-Harness neu bemessen: Bedrohung-Zeilen müssen
   mit und ohne Lebens-Delta bit-identisch sein; der Faktor-API-Wert bleibt
   als Chip-Preis gepinnt.
-- **Zuschläge in die Klammer** (B3): Vergeltung (+2 Fakt / +1 Maske) und
+- **Zuschläge in die Klammer** (B3): Vergeltung (+3/2 Fakt / +3/4 Maske) und
   Feuerballung (+1 je Angriff dieser Runde) werden nicht
   mehr nach x2 bzw. xF addiert, sondern innen - Härte und Wundfaktor wirken
   damit auch auf sie. Zielwert = W x F x (B + Zuschläge); die P87-Zuschläge
@@ -3387,6 +3388,12 @@ dort, hier die Umsetzung).
   nachgerechnet und neu gepinnt (Handrechnung: 110/207 und 170/207,
   deckungsgleich); beide Fall-Kommentare dokumentieren die gekehrte
   Wirkung. Harness und Gates ALL PASS.
+- **Vergeltung weiter herunter** (dev.7, T.-Direktive 28.12.: „die
+  Vergeltung ist mir noch zu hoch"): Fakt +2 → **+3/2**, Maske +1 →
+  **+3/4** (exakte Brüche, Ballung bleibt +1). Einziger Pin-Effekt:
+  p87_vergeltung_zuschlag_rang_vier — der verwundete Fakt-Schütze
+  Gaarkhan trägt jetzt (5/6+3/2) × 1/3 × 20/23 = 140/207 (Handrechnung
+  deckungsgleich, Reihenfolge unverändert). Harness und Gates ALL PASS.
 - Harness 48036 Checks ALL PASS, Vollkompil APP 295/TESTS 10 rc=0.
-version v1.0.11-dev.6 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
+version v1.0.11-dev.7 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
 diesem Hop; DataStore-Zeile und Build-Stamp paarweise gesetzt).

@@ -68,7 +68,9 @@ namespace Saga
 			SetColorIndex();
 
 			//check for modifier text override
-			if ( ovrd != null && ovrd.showMod && !string.IsNullOrEmpty( ovrd.modification.Trim() ) )
+			//P90 Tactical fairness gate: mission stat gifts never ride a
+			//tactical figure (see DeploymentGroupOverride.ShowModVisible).
+			if ( ovrd != null && ovrd.ShowModVisible() )
 			{
 				modifierBox.SetActive( true );
 				modText.text = Utils.ReplaceGlyphs( ovrd.modification );

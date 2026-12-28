@@ -30,7 +30,9 @@ public class DynamicCardPrefab : MonoBehaviour
 				card = ovrd.customCard;
 
 			modPanel.gameObject.SetActive( false );
-			if ( ovrd != null && ovrd.showMod && !hideModifier )
+			//P90 Tactical fairness gate: mission stat gifts never ride a
+			//tactical figure (see DeploymentGroupOverride.ShowModVisible).
+			if ( ovrd != null && ovrd.ShowModVisible() && !hideModifier )
 			{
 				modPanel.gameObject.SetActive( true );
 				modText.text = Utils.ReplaceGlyphs( ovrd.modification );

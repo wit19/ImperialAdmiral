@@ -21,6 +21,25 @@ namespace Saga
 		public bool useResetOnRedeployment;
 		public bool useThreat;//use threat cost
 		public bool showMod;
+		/// P90 (T. directive 28.12., playtest 'Weisses Rauschen' HOTH9 log
+		/// 28.12.): the mission briefing of that mission deploys its three
+		/// slicer officers with the authored stat modifier "+1 {F}"
+		/// (showMod) - a leftover of the cheat-driven legacy engine, not a
+		/// rule of the printed mission. The P85 law family says: tactical
+		/// missions follow the PRINTED rules, no mission-side stat gifts
+		/// ride the figure. ONE visibility law for all four display sites
+		/// (group card, activation popup, card view, dice roller): the
+		/// modifier box stays hidden while a tactical mission is active;
+		/// legacy missions keep the row verbatim, the data itself is never
+		/// touched (name overrides and the rest of the override stay live).
+		public bool ShowModVisible()
+		{
+			if (!showMod || string.IsNullOrEmpty(modification) || string.IsNullOrEmpty(modification.Trim()))
+				return false;
+			if (TacticalAI.TacticalAIBridge.TacticalMissionActive())
+				return false;
+			return true;
+		}
 		public bool useGenericMugshot;
 		public Guid setTrigger;
 		public Guid setEvent;

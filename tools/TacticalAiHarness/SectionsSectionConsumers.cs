@@ -99,6 +99,18 @@ namespace TacticalAiHarness
                 }
 
                 // -- 2) Vergeltung (mask track, facts beat suspicion) ------
+                // P91 ground truth (hand-pinned, never recorded): the
+                // full-cover null law (T. directive 28.12.) silences the
+                // Wachzone rail when the critical set covers EVERY section
+                // of the graph - the identical held-scenario facts must
+                // produce NO decision and NO Rank key (playtest 'Weisses
+                // Rauschen': single-section map, hero flagged "am
+                // Missionsobjekt" while nowhere near a terminal).
+                if (name == "sd_wachzone_fullcover")
+                {
+                    Check("law.wz_fullcover_watch_off", "watch.GUARD=-", Find(ro, "watch.GUARD="));
+                    Check("law.wz_fullcover_rankkey_off", "wachHeroFor.GUARD=-", Find(ro, "wachHeroFor.GUARD="));
+                }
                 if (c.ContainsKey("vergProbe"))
                     foreach (var raw2 in Json.AsList(c["vergProbe"]))
                     {

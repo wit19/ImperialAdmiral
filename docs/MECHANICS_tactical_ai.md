@@ -3439,6 +3439,52 @@ dort, hier die Umsetzung).
   Läufer-Rechenzweig (ordThreatCalcRunner, 60/40-Prozent-Text) ist samt
   Key aus allen 11 Sprachstores entfernt. Harness 48036 ALL PASS, alle
   Gates ALL PASS.
-- Harness 48036 Checks ALL PASS, Vollkompil APP 295/TESTS 10 rc=0.
-version v1.0.11-dev.9 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
+- P90+P91 dev.10 28.12.: Missions-Mod-Gate und Wachzonen-Vollflächen-Null-Law
+  (T.-Direktive 28.12., Playtest 'Weisses Rauschen'/HOTH9-Log 28.12.).
+  P90 — das Missionsbriefing dieser Mission deployt ihre drei
+  Slicer-Offiziere (DG004/DG005/DG006) mit der authored Modifier-Zeile
+  "+1 {F}" (showMod=true) — Altdaten-Erbe der cheat-getriebenen
+  Legacy-Engine; die gedruckten Missionsregeln (hoth9rules.txt) kennen nur
+  Bewegungs- und BEFEHL-Zeilen, kein +1. Neues Sichtbarkeits-Gesetz
+  DeploymentGroupOverride.ShowModVisible(): in Tactical-Missionen bleibt die
+  Modifier-Box an allen vier Anzeigestellen aus (Gruppenkarte SagaDGPrefab,
+  Aktivierungspopup EnemyActivationPopup, Kartenansicht DynamicCardPrefab,
+  Würfel-Panel DiceRoller) — dieselbe P85-Familie ("Referenzregeln, nicht
+  Cheating-Regeln aus Imperial Commander 2"). Legacy-Missionen zeigen die
+  Zeile bit-identisch weiter; die Missionsdaten selbst werden nie angefasst,
+  Namens-Overrides bleiben live. Das Aktivierungspopup loggt jeden
+  Unterdrückungsfall ("mission modifier suppressed (Tactical fairness
+  law)") für die Playtest-Forensik. Nebenbefund aus dem Log: die 21
+  "RE-USING PREVIOUS ACTIVATION DATA::bonus"-Zeilen sind kein Beleg für
+  sichtbare Boni — sie feuern auch für gespeicherte leere Boni, und alle 39
+  Offizier-Aktivierungen waren TACTICAL (Bonus dort per Gesetz leer).
+  P91 — Wachzonen-Vollflächen-Null-Law (SectionConsumers.WachzoneDecisions,
+  deckt über die Delegations-Anrufe auch WachzoneHeroFor/Fokus-Detail-Lane):
+  deckt die kritische Sektionssammlung JEDE Sektion des Graphen ab, ist
+  "Held in der Objektsektion" eine Aussage über nichts — auf der
+  Ein-Sektionen-Map von HOTH9 qualifiziert sich jeder Held von der Saat
+  an, die HELD-Regel kann nie lösen (keine andere Sektion als Anker), und
+  die wachenden Gruppen queueen auf einen Ort, den niemand verlassen kann
+  (Playtest: Flag "Jyn Odan am Missionsobjekt" ab Runde 1, Wechsel auf
+  Verena erst über die Bedrohung-Reihenfolge 17/60 — rein rechnerisch, null
+  Terminalbezug). Der Schlüssel bleibt AUS: Wachgruppen würfeln ihr normales
+  Muster; Reaktions- und Weck-Schlüssel unberührt. Mehrsektions-Boards:
+  Prädikat greift nicht, alle gepinnten Wachzonen-Kanons bit-identisch
+  (der neue Harness-Fall sd_wachzone_fullcover fährt das
+  held-Szenario mit Vollflächen-critical und pinnt watch/Rank-Key beide
+  "-", Gesetze law.wz_fullcover_watch_off/law.wz_fullcover_rankkey_off).
+  Dazu ehrlicher Text: Core-Reason und die Popup-Zeilen sagen jetzt
+  "im Bereich des Missionsobjekts" statt "am Missionsobjekt"
+  (ordFocusWachzone/ordFocusBasisWachzone in allen 11 Sprachstores,
+  DE echt, die 9 Platzhalter-Stores synchron auf die neue EN-Kopie);
+  Bridge-Forensik |wzFullCover=1 auf der SD-ZONES-Zeile. Runde-6-Befund
+  aus demselben Log, kein Fix: Runde 5 hielt mit Absicht (Spar-Regel —
+  billige Käufe lassen weniger als die nächste Kaufstufe und die große
+  Karte ist mit +3 Horizont erreichbar), die 4 Bedrohung trugen in Runde 6
+  zum HK-Kauf (8/10), die vermeintlich "9 trotz nichts gespawnt" waren
+  10→2 nach Kauf mit deployedem HK am Aufstellungspunkt; gesparte Zeilen
+  stehen per Design unter der Hold-Zeile und erscheinen im Dump nicht.
+- Harness 48043 Checks ALL PASS (7 Checks neu: sd_wachzone_fullcover),
+  Vollkompil APP 295/TESTS 10 rc=0.
+version v1.0.11-dev.10 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
 diesem Hop; DataStore-Zeile und Build-Stamp paarweise gesetzt).

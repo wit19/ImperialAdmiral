@@ -308,6 +308,109 @@
       }
     },
     {
+      "name": "sd_wachzone_fullcover",
+      "_comment": "P91 full-cover null law: the SAME held-scenario, but the critical set covers EVERY section of the graph (the 'Weisses Rauschen' shape: one-section map, terminals inside it). 'Hero in the objective section' claims nothing then - the HELD law could never release and every hero qualifies from the seed on - so the Wachzone key stays OFF: watch and the Rank key both read '-'.",
+      "events": [
+        {
+          "kind": "MissionStart",
+          "round": 1,
+          "payload": {
+            "objective": "Secure the vault.",
+            "priorityTarget": "REBEL",
+            "roundLimit": 8,
+            "mission": "SD1"
+          }
+        },
+        {
+          "kind": "SectionActivated",
+          "round": 1,
+          "payload": {
+            "section": "s-a",
+            "name": "Relay Hall"
+          }
+        },
+        {
+          "kind": "SectionActivated",
+          "round": 1,
+          "payload": {
+            "section": "s-b",
+            "name": "Outer Bay"
+          }
+        },
+        {
+          "kind": "Spawn",
+          "round": 1,
+          "payload": {
+            "group": "GUARD",
+            "size": 2,
+            "section": "s-a"
+          }
+        },
+        {
+          "kind": "HeroActivationStart",
+          "round": 2,
+          "payload": {
+            "hero": "LU"
+          }
+        },
+        {
+          "kind": "EntityInteract",
+          "round": 2,
+          "payload": {
+            "section": "s-a",
+            "entity": "t-1"
+          }
+        },
+        {
+          "kind": "HeroActivated",
+          "round": 2,
+          "payload": {
+            "hero": "LU"
+          }
+        }
+      ],
+      "deploySeeds": {
+        "GUARD": [
+          "s-a"
+        ]
+      },
+      "critical": [
+        "s-a",
+        "s-b"
+      ],
+      "cards": [
+        {
+          "id": "CARD_G",
+          "name": "Shield Guard",
+          "miniSize": "Small1x1",
+          "speed": 4,
+          "health": 3,
+          "attackType": "Ranged",
+          "attacks": [
+            "Blue"
+          ],
+          "isElite": false
+        }
+      ],
+      "facts": [
+        [
+          "GUARD",
+          "CARD_G",
+          "Shield Guard",
+          "guard",
+          2
+        ]
+      ],
+      "watchProbe": [
+        "GUARD"
+      ],
+      "expect": {
+        "canon": "mission=vector|sd_wachzone_fullcover\nround=2\nposture=stall\nobjective=Secure the vault.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=7\nG|GUARD|GUARD|1|0|2|2|1|0|1\nH|LU|LU|0|0|1|2|0|0\nseen=LU zone=sec:s-a kind=fact seq=6 round=2\n",
+        "dump": "round=2 speedSectionsPerWindow=1\nsec s-a name=Relay Hall\nsec s-b name=Outer Bay\nspeed LU round=2 crossings=0 touched=1\ngroup GUARD alive=2 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=1 src=deploy alts=s-a:fact\ncands s-a\ndom 1\nfig 1\nobs round=1 src=deploy alts=s-a:fact\ncands s-a\ndom 1\nhero LU section=s-a round=2\ninteract LU t-1 section=s-a round=2\n",
+        "readout": "watch.GUARD=-\nwachHeroFor.GUARD=-"
+      }
+    },
+    {
       "name": "sd_wachzone_released",
       "_comment": "Same stream plus round 3: the hero moves and works OUTER BAY. The fact anchor leaves the object section, so the HELD law releases the duty (state-based, no invented departure).",
       "events": [
@@ -578,7 +681,7 @@
       "expect": {
         "canon": "mission=vector|sd_wachzone_rung1\nround=2\nposture=stall\nobjective=Secure the vault.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=8\nG|GUARD|GUARD|1|0|2|2|1|0|1\nG|HUNTER|HUNTER|1|0|2|2|1|0|1\nH|LU|LU|0|0|1|2|0|0\nseen=LU zone=sec:s-a kind=fact seq=7 round=2\n",
         "dump": "round=2 speedSectionsPerWindow=1\nsec s-a name=Relay Hall\nsec s-b name=Open Yard\nspeed LU round=2 crossings=0 touched=1\ngroup GUARD alive=2 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=1 src=deploy alts=s-a:fact\ncands s-a\ndom 1\nfig 1\nobs round=1 src=deploy alts=s-a:fact\ncands s-a\ndom 1\ngroup HUNTER alive=2 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=1 src=deploy alts=s-b:fact\ncands s-b\ndom 1\nfig 1\nobs round=1 src=deploy alts=s-b:fact\ncands s-b\ndom 1\nhero LU section=s-a round=2\ninteract LU t-1 section=s-a round=2\n",
-        "readout": "select.picks=GUARD,HUNTER\nselect.why1=TACTICAL next r2 -> Shield Guard |WZ:3000|basis:1| ; vor Scout Hunter |Basis:0|basis:0| — Wachzone: LU am Missionsobjekt in Relay Hall (Runde 2)\nselect.why2=TACTICAL next r2 -> Scout Hunter |Basis:0|basis:0| — Geplante Reihenfolge\nselectNoSpace.picks=HUNTER,GUARD\nselectNoSpace.why1=TACTICAL next r2 -> Scout Hunter |Basis:0|basis:0| ; vor Shield Guard |Basis:0|basis:1| — Geplante Reihenfolge\nselectNoSpace.why2=TACTICAL next r2 -> Shield Guard |Basis:0|basis:0| — Geplante Reihenfolge"
+        "readout": "select.picks=GUARD,HUNTER\nselect.why1=TACTICAL next r2 -> Shield Guard |WZ:3000|basis:1| ; vor Scout Hunter |Basis:0|basis:0| — Wachzone: LU im Bereich des Missionsobjekts in Relay Hall (Runde 2)\nselect.why2=TACTICAL next r2 -> Scout Hunter |Basis:0|basis:0| — Geplante Reihenfolge\nselectNoSpace.picks=HUNTER,GUARD\nselectNoSpace.why1=TACTICAL next r2 -> Scout Hunter |Basis:0|basis:0| ; vor Shield Guard |Basis:0|basis:1| — Geplante Reihenfolge\nselectNoSpace.why2=TACTICAL next r2 -> Shield Guard |Basis:0|basis:0| — Geplante Reihenfolge"
       }
     },
     {
@@ -795,7 +898,7 @@
       "expect": {
         "canon": "mission=vector|sd_wachzone_bedrohung\nround=2\nposture=stall\nobjective=Secure the vault.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=10\nG|GUARDS|GUARDS|1|0|2|2|1|0|1\nG|GUARDW|GUARDW|1|0|2|2|1|0|1\nG|GUARDX|GUARDX|1|0|2|2|1|0|1\nG|HUNTER|HUNTER|1|0|2|2|1|0|1\nH|LU|LU|0|0|1|2|0|0\nseen=LU zone=sec:s-a kind=fact seq=9 round=2\n",
         "dump": "round=2 speedSectionsPerWindow=1\nsec s-a name=Relay Hall\nsec s-b name=Open Yard\nspeed LU round=2 crossings=0 touched=1\ngroup GUARDS alive=2 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=1 src=deploy alts=s-a:fact\ncands s-a\ndom 1\nfig 1\nobs round=1 src=deploy alts=s-a:fact\ncands s-a\ndom 1\ngroup GUARDW alive=2 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=1 src=deploy alts=s-a:fact\ncands s-a\ndom 1\nfig 1\nobs round=1 src=deploy alts=s-a:fact\ncands s-a\ndom 1\ngroup GUARDX alive=2 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=1 src=deploy alts=s-a:fact\ncands s-a\ndom 1\nfig 1\nobs round=1 src=deploy alts=s-a:fact\ncands s-a\ndom 1\ngroup HUNTER alive=2 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=1 src=deploy alts=s-b:fact\ncands s-b\ndom 1\nfig 1\nobs round=1 src=deploy alts=s-b:fact\ncands s-b\ndom 1\nhero LU section=s-a round=2\ninteract LU t-1 section=s-a round=2\n",
-        "readout": "select.picks=GUARDS,GUARDW,GUARDX,HUNTER\nselect.why1=TACTICAL next r2 -> Storm Guard |WZ:3000|basis:2| ; vor Watch Guard |WZ:3000|basis:1| — Wachzone: LU am Missionsobjekt in Relay Hall (Runde 2)\nselect.why2=TACTICAL next r2 -> Watch Guard |WZ:3000|basis:1| ; vor Import Guard |WZ:3000|basis:2| — Wachzone: LU am Missionsobjekt in Relay Hall (Runde 2)\nselect.why3=TACTICAL next r2 -> Import Guard |WZ:3000|basis:1| ; vor Scout Hunter |Basis:0|basis:0| — Wachzone: LU am Missionsobjekt in Relay Hall (Runde 2)\nselect.why4=TACTICAL next r2 -> Scout Hunter |Basis:0|basis:0| — Geplante Reihenfolge\nselectRung4.picks=GUARDS,GUARDW,GUARDX,HUNTER\nselectRung4.why1=TACTICAL next r2 -> Storm Guard |WZ:3000|basis:0| ; vor Watch Guard |WZ:3000|basis:1| — Wachzone: LU am Missionsobjekt in Relay Hall (Runde 2)\nselectRung4.why2=TACTICAL next r2 -> Watch Guard |WZ:3000|basis:0| ; vor Import Guard |WZ:3000|basis:2| — Wachzone: LU am Missionsobjekt in Relay Hall (Runde 2)\nselectRung4.why3=TACTICAL next r2 -> Import Guard |WZ:3000|basis:1| ; vor Scout Hunter |Basis:0|basis:0| — Wachzone: LU am Missionsobjekt in Relay Hall (Runde 2)\nselectRung4.why4=TACTICAL next r2 -> Scout Hunter |Basis:0|basis:0| — Geplante Reihenfolge\nselectNoSpace.picks=HUNTER,GUARDW,GUARDS,GUARDX\nselectNoSpace.why1=TACTICAL next r2 -> Scout Hunter |Basis:0|basis:0| ; vor Watch Guard |Basis:0|basis:1| — Geplante Reihenfolge\nselectNoSpace.why2=TACTICAL next r2 -> Watch Guard |Basis:0|basis:0| ; vor Storm Guard |Basis:0|basis:1| — Geplante Reihenfolge\nselectNoSpace.why3=TACTICAL next r2 -> Storm Guard |Basis:0|basis:0| ; vor Import Guard |Basis:0|basis:1| — Geplante Reihenfolge\nselectNoSpace.why4=TACTICAL next r2 -> Import Guard |Basis:0|basis:0| — Geplante Reihenfolge"
+        "readout": "select.picks=GUARDS,GUARDW,GUARDX,HUNTER\nselect.why1=TACTICAL next r2 -> Storm Guard |WZ:3000|basis:2| ; vor Watch Guard |WZ:3000|basis:1| — Wachzone: LU im Bereich des Missionsobjekts in Relay Hall (Runde 2)\nselect.why2=TACTICAL next r2 -> Watch Guard |WZ:3000|basis:1| ; vor Import Guard |WZ:3000|basis:2| — Wachzone: LU im Bereich des Missionsobjekts in Relay Hall (Runde 2)\nselect.why3=TACTICAL next r2 -> Import Guard |WZ:3000|basis:1| ; vor Scout Hunter |Basis:0|basis:0| — Wachzone: LU im Bereich des Missionsobjekts in Relay Hall (Runde 2)\nselect.why4=TACTICAL next r2 -> Scout Hunter |Basis:0|basis:0| — Geplante Reihenfolge\nselectRung4.picks=GUARDS,GUARDW,GUARDX,HUNTER\nselectRung4.why1=TACTICAL next r2 -> Storm Guard |WZ:3000|basis:0| ; vor Watch Guard |WZ:3000|basis:1| — Wachzone: LU im Bereich des Missionsobjekts in Relay Hall (Runde 2)\nselectRung4.why2=TACTICAL next r2 -> Watch Guard |WZ:3000|basis:0| ; vor Import Guard |WZ:3000|basis:2| — Wachzone: LU im Bereich des Missionsobjekts in Relay Hall (Runde 2)\nselectRung4.why3=TACTICAL next r2 -> Import Guard |WZ:3000|basis:1| ; vor Scout Hunter |Basis:0|basis:0| — Wachzone: LU im Bereich des Missionsobjekts in Relay Hall (Runde 2)\nselectRung4.why4=TACTICAL next r2 -> Scout Hunter |Basis:0|basis:0| — Geplante Reihenfolge\nselectNoSpace.picks=HUNTER,GUARDW,GUARDS,GUARDX\nselectNoSpace.why1=TACTICAL next r2 -> Scout Hunter |Basis:0|basis:0| ; vor Watch Guard |Basis:0|basis:1| — Geplante Reihenfolge\nselectNoSpace.why2=TACTICAL next r2 -> Watch Guard |Basis:0|basis:0| ; vor Storm Guard |Basis:0|basis:1| — Geplante Reihenfolge\nselectNoSpace.why3=TACTICAL next r2 -> Storm Guard |Basis:0|basis:0| ; vor Import Guard |Basis:0|basis:1| — Geplante Reihenfolge\nselectNoSpace.why4=TACTICAL next r2 -> Import Guard |Basis:0|basis:0| — Geplante Reihenfolge"
       }
     },
     {

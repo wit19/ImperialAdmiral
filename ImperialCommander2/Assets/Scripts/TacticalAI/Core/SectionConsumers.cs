@@ -219,6 +219,30 @@ namespace TacticalAI.Core
                 if (!factById.ContainsKey(f.GroupId)) { factById[f.GroupId] = f; ids.Add(f.GroupId); }
             }
             if (ids.Count == 0) return map;
+            // P91 full-cover null law (T. directive 28.12., playtest
+            // 'Weisses Rauschen' HOTH9 log 28.12.): when the critical set
+            // covers EVERY section of the graph, "hero in the objective
+            // section" is a claim about nothing. On a one-section board
+            // every hero qualifies from the seed on, the HELD law can never
+            // release (there is no other section to re-anchor to), and the
+            // guards queue on a spot nobody can leave - the playtest named
+            // a hero "am Missionsobjekt" while she stood nowhere near a
+            // terminal. The Wachzone key stays OFF: guard groups roll
+            // their plain pattern; reaction and wake-up keys are untouched.
+            // Any real multi-section board: the predicate fails and the
+            // pinned Wachzone canon stays bit-identical.
+            if (space.Graph != null && criticalSections != null)
+            {
+                var critSet = new HashSet<string>(criticalSections, StringComparer.Ordinal);
+                var allSec = space.Graph.Sections;
+                if (critSet.Count > 0 && allSec != null && allSec.Count > 0)
+                {
+                    bool coversAll = true;
+                    foreach (var s in allSec)
+                        if (!critSet.Contains(s)) { coversAll = false; break; }
+                    if (coversAll) return map;
+                }
+            }
             var facts = space.WachzoneFacts(criticalSections, ids);
             foreach (var wf in facts)
             {
@@ -263,9 +287,9 @@ namespace TacticalAI.Core
                     ThreatKnown = have,
                     Threat = have ? OrderPlanner.WithEv(gf, card).PrintedEvTotal : Rational.Zero,
                     Reason = secName != null
-                        ? "Wachzone: " + wf.Hero + " am Missionsobjekt in " + secName +
+                        ? "Wachzone: " + wf.Hero + " im Bereich des Missionsobjekts in " + secName +
                           " (Runde " + wf.Round + ")"
-                        : "Wachzone: " + wf.Hero + " am Missionsobjekt (Runde " + wf.Round + ")",
+                        : "Wachzone: " + wf.Hero + " im Bereich des Missionsobjekts (Runde " + wf.Round + ")",
                 };
                 // P63 reach flag (opt-in): KNOWN verdict per decision, the
                 // reading round is the space's own round (same clock the

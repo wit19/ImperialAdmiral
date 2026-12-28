@@ -93,8 +93,17 @@ public class EnemyActivationPopup : MonoBehaviour
 			//check for modififier override
 			if ( ovrd.showMod && !string.IsNullOrEmpty( ovrd.modification.Trim() ) )
 			{
-				modifierBox.SetActive( true );
-				modText.text = ReplaceGlyphs( ovrd.modification );
+				//P90: Tactical fairness gate (see DeploymentGroupOverride
+				//.ShowModVisible) - the mission-authored stat gift stays
+				//invisible in tactical missions; log it once per activation
+				//so a playtest log shows WHY the box is empty.
+				if ( TacticalAI.TacticalAIBridge.TacticalMissionActive() )
+					Debug.Log( "ShowSaga()::mission modifier suppressed (Tactical fairness law): " + ovrd.modification );
+				else
+				{
+					modifierBox.SetActive( true );
+					modText.text = ReplaceGlyphs( ovrd.modification );
+				}
 			}
 			else
 				modifierBox.SetActive( false );

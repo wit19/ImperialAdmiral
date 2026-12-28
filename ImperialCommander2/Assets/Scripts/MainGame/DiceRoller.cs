@@ -83,8 +83,10 @@ public class DiceRoller : MonoBehaviour
 		if ( DataStore.gameType == GameType.Saga )
 		{
 			//check for modififier override
+			//P90 Tactical fairness gate: mission stat gifts never ride a
+			//tactical figure (see DeploymentGroupOverride.ShowModVisible).
 			var ovrd = DataStore.sagaSessionData.gameVars.GetDeploymentOverride( cd.id );
-			if ( ovrd != null && ovrd.showMod && !string.IsNullOrEmpty( ovrd.modification.Trim() ) )
+			if ( ovrd != null && ovrd.ShowModVisible() )
 			{
 				modifierBox.SetActive( true );
 				modText.text = Saga.Utils.ReplaceGlyphs( ovrd.modification );

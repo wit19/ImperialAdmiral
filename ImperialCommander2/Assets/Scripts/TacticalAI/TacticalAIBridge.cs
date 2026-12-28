@@ -749,9 +749,29 @@ namespace TacticalAI
                         // playtest session records WHAT the proximity feed saw -
                         // trust-gated own zones, fresh hero rings, contested
                         // object. Log-only: no decision reads this line.
+                        // P91 forensics: the SAME full-cover predicate the
+                        // Wachzone null law applies in SectionConsumers rides
+                        // the line as |wzFullCover=1, so a log proves WHY no
+                        // Wachzone key can fire on a board whose critical
+                        // set covers every section (playtest 'Weisses
+                        // Rauschen': single-section map, flag pinned to a
+                        // hero nowhere near a terminal).
+                        bool wzCover = false;
+                        if (LastCriticalSections != null && LastSectionSpace.Graph != null)
+                        {
+                            var allWz = LastSectionSpace.Graph.Sections;
+                            if (allWz != null && allWz.Count > 0)
+                            {
+                                wzCover = true;
+                                foreach (var sWz in allWz)
+                                    if (!LastCriticalSections.Contains(sWz))
+                                    { wzCover = false; break; }
+                            }
+                        }
                         Debug.Log("TacticalAIBridge::SD-ZONES::" +
                                   (LastSdZones == null ? "-"
                                    : LastSdZones.Dump().Replace('\n', ';')) +
+                                  (wzCover ? "|wzFullCover=1" : "") +
                                   // §8.4 name plumbing evidence: raw authored
                                   // name -> cleaned popup name of the reaction
                                   // zone ("null" = relative fallback fires).

@@ -3552,3 +3552,63 @@ APP 295/TESTS 10 rc=0, alle Gates ALL PASS.
 
 version v1.0.11-dev.11 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
 diesem Hop; DataStore-Zeile und Build-Stamp paarweise gesetzt).
+
+## P93 - 28.12.2026: Polaritätsgesetz führt jetzt auch die Ökonomie-Lane (T.-Vorschlag 28.12., Playtest "Weißes Rauschen" Runde 2)
+
+Der Playtest kaufte rundenlang Verteidiger-Figuren, obwohl HOTH9 dem Imperium
+einen Sturmangriff aufgibt. Die Wachzonen-Lane war seit P92 geheilt; die
+Ökonomie-Lane las weiter die Roh-Vokabel. Die Kette war doppelt falsch:
+
+* Der EN-Auftragstext ("Defend the supply outpost") traf die
+  ProtectKeywords-Vokabelliste in DerivePosture => posture=protect =>
+  BudgetPlanner "defend (halten) => Verstaerkungs-/Groessenprioritaet" -
+  die stürmende Seite plante wie eine Besatzung.
+* Der lokalisierte DE-Feed ("Verteidigt die Sicherheitskonsolen") traf die
+  EN-only-Listen garnicht und fiel aufs Uhr-Gesetz => stall => defend =>
+  dieselbe Fehlkalkulation.
+
+Fix (T.: "Kann er seine Rolle nicht einfach aus der Rollenzuweisung
+auslesen?"): exactly that - EINE Wahrheit (Konzept Sec.3). In DerivePosture
+führt jetzt dieselbe gedruckte Anweisung die Kette, die seit P92 die
+Wachzonen-Lane führt: WachzonePolarity(objective, objectiveForEmpire) ==
+"jagt" => return "eliminate" - VOR der Vokabel- und der Uhr-Kette, nach dem
+Achsen-Gesetz (die Gewinn-Verdrahtung bleibt oberstes Gesetz). Die
+Polaritäts-Listen tragen EN+DE-Stämme (P92-Gesetz), damit füttern beide
+Feed-Lesungen dieselbe Rolle. "schuetzt"/"neutral" => exakt die alte Kette
+(Null-Law). Die geteilten DerivePosture-Vokabellisten selbst bleiben
+unangetastet; DE-Lücken in der stall-Kette sind folgenlos, weil Bridge
+protect UND stall auf defend mappt - dieselbe Kauf-Law.
+
+Wirkung: jagt-Missionen (Rebellen-Auftrag mit protect-Verb wie
+"Verteidigt die Konsolen", Imperial-Auftrag mit work-Verb) rechnen in
+Doktrin, Beschaffung und Klartext jetzt hunt: purchase-Kandidaten führen,
+Rückkauf tritt hinter die Käufe zurück. Der Doctrine-Layer liest view.Posture
+(Doctrine.cs:344) - ein Fix, alle Konsumenten.
+
+Kanondebatte, ehrlich ausgefochten:
+* 34 Canon-Zeilen in 4 Fixtures bewegen sich (world_feed 9, section_feed 1,
+  section_space 19, section_trust 5). Diff-Beweis: Delta ist exakt das
+  posture-Token (protect=>eliminate), Hash blieb unangetastet (history
+  hasht die Event-Sequenz, nicht die Posture), 45 Minus-Zeilen = 32 canon +
+  8 posture + 2 hash + 1 name, sonst nichts.
+* Zwei Cases pinnten M8/F5 "protect schlägt die Uhr" - das Gesetz lebt auf
+  der Imperial-Seite weiter, also tragen genau diese zwei Vektoren jetzt
+  objectiveForEmpire=1 und pinnen die alte Law unverändert auf der Seite,
+  wo sie gilt. Ihre history-Hashes-move legitimerweise (Payload-Zeile neu).
+* protect_mission => polarity_rebel_defend_to_hunt umbenannt (Name war nach
+  dem Flip irreführend; canon-Token mitgezogen).
+* Zwei neue Anker: polarity_hoth9_de_line (wörtliche Playtest-Feedzeile,
+  => eliminate) und polarity_imperial_defend_stays (derselbe Auftragstext
+  unter Imperial-Perspektive => protect - Spiegelgesetz, nebeneinander
+  gepinnt).
+* WorldFeedGate: posture.defend => posture.rebel_defend_flips_to_hunt
+  (eliminate), + posture.hoth9_de_line_hunts, + posture.defend_imperial_side,
+  hold_beats_clock auf die Imperial-Seite gezogen. 4 neue Gate-Zeilen.
+* Zweit-Engine m23_posture_verify.py trägt die Polaritäts-Vorordnung
+  wortgleich (objective-only, EN+DE-Stämme): rows=45 fails=0.
+
+Harness 48073 Checks ALL PASS (+20: zwei neue Vektoren), Vollkompil
+APP 295/TESTS 10 rc=0, alle Gates ALL PASS.
+
+version v1.0.11-dev.12 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
+diesem Hop; DataStore-Zeile und Build-Stamp paarweise gesetzt).

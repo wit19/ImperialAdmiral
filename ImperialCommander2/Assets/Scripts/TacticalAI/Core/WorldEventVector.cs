@@ -1092,6 +1092,24 @@ namespace TacticalAI.Core
                 return objectiveForEmpire ? "protect" : "eliminate";
             if (rebelWinBy == "allyReaches")
                 return objectiveForEmpire ? "protect" : "stall";
+            // P93 (T. proposal 28.12., playtest 'Weisses Rauschen' round 2):
+            // the SAME printed-directive polarity the Wachzone lane consumes
+            // since P92 (WachzonePolarity) now leads the ECONOMY lane too -
+            // EINE Wahrheit (concept Sec.3). "Verteidigt die Sicherheits-
+            // konsolen" in a rebel-authored list says the Rebels defend, so
+            // the Imperium storms: hunt (eliminate), NOT garrison (protect/
+            // stall). Before this line the economy lane read the raw verb:
+            // the EN text hit the protect lane (protect -> defend posture ->
+            // BudgetPlanner reinforce/size priority) and the localized DE
+            // line missed the EN-only keyword lists entirely and fell to the
+            // clock law (stall -> defend posture) - either way the storming
+            // side planned like a garrison, which is exactly what the
+            // playtest bought: defensive figures, round after round. The
+            // polarity lists carry EN + DE stems (P92 law), so both feed
+            // readings derive the same role. schuetzt/neutral keep the exact
+            // chain below (Null-Law - today's canon for defending missions).
+            if (WachzonePolarity(objective, objectiveForEmpire) == "jagt")
+                return "eliminate";
             var words = ((objective ?? "") + " " + (priorityTarget ?? "")).ToLowerInvariant()
                         .Split(new[] { ' ', '\t', '\n', '\r', '-', ',', ';', ':', '.', '!', '?' },
                                StringSplitOptions.RemoveEmptyEntries);

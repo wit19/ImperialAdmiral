@@ -70,7 +70,7 @@
    ],
    "expect": {
     "dump": "round=2 speedSectionsPerWindow=1\nsec s-array name=Array Room\nspeed LEIA round=2 crossings=0 touched=1\ngroup GUARD alive=2 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\ncands -\nfig 1\ncands -\nhero LEIA section=s-array round=2\ninteract LEIA t-array section=s-array round=2\n",
-    "canon": "mission=vector|ss_ledger_sec_anchor\nround=2\nposture=protect\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=7\nG|GUARD|GUARD|1|0|2|2|1|5|4/5|name=Royal Guards|shot=LEIA|4|2\nH|LEIA|LEIA|0|0|1|2|0|0\nseen=LEIA zone=sec:s-array kind=fact seq=6 round=2\n",
+    "canon": "mission=vector|ss_ledger_sec_anchor\nround=2\nposture=eliminate\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=7\nG|GUARD|GUARD|1|0|2|2|1|5|4/5|name=Royal Guards|shot=LEIA|4|2\nH|LEIA|LEIA|0|0|1|2|0|0\nseen=LEIA zone=sec:s-array kind=fact seq=6 round=2\n",
     "wachzone": [],
     "threec": []
    }
@@ -125,7 +125,7 @@
    ],
    "expect": {
     "dump": "round=3 speedSectionsPerWindow=1\nsec s-hall\nspeed LEIA round=2 crossings=0 touched=0\n",
-    "canon": "mission=vector|ss_ledger_no_anchor_cases\nround=3\nposture=protect\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=5\nH|LEIA|LEIA|0|0|1|2|0|0\n",
+    "canon": "mission=vector|ss_ledger_no_anchor_cases\nround=3\nposture=eliminate\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=5\nH|LEIA|LEIA|0|0|1|2|0|0\n",
     "wachzone": [],
     "threec": []
    }
@@ -190,7 +190,7 @@
    ],
    "expect": {
     "dump": "round=2 speedSectionsPerWindow=1\nsec s-bridge\nedge s-bridge s-engine kind=confirmed doors=d-west state=open\nsec s-engine\nspeed LEIA round=2 crossings=1 touched=2\nhero LEIA section=s-engine round=2\ninteract LEIA t-console section=s-bridge round=2\ninteract LEIA t-power section=s-engine round=2\n",
-    "canon": "mission=vector|ss_graph_crossing_and_door\nround=2\nposture=protect\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=6\nH|LEIA|LEIA|0|0|1|2|0|0\nseen=LEIA zone=sec:s-engine kind=fact seq=5 round=2\n",
+    "canon": "mission=vector|ss_graph_crossing_and_door\nround=2\nposture=eliminate\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=6\nH|LEIA|LEIA|0|0|1|2|0|0\nseen=LEIA zone=sec:s-engine kind=fact seq=5 round=2\n",
     "wachzone": [],
     "threec": []
    }
@@ -244,7 +244,7 @@
    ],
    "expect": {
     "dump": "round=1 speedSectionsPerWindow=1\nsec s-a name=Hall A\nedge s-a s-b kind=door doors=d-9 state=closed\nsec s-b name=Hall B\n",
-    "canon": "mission=vector|ss_graph_door_data_closed\nround=1\nposture=protect\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=4\n",
+    "canon": "mission=vector|ss_graph_door_data_closed\nround=1\nposture=eliminate\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=4\n",
     "wachzone": [],
     "threec": []
    }
@@ -301,7 +301,7 @@
    ],
    "expect": {
     "dump": "round=3 speedSectionsPerWindow=1\nsec s-a\nedge s-a s-b kind=door doors=d-1 state=unknown\nsec s-b\nedge s-b s-c kind=door doors=d-2 state=unknown\nsec s-c\ngroup GUARD alive=2 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=1 src=deploy alts=s-a:fact\ncands s-a,s-b,s-c\ndom 1/3\nfig 1\nobs round=1 src=deploy alts=s-a:fact\ncands s-a,s-b,s-c\ndom 1/3\n",
-    "canon": "mission=vector|ss_mask_seed_growth\nround=3\nposture=protect\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=4\nG|GUARD|GUARD|1|0|2|2|1|0|1|name=Royal Guards\n",
+    "canon": "mission=vector|ss_mask_seed_growth\nround=3\nposture=eliminate\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=4\nG|GUARD|GUARD|1|0|2|2|1|0|1|name=Royal Guards\n",
     "wachzone": [],
     "threec": []
    }
@@ -351,7 +351,7 @@
    ],
    "expect": {
     "dump": "round=1 speedSectionsPerWindow=1\nsec s-a\nedge s-a s-b kind=door doors=d-1 state=unknown\nsec s-b\nedge s-b s-c kind=door doors=d-2 state=unknown\nsec s-c\ngroup GUARD alive=2 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=1 src=deploy alts=s-a:fact,s-c:fact\ncands s-a,s-c\ndom 1/2\nfig 1\nobs round=1 src=deploy alts=s-a:fact,s-c:fact\ncands s-a,s-c\ndom 1/2\n",
-    "canon": "mission=vector|ss_mask_candidates_uniform\nround=1\nposture=protect\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=2\nG|GUARD|GUARD|1|0|2|2|1|0|1|name=Royal Guards\n",
+    "canon": "mission=vector|ss_mask_candidates_uniform\nround=1\nposture=eliminate\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=2\nG|GUARD|GUARD|1|0|2|2|1|0|1|name=Royal Guards\n",
     "wachzone": [],
     "threec": []
    }
@@ -414,7 +414,7 @@
    ],
    "expect": {
     "dump": "round=3 speedSectionsPerWindow=1\nsec s-a\nedge s-a s-b kind=door doors=d-1 state=unknown\nsec s-b\nedge s-b s-c kind=door doors=d-2 state=unknown\nsec s-c\ngroup GUARD alive=1 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=1 src=deploy alts=s-a:fact\nobs round=2 src=hit alts=s-a:fact,s-b:fact\ncands s-a,s-b,s-c\ndom 1/3\n",
-    "canon": "mission=vector|ss_mask_hit_reground\nround=3\nposture=protect\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=4\nG|GUARD|GUARD|1|0|1|1|1|6|1/2|name=Royal Guard\n",
+    "canon": "mission=vector|ss_mask_hit_reground\nround=3\nposture=eliminate\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=4\nG|GUARD|GUARD|1|0|1|1|1|6|1/2|name=Royal Guard\n",
     "wachzone": [],
     "threec": []
    }
@@ -496,7 +496,7 @@
    ],
    "expect": {
     "dump": "round=2 speedSectionsPerWindow=2\nsec s-a\nedge s-a s-b kind=confirmed\nsec s-b\nedge s-b s-c kind=confirmed\nsec s-c\nspeed LEIA round=1 crossings=2 touched=3\ngroup STORM alive=2 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=2 src=deploy alts=s-a:fact\ncands s-a\ndom 1\nfig 1\nobs round=2 src=deploy alts=s-a:fact\ncands s-a\ndom 1\nhero LEIA section=s-c round=1\ninteract LEIA t-1 section=s-a round=1\ninteract LEIA t-2 section=s-b round=1\ninteract LEIA t-3 section=s-c round=1\n",
-    "canon": "mission=vector|ss_speed_multi_crossing\nround=2\nposture=protect\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=8\nG|STORM|STORM|1|0|2|2|2|0|1|name=Stormtroopers\nH|LEIA|LEIA|0|0|1|1|0|0\nseen=LEIA zone=sec:s-c kind=fact seq=5 round=1\n",
+    "canon": "mission=vector|ss_speed_multi_crossing\nround=2\nposture=eliminate\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=8\nG|STORM|STORM|1|0|2|2|2|0|1|name=Stormtroopers\nH|LEIA|LEIA|0|0|1|1|0|0\nseen=LEIA zone=sec:s-c kind=fact seq=5 round=1\n",
     "wachzone": [],
     "threec": []
    }
@@ -560,7 +560,7 @@
    ],
    "expect": {
     "dump": "round=1 speedSectionsPerWindow=1\nsec s-a\ngroup STORM alive=2 fallen=1 anonVictim=yes woundedDisjunctive=no\nfig 0\nobs round=1 src=deploy alts=s-a:fact\nobs round=1 src=hit alts=s-a:fact\nobs round=1 src=hit-group alts=s-a:fact\ncands s-a\ndom 1\nfig 1\nobs round=1 src=deploy alts=s-a:fact\nobs round=1 src=hit-group alts=s-a:fact\ncands s-a\ndom 1\nfig 2\nobs round=1 src=deploy alts=s-a:fact\nobs round=1 src=hit-group alts=s-a:fact\ncands s-a\ndom 1\n",
-    "canon": "mission=vector|ss_disjunctive_anon_vs_named\nround=1\nposture=protect\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=5\nG|STORM|STORM|1|0|2|3|1|5|3/5|name=Stormtroopers\n",
+    "canon": "mission=vector|ss_disjunctive_anon_vs_named\nround=1\nposture=eliminate\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=5\nG|STORM|STORM|1|0|2|3|1|5|3/5|name=Stormtroopers\n",
     "wachzone": [],
     "threec": []
    }
@@ -625,7 +625,7 @@
    ],
    "expect": {
     "dump": "round=1 speedSectionsPerWindow=1\nsec s-a\ngroup GUARD alive=2 fallen=0 anonVictim=no woundedDisjunctive=yes\nfig 0\nobs round=1 src=deploy alts=s-a:fact\nobs round=1 src=wounded-group alts=s-a:hypothesis\ncands s-a\ndom 1\nfig 1\nobs round=1 src=deploy alts=s-a:fact\nobs round=1 src=wounded-group alts=s-a:hypothesis\ncands s-a\ndom 1\n",
-    "canon": "mission=vector|ss_wounded_group_disjunctive\nround=1\nposture=protect\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=6\nG|GUARD|GUARD|1|0|2|2|1|0|1|name=Royal Guards\nH|LEIA|LEIA|1|0|0|0|0|0\n",
+    "canon": "mission=vector|ss_wounded_group_disjunctive\nround=1\nposture=eliminate\nobjective=Escort the device to the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=6\nG|GUARD|GUARD|1|0|2|2|1|0|1|name=Royal Guards\nH|LEIA|LEIA|1|0|0|0|0|0\n",
     "wachzone": [],
     "threec": []
    }
@@ -711,7 +711,7 @@
    ],
    "expect": {
     "dump": "round=2 speedSectionsPerWindow=1\nsec s-vault name=Relay Vault\nspeed LEIA round=2 crossings=0 touched=1\ngroup GUARD alive=2 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=1 src=deploy alts=s-vault:fact\ncands s-vault\ndom 1\nfig 1\nobs round=1 src=deploy alts=s-vault:fact\ncands s-vault\ndom 1\ngroup STORM alive=2 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\ncands -\nfig 1\ncands -\nhero LEIA section=s-vault round=2\ninteract LEIA t-relay section=s-vault round=2\n",
-    "canon": "mission=vector|ss_palpatine_wachzone\nround=2\nposture=protect\nobjective=Protect the Emperor's relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=7\nG|GUARD|GUARD|1|0|2|2|1|0|1|name=Royal Guards\nG|STORM|STORM|1|0|2|2|1|0|1|name=Stormtroopers\nH|LEIA|LEIA|0|0|1|2|0|0\nseen=LEIA zone=sec:s-vault kind=fact seq=6 round=2\n",
+    "canon": "mission=vector|ss_palpatine_wachzone\nround=2\nposture=eliminate\nobjective=Protect the Emperor's relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=7\nG|GUARD|GUARD|1|0|2|2|1|0|1|name=Royal Guards\nG|STORM|STORM|1|0|2|2|1|0|1|name=Stormtroopers\nH|LEIA|LEIA|0|0|1|2|0|0\nseen=LEIA zone=sec:s-vault kind=fact seq=6 round=2\n",
     "wachzone": [
      "LEIA|s-vault|GUARD|2"
     ],
@@ -788,7 +788,7 @@
    ],
    "expect": {
     "dump": "round=2 speedSectionsPerWindow=1\nsec s-entrance\nsec s-vault name=Relay Vault\nspeed LEIA round=2 crossings=0 touched=1\ngroup GUARD alive=2 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=1 src=deploy alts=s-entrance:fact\ncands s-entrance\ndom 1\nfig 1\nobs round=1 src=deploy alts=s-entrance:fact\ncands s-entrance\ndom 1\nhero LEIA section=s-vault round=2\ninteract LEIA t-relay section=s-vault round=2\n",
-    "canon": "mission=vector|ss_palpatine_guard_far\nround=2\nposture=protect\nobjective=Protect the Emperor's relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=6\nG|GUARD|GUARD|1|0|2|2|1|0|1|name=Royal Guards\nH|LEIA|LEIA|0|0|1|2|0|0\nseen=LEIA zone=sec:s-vault kind=fact seq=5 round=2\n",
+    "canon": "mission=vector|ss_palpatine_guard_far\nround=2\nposture=eliminate\nobjective=Protect the Emperor's relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=6\nG|GUARD|GUARD|1|0|2|2|1|0|1|name=Royal Guards\nH|LEIA|LEIA|0|0|1|2|0|0\nseen=LEIA zone=sec:s-vault kind=fact seq=5 round=2\n",
     "wachzone": [],
     "threec": []
    }
@@ -853,7 +853,7 @@
    ],
    "expect": {
     "dump": "round=3 speedSectionsPerWindow=1\nsec s-canyon name=Canyon\nspeed LEIA round=3 crossings=0 touched=1\ngroup REINF alive=1 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=3 src=deploy alts=s-canyon:fact\ncands s-canyon\ndom 1\nhero LEIA section=s-canyon round=3\ninteract LEIA t-gate section=s-canyon round=3\n",
-    "canon": "mission=vector|ss_3c_same_round\nround=3\nposture=protect\nobjective=Hold the canyon until the convoy passes.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=6\nG|REINF|REINF|1|0|1|1|3|0|1|name=Scouts|in_window\nH|LEIA|LEIA|0|0|1|3|0|0\nseen=LEIA zone=sec:s-canyon kind=fact seq=4 round=3\n",
+    "canon": "mission=vector|ss_3c_same_round\nround=3\nposture=eliminate\nobjective=Hold the canyon until the convoy passes.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=6\nG|REINF|REINF|1|0|1|1|3|0|1|name=Scouts|in_window\nH|LEIA|LEIA|0|0|1|3|0|0\nseen=LEIA zone=sec:s-canyon kind=fact seq=4 round=3\n",
     "wachzone": [],
     "threec": [
      "REINF|s-canyon|LEIA|3"
@@ -944,7 +944,7 @@
    ],
    "expect": {
     "dump": "round=4 speedSectionsPerWindow=1\nsec s-canyon name=Canyon\nsec s-mesa\nspeed LEIA round=3 crossings=0 touched=1\nspeed HAN round=4 crossings=0 touched=1\ngroup REINF alive=1 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=4 src=deploy alts=s-canyon:fact\ncands s-canyon\ndom 1\nhero HAN section=s-mesa round=4\nhero LEIA section=s-canyon round=3\ninteract LEIA t-gate section=s-canyon round=3\ninteract HAN t-cr8 section=s-mesa round=4\n",
-    "canon": "mission=vector|ss_3c_control_rounds_differ\nround=4\nposture=protect\nobjective=Hold the canyon until the convoy passes.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=9\nG|REINF|REINF|1|0|1|1|4|0|1|name=Scouts|in_window\nH|HAN|HAN|0|0|1|4|0|0\nseen=HAN zone=sec:s-mesa kind=fact seq=8 round=4\nH|LEIA|LEIA|0|0|1|3|0|0\nseen=LEIA zone=sec:s-canyon kind=fact seq=4 round=3\n",
+    "canon": "mission=vector|ss_3c_control_rounds_differ\nround=4\nposture=eliminate\nobjective=Hold the canyon until the convoy passes.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=9\nG|REINF|REINF|1|0|1|1|4|0|1|name=Scouts|in_window\nH|HAN|HAN|0|0|1|4|0|0\nseen=HAN zone=sec:s-mesa kind=fact seq=8 round=4\nH|LEIA|LEIA|0|0|1|3|0|0\nseen=LEIA zone=sec:s-canyon kind=fact seq=4 round=3\n",
     "wachzone": [],
     "threec": []
    }
@@ -1009,7 +1009,7 @@
    ],
    "expect": {
     "dump": "round=3 speedSectionsPerWindow=1\ngroup STORM alive=2 fallen=0 anonVictim=no woundedDisjunctive=yes\nfig 0\ncands -\nfig 1\ncands -\n",
-    "canon": "mission=vector|ss_no_new_kinds_bitidentical\nround=3\nposture=protect\nobjective=Reach the comms array.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=7\nG|STORM|STORM|1|0|2|2|1|0|1|name=Stormtroopers\nH|LEIA|LEIA|1|0|0|0|0|0\n",
+    "canon": "mission=vector|ss_no_new_kinds_bitidentical\nround=3\nposture=eliminate\nobjective=Reach the comms array.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=7\nG|STORM|STORM|1|0|2|2|1|0|1|name=Stormtroopers\nH|LEIA|LEIA|1|0|0|0|0|0\n",
     "wachzone": [],
     "threec": []
    }
@@ -1059,7 +1059,7 @@
    ],
    "expect": {
     "dump": "round=2 speedSectionsPerWindow=1\nsec s-bridge\nedge s-bridge s-cell kind=confirmed\nsec s-cell\nspeed LEIA round=2 crossings=1 touched=2\nhero LEIA section=s-bridge round=2 rule=flip-fakt\ninteract LEIA t-console section=s-bridge round=2\n",
-    "canon": "mission=vector|ss_flip_interact_anchor\nround=2\nposture=protect\nobjective=Escort the captive to the exit.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=4\nH|LEIA|LEIA|0|0|1|2|0|0\n",
+    "canon": "mission=vector|ss_flip_interact_anchor\nround=2\nposture=eliminate\nobjective=Escort the captive to the exit.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=4\nH|LEIA|LEIA|0|0|1|2|0|0\n",
     "wachzone": [],
     "threec": []
    }
@@ -1116,7 +1116,7 @@
    ],
    "expect": {
     "dump": "round=3 speedSectionsPerWindow=1\nsec s-bridge\nsec s-cell\nsec s-hall name=Hall C\nhero LEIA section=s-cell round=1 rule=deploy-fakt\n",
-    "canon": "mission=vector|ss_flip_expiry\nround=3\nposture=protect\nobjective=Escort the captive to the exit.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=5\nH|LEIA|LEIA|0|0|1|3|0|0\n",
+    "canon": "mission=vector|ss_flip_expiry\nround=3\nposture=eliminate\nobjective=Escort the captive to the exit.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=5\nH|LEIA|LEIA|0|0|1|3|0|0\n",
     "wachzone": [],
     "threec": []
    }
@@ -1182,7 +1182,7 @@
    ],
    "expect": {
     "dump": "round=2 speedSectionsPerWindow=1\nsec s-b\nsec s-c\nedge s-c s-cell kind=confirmed\nsec s-cell\nspeed LEIA round=2 crossings=1 touched=2\nhero LEIA section=s-c round=2\ninteract LEIA t-late section=s-c round=2\ninteract LEIA t-early section=s-b round=2\n",
-    "canon": "mission=vector|ss_flip_window_vorrang\nround=2\nposture=protect\nobjective=Escort the captive to the exit.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=6\nH|LEIA|LEIA|0|0|1|2|0|0\nseen=LEIA zone=sec:s-c kind=fact seq=5 round=2\n",
+    "canon": "mission=vector|ss_flip_window_vorrang\nround=2\nposture=eliminate\nobjective=Escort the captive to the exit.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=6\nH|LEIA|LEIA|0|0|1|2|0|0\nseen=LEIA zone=sec:s-c kind=fact seq=5 round=2\n",
     "wachzone": [],
     "threec": []
    }
@@ -1246,7 +1246,7 @@
    ],
    "expect": {
     "dump": "round=2 speedSectionsPerWindow=1\nsec s-a\nedge s-a s-b kind=confirmed doors=d-9 state=closed\nsec s-b\nspeed LEIA round=2 crossings=1 touched=2\nhero LEIA section=s-b round=2 rule=flip-fakt\ninteract LEIA t-console section=s-b round=2\n",
-    "canon": "mission=vector|ss_flip_door_and_interact\nround=2\nposture=protect\nobjective=Escort the captive to the exit.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=5\nH|LEIA|LEIA|0|0|1|2|0|0\n",
+    "canon": "mission=vector|ss_flip_door_and_interact\nround=2\nposture=eliminate\nobjective=Escort the captive to the exit.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=5\nH|LEIA|LEIA|0|0|1|2|0|0\n",
     "wachzone": [],
     "threec": []
    }

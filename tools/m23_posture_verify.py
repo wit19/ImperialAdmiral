@@ -11,6 +11,18 @@ STALL   = ["escape", "flee", "survive", "reach", "activate", "recover",
            "steal", "deliver", "evacuate"]
 ATTACK  = ["destroy", "assault", "zerstoer"]  # 'zerstör' NFC-normalisiert
 
+# P93 (T. 28.12.): Zweit-Engine der Polaritaets-Vorordnung - exakt die
+# WachzonePolarity-Liste (EN+DE-Staemme, protect vor work, objective NUR
+# objective-Worte, gleiches Split-Gesetz). 'jagt' => eliminate vor der
+# Vokabel-/Uhr-Kette; schuetzt/neutral lassen die alte Kette unangetastet.
+WZ_PROTECT = ["defend", "protect", "guard", "hold", "escort",
+              "verteidig", "schuetzt", "halte", "eskortier"]
+WZ_WORK = ["activate", "recover", "steal", "deliver", "escape", "reach",
+           "flee", "evacuate", "repair", "destroy", "sabotage", "disarm",
+           "claim", "capture", "aktivier", "erreich", "stiehl", "entwend",
+           "liefer", "entkomm", "flieh", "evakuiier", "reparier",
+           "zerstoer", "sabotag", "entwaffne", "erober"]
+
 def norm(s):
     # DE-Umlaute vor dem Wort-Split normalisieren (oe->oe wie im Wort
     # 'zerstoert', das im Fixtur als 'Zerst\u00f6rt' steht); der Rest der
@@ -22,6 +34,18 @@ def derive(objective, priority, round_limit, for_empire):
     words = [w for w in re.split(r"[ \t\n\r\-,;:.!?]+", text) if w]
     def hits(kws):
         return any(w.startswith(k) for k in kws for w in words)
+    # P93 Vorordnung: Polaritaet NUR aus dem objective-Text (wie C#).
+    ow = [w for w in re.split(r"[ \t\n\r\-,;:.!?]+", norm(objective).lower()) if w]
+    pol_protect = any(w.startswith(k) for k in WZ_PROTECT for w in ow)
+    pol_work = (not pol_protect) and any(w.startswith(k) for k in WZ_WORK for w in ow)
+    if pol_protect:
+        jagt = not for_empire
+    elif pol_work:
+        jagt = for_empire
+    else:
+        jagt = False
+    if jagt:
+        return "eliminate"
     if hits(PROTECT):
         return "protect"
     if for_empire and hits(ATTACK):

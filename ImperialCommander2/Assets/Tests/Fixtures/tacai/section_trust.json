@@ -79,7 +79,7 @@
    ],
    "expect": {
     "dump": "round=1 speedSectionsPerWindow=1\nsec s-a name=Corridor\nedge s-a s-b kind=door doors=d-1 state=unknown\nsec s-b name=Catwalk\nedge s-b s-c kind=door doors=d-2 state=unknown\nsec s-c name=Overhead\ngroup GUARD alive=1 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=1 src=deploy alts=s-a:fact\nobs round=1 src=hit alts=s-a:fact\ncands s-a\ndom 1\n",
-    "canon": "mission=vector|st_ring_argmax_sharp\nround=1\nposture=protect\nobjective=Hold the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=6\nG|GUARD|GUARD|1|0|1|1|1|5|3/5\n",
+    "canon": "mission=vector|st_ring_argmax_sharp\nround=1\nposture=eliminate\nobjective=Hold the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=6\nG|GUARD|GUARD|1|0|1|1|1|5|3/5\n",
     "explain": [
      "explain space round=1 speed=1 sections=3",
      "explain group GUARD alive=1 fallen=0 anonVictim=no woundedDisjunctive=no",
@@ -171,7 +171,7 @@
    ],
    "expect": {
     "dump": "round=1 speedSectionsPerWindow=1\nsec s-a name=Corridor\nedge s-a s-b kind=door doors=d-1 state=unknown\nsec s-b name=Catwalk\ngroup GUARD alive=2 fallen=0 anonVictim=yes woundedDisjunctive=no\nfig 0\nobs round=1 src=deploy alts=s-a:fact\nobs round=1 src=hit-group alts=s-a:fact\ncands s-a\ndom 1\nfig 1\nobs round=1 src=deploy alts=s-a:fact\nobs round=1 src=hit-group alts=s-a:fact\ncands s-a\ndom 1\n",
-    "canon": "mission=vector|st_ring_anon_disjunctive\nround=1\nposture=protect\nobjective=Hold the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=5\nG|GUARD|GUARD|1|0|2|2|1|5|9/10\n",
+    "canon": "mission=vector|st_ring_anon_disjunctive\nround=1\nposture=eliminate\nobjective=Hold the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=5\nG|GUARD|GUARD|1|0|2|2|1|5|9/10\n",
     "explain": [
      "explain space round=1 speed=1 sections=2",
      "explain group GUARD alive=2 fallen=0 anonVictim=yes woundedDisjunctive=no",
@@ -258,7 +258,7 @@
    ],
    "expect": {
     "dump": "round=2 speedSectionsPerWindow=1\nsec s-a name=Corridor\ngroup GUARD alive=0 fallen=2 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=1 src=deploy alts=s-a:fact\ncands s-a\ndom 1\nfig 1\nobs round=1 src=deploy alts=s-a:fact\ncands s-a\ndom 1\ngroup STORM alive=1 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\ncands -\n",
-    "canon": "mission=vector|st_ring_wiped_unseeded\nround=2\nposture=protect\nobjective=Hold the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=6\nG|GUARD|GUARD|1|0|0|2|1|0|1\nG|STORM|STORM|1|0|1|1|1|0|1\n",
+    "canon": "mission=vector|st_ring_wiped_unseeded\nround=2\nposture=eliminate\nobjective=Hold the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=6\nG|GUARD|GUARD|1|0|0|2|1|0|1\nG|STORM|STORM|1|0|1|1|1|0|1\n",
     "explain": [
      "explain space round=2 speed=1 sections=1",
      "explain group GUARD alive=0 fallen=2 anonVictim=no woundedDisjunctive=no",
@@ -354,7 +354,7 @@
    ],
    "expect": {
     "dump": "round=2 speedSectionsPerWindow=1\nsec s-a name=Corridor\nsec s-cat name=Catwalk\nspeed LEIA round=2 crossings=0 touched=0\ngroup GUARD alive=1 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=1 src=deploy alts=s-a:fact\ncands s-a\ndom 1\ntransit LEIA d-own section=s-cat round=2\n",
-    "canon": "mission=vector|st_transit_hypothesis\nround=2\nposture=protect\nobjective=Hold the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=7\nG|GUARD|GUARD|1|0|1|1|1|0|1\nH|LEIA|LEIA|0|0|1|2|0|0\nseen=LEIA zone=door:d-own kind=fact seq=6 round=2\n",
+    "canon": "mission=vector|st_transit_hypothesis\nround=2\nposture=eliminate\nobjective=Hold the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=7\nG|GUARD|GUARD|1|0|1|1|1|0|1\nH|LEIA|LEIA|0|0|1|2|0|0\nseen=LEIA zone=door:d-own kind=fact seq=6 round=2\n",
     "explain": [
      "explain space round=2 speed=1 sections=2",
      "explain group GUARD alive=1 fallen=0 anonVictim=no woundedDisjunctive=no",
@@ -436,7 +436,7 @@
    ],
    "expect": {
     "dump": "round=1 speedSectionsPerWindow=1\nsec s-a name=Corridor\ngroup GUARD alive=1 fallen=0 anonVictim=no woundedDisjunctive=yes\nfig 0\nobs round=1 src=deploy alts=s-a:fact\nobs round=1 src=hit alts=s-a:fact\nobs round=1 src=wounded-group alts=s-a:hypothesis\ncands s-a\ndom 1\n",
-    "canon": "mission=vector|st_coarse_reading\nround=1\nposture=protect\nobjective=Hold the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=6\nG|GUARD|GUARD|1|0|1|1|1|5|3/5\nH|LEIA|LEIA|1|0|0|0|0|0\n",
+    "canon": "mission=vector|st_coarse_reading\nround=1\nposture=eliminate\nobjective=Hold the relay.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=6\nG|GUARD|GUARD|1|0|1|1|1|5|3/5\nH|LEIA|LEIA|1|0|0|0|0|0\n",
     "explain": [
      "explain space round=1 speed=1 sections=1",
      "explain group GUARD alive=1 fallen=0 anonVictim=no woundedDisjunctive=yes",

@@ -59,8 +59,18 @@ public static class WorldFeedGate
 
         // (d) posture
         Eq("eliminate", WorldEventVector.DerivePosture("Destroy the rebel cell", "Hero", -1), "posture.destroy");
-        Eq("protect", WorldEventVector.DerivePosture("Defend the outpost", "Other", -1), "posture.defend");
-        Eq("protect", WorldEventVector.DerivePosture("Hold the gate until the convoy departs", "Rebel", 6), "posture.hold_beats_clock");
+        // P93 (T. 28.12.): a protect verb in the REBEL task list is the
+        // Rebels' directive - the Imperium storms (polarity law leads the
+        // keyword/clock chain; WachzonePolarity carries EN+DE stems).
+        Eq("eliminate", WorldEventVector.DerivePosture("Defend the outpost", "Other", -1), "posture.rebel_defend_flips_to_hunt");
+        // the literal localized feed line of the 'Weisses Rauschen' playtest
+        Eq("eliminate", WorldEventVector.DerivePosture("Verteidigt die Sicherheitskonsolen. Konsolen online: 0/3", "Other", 8), "posture.hoth9_de_line_hunts");
+        // the SAME directive under the IMPERIAL task list is our own guard
+        // duty: protect (mirror law, pinned next to the flip).
+        Eq("protect", WorldEventVector.DerivePosture("Defend the outpost", "Other", -1, true), "posture.defend_imperial_side");
+        // M8/F5 protect-beats-clock SURVIVES on the imperial side (the only
+        // side where a protect verb now reaches the keyword chain).
+        Eq("protect", WorldEventVector.DerivePosture("Hold the gate until the convoy departs", "Rebel", 6, true), "posture.hold_beats_clock");
         Eq("stall", WorldEventVector.DerivePosture("Engage the rebels", "Rebel", 8), "posture.clock");
         Eq("stall", WorldEventVector.DerivePosture("The rebels must reach the shuttle and escape", "Rebel", -1), "posture.escape");
         Eq("eliminate", WorldEventVector.DerivePosture("Hunt the smuggler gang", "Hero", -1), "posture.smuggler");

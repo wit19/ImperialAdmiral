@@ -43,7 +43,7 @@
    }
   },
   {
-   "name": "protect_mission",
+   "name": "polarity_rebel_defend_to_hunt",
    "events": [
     {
      "kind": "MissionStart",
@@ -58,11 +58,11 @@
     }
    ],
    "expect": {
-    "canon": "mission=vector|protect_mission\nround=1\nposture=protect\nobjective=Defend the supply outpost from sabotage\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=1\n",
+    "canon": "mission=vector|polarity_rebel_defend_to_hunt\nround=1\nposture=eliminate\nobjective=Defend the supply outpost from sabotage\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=1\n",
     "hash": "77b001510093f98265677aa5c80a27d99e3e014ffeb3d88b3438e9f52f6de6bf",
     "objective": "Defend the supply outpost from sabotage",
     "objective_actor": "",
-    "posture": "protect",
+    "posture": "eliminate",
     "round": 1,
     "seq": 1,
     "threat": 0
@@ -128,6 +128,7 @@
      "round": 1,
      "payload": {
       "objective": "Hold the gate until the convoy departs",
+      "objectiveForEmpire": 1,
       "priorityTarget": "Rebel",
       "roundLimit": 6,
       "mission": "core12",
@@ -137,7 +138,7 @@
    ],
    "expect": {
     "canon": "mission=vector|protect_beats_clock\nround=1\nposture=protect\nobjective=Hold the gate until the convoy departs\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=1\n",
-    "hash": "907144e421268b7092a6438f7ea71fff20c39e3d7c99877305a96958a8be85c6",
+    "hash": "b5e6a6a50640099bfc8606476b4096961e245f47bbcaf88a0cf0e06535cb5ff4",
     "objective": "Hold the gate until the convoy departs",
     "objective_actor": "",
     "posture": "protect",
@@ -614,11 +615,11 @@
     }
    ],
    "expect": {
-    "canon": "mission=vector|aim_designation\nround=3\nposture=protect\nobjective=Escort Han Solo to the terminal\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=4\nH|Han Solo|Han Solo|0|0|1|2|1|2\nH|Luke Skywalker|Luke Skywalker|1|0|1|3|0|0\n",
+    "canon": "mission=vector|aim_designation\nround=3\nposture=eliminate\nobjective=Escort Han Solo to the terminal\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=4\nH|Han Solo|Han Solo|0|0|1|2|1|2\nH|Luke Skywalker|Luke Skywalker|1|0|1|3|0|0\n",
     "hash": "dfdd916de289bf8c3e1582ec79c255783dee98e9f829092d6737a60a258d509b",
     "objective": "Escort Han Solo to the terminal",
     "objective_actor": "",
-    "posture": "protect",
+    "posture": "eliminate",
     "round": 3,
     "seq": 4,
     "threat": 0
@@ -668,11 +669,11 @@
     }
    ],
    "expect": {
-    "canon": "mission=vector|aim_retro_and_explicit\nround=5\nposture=protect\nobjective=Kill Jabba the Hutt\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=5\nH|Grand Moff Tarkin|Grand Moff Tarkin|0|0|1|5|1|4\nH|Jabba the Hutt|Jabba the Hutt|0|0|1|3|1|3\n",
+    "canon": "mission=vector|aim_retro_and_explicit\nround=5\nposture=eliminate\nobjective=Kill Jabba the Hutt\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=5\nH|Grand Moff Tarkin|Grand Moff Tarkin|0|0|1|5|1|4\nH|Jabba the Hutt|Jabba the Hutt|0|0|1|3|1|3\n",
     "hash": "3ebb0ace3bcb3c3e9001219d95161e66e452c052ca52ae04448b22dc09bcabc3",
     "objective": "Kill Jabba the Hutt",
     "objective_actor": "",
-    "posture": "protect",
+    "posture": "eliminate",
     "round": 5,
     "seq": 5,
     "threat": 0
@@ -715,11 +716,11 @@
     }
    ],
    "expect": {
-    "canon": "mission=vector|aim_word_law\nround=2\nposture=protect\nobjective=Smuggle the crate past Hans guard\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=4\nH|Han Solo|Han Solo|0|0|1|2|0|0\nH|Hans Solo|Hans Solo|0|0|1|2|1|2\nH|Smuggler Man|Smuggler Man|0|0|1|2|0|0\n",
+    "canon": "mission=vector|aim_word_law\nround=2\nposture=eliminate\nobjective=Smuggle the crate past Hans guard\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=4\nH|Han Solo|Han Solo|0|0|1|2|0|0\nH|Hans Solo|Hans Solo|0|0|1|2|1|2\nH|Smuggler Man|Smuggler Man|0|0|1|2|0|0\n",
     "hash": "3de02d9ef9aca5a1fc81cbc8f824e17efa9116ebfef3fccf5d0d8c2207094a7d",
     "objective": "Smuggle the crate past Hans guard",
     "objective_actor": "",
-    "posture": "protect",
+    "posture": "eliminate",
     "round": 2,
     "seq": 4,
     "threat": 0
@@ -799,6 +800,7 @@
      "round": 1,
      "payload": {
       "objective": "Hold the gate until the convoy departs",
+      "objectiveForEmpire": 1,
       "priorityTarget": "Rebel",
       "roundLimit": -1,
       "mission": "clock3",
@@ -815,7 +817,7 @@
    ],
    "expect": {
     "canon": "mission=vector|protect_survives_clock_change\nround=2\nposture=protect\nobjective=Hold the gate until the convoy departs\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=2\n",
-    "hash": "5b743075b372db7f29f7f34ca16712765873582d7a56d9c90d7e91bd066a65d2",
+    "hash": "7f39d7e14671d54598484eb339c1a68cfa1ba2830c57d33bdb95e99110a9ac39",
     "objective": "Hold the gate until the convoy departs",
     "objective_actor": "",
     "posture": "protect",
@@ -1759,11 +1761,11 @@
     }
    ],
    "expect": {
-    "canon": "mission=vector|p25_closer_windowless_all_groups\nround=2\nposture=protect\nobjective=Hold the line.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=9\nG|ALPHA|ALPHA|1|0|2|2|1|3|1/2|name=Stormtrooper|shot=Jyn Odan|4|2\nG|BRAVO|BRAVO|1|0|1|1|1|3|2/3|name=Officer|shot=Jyn Odan|6|2\nH|Han Solo|Han Solo|0|0|1|2|0|0\nH|Jyn Odan|Jyn Odan|0|0|1|2|0|0\n",
+    "canon": "mission=vector|p25_closer_windowless_all_groups\nround=2\nposture=eliminate\nobjective=Hold the line.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=9\nG|ALPHA|ALPHA|1|0|2|2|1|3|1/2|name=Stormtrooper|shot=Jyn Odan|4|2\nG|BRAVO|BRAVO|1|0|1|1|1|3|2/3|name=Officer|shot=Jyn Odan|6|2\nH|Han Solo|Han Solo|0|0|1|2|0|0\nH|Jyn Odan|Jyn Odan|0|0|1|2|0|0\n",
     "hash": "b351b5f6250f2465366113324fdbcab21008d205e0514470eeee28a1f36a07d5",
     "objective": "Hold the line.",
     "objective_actor": "",
-    "posture": "protect",
+    "posture": "eliminate",
     "round": 2,
     "seq": 9,
     "threat": 0
@@ -1834,11 +1836,11 @@
     }
    ],
    "expect": {
-    "canon": "mission=vector|p25_window_vorrang\nround=2\nposture=protect\nobjective=Hold the line.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=7\nG|ALPHA|ALPHA|1|0|2|2|1|3|1/2|name=Stormtrooper|shot=Vader|5|2\nH|Vader|Vader|0|0|1|2|0|0\nseen=Vader zone=at:ALPHA kind=hypothesis seq=5 round=2\n",
+    "canon": "mission=vector|p25_window_vorrang\nround=2\nposture=eliminate\nobjective=Hold the line.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=7\nG|ALPHA|ALPHA|1|0|2|2|1|3|1/2|name=Stormtrooper|shot=Vader|5|2\nH|Vader|Vader|0|0|1|2|0|0\nseen=Vader zone=at:ALPHA kind=hypothesis seq=5 round=2\n",
     "hash": "13cb334611b1960cf24c3da55ce707d39d60778c6ef92872ad3356d5e3cd161f",
     "objective": "Hold the line.",
     "objective_actor": "",
-    "posture": "protect",
+    "posture": "eliminate",
     "round": 2,
     "seq": 7,
     "threat": 0
@@ -1899,11 +1901,11 @@
     }
    ],
    "expect": {
-    "canon": "mission=vector|p25_discipline_late_hit\nround=3\nposture=protect\nobjective=Hold the line.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=6\nG|ALPHA|ALPHA|1|0|2|2|1|4|7/8|name=Stormtrooper\nH|Han Solo|Han Solo|0|0|1|3|0|0\nH|Jyn Odan|Jyn Odan|0|0|1|2|0|0\n",
+    "canon": "mission=vector|p25_discipline_late_hit\nround=3\nposture=eliminate\nobjective=Hold the line.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=6\nG|ALPHA|ALPHA|1|0|2|2|1|4|7/8|name=Stormtrooper\nH|Han Solo|Han Solo|0|0|1|3|0|0\nH|Jyn Odan|Jyn Odan|0|0|1|2|0|0\n",
     "hash": "2e8160b46189e40e6071b4e126b422badf3de0d0476bbe70adaf766118921270",
     "objective": "Hold the line.",
     "objective_actor": "",
-    "posture": "protect",
+    "posture": "eliminate",
     "round": 3,
     "seq": 6,
     "threat": 0
@@ -2123,6 +2125,59 @@
     "posture": "eliminate",
     "round": 3,
     "seq": 2,
+    "threat": 0
+   }
+  },
+  {
+   "name": "polarity_hoth9_de_line",
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Verteidigt die Sicherheitskonsolen. Konsolen online: 0/3",
+      "priorityTarget": "Other",
+      "roundLimit": 8,
+      "mission": "hoth9",
+      "missionType": "Story"
+     }
+    }
+   ],
+   "expect": {
+    "canon": "mission=vector|polarity_hoth9_de_line\nround=1\nposture=eliminate\nobjective=Verteidigt die Sicherheitskonsolen. Konsolen online: 0/3\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=1\n",
+    "hash": "173b7520bf993a319ad3741b29bf0bc3d2792b5fbfc9c652e8f4b94e1543c016",
+    "objective": "Verteidigt die Sicherheitskonsolen. Konsolen online: 0/3",
+    "objective_actor": "",
+    "posture": "eliminate",
+    "round": 1,
+    "seq": 1,
+    "threat": 0
+   }
+  },
+  {
+   "name": "polarity_imperial_defend_stays",
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Defend the security consoles. Consoles online: 0/3",
+      "objectiveForEmpire": 1,
+      "priorityTarget": "Other",
+      "roundLimit": -1,
+      "mission": "vector",
+      "missionType": "Story"
+     }
+    }
+   ],
+   "expect": {
+    "canon": "mission=vector|polarity_imperial_defend_stays\nround=1\nposture=protect\nobjective=Defend the security consoles. Consoles online: 0/3\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=1\n",
+    "hash": "21e4b082253524925f9f581bcb4be0af28626b4060120db7283453418ba21efc",
+    "objective": "Defend the security consoles. Consoles online: 0/3",
+    "objective_actor": "",
+    "posture": "protect",
+    "round": 1,
+    "seq": 1,
     "threat": 0
    }
   }

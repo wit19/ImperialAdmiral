@@ -785,7 +785,8 @@ namespace TacticalAI.Core
                                        EngagementEffects engage = null)
         {
             if (card == null) return null;
-            if (posture == "eliminate" || posture == "attrition")
+            if (posture == "eliminate" || posture == "attrition"
+                || posture == "protect" || posture == "stall")
             {
                 // P88 (T. ruling 28.12., CONCEPT_zielwert_leben_verteidigung
                 // v2 B1/B2): P44's kill-cost factor H/(H+delta) LEAVES the
@@ -795,19 +796,16 @@ namespace TacticalAI.Core
                 // old factor here would price the same bonus twice, the
                 // M20 double-count lesson. HealthKillFactor stays alive for
                 // the wound-chip pricing (M22/M24, a different law).
+                // P89 (T. ruling 28.12., "volle Umstellung ohne Tempo"):
+                // the M16 percent law LEAVES the protect/stall postures -
+                // all four postures now read the SAME base B (damage EV);
+                // Rang = W x F x (B + Zuschlaege) everywhere. The runner's
+                // tempo story is carried by yesterday's slot chain
+                // (Missionsziel-Akteur, Achse, Wachzone, Reichweite), not
+                // by the economy number. RunnerThreat/M16 stay printed in
+                // this file as the superseded era (law-history, pinned by
+                // the old-era vectors; nothing on a posture path calls it).
                 return EliminateEv(card, table, profile, wounded, defenderDefense, engage);
-            }
-            if (posture == "protect" || posture == "stall")
-            {
-                // M16 percent law (see DamageShare law): 55% damage, 35%
-                // speed, 10% range over the game's own printed anchors. The
-                // engage hook rides the exchange exactly as in the damage
-                // races (M12d seam).
-                List<string> pool, band; Rational energyX, explX, bonusX;
-                var dmg = EliminateEv(card, table, profile, wounded,
-                                      defenderDefense, engage, out pool, out energyX, out band, out explX, out bonusX);
-                return RunnerThreat(dmg, RunnerBand(card, wounded, profile),
-                                    RunnerRange(card, table, profile, wounded));
             }
             return null;
         }
@@ -840,9 +838,13 @@ namespace TacticalAI.Core
                                            EngagementEffects engage = null)
         {
             if (card == null) return null;
-            bool damageRace = posture == "eliminate" || posture == "attrition";
-            bool runnerRace = posture == "protect" || posture == "stall";
-            if (!damageRace && !runnerRace) return null;
+            // P89 (T. ruling 28.12.): the runner race is gone - all four
+            // postures share ONE law now, so Parts reads identical for all
+            // of them (the runner-only operands SpeedBand/RangeCells print
+            // 0 - the M16 percent era is history, the operands are inert).
+            bool damageRace = posture == "eliminate" || posture == "attrition"
+                              || posture == "protect" || posture == "stall";
+            if (!damageRace) return null;
             List<string> pool, band; Rational energy, explosion, flatBonus;
             var dmg = EliminateEv(card, table, profile, wounded,
                                   defenderDefense, engage, out pool, out energy, out band, out explosion, out flatBonus);
@@ -852,8 +854,8 @@ namespace TacticalAI.Core
                 Energy = energy,
                 Explosion = explosion,
                 Bonus = flatBonus,
-                SpeedBand = runnerRace ? RunnerBand(card, wounded, profile) : 0,
-                RangeCells = runnerRace ? RunnerRange(card, table, profile, wounded) : 0,
+                SpeedBand = 0,
+                RangeCells = 0,
                 BestPool = pool,
                 BandBests = band,
             };

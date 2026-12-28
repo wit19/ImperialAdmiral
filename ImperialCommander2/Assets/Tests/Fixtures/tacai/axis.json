@@ -1,449 +1,957 @@
 {
-  "_doc": "P33-H4b mission-axis vectors (CONCEPT_missionsachse, findings_Player-33) + P45 hero-withdraw channel (Player-40 wall, CORE25 'Temptation' - imperialWinBy=heroWithdraws reads as the SAME hunt polarity, watched hero = axis; both cases pinned). feed_cases: the VictoryConditions feed law - the Hoth12-form vector (jagd+bLOCK, hunt outranks the race despite the roundLimit rest), polarity flip, additive zones under restatement, and the Null-Law twin without any win wiring. block_cases: the observed-graph Schnittstelle between axis anchor and win zone (Loch-Gesetz: unknown distance = does not exist). risk_cases: the RiskPosture block fallback clause - blocker/guard duty holds the interface, chase patterns and the no-fact side keep the Konten-Punkt clause bit-identical. focus_cases: the axis slot behind the human mark, mark beats axis, Basis-Fallback pricing of the card-less NPC ally (rational strings observed on the harness and pinned after review - never hand-recomputed) and its masked twin. replan_cases: the midround detector - current round only, after the plan seq.",
-
-  "feed_cases": [
+ "_doc": "P33-H4b mission-axis vectors (CONCEPT_missionsachse, findings_Player-33) + P45 hero-withdraw channel (Player-40 wall, CORE25 'Temptation' - imperialWinBy=heroWithdraws reads as the SAME hunt polarity, watched hero = axis; both cases pinned). feed_cases: the VictoryConditions feed law - the Hoth12-form vector (jagd+bLOCK, hunt outranks the race despite the roundLimit rest), polarity flip, additive zones under restatement, and the Null-Law twin without any win wiring. block_cases: the observed-graph Schnittstelle between axis anchor and win zone (Loch-Gesetz: unknown distance = does not exist). risk_cases: the RiskPosture block fallback clause - blocker/guard duty holds the interface, chase patterns and the no-fact side keep the Konten-Punkt clause bit-identical. focus_cases: the axis slot behind the human mark, mark beats axis, Basis-Fallback pricing of the card-less NPC ally (rational strings observed on the harness and pinned after review - never hand-recomputed) and its masked twin. replan_cases: the midround detector - current round only, after the plan seq.",
+ "block_cases": [
+  {
+   "_why": "Chain A-B-C-D, axis A, zone D: score tie A(0+3)/B(1+2)/C(2+1) breaks on |d1-d2| - B and C tie at 1, the FIRST (ordinal, B) keeps the goal.",
+   "axis": "A",
+   "edges": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ]
+   ],
+   "expect": "B",
+   "name": "schnittstelle_kette_mittig",
+   "sections": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "zones": [
+    "D"
+   ]
+  },
+  {
+   "_why": "First zone (ordinal, here C) with a known route owns the block law: on A-B-C-D the only midpoint between the axis section A and C is B (score ties 2, delta breaks to B).",
+   "axis": "A",
+   "edges": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ]
+   ],
+   "expect": "B",
+   "name": "zwei_zonen_erste_ordinal_gewinnt",
+   "sections": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "zones": [
+    "D",
+    "C"
+   ]
+  },
+  {
+   "_why": "D exists but no route is observed: DistanceLowerBound -1 everywhere -> null (no fact, consumer keeps Konten-Punkt).",
+   "axis": "A",
+   "edges": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "expect": "",
+   "name": "loch_gesetz_keine_kante_kein_fall",
+   "sections": [
+    "A",
+    "B",
+    "D"
+   ],
+   "zones": [
+    "D"
+   ]
+  },
+  {
+   "_why": "No anchor fact for the axis actor -> no Schnittstelle (never a guess).",
+   "axis": "",
+   "edges": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ]
+   ],
+   "expect": "",
+   "name": "ohne_achser_fall_null",
+   "sections": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "zones": [
+    "D"
+   ]
+  }
+ ],
+ "feed_cases": [
+  {
+   "_why": "Acceptance (a)+(c): both wirings parsed; posture = eliminate DESPITE the running roundLimit (5) and the escape-worded objective - Player-33's stall misread is fixed.",
+   "events": [
     {
-      "name": "hoth12_achse_jagd_vor_rennstall",
-      "_why": "Acceptance (a)+(c): both wirings parsed; posture = eliminate DESPITE the running roundLimit (5) and the escape-worded objective - Player-33's stall misread is fixed.",
-      "events": [
-        { "kind": "MissionStart", "round": 1, "payload": { "objective": "Helft Draylen zur Evakuierungsstelle zu bringen", "priorityTarget": "A001", "roundLimit": 5, "mission": "HOTH12" } },
-        { "kind": "VictoryConditions", "round": 1, "payload": { "imperialWinBy": "allyDefeated", "rebelWinBy": "allyReaches", "actor": "A001", "actorName": "Draylen", "escortHero": "MHD-19", "section": "sec-flucht" } }
-      ],
-      "expect": {
-        "posture": "eliminate",
-        "imperialWinBy": "allyDefeated",
-        "rebelWinBy": "allyReaches",
-        "axis": "A001",
-        "axisName": "Draylen",
-        "escort": "MHD-19",
-        "escape": ["sec-flucht"],
-        "canon_has": ["victory=allyDefeated|allyReaches|A001|Draylen|MHD-19", "escape=sec-flucht"],
-        "canon_not": []
-      }
+     "kind": "MissionStart",
+     "payload": {
+      "mission": "HOTH12",
+      "objective": "Helft Draylen zur Evakuierungsstelle zu bringen",
+      "priorityTarget": "A001",
+      "roundLimit": 5
+     },
+     "round": 1
     },
     {
-      "name": "hoth12_ruhestellung_restate_idempotent",
-      "_why": "The canon-move restatement law: a second identical VictoryConditions after other events keeps every scalar and does NOT duplicate the zone (additive set).",
-      "events": [
-        { "kind": "MissionStart", "round": 1, "payload": { "objective": "Helft Draylen zur Evakuierungsstelle zu bringen", "priorityTarget": "A001", "roundLimit": 5, "mission": "HOTH12" } },
-        { "kind": "VictoryConditions", "round": 1, "payload": { "imperialWinBy": "allyDefeated", "rebelWinBy": "allyReaches", "actor": "A001", "actorName": "Draylen", "escortHero": "MHD-19", "section": "sec-flucht" } },
-        { "kind": "ThreatSpend", "round": 2, "payload": { "balance": 4 } },
-        { "kind": "VictoryConditions", "round": 2, "payload": { "imperialWinBy": "allyDefeated", "rebelWinBy": "allyReaches", "actor": "A001", "actorName": "Draylen", "escortHero": "MHD-19", "section": "sec-flucht" } }
-      ],
-      "expect": {
-        "posture": "eliminate",
-        "imperialWinBy": "allyDefeated",
-        "rebelWinBy": "allyReaches",
-        "axis": "A001",
-        "axisName": "Draylen",
-        "escort": "MHD-19",
-        "escape": ["sec-flucht"],
-        "canon_has": [],
-        "canon_not": []
-      }
-    },
-    {
-      "name": "block_achse_ohne_jagd_stall",
-      "_why": "Only the escape wiring parsed -> stall (block the race) - the wiring, not text luck.",
-      "events": [
-        { "kind": "MissionStart", "round": 1, "payload": { "objective": "Sichert den Sektor", "priorityTarget": "", "roundLimit": 5, "mission": "M1" } },
-        { "kind": "VictoryConditions", "round": 1, "payload": { "imperialWinBy": "", "rebelWinBy": "allyReaches", "actor": "A001", "actorName": "Draylen", "section": "sec-zwei" } }
-      ],
-      "expect": {
-        "posture": "stall",
-        "imperialWinBy": "",
-        "rebelWinBy": "allyReaches",
-        "axis": "A001",
-        "axisName": "Draylen",
-        "escort": "",
-        "escape": ["sec-zwei"],
-        "canon_has": ["victory=|allyReaches|A001|Draylen|"],
-        "canon_not": []
-      }
-    },
-    {
-      "name": "polaritaet_imperial_protect_statt_jagd",
-      "_why": "Polaritaet: imperial-authored objective (objectiveForEmpire=1) flips BOTH wirings to protect - the authored ally is our own escort figure, never a hunt target.",
-      "events": [
-        { "kind": "MissionStart", "round": 1, "payload": { "objective": "Beschuetzt den Verbuendeten bis zur Evakuierung", "priorityTarget": "A001", "roundLimit": 6, "objectiveForEmpire": 1, "mission": "M2" } },
-        { "kind": "VictoryConditions", "round": 1, "payload": { "imperialWinBy": "allyDefeated", "rebelWinBy": "allyReaches", "actor": "A001", "actorName": "Draylen", "section": "sec-flucht" } }
-      ],
-      "expect": {
-        "posture": "protect",
-        "imperialWinBy": "allyDefeated",
-        "rebelWinBy": "allyReaches",
-        "axis": "A001",
-        "axisName": "Draylen",
-        "escort": "",
-        "escape": ["sec-flucht"],
-        "canon_has": [],
-        "canon_not": []
-      }
-    },
-    {
-      "name": "null_law_keine_achse_kein_victory_row",
-      "_why": "Null-Law: a stream WITHOUT VictoryConditions keeps today's text-law posture AND a Canon with no victory/escape rows (bit-compat with every pre-H4b vector - world_feed.json pins the legacy Canon itself). posture 'stall' is the OLD text law reading 'Hold the perimeter' as a runner goal - exactly what the pre-H4b chain returns with the victory args at their '' defaults.",
-      "events": [
-        { "kind": "MissionStart", "round": 1, "payload": { "objective": "Assault the rebel base", "priorityTarget": "", "roundLimit": 5, "mission": "M3" } },
-        { "kind": "ObjectiveChange", "round": 2, "payload": { "objective": "Hold the perimeter" } }
-      ],
-      "expect": {
-        "posture": "stall",
-        "imperialWinBy": "",
-        "rebelWinBy": "",
-        "axis": "",
-        "axisName": "",
-        "escort": "",
-        "escape": [],
-        "canon_has": [],
-        "canon_not": ["victory=", "escape="]
-      }
-    },
-    {
-      "name": "zwei_zonen_additiv_sortiert",
-      "_why": "Every parsed evac zone joins the sorted set (data-existence, additive; the phase law is the consumer's at decision time).",
-      "events": [
-        { "kind": "MissionStart", "round": 1, "payload": { "objective": "Sichert den Sektor", "priorityTarget": "", "roundLimit": 5, "mission": "M1" } },
-        { "kind": "VictoryConditions", "round": 1, "payload": { "imperialWinBy": "", "rebelWinBy": "allyReaches", "actor": "A001", "actorName": "Draylen", "section": "sec-zwei" } },
-        { "kind": "VictoryConditions", "round": 1, "payload": { "imperialWinBy": "", "rebelWinBy": "allyReaches", "actor": "A001", "actorName": "Draylen", "section": "sec-eins" } }
-      ],
-      "expect": {
-        "posture": "stall",
-        "imperialWinBy": "",
-        "rebelWinBy": "allyReaches",
-        "axis": "A001",
-        "axisName": "Draylen",
-        "escort": "",
-        "escape": ["sec-eins", "sec-zwei"],
-        "canon_has": ["escape=sec-eins", "escape=sec-zwei"],
-        "canon_not": []
-      }
-    },
-    {
-      "name": "core25_rueckzug_kanal_jagd",
-      "_why": "P45 (Player-40 wall, CORE25 'Temptation'): the HERO-WITHDRAW channel - the mission's OWN hero must retreat for the Empire to win - parses as hunt knowledge. Posture eliminate by the wiring (the objective sentence names no target); the watched hero IS the axis (actor = specificHero slot 'H1', card name in actorName); escort and axis are the same person - the escort slot never competes, the polarity law is the axis.",
-      "events": [
-        { "kind": "MissionStart", "round": 1, "payload": { "objective": "Open the Door to the Holocron Chamber.", "priorityTarget": "", "roundLimit": -1, "mission": "Core25" } },
-        { "kind": "VictoryConditions", "round": 1, "payload": { "imperialWinBy": "heroWithdraws", "rebelWinBy": "", "actor": "H1", "actorName": "Diala Passil", "escortHero": "Diala Passil" } }
-      ],
-      "expect": {
-        "posture": "eliminate",
-        "imperialWinBy": "heroWithdraws",
-        "rebelWinBy": "",
-        "axis": "H1",
-        "axisName": "Diala Passil",
-        "escort": "Diala Passil",
-        "escape": [],
-        "canon_has": ["victory=heroWithdraws||H1|Diala Passil|Diala Passil"],
-        "canon_not": []
-      }
-    },
-    {
-      "name": "core25_rueckzug_polaritaet_protect",
-      "_why": "P45 polarity twin: an IMPERIAL-authored objective makes the watched hero OUR escort figure - the withdraw channel flips to protect exactly like allyDefeated. The objective sentence itself is neutral (no protect keyword) - the flip is the wiring, never text luck.",
-      "events": [
-        { "kind": "MissionStart", "round": 1, "payload": { "objective": "Open the Door to the Holocron Chamber.", "priorityTarget": "", "roundLimit": -1, "objectiveForEmpire": 1, "mission": "M45" } },
-        { "kind": "VictoryConditions", "round": 1, "payload": { "imperialWinBy": "heroWithdraws", "rebelWinBy": "", "actor": "H1", "actorName": "Diala Passil", "escortHero": "Diala Passil" } }
-      ],
-      "expect": {
-        "posture": "protect",
-        "imperialWinBy": "heroWithdraws",
-        "rebelWinBy": "",
-        "axis": "H1",
-        "axisName": "Diala Passil",
-        "escort": "Diala Passil",
-        "escape": [],
-        "canon_has": [],
-        "canon_not": []
-      }
+     "kind": "VictoryConditions",
+     "payload": {
+      "actor": "A001",
+      "actorName": "Draylen",
+      "escortHero": "MHD-19",
+      "imperialWinBy": "allyDefeated",
+      "rebelWinBy": "allyReaches",
+      "section": "sec-flucht"
+     },
+     "round": 1
     }
-  ],
-
-  "block_cases": [
+   ],
+   "expect": {
+    "axis": "A001",
+    "axisName": "Draylen",
+    "canon_has": [
+     "victory=allyDefeated|allyReaches|A001|Draylen|MHD-19",
+     "escape=sec-flucht"
+    ],
+    "canon_not": [],
+    "escape": [
+     "sec-flucht"
+    ],
+    "escort": "MHD-19",
+    "imperialWinBy": "allyDefeated",
+    "posture": "eliminate",
+    "rebelWinBy": "allyReaches"
+   },
+   "name": "hoth12_achse_jagd_vor_rennstall"
+  },
+  {
+   "_why": "The canon-move restatement law: a second identical VictoryConditions after other events keeps every scalar and does NOT duplicate the zone (additive set).",
+   "events": [
     {
-      "name": "schnittstelle_kette_mittig",
-      "_why": "Chain A-B-C-D, axis A, zone D: score tie A(0+3)/B(1+2)/C(2+1) breaks on |d1-d2| - B and C tie at 1, the FIRST (ordinal, B) keeps the goal.",
-      "sections": ["A", "B", "C", "D"],
-      "edges": [["A", "B"], ["B", "C"], ["C", "D"]],
-      "axis": "A",
-      "zones": ["D"],
-      "expect": "B"
+     "kind": "MissionStart",
+     "payload": {
+      "mission": "HOTH12",
+      "objective": "Helft Draylen zur Evakuierungsstelle zu bringen",
+      "priorityTarget": "A001",
+      "roundLimit": 5
+     },
+     "round": 1
     },
     {
-      "name": "zwei_zonen_erste_ordinal_gewinnt",
-      "_why": "First zone (ordinal, here C) with a known route owns the block law: on A-B-C-D the only midpoint between the axis section A and C is B (score ties 2, delta breaks to B).",
-      "sections": ["A", "B", "C", "D"],
-      "edges": [["A", "B"], ["B", "C"], ["C", "D"]],
-      "axis": "A",
-      "zones": ["D", "C"],
-      "expect": "B"
+     "kind": "VictoryConditions",
+     "payload": {
+      "actor": "A001",
+      "actorName": "Draylen",
+      "escortHero": "MHD-19",
+      "imperialWinBy": "allyDefeated",
+      "rebelWinBy": "allyReaches",
+      "section": "sec-flucht"
+     },
+     "round": 1
     },
     {
-      "name": "loch_gesetz_keine_kante_kein_fall",
-      "_why": "D exists but no route is observed: DistanceLowerBound -1 everywhere -> null (no fact, consumer keeps Konten-Punkt).",
-      "sections": ["A", "B", "D"],
-      "edges": [["A", "B"]],
-      "axis": "A",
-      "zones": ["D"],
-      "expect": ""
+     "kind": "ThreatSpend",
+     "payload": {
+      "balance": 4
+     },
+     "round": 2
     },
     {
-      "name": "ohne_achser_fall_null",
-      "_why": "No anchor fact for the axis actor -> no Schnittstelle (never a guess).",
-      "sections": ["A", "B", "C", "D"],
-      "edges": [["A", "B"], ["B", "C"], ["C", "D"]],
-      "axis": "",
-      "zones": ["D"],
-      "expect": ""
+     "kind": "VictoryConditions",
+     "payload": {
+      "actor": "A001",
+      "actorName": "Draylen",
+      "escortHero": "MHD-19",
+      "imperialWinBy": "allyDefeated",
+      "rebelWinBy": "allyReaches",
+      "section": "sec-flucht"
+     },
+     "round": 2
     }
-  ],
-
-  "risk_cases": [
+   ],
+   "expect": {
+    "axis": "A001",
+    "axisName": "Draylen",
+    "canon_has": [],
+    "canon_not": [],
+    "escape": [
+     "sec-flucht"
+    ],
+    "escort": "MHD-19",
+    "imperialWinBy": "allyDefeated",
+    "posture": "eliminate",
+    "rebelWinBy": "allyReaches"
+   },
+   "name": "hoth12_ruhestellung_restate_idempotent"
+  },
+  {
+   "_why": "Only the escape wiring parsed -> stall (block the race) - the wiring, not text luck.",
+   "events": [
     {
-      "name": "blocker_haelt_schnittstelle",
-      "pattern": "blocker", "posture": "eliminate", "replaces": 2, "balance": 3, "range": 0, "rho": 3,
-      "fact": "SEC-B",
-      "expect": {
-        "fallback_same": false,
-        "fallback0": "falls außer Reichweite: auf Konten-Punkt vorrücken",
-        "fallback1": "falls außer Reichweite: auf die Schnittstelle \"SEC-B\" vorrücken und den Weg versperren"
-      }
+     "kind": "MissionStart",
+     "payload": {
+      "mission": "M1",
+      "objective": "Sichert den Sektor",
+      "priorityTarget": "",
+      "roundLimit": 5
+     },
+     "round": 1
     },
     {
-      "name": "guard_baume_gleiche_pflicht",
-      "pattern": "guard", "posture": "eliminate", "replaces": 2, "balance": 3, "range": 0, "rho": 3,
-      "fact": "SEC-B",
-      "expect": {
-        "fallback_same": false,
-        "fallback0": "falls außer Reichweite: auf Konten-Punkt vorrücken",
-        "fallback1": "falls außer Reichweite: auf die Schnittstelle \"SEC-B\" vorrücken und den Weg versperren"
-      }
-    },
-    {
-      "name": "jagdmuster_null_law_bitidentisch",
-      "pattern": "aggressive", "posture": "eliminate", "replaces": 2, "balance": 3, "range": 0, "rho": 3,
-      "fact": "SEC-B",
-      "expect": {
-        "fallback_same": true,
-        "fallback0": "falls außer Reichweite: auf Konten-Punkt vorrücken"
-      }
-    },
-    {
-      "name": "blocker_ohne_fakt_konten_punkt",
-      "pattern": "blocker", "posture": "eliminate", "replaces": 2, "balance": 3, "range": 0, "rho": 3,
-      "fact": "",
-      "expect": {
-        "fallback_same": true,
-        "fallback0": "falls außer Reichweite: auf Konten-Punkt vorrücken"
-      }
+     "kind": "VictoryConditions",
+     "payload": {
+      "actor": "A001",
+      "actorName": "Draylen",
+      "imperialWinBy": "",
+      "rebelWinBy": "allyReaches",
+      "section": "sec-zwei"
+     },
+     "round": 1
     }
-  ],
-
-  "phase_cases": [
-   {
-    "name": "p34_empire3_r6_defend_stays",
-    "_why": "Player-34 EXAKT reproduziert: defend-Basis, limit=8, r6, OHNE geparste Siegbedingungen (EMPIRE3 laeuft Null-Law, A5-Beweis) => der blinde hunt-Flip von damals ist weg: Defend bleibt Defend.",
-    "base": "defend",
-    "round": 6,
-    "limit": 8,
-    "iwb": "",
-    "expect": "defend"
+   ],
+   "expect": {
+    "axis": "A001",
+    "axisName": "Draylen",
+    "canon_has": [
+     "victory=|allyReaches|A001|Draylen|"
+    ],
+    "canon_not": [],
+    "escape": [
+     "sec-zwei"
+    ],
+    "escort": "",
+    "imperialWinBy": "",
+    "posture": "stall",
+    "rebelWinBy": "allyReaches"
    },
-   {
-    "name": "p34_rebels_own_the_clock",
-    "_why": "rebelWinBy gesetzt, imperialWinBy leer (Rebellen muessten vor dem Limit fertig sein): die Uhr drueckt den GEGNER - halten ist gewinnen. Kein hunt-Flip.",
-    "base": "defend",
-    "round": 6,
-    "limit": 8,
-    "iwb": "",
-    "expect": "defend"
-   },
-   {
-    "name": "no_facts_no_blind_flip",
-    "_why": "Fallback ohne JEDE geparste Bedingung (T.: 'Fallback OHNE geparste Bedingungen: Defend bleibt Defend') - die alte blinde Glaube-Zeile ('Jagd spaetestens mit Limit') war genau der Fehler.",
-    "base": "defend",
-    "round": 8,
-    "limit": 8,
-    "iwb": "",
-    "expect": "defend"
-   },
-   {
-    "name": "empire_must_finish_hunt_legit",
-    "_why": "Nachweisbar imperium-unter-Uhr: imperialWinBy=allyDefeated geparst (der Imperium-Sieg ist eine Aktion, die das Limit wegnehmen wuerde) UND Runde im letzten Drittel (5 >= 6-max(1,2)) => hunt wie bisher.",
-    "base": "defend",
-    "round": 5,
-    "limit": 6,
-    "iwb": "allyDefeated",
-    "expect": "hunt"
-   },
-   {
-    "name": "empire_clock_early_round",
-    "_why": "Gleiche Fakten, FRUEHE Runde (3 < 6-2): das letzte-Drittel-Fenster bleibt unveraendert - frueh wird nicht gehetzt.",
-    "base": "defend",
-    "round": 3,
-    "limit": 6,
-    "iwb": "allyDefeated",
-    "expect": "defend"
-   },
-   {
-    "name": "clock_off_no_phase",
-    "_why": "roundLimit=-1 (clock off = keine Phase, ehrlich): auch mit geparstem imperialWinBy kein Flip.",
-    "base": "defend",
-    "round": 4,
-    "limit": -1,
-    "iwb": "allyDefeated",
-    "expect": "defend"
-   },
-   {
-    "name": "tiny_limit_guard",
-    "_why": "limit<3 Guard unveraendert: kein degeneriertes 'letztes Drittel' am Missionsanfang.",
-    "base": "defend",
-    "round": 2,
-    "limit": 2,
-    "iwb": "allyDefeated",
-    "expect": "defend"
-   },
-   {
-    "name": "hunt_base_untouched",
-    "_why": "Nicht-defend-Basen passieren die Funktion bit-identisch (Richtungs-Gesetz gilt NUR fuer den defend-Flip).",
-    "base": "hunt",
-    "round": 5,
-    "limit": 6,
-    "iwb": "",
-    "expect": "hunt"
-   },
-   {
-    "name": "eliminate_base_untouched",
-    "_why": "Wie hunt_base: eliminate/stall/protect-Basen bleiben, was sie waren.",
-    "base": "eliminate",
-    "round": 6,
-    "limit": 8,
-    "iwb": "allyDefeated",
-    "expect": "eliminate"
-   }
-  ],
-  "focus_cases": [
+   "name": "block_achse_ohne_jagd_stall"
+  },
+  {
+   "_why": "Polaritaet: imperial-authored objective (objectiveForEmpire=1) flips BOTH wirings to protect - the authored ally is our own escort figure, never a hunt target.",
+   "events": [
     {
-      "name": "achse_ohne_mark_vorn",
-      "_why": "Acceptance (a): the win wiring designates - the NPC ally carries focus priority WITHOUT a mark, above the higher-threat row (Compare slot 1a, mission-file fact over threat economy).",
-      "posture": "eliminate",
-      "heroes": [
-        { "hero": "draylen", "axis_hunt": true, "basis_dice": ["Red", "Green"], "basis_speed": 4, "attack_dice": 1, "health": 4 },
-        { "hero": "rebelvet", "attack_dice": 3, "health": 4 }
-      ],
-      "expect": { "order": ["draylen", "rebelvet"], "winner_axis": true }
+     "kind": "MissionStart",
+     "payload": {
+      "mission": "M2",
+      "objective": "Beschuetzt den Verbuendeten bis zur Evakuierung",
+      "objectiveForEmpire": 1,
+      "priorityTarget": "A001",
+      "roundLimit": 6
+     },
+     "round": 1
     },
     {
-      "name": "mark_schlaegt_achse",
-      "_why": "The human designation at the throne stays king: a marked row beats the axis key.",
-      "posture": "eliminate",
-      "heroes": [
-        { "hero": "draylen", "axis_hunt": true, "basis_dice": ["Red", "Green"], "basis_speed": 4, "attack_dice": 1, "health": 4 },
-        { "hero": "rebelvet", "marks": 1, "marked_round": 1, "attack_dice": 3, "health": 4 }
-      ],
-      "expect": { "order": ["rebelvet", "draylen"], "winner_axis": false }
-    },
-    {
-      "name": "maskiert_canon_reihenfolge",
-      "_why": "The caller's pattern mask simulated (flag cleared for non-chase activations): with BOTH rows priced from printed basis, threat ranks on its own again - rebelvet's Red+Red+Red (17/2) beats draylen's Red+Green (10/3).",
-      "posture": "eliminate",
-      "heroes": [
-        { "hero": "draylen", "axis_hunt": false, "basis_dice": ["Red", "Green"], "basis_speed": 4, "attack_dice": 1, "health": 4 },
-        { "hero": "rebelvet", "axis_hunt": false, "basis_dice": ["Red", "Red", "Red"], "basis_speed": 4, "attack_dice": 1, "health": 4 }
-      ],
-      "expect": { "order": ["rebelvet", "draylen"], "winner_axis": false }
-    },
-    {
-      "name": "basis_preist_den_npc",
-      "_why": "Gap a2: card-less AND curation-less rows price from PRINTED values - the basis row outranks the equal-stats proxy row under the same posture.",
-      "posture": "eliminate",
-      "heroes": [
-        { "hero": "draylen_basis", "basis_dice": ["Red", "Green"], "basis_speed": 4, "attack_dice": 1, "health": 4 },
-        { "hero": "draylen_proxy", "attack_dice": 1, "health": 4 }
-      ],
-      "expect": {
-        "order": ["draylen_basis", "draylen_proxy"],
-        "winner_axis": false,
-        "basis": { "draylen_basis": "10/3" }
-      }
-    },
-    {
-      "name": "basis_runner_postur_temppo",
-      "_why": "Runner postures price the M16 percent law over printed damage + MobilityTier(printed speed); range reads 0 (absence never a penalty beyond the missing share).",
-      "posture": "stall",
-      "heroes": [
-        { "hero": "draylen_basis", "basis_dice": ["Red", "Green"], "basis_speed": 4, "attack_dice": 1, "health": 4 }
-      ],
-      "expect": {
-        "basis": { "draylen_basis": "102" }
-      }
-    },
-    {
-      "name": "ohne_basis_proxy_wie_heute",
-      "_why": "Null-Law twin: no printed basis -> ThreatBasis stays null = today's proxy row.",
-      "posture": "eliminate",
-      "heroes": [
-        { "hero": "draylen_proxy", "attack_dice": 1, "health": 4 }
-      ],
-      "expect": { "basis": { "draylen_proxy": "none" } }
+     "kind": "VictoryConditions",
+     "payload": {
+      "actor": "A001",
+      "actorName": "Draylen",
+      "imperialWinBy": "allyDefeated",
+      "rebelWinBy": "allyReaches",
+      "section": "sec-flucht"
+     },
+     "round": 1
     }
-  ],
-
-  "replan_cases": [
+   ],
+   "expect": {
+    "axis": "A001",
+    "axisName": "Draylen",
+    "canon_has": [],
+    "canon_not": [],
+    "escape": [
+     "sec-flucht"
+    ],
+    "escort": "",
+    "imperialWinBy": "allyDefeated",
+    "posture": "protect",
+    "rebelWinBy": "allyReaches"
+   },
+   "name": "polaritaet_imperial_protect_statt_jagd"
+  },
+  {
+   "_why": "Null-Law: a stream WITHOUT VictoryConditions keeps today's text-law posture AND a Canon with no victory/escape rows (bit-compat with every pre-H4b vector - world_feed.json pins the legacy Canon itself). posture 'stall' is the OLD text law reading 'Hold the perimeter' as a runner goal - exactly what the pre-H4b chain returns with the victory args at their '' defaults.",
+   "events": [
     {
-      "name": "siegtat_mitten_in_der_runde",
-      "plan_seq": 1, "round": 1,
-      "events": [
-        { "kind": "MissionStart", "round": 1, "payload": { "objective": "Sichert den Sektor", "priorityTarget": "", "roundLimit": 5, "mission": "M1" } },
-        { "kind": "VictoryConditions", "round": 1, "payload": { "imperialWinBy": "allyDefeated", "rebelWinBy": "", "actor": "A001", "actorName": "Draylen" } }
-      ],
-      "expect": "VictoryConditions"
+     "kind": "MissionStart",
+     "payload": {
+      "mission": "M3",
+      "objective": "Assault the rebel base",
+      "priorityTarget": "",
+      "roundLimit": 5
+     },
+     "round": 1
     },
     {
-      "name": "held_zugang_mitten_in_der_runde",
-      "plan_seq": 1, "round": 2,
-      "events": [
-        { "kind": "MissionStart", "round": 1, "payload": { "objective": "Sichert den Sektor", "priorityTarget": "", "roundLimit": 5, "mission": "M1" } },
-        { "kind": "HeroDeployed", "round": 2, "payload": { "hero": "H9", "dp": "3,4" } }
-      ],
-      "expect": "HeroDeployed"
-    },
-    {
-      "name": "objective_wechsel_mitten_in_der_runde",
-      "plan_seq": 1, "round": 3,
-      "events": [
-        { "kind": "MissionStart", "round": 1, "payload": { "objective": "Sichert den Sektor", "priorityTarget": "", "roundLimit": 5, "mission": "M1" } },
-        { "kind": "ObjectiveChange", "round": 3, "payload": { "objective": "Jagt den Sender" } }
-      ],
-      "expect": "ObjectiveChange"
-    },
-    {
-      "name": "aeltere_runde_rollt_ueber_normale_rneuer",
-      "plan_seq": 1, "round": 3,
-      "events": [
-        { "kind": "MissionStart", "round": 1, "payload": { "objective": "Sichert den Sektor", "priorityTarget": "", "roundLimit": 5, "mission": "M1" } },
-        { "kind": "VictoryConditions", "round": 2, "payload": { "imperialWinBy": "allyDefeated", "rebelWinBy": "", "actor": "A001", "actorName": "Draylen" } }
-      ],
-      "expect": ""
-    },
-    {
-      "name": "vor_dem_planbau_zaehlt_nicht",
-      "plan_seq": 2, "round": 1,
-      "events": [
-        { "kind": "MissionStart", "round": 1, "payload": { "objective": "Sichert den Sektor", "priorityTarget": "", "roundLimit": 5, "mission": "M1" } },
-        { "kind": "VictoryConditions", "round": 1, "payload": { "imperialWinBy": "allyDefeated", "rebelWinBy": "", "actor": "A001", "actorName": "Draylen" } }
-      ],
-      "expect": ""
-    },
-    {
-      "name": "null_law_nur_spawn_und_threat",
-      "plan_seq": 1, "round": 2,
-      "events": [
-        { "kind": "MissionStart", "round": 1, "payload": { "objective": "Sichert den Sektor", "priorityTarget": "", "roundLimit": 5, "mission": "M1" } },
-        { "kind": "Spawn", "round": 2, "payload": { "group": "storm1" } },
-        { "kind": "ThreatSpend", "round": 2, "payload": { "balance": 7 } }
-      ],
-      "expect": ""
+     "kind": "ObjectiveChange",
+     "payload": {
+      "objective": "Hold the perimeter"
+     },
+     "round": 2
     }
-  ]
+   ],
+   "expect": {
+    "axis": "",
+    "axisName": "",
+    "canon_has": [],
+    "canon_not": [
+     "victory=",
+     "escape="
+    ],
+    "escape": [],
+    "escort": "",
+    "imperialWinBy": "",
+    "posture": "stall",
+    "rebelWinBy": ""
+   },
+   "name": "null_law_keine_achse_kein_victory_row"
+  },
+  {
+   "_why": "Every parsed evac zone joins the sorted set (data-existence, additive; the phase law is the consumer's at decision time).",
+   "events": [
+    {
+     "kind": "MissionStart",
+     "payload": {
+      "mission": "M1",
+      "objective": "Sichert den Sektor",
+      "priorityTarget": "",
+      "roundLimit": 5
+     },
+     "round": 1
+    },
+    {
+     "kind": "VictoryConditions",
+     "payload": {
+      "actor": "A001",
+      "actorName": "Draylen",
+      "imperialWinBy": "",
+      "rebelWinBy": "allyReaches",
+      "section": "sec-zwei"
+     },
+     "round": 1
+    },
+    {
+     "kind": "VictoryConditions",
+     "payload": {
+      "actor": "A001",
+      "actorName": "Draylen",
+      "imperialWinBy": "",
+      "rebelWinBy": "allyReaches",
+      "section": "sec-eins"
+     },
+     "round": 1
+    }
+   ],
+   "expect": {
+    "axis": "A001",
+    "axisName": "Draylen",
+    "canon_has": [
+     "escape=sec-eins",
+     "escape=sec-zwei"
+    ],
+    "canon_not": [],
+    "escape": [
+     "sec-eins",
+     "sec-zwei"
+    ],
+    "escort": "",
+    "imperialWinBy": "",
+    "posture": "stall",
+    "rebelWinBy": "allyReaches"
+   },
+   "name": "zwei_zonen_additiv_sortiert"
+  },
+  {
+   "_why": "P45 (Player-40 wall, CORE25 'Temptation'): the HERO-WITHDRAW channel - the mission's OWN hero must retreat for the Empire to win - parses as hunt knowledge. Posture eliminate by the wiring (the objective sentence names no target); the watched hero IS the axis (actor = specificHero slot 'H1', card name in actorName); escort and axis are the same person - the escort slot never competes, the polarity law is the axis.",
+   "events": [
+    {
+     "kind": "MissionStart",
+     "payload": {
+      "mission": "Core25",
+      "objective": "Open the Door to the Holocron Chamber.",
+      "priorityTarget": "",
+      "roundLimit": -1
+     },
+     "round": 1
+    },
+    {
+     "kind": "VictoryConditions",
+     "payload": {
+      "actor": "H1",
+      "actorName": "Diala Passil",
+      "escortHero": "Diala Passil",
+      "imperialWinBy": "heroWithdraws",
+      "rebelWinBy": ""
+     },
+     "round": 1
+    }
+   ],
+   "expect": {
+    "axis": "H1",
+    "axisName": "Diala Passil",
+    "canon_has": [
+     "victory=heroWithdraws||H1|Diala Passil|Diala Passil"
+    ],
+    "canon_not": [],
+    "escape": [],
+    "escort": "Diala Passil",
+    "imperialWinBy": "heroWithdraws",
+    "posture": "eliminate",
+    "rebelWinBy": ""
+   },
+   "name": "core25_rueckzug_kanal_jagd"
+  },
+  {
+   "_why": "P45 polarity twin: an IMPERIAL-authored objective makes the watched hero OUR escort figure - the withdraw channel flips to protect exactly like allyDefeated. The objective sentence itself is neutral (no protect keyword) - the flip is the wiring, never text luck.",
+   "events": [
+    {
+     "kind": "MissionStart",
+     "payload": {
+      "mission": "M45",
+      "objective": "Open the Door to the Holocron Chamber.",
+      "objectiveForEmpire": 1,
+      "priorityTarget": "",
+      "roundLimit": -1
+     },
+     "round": 1
+    },
+    {
+     "kind": "VictoryConditions",
+     "payload": {
+      "actor": "H1",
+      "actorName": "Diala Passil",
+      "escortHero": "Diala Passil",
+      "imperialWinBy": "heroWithdraws",
+      "rebelWinBy": ""
+     },
+     "round": 1
+    }
+   ],
+   "expect": {
+    "axis": "H1",
+    "axisName": "Diala Passil",
+    "canon_has": [],
+    "canon_not": [],
+    "escape": [],
+    "escort": "Diala Passil",
+    "imperialWinBy": "heroWithdraws",
+    "posture": "protect",
+    "rebelWinBy": ""
+   },
+   "name": "core25_rueckzug_polaritaet_protect"
+  }
+ ],
+ "focus_cases": [
+  {
+   "_why": "Acceptance (a): the win wiring designates - the NPC ally carries focus priority WITHOUT a mark, above the higher-threat row (Compare slot 1a, mission-file fact over threat economy).",
+   "expect": {
+    "order": [
+     "draylen",
+     "rebelvet"
+    ],
+    "winner_axis": true
+   },
+   "heroes": [
+    {
+     "attack_dice": 1,
+     "axis_hunt": true,
+     "basis_dice": [
+      "Red",
+      "Green"
+     ],
+     "basis_speed": 4,
+     "health": 4,
+     "hero": "draylen"
+    },
+    {
+     "attack_dice": 3,
+     "health": 4,
+     "hero": "rebelvet"
+    }
+   ],
+   "name": "achse_ohne_mark_vorn",
+   "posture": "eliminate"
+  },
+  {
+   "_why": "The human designation at the throne stays king: a marked row beats the axis key.",
+   "expect": {
+    "order": [
+     "rebelvet",
+     "draylen"
+    ],
+    "winner_axis": false
+   },
+   "heroes": [
+    {
+     "attack_dice": 1,
+     "axis_hunt": true,
+     "basis_dice": [
+      "Red",
+      "Green"
+     ],
+     "basis_speed": 4,
+     "health": 4,
+     "hero": "draylen"
+    },
+    {
+     "attack_dice": 3,
+     "health": 4,
+     "hero": "rebelvet",
+     "marked_round": 1,
+     "marks": 1
+    }
+   ],
+   "name": "mark_schlaegt_achse",
+   "posture": "eliminate"
+  },
+  {
+   "_why": "The caller's pattern mask simulated (flag cleared for non-chase activations): with BOTH rows priced from printed basis, threat ranks on its own again - rebelvet's Red+Red+Red (17/2) beats draylen's Red+Green (10/3).",
+   "expect": {
+    "order": [
+     "rebelvet",
+     "draylen"
+    ],
+    "winner_axis": false
+   },
+   "heroes": [
+    {
+     "attack_dice": 1,
+     "axis_hunt": false,
+     "basis_dice": [
+      "Red",
+      "Green"
+     ],
+     "basis_speed": 4,
+     "health": 4,
+     "hero": "draylen"
+    },
+    {
+     "attack_dice": 1,
+     "axis_hunt": false,
+     "basis_dice": [
+      "Red",
+      "Red",
+      "Red"
+     ],
+     "basis_speed": 4,
+     "health": 4,
+     "hero": "rebelvet"
+    }
+   ],
+   "name": "maskiert_canon_reihenfolge",
+   "posture": "eliminate"
+  },
+  {
+   "_why": "Gap a2: card-less AND curation-less rows price from PRINTED values - the basis row outranks the equal-stats proxy row under the same posture.",
+   "expect": {
+    "basis": {
+     "draylen_basis": "10/3"
+    },
+    "order": [
+     "draylen_basis",
+     "draylen_proxy"
+    ],
+    "winner_axis": false
+   },
+   "heroes": [
+    {
+     "attack_dice": 1,
+     "basis_dice": [
+      "Red",
+      "Green"
+     ],
+     "basis_speed": 4,
+     "health": 4,
+     "hero": "draylen_basis"
+    },
+    {
+     "attack_dice": 1,
+     "health": 4,
+     "hero": "draylen_proxy"
+    }
+   ],
+   "name": "basis_preist_den_npc",
+   "posture": "eliminate"
+  },
+  {
+   "_why": "P89 (T. 28.12.): Basis-Fallback prices the printed damage EV in ALL four postures - the M16 percent branch (MobilityTier of printed speed) is history; printed EV of Red+Green = 10/3.",
+   "expect": {
+    "basis": {
+     "draylen_basis": "10/3"
+    }
+   },
+   "heroes": [
+    {
+     "attack_dice": 1,
+     "basis_dice": [
+      "Red",
+      "Green"
+     ],
+     "basis_speed": 4,
+     "health": 4,
+     "hero": "draylen_basis"
+    }
+   ],
+   "name": "basis_runner_postur_single_law",
+   "posture": "stall"
+  },
+  {
+   "_why": "Null-Law twin: no printed basis -> ThreatBasis stays null = today's proxy row.",
+   "expect": {
+    "basis": {
+     "draylen_proxy": "none"
+    }
+   },
+   "heroes": [
+    {
+     "attack_dice": 1,
+     "health": 4,
+     "hero": "draylen_proxy"
+    }
+   ],
+   "name": "ohne_basis_proxy_wie_heute",
+   "posture": "eliminate"
+  }
+ ],
+ "phase_cases": [
+  {
+   "_why": "Player-34 EXAKT reproduziert: defend-Basis, limit=8, r6, OHNE geparste Siegbedingungen (EMPIRE3 laeuft Null-Law, A5-Beweis) => der blinde hunt-Flip von damals ist weg: Defend bleibt Defend.",
+   "base": "defend",
+   "expect": "defend",
+   "iwb": "",
+   "limit": 8,
+   "name": "p34_empire3_r6_defend_stays",
+   "round": 6
+  },
+  {
+   "_why": "rebelWinBy gesetzt, imperialWinBy leer (Rebellen muessten vor dem Limit fertig sein): die Uhr drueckt den GEGNER - halten ist gewinnen. Kein hunt-Flip.",
+   "base": "defend",
+   "expect": "defend",
+   "iwb": "",
+   "limit": 8,
+   "name": "p34_rebels_own_the_clock",
+   "round": 6
+  },
+  {
+   "_why": "Fallback ohne JEDE geparste Bedingung (T.: 'Fallback OHNE geparste Bedingungen: Defend bleibt Defend') - die alte blinde Glaube-Zeile ('Jagd spaetestens mit Limit') war genau der Fehler.",
+   "base": "defend",
+   "expect": "defend",
+   "iwb": "",
+   "limit": 8,
+   "name": "no_facts_no_blind_flip",
+   "round": 8
+  },
+  {
+   "_why": "Nachweisbar imperium-unter-Uhr: imperialWinBy=allyDefeated geparst (der Imperium-Sieg ist eine Aktion, die das Limit wegnehmen wuerde) UND Runde im letzten Drittel (5 >= 6-max(1,2)) => hunt wie bisher.",
+   "base": "defend",
+   "expect": "hunt",
+   "iwb": "allyDefeated",
+   "limit": 6,
+   "name": "empire_must_finish_hunt_legit",
+   "round": 5
+  },
+  {
+   "_why": "Gleiche Fakten, FRUEHE Runde (3 < 6-2): das letzte-Drittel-Fenster bleibt unveraendert - frueh wird nicht gehetzt.",
+   "base": "defend",
+   "expect": "defend",
+   "iwb": "allyDefeated",
+   "limit": 6,
+   "name": "empire_clock_early_round",
+   "round": 3
+  },
+  {
+   "_why": "roundLimit=-1 (clock off = keine Phase, ehrlich): auch mit geparstem imperialWinBy kein Flip.",
+   "base": "defend",
+   "expect": "defend",
+   "iwb": "allyDefeated",
+   "limit": -1,
+   "name": "clock_off_no_phase",
+   "round": 4
+  },
+  {
+   "_why": "limit<3 Guard unveraendert: kein degeneriertes 'letztes Drittel' am Missionsanfang.",
+   "base": "defend",
+   "expect": "defend",
+   "iwb": "allyDefeated",
+   "limit": 2,
+   "name": "tiny_limit_guard",
+   "round": 2
+  },
+  {
+   "_why": "Nicht-defend-Basen passieren die Funktion bit-identisch (Richtungs-Gesetz gilt NUR fuer den defend-Flip).",
+   "base": "hunt",
+   "expect": "hunt",
+   "iwb": "",
+   "limit": 6,
+   "name": "hunt_base_untouched",
+   "round": 5
+  },
+  {
+   "_why": "Wie hunt_base: eliminate/stall/protect-Basen bleiben, was sie waren.",
+   "base": "eliminate",
+   "expect": "eliminate",
+   "iwb": "allyDefeated",
+   "limit": 8,
+   "name": "eliminate_base_untouched",
+   "round": 6
+  }
+ ],
+ "replan_cases": [
+  {
+   "events": [
+    {
+     "kind": "MissionStart",
+     "payload": {
+      "mission": "M1",
+      "objective": "Sichert den Sektor",
+      "priorityTarget": "",
+      "roundLimit": 5
+     },
+     "round": 1
+    },
+    {
+     "kind": "VictoryConditions",
+     "payload": {
+      "actor": "A001",
+      "actorName": "Draylen",
+      "imperialWinBy": "allyDefeated",
+      "rebelWinBy": ""
+     },
+     "round": 1
+    }
+   ],
+   "expect": "VictoryConditions",
+   "name": "siegtat_mitten_in_der_runde",
+   "plan_seq": 1,
+   "round": 1
+  },
+  {
+   "events": [
+    {
+     "kind": "MissionStart",
+     "payload": {
+      "mission": "M1",
+      "objective": "Sichert den Sektor",
+      "priorityTarget": "",
+      "roundLimit": 5
+     },
+     "round": 1
+    },
+    {
+     "kind": "HeroDeployed",
+     "payload": {
+      "dp": "3,4",
+      "hero": "H9"
+     },
+     "round": 2
+    }
+   ],
+   "expect": "HeroDeployed",
+   "name": "held_zugang_mitten_in_der_runde",
+   "plan_seq": 1,
+   "round": 2
+  },
+  {
+   "events": [
+    {
+     "kind": "MissionStart",
+     "payload": {
+      "mission": "M1",
+      "objective": "Sichert den Sektor",
+      "priorityTarget": "",
+      "roundLimit": 5
+     },
+     "round": 1
+    },
+    {
+     "kind": "ObjectiveChange",
+     "payload": {
+      "objective": "Jagt den Sender"
+     },
+     "round": 3
+    }
+   ],
+   "expect": "ObjectiveChange",
+   "name": "objective_wechsel_mitten_in_der_runde",
+   "plan_seq": 1,
+   "round": 3
+  },
+  {
+   "events": [
+    {
+     "kind": "MissionStart",
+     "payload": {
+      "mission": "M1",
+      "objective": "Sichert den Sektor",
+      "priorityTarget": "",
+      "roundLimit": 5
+     },
+     "round": 1
+    },
+    {
+     "kind": "VictoryConditions",
+     "payload": {
+      "actor": "A001",
+      "actorName": "Draylen",
+      "imperialWinBy": "allyDefeated",
+      "rebelWinBy": ""
+     },
+     "round": 2
+    }
+   ],
+   "expect": "",
+   "name": "aeltere_runde_rollt_ueber_normale_rneuer",
+   "plan_seq": 1,
+   "round": 3
+  },
+  {
+   "events": [
+    {
+     "kind": "MissionStart",
+     "payload": {
+      "mission": "M1",
+      "objective": "Sichert den Sektor",
+      "priorityTarget": "",
+      "roundLimit": 5
+     },
+     "round": 1
+    },
+    {
+     "kind": "VictoryConditions",
+     "payload": {
+      "actor": "A001",
+      "actorName": "Draylen",
+      "imperialWinBy": "allyDefeated",
+      "rebelWinBy": ""
+     },
+     "round": 1
+    }
+   ],
+   "expect": "",
+   "name": "vor_dem_planbau_zaehlt_nicht",
+   "plan_seq": 2,
+   "round": 1
+  },
+  {
+   "events": [
+    {
+     "kind": "MissionStart",
+     "payload": {
+      "mission": "M1",
+      "objective": "Sichert den Sektor",
+      "priorityTarget": "",
+      "roundLimit": 5
+     },
+     "round": 1
+    },
+    {
+     "kind": "Spawn",
+     "payload": {
+      "group": "storm1"
+     },
+     "round": 2
+    },
+    {
+     "kind": "ThreatSpend",
+     "payload": {
+      "balance": 7
+     },
+     "round": 2
+    }
+   ],
+   "expect": "",
+   "name": "null_law_nur_spawn_und_threat",
+   "plan_seq": 1,
+   "round": 2
+  }
+ ],
+ "risk_cases": [
+  {
+   "balance": 3,
+   "expect": {
+    "fallback0": "falls außer Reichweite: auf Konten-Punkt vorrücken",
+    "fallback1": "falls außer Reichweite: auf die Schnittstelle \"SEC-B\" vorrücken und den Weg versperren",
+    "fallback_same": false
+   },
+   "fact": "SEC-B",
+   "name": "blocker_haelt_schnittstelle",
+   "pattern": "blocker",
+   "posture": "eliminate",
+   "range": 0,
+   "replaces": 2,
+   "rho": 3
+  },
+  {
+   "balance": 3,
+   "expect": {
+    "fallback0": "falls außer Reichweite: auf Konten-Punkt vorrücken",
+    "fallback1": "falls außer Reichweite: auf die Schnittstelle \"SEC-B\" vorrücken und den Weg versperren",
+    "fallback_same": false
+   },
+   "fact": "SEC-B",
+   "name": "guard_baume_gleiche_pflicht",
+   "pattern": "guard",
+   "posture": "eliminate",
+   "range": 0,
+   "replaces": 2,
+   "rho": 3
+  },
+  {
+   "balance": 3,
+   "expect": {
+    "fallback0": "falls außer Reichweite: auf Konten-Punkt vorrücken",
+    "fallback_same": true
+   },
+   "fact": "SEC-B",
+   "name": "jagdmuster_null_law_bitidentisch",
+   "pattern": "aggressive",
+   "posture": "eliminate",
+   "range": 0,
+   "replaces": 2,
+   "rho": 3
+  },
+  {
+   "balance": 3,
+   "expect": {
+    "fallback0": "falls außer Reichweite: auf Konten-Punkt vorrücken",
+    "fallback_same": true
+   },
+   "fact": "",
+   "name": "blocker_ohne_fakt_konten_punkt",
+   "pattern": "blocker",
+   "posture": "eliminate",
+   "range": 0,
+   "replaces": 2,
+   "rho": 3
+  }
+ ]
 }

@@ -259,32 +259,24 @@
      "basis": "economy",
      "hero": "Han Solo",
      "marked": false,
-     "threat": "105",
-     "threat_econ": "105",
+     "threat": "7/2",
+     "threat_econ": "7/2",
      "wounded": false
     },
     {
      "basis": "card",
-     "best_pool": "Green+Yellow",
      "hero": "Diala Passil",
      "marked": false,
-     "threat": "72",
-     "threat_band": "2",
-     "threat_damage": "2",
-     "threat_econ": "72",
-     "threat_range": "2",
+     "threat": "2",
+     "threat_econ": "80/39",
      "wounded": false
     },
     {
      "basis": "card",
-     "best_pool": "Red+Yellow",
      "hero": "Gaarkhan",
      "marked": false,
-     "threat": "32",
-     "threat_band": "1",
-     "threat_damage": "5/6",
-     "threat_econ": "32",
-     "threat_range": "1",
+     "threat": "5/6",
+     "threat_econ": "50/207",
      "wounded": true
     }
    ],
@@ -392,51 +384,34 @@
    "expect": [
     {
      "basis": "card",
-     "best_pool": "Blue+Blue+Red",
      "hero": "Drokkatta",
      "marked": false,
-     "threat": "166",
-     "threat_band": "2",
-     "threat_damage": "223/36",
-     "threat_econ": "166",
-     "threat_energy": "15/4",
-     "threat_range": "6",
+     "threat": "223/36",
+     "threat_econ": "2230/387",
      "wounded": false
     },
     {
      "basis": "card",
-     "best_pool": "Green+Green",
      "hero": "CT-1701",
      "marked": false,
-     "threat": "84",
-     "threat_band": "2",
-     "threat_damage": "23/9",
-     "threat_econ": "84",
-     "threat_range": "3",
+     "threat": "23/9",
+     "threat_econ": "23/9",
      "wounded": false
     },
     {
      "basis": "card",
-     "best_pool": "Green+Yellow",
      "hero": "Davith Elso",
      "marked": false,
-     "threat": "72",
-     "threat_band": "2",
-     "threat_damage": "2",
-     "threat_econ": "72",
-     "threat_range": "1",
+     "threat": "2",
+     "threat_econ": "20/9",
      "wounded": false
     },
     {
      "basis": "card",
-     "best_pool": "Blue+Red",
      "hero": "Biv Bodhrik",
      "marked": false,
-     "threat": "53",
-     "threat_band": "2",
-     "threat_damage": "7/6",
-     "threat_econ": "53",
-     "threat_range": "3",
+     "threat": "7/6",
+     "threat_econ": "140/129",
      "wounded": false
     }
    ],
@@ -511,39 +486,27 @@
    "expect": [
     {
      "basis": "card",
-     "best_pool": "Green+Green",
      "hero": "CT-1701",
      "marked": false,
-     "threat": "84",
-     "threat_band": "2",
-     "threat_damage": "23/9",
-     "threat_econ": "84",
-     "threat_range": "3",
+     "threat": "23/9",
+     "threat_econ": "23/9",
      "wounded": false
     },
     {
      "basis": "card",
-     "best_pool": "Green+Yellow",
-     "hero": "Saska Teft",
-     "marked": false,
-     "threat": "57",
-     "threat_band": "2",
-     "threat_damage": "4/3",
-     "threat_econ": "57",
-     "threat_range": "3",
-     "wounded": true
-    },
-    {
-     "basis": "card",
-     "best_pool": "Blue+Red",
      "hero": "Biv Bodhrik",
      "marked": false,
-     "threat": "53",
-     "threat_band": "2",
-     "threat_damage": "7/6",
-     "threat_econ": "53",
-     "threat_range": "3",
+     "threat": "7/6",
+     "threat_econ": "35/39",
      "wounded": false
+    },
+    {
+     "basis": "card",
+     "hero": "Saska Teft",
+     "marked": false,
+     "threat": "4/3",
+     "threat_econ": "40/81",
+     "wounded": true
     }
    ],
    "heroes": [
@@ -600,28 +563,18 @@
    "expect": [
     {
      "basis": "card",
-     "best_pool": "Blue+Blue+Red",
-     "hero": "Biv Bodhrik",
+     "hero": "Davith Elso",
      "marked": false,
-     "threat": "166",
-     "threat_band": "2",
-     "threat_damage": "223/36",
-     "threat_econ": "166",
-     "threat_energy": "15/4",
-     "threat_range": "6",
+     "threat": "223/36",
+     "threat_econ": "1115/162",
      "wounded": false
     },
     {
      "basis": "card",
-     "best_pool": "Blue+Blue+Red",
-     "hero": "Davith Elso",
+     "hero": "Biv Bodhrik",
      "marked": false,
-     "threat": "166",
-     "threat_band": "2",
-     "threat_damage": "223/36",
-     "threat_econ": "166",
-     "threat_energy": "15/4",
-     "threat_range": "6",
+     "threat": "223/36",
+     "threat_econ": "2230/387",
      "wounded": false
     }
    ],
@@ -669,16 +622,16 @@
      "basis": "objactor",
      "hero": "Han Solo Two",
      "marked": false,
-     "threat": "106",
-     "threat_econ": "106",
+     "threat": "9/2",
+     "threat_econ": "9/2",
      "wounded": false
     },
     {
      "basis": "economy",
      "hero": "Han Solo",
      "marked": false,
-     "threat": "105",
-     "threat_econ": "105",
+     "threat": "7/2",
+     "threat_econ": "7/2",
      "wounded": false
     }
    ],
@@ -862,29 +815,19 @@
    "expect": [
     {
      "basis": "card",
-     "best_pool": "Blue+Red+Green",
      "hero": "Diala Passil",
      "marked": false,
-     "threat": "116",
-     "threat_band": "1",
-     "threat_damage": "55/12",
-     "threat_econ": "116",
-     "threat_energy": "3/2",
-     "threat_range": "2",
-     "wounded": true
+     "threat": "47/12",
+     "threat_econ": "470/117",
+     "wounded": false
     },
     {
      "basis": "card",
-     "best_pool": "Blue+Green+Yellow",
      "hero": "Diala Passil",
      "marked": false,
-     "threat": "115",
-     "threat_band": "2",
-     "threat_damage": "47/12",
-     "threat_econ": "115",
-     "threat_energy": "3/2",
-     "threat_range": "2",
-     "wounded": false
+     "threat": "55/12",
+     "threat_econ": "550/351",
+     "wounded": true
     }
    ],
    "heroes": [
@@ -1050,44 +993,28 @@
    "expect": [
     {
      "basis": "mark",
-     "best_pool": "Blue+Green+Yellow",
      "hero": "Diala Passil",
      "marked": true,
      "strain_druck": "8",
-     "threat": "115",
-     "threat_band": "2",
-     "threat_damage": "47/12",
-     "threat_econ": "123",
-     "threat_energy": "3/2",
-     "threat_range": "2",
+     "threat": "47/12",
+     "threat_econ": "110/9",
      "wounded": false
     },
     {
      "basis": "card",
-     "best_pool": "Blue+Red+Green",
-     "hero": "Diala Passil",
-     "marked": false,
-     "threat": "116",
-     "threat_band": "1",
-     "threat_damage": "55/12",
-     "threat_econ": "116",
-     "threat_energy": "3/2",
-     "threat_range": "2",
-     "wounded": true
-    },
-    {
-     "basis": "card",
-     "best_pool": "Blue+Green",
      "hero": "Fenn Signis",
      "marked": false,
-     "threat": "83",
-     "threat_band": "2",
-     "threat_damage": "5/2",
-     "threat_econ": "83",
-     "threat_energy": "3/5",
-     "threat_explosion": "1/2",
-     "threat_range": "5",
+     "threat": "5/2",
+     "threat_econ": "5/2",
      "wounded": false
+    },
+    {
+     "basis": "card",
+     "hero": "Diala Passil",
+     "marked": false,
+     "threat": "55/12",
+     "threat_econ": "550/351",
+     "wounded": true
     }
    ],
    "heroes": [
@@ -1924,28 +1851,18 @@
    "expect": [
     {
      "basis": "card",
-     "best_pool": "Blue+Green",
      "hero": "Loku Kanoloa",
      "marked": false,
-     "threat": "100",
-     "threat_band": "3",
-     "threat_bonus": "1/2",
-     "threat_damage": "8/3",
-     "threat_econ": "100",
-     "threat_range": "5",
+     "threat": "8/3",
+     "threat_econ": "320/99",
      "wounded": false
     },
     {
      "basis": "card",
-     "best_pool": "Blue+Yellow",
      "hero": "Jyn Odan",
      "marked": false,
-     "threat": "74",
-     "threat_band": "3",
-     "threat_damage": "3/2",
-     "threat_econ": "74",
-     "threat_energy": "1/2",
-     "threat_range": "4",
+     "threat": "3/2",
+     "threat_econ": "20/11",
      "wounded": false
     }
    ],
@@ -2038,15 +1955,10 @@
    "expect": [
     {
      "basis": "card",
-     "best_pool": "Green+Yellow",
      "hero": "Verena Talos",
      "marked": false,
-     "threat": "54",
-     "threat_band": "2",
-     "threat_damage": "6/5",
-     "threat_econ": "54",
-     "threat_energy": "3/40",
-     "threat_range": "4",
+     "threat": "6/5",
+     "threat_econ": "6/5",
      "wounded": false
     }
    ],
@@ -2077,15 +1989,10 @@
    "expect": [
     {
      "basis": "card",
-     "best_pool": "Blue+Green+Yellow",
      "hero": "Diala Passil",
      "marked": false,
-     "threat": "82",
-     "threat_band": "2",
-     "threat_damage": "59/24",
-     "threat_econ": "82",
-     "threat_energy": "9/8",
-     "threat_range": "4",
+     "threat": "59/24",
+     "threat_econ": "295/117",
      "wounded": false
     }
    ],
@@ -2117,38 +2024,26 @@
    "expect": [
     {
      "basis": "card",
-     "best_pool": "Green+Yellow",
-     "hero": "Shyla Varad",
-     "marked": false,
-     "threat": "85",
-     "threat_band": "3",
-     "threat_damage": "2",
-     "threat_econ": "85",
-     "threat_range": "1",
-     "wounded": false
-    },
-    {
-     "basis": "card",
-     "best_pool": "Green+Green",
      "hero": "CT-1701",
      "marked": false,
-     "threat": "84",
-     "threat_band": "2",
-     "threat_damage": "23/9",
-     "threat_econ": "84",
-     "threat_range": "3",
+     "threat": "23/9",
+     "threat_econ": "23/9",
      "wounded": false
     },
     {
      "basis": "card",
-     "best_pool": "Yellow+Yellow",
+     "hero": "Shyla Varad",
+     "marked": false,
+     "threat": "2",
+     "threat_econ": "2",
+     "wounded": false
+    },
+    {
+     "basis": "card",
      "hero": "Jarrod Kelvin",
      "marked": false,
-     "threat": "57",
-     "threat_band": "2",
-     "threat_damage": "4/3",
-     "threat_econ": "57",
-     "threat_range": "1",
+     "threat": "4/3",
+     "threat_econ": "80/51",
      "wounded": false
     }
    ],
@@ -2355,26 +2250,18 @@
    "expect": [
     {
      "basis": "card",
-     "best_pool": "Green+Yellow",
      "hero": "Diala Passil",
      "marked": false,
-     "threat": "85",
-     "threat_band": "3",
-     "threat_damage": "2",
-     "threat_econ": "85",
-     "threat_range": "2",
+     "threat": "2",
+     "threat_econ": "80/39",
      "wounded": false
     },
     {
      "basis": "card",
-     "best_pool": "Green+Yellow",
      "hero": "Diala Passil",
      "marked": false,
-     "threat": "72",
-     "threat_band": "2",
-     "threat_damage": "2",
-     "threat_econ": "72",
-     "threat_range": "2",
+     "threat": "2",
+     "threat_econ": "80/117",
      "wounded": true
     }
    ],
@@ -2584,51 +2471,34 @@
    "expect": [
     {
      "basis": "objactor",
-     "best_pool": "Blue+Green",
      "hero": "Loku Kanoloa",
      "marked": false,
-     "threat": "101",
-     "threat_band": "3",
-     "threat_bonus": "1/2",
-     "threat_damage": "8/3",
-     "threat_econ": "101",
-     "threat_range": "5",
+     "threat": "11/3",
+     "threat_econ": "40/9",
      "wounded": false
     },
     {
      "basis": "objactor",
-     "best_pool": "Blue+Yellow",
      "hero": "Verena Talos",
      "marked": false,
-     "threat": "37",
-     "threat_band": "1",
-     "threat_damage": "1",
-     "threat_econ": "37",
-     "threat_range": "4",
+     "threat": "2",
+     "threat_econ": "2/3",
      "wounded": true
     },
     {
      "basis": "objactor",
-     "best_pool": "Blue+Yellow",
      "hero": "MHD-19",
      "marked": false,
-     "threat": "37",
-     "threat_band": "1",
-     "threat_damage": "1",
-     "threat_econ": "37",
-     "threat_range": "4",
+     "threat": "2",
+     "threat_econ": "2/3",
      "wounded": true
     },
     {
      "basis": "chip",
-     "best_pool": "Green+Green",
      "hero": "Jyn Odan",
      "marked": false,
-     "threat": "57",
-     "threat_band": "2",
-     "threat_damage": "4/3",
-     "threat_econ": "57",
-     "threat_range": "3",
+     "threat": "4/3",
+     "threat_econ": "160/297",
      "wounded": true
     }
    ],
@@ -2690,51 +2560,34 @@
    "expect": [
     {
      "basis": "objactor",
-     "best_pool": "Blue+Yellow",
      "hero": "Verena Talos",
      "marked": false,
-     "threat": "37",
-     "threat_band": "1",
-     "threat_damage": "1",
-     "threat_econ": "37",
-     "threat_range": "4",
+     "threat": "2",
+     "threat_econ": "2/3",
      "wounded": true
     },
     {
      "basis": "objactor",
-     "best_pool": "Blue+Yellow",
      "hero": "MHD-19",
      "marked": false,
-     "threat": "37",
-     "threat_band": "1",
-     "threat_damage": "1",
-     "threat_econ": "37",
-     "threat_range": "4",
+     "threat": "2",
+     "threat_econ": "2/3",
      "wounded": true
     },
     {
      "basis": "objactor",
-     "best_pool": "Blue+Green",
      "hero": "Loku Kanoloa",
      "marked": false,
-     "threat": "101",
-     "threat_band": "3",
-     "threat_bonus": "1/2",
-     "threat_damage": "8/3",
-     "threat_econ": "101",
-     "threat_range": "5",
+     "threat": "11/3",
+     "threat_econ": "40/9",
      "wounded": false
     },
     {
      "basis": "card",
-     "best_pool": "Green+Green",
      "hero": "Jyn Odan",
      "marked": false,
-     "threat": "57",
-     "threat_band": "2",
-     "threat_damage": "4/3",
-     "threat_econ": "57",
-     "threat_range": "3",
+     "threat": "4/3",
+     "threat_econ": "160/297",
      "wounded": true
     }
    ],
@@ -2973,8 +2826,8 @@
      "hero": "Han Solo",
      "marked": false,
      "reach": "0",
-     "threat": "105",
-     "threat_econ": "105",
+     "threat": "7/2",
+     "threat_econ": "7/2",
      "wounded": false
     },
     {
@@ -2982,8 +2835,8 @@
      "hero": "Han Solo Two",
      "marked": false,
      "reach": "2",
-     "threat": "106",
-     "threat_econ": "106",
+     "threat": "9/2",
+     "threat_econ": "9/2",
      "wounded": false
     }
    ],
@@ -3026,8 +2879,8 @@
      "hero": "Han Solo Two",
      "marked": false,
      "reach": "2",
-     "threat": "106",
-     "threat_econ": "106",
+     "threat": "9/2",
+     "threat_econ": "9/2",
      "wounded": false
     },
     {
@@ -3035,8 +2888,8 @@
      "hero": "Han Solo",
      "marked": false,
      "reach": "0",
-     "threat": "105",
-     "threat_econ": "105",
+     "threat": "7/2",
+     "threat_econ": "7/2",
      "wounded": false
     }
    ],
@@ -3078,8 +2931,8 @@
      "hero": "Han Solo",
      "marked": false,
      "reach": "1",
-     "threat": "105",
-     "threat_econ": "105",
+     "threat": "7/2",
+     "threat_econ": "7/2",
      "wounded": false
     },
     {
@@ -3087,8 +2940,8 @@
      "hero": "Han Solo Two",
      "marked": false,
      "reach": "2",
-     "threat": "106",
-     "threat_econ": "106",
+     "threat": "9/2",
+     "threat_econ": "9/2",
      "wounded": false
     }
    ],
@@ -3131,16 +2984,16 @@
      "hero": "Han Solo Two",
      "marked": false,
      "reach": "0",
-     "threat": "106",
-     "threat_econ": "106",
+     "threat": "9/2",
+     "threat_econ": "9/2",
      "wounded": false
     },
     {
      "basis": "economy",
      "hero": "Han Solo",
      "marked": false,
-     "threat": "105",
-     "threat_econ": "105",
+     "threat": "7/2",
+     "threat_econ": "7/2",
      "wounded": false
     }
    ],
@@ -3356,5 +3209,5 @@
    "rung": 4
   }
  ],
- "comment": "M6 overlord focus pins; expect recorded via harness --record (reviewed, never hand-written). Layer inputs are feed facts + the PRINTED hero cards (tactical_hero_cards.json, M11b) + the curated fallback table for rows outside the 21-hero roster only - fairness canon. Case-level \"defense\" (M11b) = the engaging imperial figure's printed defense dice."
+ "comment": "M6 overlord focus pins; expect recorded via harness --record (reviewed, never hand-written). Layer inputs are feed facts + the PRINTED hero cards (tactical_hero_cards.json, M11b) + the curated fallback table for rows outside the 21-hero roster only - fairness canon. Case-level \"defense\" (M11b) = the engaging imperial figure's printed defense dice. P89 (T. ruling 28.12., \"volle Umstellung ohne Tempo\"): ALL FOUR postures share one economy law - Rang = W x F x (B + Zuschlaege); the M16 percent law and the runner operand keys are retired history, era-20 pins (threat 34..100, threat_band/threat_damage keys) were re-recorded and hand-verified against the printed-card hardness table (F = 40/3 / (gesUnderhalt + loadout +/- health + printed defense block EV)), strain druck and health deviations ride the bracket/H as before."
 }

@@ -387,12 +387,15 @@ namespace TacticalAI.Core
         /// F = anchor / Z: soft heroes with white defense rise, fresh tanks
         /// sink. NO card and NO health on the
         /// row (off-roster silent fixture) = no data = law inert (Null-
-        /// Law, F null). Race postures only - protect/stall keep their
-        /// untouched M16 percent law (D5 ruling).
+        /// Law, F null). P89 (T. 28.12.): ALL FOUR postures - the D5 race-
+        /// only ruling is superseded with the M16 percent law's retirement.
         public static Rational? Verwundbarkeit(FocusCandidate c, string posture,
                                                HeroCardTable table)
         {
-            if (posture != "eliminate" && posture != "attrition") return null;
+            // P89 (T. ruling 28.12., "volle Umstellung ohne Tempo"): the
+            // hardness law rides ALL FOUR postures - the D5 ruling (race
+            // postures only) is superseded: with the M16 percent law gone
+            // there is no second economy left to protect from the factor.
             // CARD-ONLY law (P88): H is the card's PRINTED health value
             // (the 10..20 sheet scale). Card-less rows (off-roster sim rows,
             // NPC proxies) live on a different, caller-defined health scale -
@@ -433,32 +436,28 @@ namespace TacticalAI.Core
         public static Rational? ThreatBase(HeroThreatProfile p, string posture)
         {
             if (p == null) return null;
-            if (posture == "protect" || posture == "stall")
-                // M16 percent law (mirrors HeroThreatModelV2.Threat): 55%
-                // damage + 35% speed band + 10% range over the printed game
-                // anchors. Curated rows carry the tabled EV (plain Rational -
-                // the curation table always has one, NeutralEv on blank
-                // reads), the tabled mobility BAND and max range; the law is
-                // identical to the card model.
-                return HeroThreatModelV2.RunnerThreat(p.EvDamagePerRound,
-                                                      p.Mobility, p.RangeMax);
-            if (posture == "attrition" || posture == "eliminate")
-                return p.EvDamagePerRound;                // damage race
-            return null;                                  // deny: node rules
+            // P89 (T. ruling 28.12.): protect/stall leave the M16 percent
+            // law - curated rows read the tabled damage EV in ALL four
+            // postures (the curation table always carries one, NeutralEv on
+            // blank reads), the same single law as the card rows. The old
+            // M16 mirror (55% damage + 35% band + 10% range) is history.
+            if (posture == "attrition" || posture == "eliminate"
+                || posture == "protect" || posture == "stall")
+                return p.EvDamagePerRound;
+            return null;                                    // deny: node rules
         }
 
         public static Rational? ThreatEconomic(HeroThreatProfile p, string posture, bool wounded)
         {
             var t = ThreatBase(p, posture);
             if (!t.HasValue) return null;
-            // P88: WOUND now counts HALF in the damage races (a wounded hero
-            // retreats - worse target, T. ruling 28.12.); protect/stall keep
-            // the printed value (card-back tempo is the REAL penalty there).
+            // P88/P89: WOUND counts in every posture (T. ruling 28.12.:
+            // first x1/2, P89 moves protect/stall onto the same single law
+            // - a wounded hero is a worse target wherever he stands).
             // Rank's Klammer endpoint applies the same W on the full sum;
             // this projection helper prices the base only (no additions, no
             // hardness law inputs on a bare profile row).
-            bool race = posture != "protect" && posture != "stall";
-            return wounded && race ? t.Value * WoundEconomy : t;
+            return wounded ? t.Value * WoundEconomy : t;
         }
 
         /// Rank ALL living candidates (permutation only - fairness test pins
@@ -696,19 +695,18 @@ namespace TacticalAI.Core
                         r.Econ = r.Econ.Value + vz;
                 }
 
-            // P88 KLAMMER-ENDPUNKT (T. ruling 28.12., v2 §2): the sum in the
-            // Klammer is COMPLETE now (base + objective credit + strain +
-            // card surcharge + Vergeltung/Ballung). Only here the two outer
-            // factors land: Rang = W x F x (B + Zuschlaege). W = 1/3 on a
-            // wounded hero (race only, B1); F = the hardness law (race only,
-            // null = inert). B3 law visible: a shot-at soft hero gets the
-            // additions MULTIPLIED, not just added - the valuable target is
-            // the soft one you already fight. protect/stall rows: both
-            // factors null/1, every M16 percent-law vector bit-identical.
-            bool p88Race = posture != "protect" && posture != "stall";
+            // P88/P89 KLAMMER-ENDPUNKT (T. rulings 28.12., v2 §2 + "volle
+            // Umstellung ohne Tempo"): the sum in the Klammer is COMPLETE
+            // now (base + objective credit + strain + card surcharge +
+            // Vergeltung/Ballung). Only here the two outer factors land:
+            // Rang = W x F x (B + Zuschlaege) - in ALL FOUR postures (P89
+            // retired the D5 race-only gate together with the M16 percent
+            // law). W = 1/3 on a wounded hero (B1); F = the hardness law
+            // (null = inert on card-less rows). B3 law visible: a shot-at
+            // soft hero gets the additions MULTIPLIED, not just added - the
+            // valuable target is the soft one you already fight.
             foreach (var r in rows)
-                if (r.Econ.HasValue && p88Race &&
-                    (r.F.HasValue || r.C.Wounded))
+                if (r.Econ.HasValue && (r.F.HasValue || r.C.Wounded))
                 {
                     var v = r.Econ.Value;
                     if (r.C.Wounded) v = v * WoundEconomy;
@@ -727,36 +725,18 @@ namespace TacticalAI.Core
                 Threat = x.Threat,
                 ThreatEconomic = x.Econ,
                 Verwundbarkeit = x.F,
-                // M15 operands: ride ONLY on the card rows of a runner race
-                // (protect/stall) - there the threat is a SUM and the
-                // operands are the honest print. Eliminate card rows already
-                // ARE pure damage (Threat itself), curated rows have no card
-                // -> both stay key-free, every pre-M15 vector identical.
-                ThreatDamage = x.C.Card != null && x.Parts.HasValue
-                               && (posture == "protect" || posture == "stall")
-                    ? x.Parts.Value.DamageEv : (Rational?)null,
-                ThreatEnergy = x.C.Card != null && x.Parts.HasValue
-                               && (posture == "protect" || posture == "stall")
-                               && x.Parts.Value.Energy > Rational.Zero
-                    ? x.Parts.Value.Energy : (Rational?)null,
-                ThreatExplosion = x.C.Card != null && x.Parts.HasValue
-                               && (posture == "protect" || posture == "stall")
-                               && x.Parts.Value.Explosion > Rational.Zero
-                    ? x.Parts.Value.Explosion : (Rational?)null,
-                ThreatBonus = x.C.Card != null && x.Parts.HasValue
-                               && (posture == "protect" || posture == "stall")
-                               && x.Parts.Value.Bonus > Rational.Zero
-                    ? x.Parts.Value.Bonus : (Rational?)null,
-                ThreatBand = x.C.Card != null && x.Parts.HasValue
-                               && (posture == "protect" || posture == "stall")
-                    ? x.Parts.Value.SpeedBand : (int?)null,
-                ThreatRange = x.C.Card != null && x.Parts.HasValue
-                               && (posture == "protect" || posture == "stall")
-                    ? x.Parts.Value.RangeCells : (int?)null,
-                BestPool = x.C.Card != null && x.Parts.HasValue
-                               && (posture == "protect" || posture == "stall")
-                    ? string.Join("+", x.Parts.Value.BestPool ?? new List<string>())
-                    : null,
+                // M15/P89: the runner operand keys are RETIRED - the runner
+                // race (protect/stall with a SUM threat) no longer exists;
+                // every posture row is pure damage now, so the keys read
+                // inert everywhere (the Bridge print falls through to the
+                // Klammer explain, one law, one popup).
+                ThreatDamage = (Rational?)null,
+                ThreatEnergy = (Rational?)null,
+                ThreatExplosion = (Rational?)null,
+                ThreatBonus = (Rational?)null,
+                ThreatBand = (int?)null,
+                ThreatRange = (int?)null,
+                BestPool = null,
                 StrainDruck = x.Druck,
                 StrainDruckUnscharf = x.Unscharf,
                 // WHY args ride along ONLY when the fuzzy stage actually
@@ -894,13 +874,13 @@ namespace TacticalAI.Core
         {
             if (c.BasisDice == null || c.BasisDice.Count == 0) return null;
             var dmg = VictoryHelpers.PrintedDamageEvExactColors(c.BasisDice);
-            if (posture == "protect" || posture == "stall")
-            {
-                int band = c.BasisSpeed >= 0
-                    ? HeroThreatModelV2.MobilityTier(c.BasisSpeed) : 1;
-                return HeroThreatModelV2.RunnerThreat(dmg, band, 0);
-            }
-            if (posture == "attrition" || posture == "eliminate") return dmg;
+            // P89 (T. ruling 28.12.): one law for all four postures - the
+            // Basis-Fallback prices the printed damage EV everywhere (the
+            // old M16 runner branch with MobilityTier is history). Health
+            // still does NOT price in here (no card = no data = Null-Law
+            // for the hardness factor; the factor reads inert on this row).
+            if (posture == "attrition" || posture == "eliminate"
+                || posture == "protect" || posture == "stall") return dmg;
             return null;                                  // deny: node rules
         }
 

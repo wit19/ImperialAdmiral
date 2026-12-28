@@ -234,7 +234,9 @@ activation from the same keys). The shipped comparator (`Compare`, keys in order
    +12)) already named the hero a provable primary target — the app's own
    target-choice ledger (board-visible; session-scoped like `_roundFocus`,
    honest limit recorded). UNGEDECKELT (B7): the surcharges may overtake the
-   percent law in exceptions — playtest tunes, no cap. Ballung resets at round
+   base value in exceptions — playtest tunes, no cap (P89 note: the
+   "percent law" this clause once guarded against is retired - one economy
+   law for all four postures since 28.12.). Ballung resets at round
    end and a hero's counter falls to 0 the moment his wound flips (B4: no
    follow-up fire credit on a wounded hero). Fail-closed: a row-pair with a
    side at -1 never splits; no section space or figure zone => every row -1 =>
@@ -341,9 +343,11 @@ activation from the same keys). The shipped comparator (`Compare`, keys in order
    **Basis fallback (P33-H4b, Player-33 gap a2):** a rebel figure with NEITHER a
    printed card row NOR a curated profile (the mission's special NPC ally — the
    Draylen class) is priced from his REAL printed deployment values: `BasisDice`
-   (attack die colours), speed and health from the live card. Eliminate/attrition
-   postures take the exact printed EV; hold postures run the M16 percent law over
-   it; a missing range is never a penalty. Basis token `basis` marks such a row.
+   (attack die colours), speed and health from the live card. ALL FOUR postures
+   take the exact printed EV (P89, T. ruling 28.12. - the hold postures left the
+   M16 percent law together with the card rows; printed `basis_speed` no longer
+   prices anywhere); a missing range is never a penalty. Basis token `basis`
+   marks such a row.
    Both facts present on a priced hero ⇒ the fallback inputs stay null and the
    card/curation path runs bit-identical (Null-Law) — Player-33's `threat=-` row
    was the gap this closes.
@@ -2296,8 +2300,10 @@ two consumers: the eliminate/attrition threat
 `ChipKey` EV term — the armored hero costs more to kill (priced lower,
 hunted later) and gets wounded later; hits to down scale linearly with
 printed capacity, nothing else is assumed. Runner postures
-(protect/stall) stay UNSCALED (m15 case stays bit-identical as the
-inertness witness), PartsOf/EXPLAIN vectors and the AsDict golden stay
+(protect/stall) stayed UNSCALED in that era (then-current m15 witness);
+P89 note: the P44 factor left the threat entirely with P88 - only the
+woundAll `ChipKey` EV term still consumes it - and the m15 case rides the
+single law since 28.12. PartsOf/EXPLAIN vectors and the AsDict golden stay
 naked. delta 0 -> factor exactly 1 -> every pre-existing canon row
 bit-identical. No card row (off-roster/fallback) or H+delta <= 0 -> the
 law is inert (fail-closed over an invented base). **Honest remainder:
@@ -3308,7 +3314,8 @@ dort, hier die Umsetzung).
   Umkehr der alten Regel; dev.5
   28.12.: der erste Schritt auf 1/2 ließ einen doppelt beschossenen
   Verwundeten trotzdem vorn, der Rückzug greift jetzt tiefer). Gilt
-  pauschal in eliminate/attrition, auch im woundAll-Rennen (der alte x2 hatte
+  pauschal in allen vier Posturen (seit P89, 28.12.; zuerst nur
+  eliminate/attrition, dort auch im woundAll-Rennen - der alte x2 hatte
   dort keine Ausnahme, der neue W auch nicht).
 - **Verwundbarkeit** (B2): F = Anker / Z mit Z = gedruckter Lebenswert
   (Heldenbogen-Wert + Lebens-Boni/-Abweichungen aus Ausrüstung und Belohnungen
@@ -3394,6 +3401,31 @@ dort, hier die Umsetzung).
   p87_vergeltung_zuschlag_rang_vier — der verwundete Fakt-Schütze
   Gaarkhan trägt jetzt (5/6+3/2) × 1/3 × 20/23 = 140/207 (Handrechnung
   deckungsgleich, Reihenfolge unverändert). Harness und Gates ALL PASS.
+- **Volle Umstellung ohne Tempo** (P89, T.-Entscheid 28.12.: Beispielläufe
+  Sichern/Hinhalten gegen die Zielwert-Kette gerechnet, dann „Mache bitte
+  die volle Umstellung ohne Tempo"): Sichern und Hinhalten verlassen das
+  M16-Prozentgesetz. Alle vier Posturen teilen jetzt EINE Ökonomie:
+  Rang = W × F × (B + Zuschläge), B = gedruckter Schadigungs-EV (Karten-,
+  Kurven- und Basis-Zeilen gleich). W und F gelten überall (D5-Renn-Only-
+  Tor gefallen), die Vergeltungs-/Ballungszuschläge reiten erstmals auch
+  bei Sichern/Hinhalten auf ihrer kalibrierten Skala (auf der alten
+  Prozent-Skala 34..100 waren +3/2/+3/4 faktisch unsichtbar - der
+  innenliegende Widerspruch, den die Umstellung heilt). Tempo ist
+  bewusst kein Wertterm mehr: Die Läufergeschichte tragen Gesterns Slots
+  (Missionsziel-Akteur, Achse, Wachzone, Reichweiten-Partition); die
+  Ökonomie kennt nur Schaden, Härte, Wunde, Zuschläge.
+  Umsetzung: `Threat`/`ThreatBase`/`ThreatBasis` ein EV-Pfad für alle
+  Posturen; `RunnerThreat`/`MobilityTier` nur noch Gesetz-Geschichte
+  (Alte-Zeit-Vektoren, kein Pfad ruft sie); Läufer-Operand-Keys
+  (threat_band/threat_damage/best_pool ...) lesen überall inert, das
+  Popup zeigt die Klammerrechnung. Neu gepinnt: 18 Fälle overlord_focus +
+  1 Vektor axis.json (`basis_runner_postur_temppo` →
+  `basis_runner_postur_single_law`); jede geänderte Zeile handverifiziert
+  gegen die echte Karten-Härte-Tabelle (31 Zeilen W×F×(B+Zuschlag)
+  deckungsgleich; m11d: Druck 8 in der Klammer (47/12+8)×40/39=110/9;
+  m15: Biv mit Item315 +3 Leben → Z=52/3 → F=10/13 → 35/39). In allen
+  Fall-Ordnungen ohne Härtungs- oder Wund-Asymmetrie bleibt die Sieger-
+  reihenfolge erhalten. Harness 48036 Checks ALL PASS, Gate ALL PASS.
 - Harness 48036 Checks ALL PASS, Vollkompil APP 295/TESTS 10 rc=0.
-version v1.0.11-dev.7 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
+version v1.0.11-dev.8 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
 diesem Hop; DataStore-Zeile und Build-Stamp paarweise gesetzt).

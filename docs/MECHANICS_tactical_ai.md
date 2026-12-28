@@ -3306,8 +3306,10 @@ dort, hier die Umsetzung).
   (Heldenbogen-Wert + Lebens-Boni/-Abweichungen aus Ausrüstung und Belohnungen
   - die P44-Delta-Summe, unverändert wiederverwendet) + Block-Erwartungswert
   des gedruckten Verteidiger-Pools. Würfelsyntax wie beim Angriffs-EV, nur
-  spiegelverkehrt (schwarz K = 4/3, weiß W = 1; Wundseite liest den
-  Wundseite-Pool; unlesbare Druckzeichen wie der Gedankenstrich bei Onar =
+  spiegelverkehrt (schwarz K = 4/3, weiß W = 1). Der Pool ändert sich NIE
+  durch eine Wunde - weiße Würfel sind Identität, kein Wundmarker (T.-Ruf
+  28.12., und alle 21 gedruckten Karten tragen beidseitig dasselbe Bild);
+  unlesbare Druckzeichen wie der Gedankenstrich bei Onar =
   keine Verteidigung = inert). Kartenlose Zeilen (Sim-Reihen, NPC-Proxies)
   haben keinen gedruckten Lebenswert - dort bleibt das Gesetz inert
   (fail-closed statt erfundener Basis; die Sim-Gesundheit lebt auf einer
@@ -3345,6 +3347,19 @@ dort, hier die Umsetzung).
   als Siegerwechsel kodiert hält: m11b_equal_threat_investment_tie - Murne mit
   Laminate-Rüstung (+3 Leben) rutscht bei gleicher Bedrohung hinter den
   ungerüsteten Fenn (52/147 < 14/15).
+- **Nachtrag (dev.4, T.-Verifikation 28.12.)**: zwei Funde aus T.'s
+  Gegenprüfung. (1) Der Verteidiger-Pool ändert sich NIE durch eine Wunde
+  („Ein Held tauscht im Wundzustand keine Verteidigerwürfel, und sein
+  Maximalleben bleibt gleich") — die Daten geben ihm recht: alle 21 Karten
+  tragen beidseitig dasselbe Bild. Der Wundseite-Zweig in der
+  Verwundbarkeit war ein toter Pfad und ist entfernt; weiße Würfel sind
+  Identität, kein Wundmarker. (2) Der alte Finisher-Rest in Schlüssel 4
+  (Gesundheits-Gleichstand kartenloser Reihen ohne Profil) lief noch mit
+  „verwundet zuerst" — gekippt auf gesund zuerst, konsistent mit B1; live
+  unerreichbar (jede Live-Zeile trägt eine Karte), der Pin
+  deny_proxy_fallback sortiert sich entsprechend um (Han, Fenn, verwundeter
+  Gaarkhan zuletzt) — die Proxy-Verweigerung selbst (Karten-Zeilen führen)
+  bleibt unangetastet. Harness und Gates nach beide Änderungen ALL PASS.
 - Harness 48036 Checks ALL PASS, Vollkompil APP 295/TESTS 10 rc=0.
-version v1.0.11-dev.3 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
+version v1.0.11-dev.4 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
 diesem Hop; DataStore-Zeile und Build-Stamp paarweise gesetzt).

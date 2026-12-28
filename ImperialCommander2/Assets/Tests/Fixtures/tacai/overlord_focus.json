@@ -328,14 +328,6 @@
    "expect": [
     {
      "basis": "proxy",
-     "hero": "Gaarkhan",
-     "marked": false,
-     "threat": null,
-     "threat_econ": null,
-     "wounded": true
-    },
-    {
-     "basis": "proxy",
      "hero": "Han Solo",
      "marked": false,
      "threat": null,
@@ -349,6 +341,14 @@
      "threat": null,
      "threat_econ": null,
      "wounded": false
+    },
+    {
+     "basis": "proxy",
+     "hero": "Gaarkhan",
+     "marked": false,
+     "threat": null,
+     "threat_econ": null,
+     "wounded": true
     }
    ],
    "heroes": [

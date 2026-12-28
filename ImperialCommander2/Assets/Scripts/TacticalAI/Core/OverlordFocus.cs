@@ -379,9 +379,11 @@ namespace TacticalAI.Core
         /// HARDNESS Z = max health (printed card health + the loadout's
         /// ±Health deviations - the Heldenbogen value INCLUDING bonuses,
         /// T.'s B2 ruling) + V (his own defense pool's expected blocks per
-        /// roll, wounded side uses the printed wounded-side pool when it
-        /// exists). Verwundbarkeit F = anchor / Z: soft heroes with white
-        /// defense rise, fresh tanks sink. NO card and NO health on the
+        /// roll - the pool NEVER changes on a wound, T. ruling 28.12.:
+        /// a hero never swaps defense dice when wounded, and the printed
+        /// cards agree; white is identity, not injury). Verwundbarkeit
+        /// F = anchor / Z: soft heroes with white defense rise, fresh tanks
+        /// sink. NO card and NO health on the
         /// row (off-roster silent fixture) = no data = law inert (Null-
         /// Law, F null). Race postures only - protect/stall keep their
         /// untouched M16 percent law (D5 ruling).
@@ -403,8 +405,11 @@ namespace TacticalAI.Core
             }
             Rational V = Rational.Zero;
             {
-                string pool = c.Wounded && !string.IsNullOrEmpty(c.Card.VerteidigungVerwundet)
-                    ? c.Card.VerteidigungVerwundet : c.Card.Verteidigung;
+                // DEFENSE NEVER CHANGES ON A WOUND (T. ruling 28.12., and
+                // the data agrees: all 21 printed cards carry the same pool
+                // on both sides). The white die is NOT a wound marker - it
+                // is who the hero is. The healthy-side print is THE pool.
+                string pool = c.Card.Verteidigung;
                 if (!string.IsNullOrEmpty(pool))
                     foreach (var ch in pool)
                     {
@@ -1047,8 +1052,14 @@ namespace TacticalAI.Core
                 int e = CompareEcon(a.Econ, b.Econ);
                 if (e != 0) return e;
             }
-            // 4. reference parity (no curated profile): wounded first, then
-            //    M10a CAMPAIGN INVESTMENT (T. playtest 27.10): four
+            // 4. reference parity (no curated profile): P88 (T. ruling
+            //    28.12.) flips the old finisher-doctrine remainder -
+            //    HEALTHY first here too, the wounded hero retreats and is
+            //    the worse target everywhere the new law speaks. This slot
+            //    only ever fires for card-less, econ-tied rows (off-roster
+            //    sim fixtures; the live roster always carries a card and
+            //    meets W x F on the economy key above). Then M10a CAMPAIGN
+            //    INVESTMENT (T. playtest 27.10): four
             //    expansion heroes share the neutral prior 10, so keys 1-3
             //    tie and the old chain fell straight to squad row - a
             //    predictable top-to-bottom kill queue. Items+skills from the
@@ -1056,8 +1067,10 @@ namespace TacticalAI.Core
             //    reads off the hero sheets: the better-equipped hero is
             //    objectively the bigger threat, so EquipmentIndex (weighted
             //    tier x cost) then AbilityIndex (xp sum) break the tie BEFORE
-            //    any row order. Wounded keeps priority (finisher doctrine).
-            if (a.C.Wounded != b.C.Wounded) return a.C.Wounded ? -1 : 1;
+            //    any row order. (P88: the old "Wounded keeps priority
+            //    (finisher doctrine)" line flipped with the doctrine -
+            //    healthy leads the tie now.)
+            if (a.C.Wounded != b.C.Wounded) return a.C.Wounded ? 1 : -1;
             var eqA = a.C.Profile != null ? a.C.Profile.EquipmentIndex : Rational.Zero;
             var eqB = b.C.Profile != null ? b.C.Profile.EquipmentIndex : Rational.Zero;
             int eq = eqB.CompareTo(eqA);                                   // desc

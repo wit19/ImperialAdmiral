@@ -1057,13 +1057,18 @@ What players feel, with the file behind each claim:
   focus line reads "— X guards the mission-object area"
   (`SectionConsumers.cs`, popup key `ordExplainWachzone`). This fires at
   **every skill level** — reacting to facts is fairness, not an
-  intelligence bonus. The key has one silence law (December 28): if the
-  critical data covers **every section on the map** — the extreme case is a
-  mission board with a single section — then "a hero stands in the objective
-  area" is true no matter where the heroes walk, the flag can never be
-  released, and the guard zone names a spot nobody can leave. The key stays
-  off there: guard groups roll their plain pattern, and the reaction and
-  wake-up keys are untouched.
+  intelligence bonus. The key has one polarity law (December 28): the
+  guard zone only speaks when the mission's own printed objective
+  directive gives the Imperium an object to PROTECT. Every campaign but
+  Empire prints the rebel task list, so a line like "Defend the security
+  consoles" there means the rebels defend and the Imperium must storm —
+  guarding is then the wrong doctrine and the Wachzone key, the
+  guard-priority clamp and the focus zone all fall silent while plain
+  hunt and advance law rules (plan and goal lanes still pull units
+  toward the objective). Missions where the Imperium really guards, and
+  missions whose directive says nothing about the object, behave exactly
+  as before — the law is inert when nothing is derivable
+  (`WorldEventVector.WachzonePolarity`).
 - **Retaliation.** A unit that got shot at this round makes the suspected
   shooter its priority target: "moves against the suspected
   shooter" (`ordExplainVergeltung`). Every skill level. The attribution is

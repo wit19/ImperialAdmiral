@@ -217,6 +217,18 @@ namespace TacticalAI
         // (null/empty => exceptions stay inert, data-exists law).
         public static Tac.ZoneBelief LastSdZones { get; private set; }
         public static List<string> LastCriticalSections { get; private set; }
+        // P92 Wachzone polarity gate (T. directive 28.12.): the Wachzone
+        // lane - decision key, WachzoneHeroFor, PostureClamp anchor leg,
+        // Fokuszone - reads LastWachzoneSections, which is
+        // LastCriticalSections unless the printed objective directive
+        // (WorldEventVector.WachzonePolarity, perspective per M23) says
+        // the IMPERIUM works or storms the objective ("jagt") - then the
+        // gate is null and the lane falls silent while plain hunt/
+        // advance law rules ("schuetzt"/"neutral" keep the mined set -
+        // Null-Law: undecidable means today's canon). Plan/goal zones
+        // keep reading the UNGATED set: an attacking mission must still
+        // advance toward its objective.
+        public static List<string> LastWachzoneSections { get; private set; }
         // S-D EXPLAIN caches (Baustein 6): the decision layer's reads at
         // THIS round's computation - rebuilt per EnsureRound/round plan,
         // never a decision themselves (ExplainFor only RENDERS them).
@@ -382,6 +394,7 @@ namespace TacticalAI
             // must never anchor a new one.
             LastSdZones = null;
             LastCriticalSections = null;
+            LastWachzoneSections = null;
             _sdWatchByGroup = null;
             _sdThreeCByGroup = null;
             _sdClampActive = null;
@@ -727,6 +740,30 @@ namespace TacticalAI
                             }
                         }
                         catch { /* additive only - the mined table stands */ }
+                        // P92 Wachzone polarity law (T. directive 28.12.,
+                        // playtest 'Weisses Rauschen'): the printed
+                        // objective directive + its perspective decide who
+                        // works the objective. HOTH9: "Verteidigt die
+                        // Sicherheitskonsolen" in a rebel-authored campaign
+                        // means the REBELS defend - the Imperium storms.
+                        // "jagt" hands the Wachzone lane a null set: the
+                        // decision key, WachzoneHeroFor, the PostureClamp
+                        // anchor leg and the Fokuszone go inert and plain
+                        // hunt/advance law rules. "schuetzt"/"neutral"
+                        // keep the mined set (Null-Law: undecidable means
+                        // today's canon). The plan/goal lanes above and
+                        // below keep the UNGATED set on purpose - an
+                        // attacking mission must still advance toward its
+                        // objective.
+                        var wzPol = "neutral";
+                        try
+                        {
+                            wzPol = Tac.WorldEventVector.WachzonePolarity(
+                                v.Objective, v.ObjectiveForEmpire);
+                        }
+                        catch { }
+                        LastWachzoneSections = wzPol == "jagt"
+                            ? null : LastCriticalSections;
                         LastSdZones = Tac.SectionConsumers.PlanZones(
                             LastSectionSpace, v,
                             Tac.SkillProfile.For(TacticalAISettings.EffectiveSkill(
@@ -749,29 +786,18 @@ namespace TacticalAI
                         // playtest session records WHAT the proximity feed saw -
                         // trust-gated own zones, fresh hero rings, contested
                         // object. Log-only: no decision reads this line.
-                        // P91 forensics: the SAME full-cover predicate the
-                        // Wachzone null law applies in SectionConsumers rides
-                        // the line as |wzFullCover=1, so a log proves WHY no
-                        // Wachzone key can fire on a board whose critical
-                        // set covers every section (playtest 'Weisses
-                        // Rauschen': single-section map, flag pinned to a
-                        // hero nowhere near a terminal).
-                        bool wzCover = false;
-                        if (LastCriticalSections != null && LastSectionSpace.Graph != null)
-                        {
-                            var allWz = LastSectionSpace.Graph.Sections;
-                            if (allWz != null && allWz.Count > 0)
-                            {
-                                wzCover = true;
-                                foreach (var sWz in allWz)
-                                    if (!LastCriticalSections.Contains(sWz))
-                                    { wzCover = false; break; }
-                            }
-                        }
+                        // P92 forensics: the polarity verdict rides the
+                        // line as |wzPolaritaet=<verdict> (replaces the
+                        // dev.10 |wzFullCover marker - the section-count
+                        // predicate was the wrong lever, the directive's
+                        // perspective is the lever), so a log proves from
+                        // WHICH data the Wachzone lane spoke or stayed
+                        // silent (playtest 'Weisses Rauschen':
+                        // wzPolaritaet=jagt, lane silent).
                         Debug.Log("TacticalAIBridge::SD-ZONES::" +
                                   (LastSdZones == null ? "-"
                                    : LastSdZones.Dump().Replace('\n', ';')) +
-                                  (wzCover ? "|wzFullCover=1" : "") +
+                                  "|wzPolaritaet=" + wzPol +
                                   // §8.4 name plumbing evidence: raw authored
                                   // name -> cleaned popup name of the reaction
                                   // zone ("null" = relative fallback fires).
@@ -1069,7 +1095,7 @@ namespace TacticalAI
                 try
                 {
                     _sdWatchByGroup = Tac.SectionConsumers.WachzoneDecisions(
-                        LastSectionSpace, LastCriticalSections, facts, _catalog);
+                        LastSectionSpace, LastWachzoneSections, facts, _catalog);
                     var sdIds = new List<string>();
                     foreach (var f in facts) sdIds.Add(f.GroupId);
                     _sdThreeCByGroup = Tac.SectionConsumers.ThreeCPushes(
@@ -3729,7 +3755,7 @@ namespace TacticalAI
                                 priorityOne: cd.priority == 1,
                                 supporter: PrintedOfficerSupporter(cd));
                             wachzoneHero = Tac.SectionConsumers.WachzoneHeroFor(
-                                sdSpace, LastCriticalSections, sdFact, _catalog);
+                                sdSpace, LastWachzoneSections, sdFact, _catalog);
                             vergeltungHero = Tac.SectionConsumers.VergeltungHeroFor(
                                 ordView, sdSpace, cd.id, reactionHero);
                         }
@@ -3935,7 +3961,7 @@ namespace TacticalAI
                             var fzRanked = new List<string>();
                             foreach (var r in ranked) fzRanked.Add(r.HeroId);
                             var fz = Tac.SectionConsumers.FokuszoneHeadFor(
-                                sdSpace, LastCriticalSections, fzRanked, rdRung);
+                                sdSpace, LastWachzoneSections, fzRanked, rdRung);
                             if (fz != null && fz != dec.HeroId) fokuszoneHero = fz;
                         }
                         if (fokuszoneHero != null)
@@ -5064,7 +5090,7 @@ namespace TacticalAI
             string clamped;
             try
             {
-                clamped = Tac.SectionConsumers.PostureClamp(space, LastCriticalSections, posture);
+                clamped = Tac.SectionConsumers.PostureClamp(space, LastWachzoneSections, posture);
             }
             catch (Exception e)
             {

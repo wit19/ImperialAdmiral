@@ -99,17 +99,43 @@ namespace TacticalAiHarness
                 }
 
                 // -- 2) Vergeltung (mask track, facts beat suspicion) ------
-                // P91 ground truth (hand-pinned, never recorded): the
-                // full-cover null law (T. directive 28.12.) silences the
-                // Wachzone rail when the critical set covers EVERY section
-                // of the graph - the identical held-scenario facts must
-                // produce NO decision and NO Rank key (playtest 'Weisses
-                // Rauschen': single-section map, hero flagged "am
-                // Missionsobjekt" while nowhere near a terminal).
-                if (name == "sd_wachzone_fullcover")
+                // P92 Wachzone polarity law (hand-pinned, never recorded):
+                // the verdict function reads the printed objective
+                // directive + its perspective (M23: campaigns but Empire
+                // print the REBEL task list). The playtest anchor is the
+                // verbatim HOTH9 feed line: "Verteidigt die Sicherheits-
+                // konsolen..." in a rebel-authored campaign means the
+                // REBELS defend -> the Imperium storms -> "jagt" -> the
+                // bridge hands the Wachzone lane the empty set (paired
+                // behavior case sd_wachzone_objektangriff). Section count
+                // is NOT the law - the dev.10 full-cover predicate was
+                // reverted the same day (T.: a one-section board changes
+                // nothing about WHO works the objective).
+                if (name == "sd_wachzone_objektangriff")
                 {
-                    Check("law.wz_fullcover_watch_off", "watch.GUARD=-", Find(ro, "watch.GUARD="));
-                    Check("law.wz_fullcover_rankkey_off", "wachHeroFor.GUARD=-", Find(ro, "wachHeroFor.GUARD="));
+                    Check("law.wz_polarity_off_watch", "watch.GUARD=-", Find(ro, "watch.GUARD="));
+                    Check("law.wz_polarity_off_rankkey", "wachHeroFor.GUARD=-", Find(ro, "wachHeroFor.GUARD="));
+                    Check("law.wzpolar_hoth9_anchor", "jagt",
+                        WorldEventVector.WachzonePolarity(
+                            "Verteidigt die Sicherheitskonsolen. Konsolen online: &Terminals online&/3", false));
+                    Check("law.wzpolar_defend_rebel", "jagt",
+                        WorldEventVector.WachzonePolarity("Defend the security consoles", false));
+                    Check("law.wzpolar_defend_empire", "schuetzt",
+                        WorldEventVector.WachzonePolarity("Defend the escort figure", true));
+                    Check("law.wzpolar_work_rebel", "schuetzt",
+                        WorldEventVector.WachzonePolarity("Activate the transmitter and escape", false));
+                    Check("law.wzpolar_attack_empire", "jagt",
+                        WorldEventVector.WachzonePolarity("Destroy the crates", true));
+                    Check("law.wzpolar_escort_rebel", "jagt",
+                        WorldEventVector.WachzonePolarity("Escorte den Transport zum Landeplatz", false));
+                    Check("law.wzpolar_defend_wins", "jagt",
+                        WorldEventVector.WachzonePolarity("Defend the terminal while the transport escapes", false));
+                    Check("law.wzpolar_empty_neutral", "neutral",
+                        WorldEventVector.WachzonePolarity("", false));
+                    Check("law.wzpolar_null_neutral", "neutral",
+                        WorldEventVector.WachzonePolarity(null, true));
+                    Check("law.wzpolar_unknown_neutral", "neutral",
+                        WorldEventVector.WachzonePolarity("Bring the shuttle to the hangar", false));
                 }
                 if (c.ContainsKey("vergProbe"))
                     foreach (var raw2 in Json.AsList(c["vergProbe"]))

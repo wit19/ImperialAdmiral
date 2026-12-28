@@ -308,8 +308,8 @@
       }
     },
     {
-      "name": "sd_wachzone_fullcover",
-      "_comment": "P91 full-cover null law: the SAME held-scenario, but the critical set covers EVERY section of the graph (the 'Weisses Rauschen' shape: one-section map, terminals inside it). 'Hero in the objective section' claims nothing then - the HELD law could never release and every hero qualifies from the seed on - so the Wachzone key stays OFF: watch and the Rank key both read '-'.",
+      "name": "sd_wachzone_objektangriff",
+      "_comment": "P92 Wachzone polarity law (T. directive 28.12.): when the printed objective directive credits the WORK at the objective to the Imperium (HOTH9 'Verteidigt die Sicherheitskonsolen' in a rebel-authored campaign means the REBELS defend - the Imperium storms: verdict 'jagt'), the bridge hands the Wachzone lane an empty set: the same held-scenario facts must produce NO decision and NO Rank key. The section count of the board is NOT the law (the dev.10 full-cover predicate was reverted the same day) - the directive's perspective is. Plan and goal lanes keep reading the ungated critical set: an attacking mission still advances toward its objective.",
       "events": [
         {
           "kind": "MissionStart",
@@ -374,10 +374,7 @@
           "s-a"
         ]
       },
-      "critical": [
-        "s-a",
-        "s-b"
-      ],
+      "critical": [],
       "cards": [
         {
           "id": "CARD_G",
@@ -405,7 +402,7 @@
         "GUARD"
       ],
       "expect": {
-        "canon": "mission=vector|sd_wachzone_fullcover\nround=2\nposture=stall\nobjective=Secure the vault.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=7\nG|GUARD|GUARD|1|0|2|2|1|0|1\nH|LU|LU|0|0|1|2|0|0\nseen=LU zone=sec:s-a kind=fact seq=6 round=2\n",
+        "canon": "mission=vector|sd_wachzone_objektangriff\nround=2\nposture=stall\nobjective=Secure the vault.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=7\nG|GUARD|GUARD|1|0|2|2|1|0|1\nH|LU|LU|0|0|1|2|0|0\nseen=LU zone=sec:s-a kind=fact seq=6 round=2\n",
         "dump": "round=2 speedSectionsPerWindow=1\nsec s-a name=Relay Hall\nsec s-b name=Outer Bay\nspeed LU round=2 crossings=0 touched=1\ngroup GUARD alive=2 fallen=0 anonVictim=no woundedDisjunctive=no\nfig 0\nobs round=1 src=deploy alts=s-a:fact\ncands s-a\ndom 1\nfig 1\nobs round=1 src=deploy alts=s-a:fact\ncands s-a\ndom 1\nhero LU section=s-a round=2\ninteract LU t-1 section=s-a round=2\n",
         "readout": "watch.GUARD=-\nwachHeroFor.GUARD=-"
       }

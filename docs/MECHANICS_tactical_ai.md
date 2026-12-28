@@ -3486,5 +3486,69 @@ dort, hier die Umsetzung).
   stehen per Design unter der Hold-Zeile und erscheinen im Dump nicht.
 - Harness 48043 Checks ALL PASS (7 Checks neu: sd_wachzone_fullcover),
   Vollkompil APP 295/TESTS 10 rc=0.
-version v1.0.11-dev.10 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
+## P92 - 28.12.2026: Wachzonen-Polaritätsgesetz - die Missionsanweisung entscheidet, wer am Objekt arbeitet (T.-Direktive 28.12.)
+
+Gegenlesung zu P91 vom selben Tag, aus T.'s Gegenfrage: "Warum wurde denn
+überhaupt so oft die Doktrin Wachzone verwendet, wo doch das Imperium
+angreifen musste?" und seiner Richtungsweisung: "Die Rebellen haben gar
+keine Missionsziele, an denen sie arbeiten, sie verteidigen nur. Das
+Imperium muss an den Missionszielen arbeiten. Damit ist es auch egal, dass
+die gesamte Karte eine Sektion ist." Die Sektionszahl war der falsche
+Hebel - P91's Vollflächen-Null-Law wird im selben Hop zurückgebaut
+(Textkorrekturen "im Bereich des Missionsobjekts" und die Core-Reason
+bleiben; Chronik-Eintrag dev.10 steht als Geschichte).
+
+Das Gesetz (WorldEventVector.WachzonePolarity(objective,
+objectiveForEmpire), reine Core, kein Unity): die GEDRUCKTE Missionsanweisung
+im Objective-Kanal + ihre Perspektive entscheiden, wer am Objekt arbeitet.
+Perspektive ist M23-Gesetz: alle Kampagnen außer Empire drucken die
+REBELLISCHE Aufgabenliste - das Imperium ist der Gegner dessen, was die
+Zeile befiehlt; im Empire-Szenario ist sie der imperiale Auftrag.
+- protect-Verb ("defend/protect/guard/hold/escort", DE-Stämme
+  "verteidig/schützt/schuetzt/halte/eskortier"): benennt die verteidigende
+  Seite. Rebellen-Auftrag "Verteidigt die Sicherheitskonsolen" (HOTH9,
+  wörtliche Feedzeile aus dem Playtest-Log) => die Rebellen verteidigen =>
+  das Imperium stürmt => "jagt". Imperial-Auftrag protect => "schuetzt".
+- work-Verb (activate/recover/steal/deliver/escape/reach/flee/evacuate/
+  repair + Zerstör-/Claim-Familie + DE-Stämme): benennt die arbeitende
+  Seite - Rebellen-Arbeit => "schuetzt" (Wachzone ist im Sinn),
+  Imperial-Arbeit => "jagt".
+- protect schlägt work bei gemischten Zeilen (deterministisch, gepinnt).
+- Nichts ableitbar => "neutral": Null-Law, die Wachzone-Lane verhält sich
+  wie heute (T.'s Fallback-Entscheid 28.12.).
+Eigene Vokabelliste - die geteilten DerivePosture-Keywörter bleiben
+unberührt (Ökonomie-Lane "Terminal auf dem Brett => defend" ist T.'s
+Beschluss eine separate Karte). DE-Stämme sind hier Gesetz, nicht
+Nachtrag: der Playtest-Feed trug die Zielzeile lokalisiert
+("Verteidigt die Sicherheitskonsolen") - ein EN-only-Gesetz wäre auf
+einem deutschen Spielschirm stumm geblieben.
+
+Verdrahtung (Bridge, ein Gate): "jagt" => LastWachzoneSections=null.
+Wachzonen-Schlüssel (WachzoneDecisions), WachzoneHeroFor, das
+PostureClamp-Ankerbein und die Fokuszone lesen jetzt die gegatete Menge
+und schweigen; Planzonen, Zielzonen, Reaktions-Schiene und Op-Zonen
+lesen weiter die volle kritische Menge - eine angreifende Mission
+rückt weiter auf ihr Objekt vor (Vorrücken ist die gewünschte Wirkung,
+T.: "Vorrücken wäre doch sinnvoll gewesen"). Das 3c-Bein des Clamps
+(brandfrischer Einbruch in dieser Runde) bleibt an: Live-Ereignis, keine
+Objekt-Deutung. Bridge-Forensik: |wzPolaritaet=<wert> auf der
+SD-ZONES-Zeile ersetzt |wzFullCover=1.
+
+Wirkung im Playtest-Board (HOTH9 "Weißes Rauschen", Log 28.12.): Feed-
+Zeile objective="Verteidigt die Sicherheitskonsolen...", Kampagnencode
+Hoth => jagt => 59 "basis=wachzone"-Reihungen und die Dauer-
+Wachzonendoktrin der Wachen sind weg; die Terminals bleiben Plan- und
+Zielzonen-Anker, die Einheiten rücken auf sie vor. Die gepinnte
+Wachzone-Kanon-Literatur (sd_wachzone_held und Geschwister, mehr-
+sektige Szenarien mit Imperial-Schutzlage) bleibt bit-identisch - das
+Gate greift nur bei abgeleiteter Jagd-Polarität.
+
+Pins: Fixture sd_wachzone_fullcover => sd_wachzone_objektangriff (leere
+kritische Menge, Readout bitgleich OFF - Verhalten identisch, Begründung
+und Hebel ausgetauscht); 10 Checks law.wzpolar_* (Anker: die wörtliche
+HOTH9-Feedzeile; dazu EN/DE, Perspektiven, both-verbs, leer/null/
+unbekannt => neutral). Harness 48053 Checks ALL PASS, Vollkompil
+APP 295/TESTS 10 rc=0, alle Gates ALL PASS.
+
+version v1.0.11-dev.11 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
 diesem Hop; DataStore-Zeile und Build-Stamp paarweise gesetzt).

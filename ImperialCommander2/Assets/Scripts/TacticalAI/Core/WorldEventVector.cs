@@ -1109,6 +1109,73 @@ namespace TacticalAI.Core
             return "eliminate";
         }
 
+        // ============================================ P92 Wachzone polarity
+        // Who works the mission OBJECTIVE - printed directive law
+        // (T. directive 28.12., playtest 'Weisses Rauschen': the Wachzone
+        // lane guarded terminals the IMPERIUM directive told it to
+        // discard). The feed's objective channel + the perspective bit
+        // decide (M23 law: every campaign but Empire prints the REBEL
+        // task list - the Imperium is the ADVERSARY of what the directive
+        // says; in the Empire campaign the line is the IMPERIAL task
+        // list). A protect verb names the defending side; a work/attack
+        // verb names the side WORKING the objective. Returns:
+        //   "jagt"     - the Imperium attacks or works the objective
+        //                (Wachzone key, PostureClamp anchor leg and
+        //                Fokuszone fall silent; plain hunt/advance law
+        //                rules);
+        //   "schuetzt" - the mission gives the Imperium an object to
+        //                protect (the rebels work or assault it): the
+        //                Wachzone lane is in its intent;
+        //   "neutral"  - nothing derivable (empty objective, unknown
+        //                verbs) - Null-Law: the lane keeps today's canon.
+        // OWN vocabulary - the shared DerivePosture keyword lanes stay
+        // untouched (that flip is a separate card). EN + DE stems: the
+        // playtest feed carried the LOCALIZED line ("Verteidigt die
+        // Sicherheitskonsolen"), so a DE-only vocabulary is law here,
+        // never an afterthought. Protect verbs OUTRANK work verbs when
+        // both appear (deterministic first-group law, pinned). Same
+        // word-boundary law as DerivePosture ('defend' must not hit
+        // 'defendant').
+        static readonly string[] WzProtectVerbs =
+            { "defend", "protect", "guard", "hold", "escort",
+              "verteidig", "schützt", "schuetzt", "halte", "eskortier" };
+        static readonly string[] WzWorkVerbs =
+            { "activate", "recover", "steal", "deliver", "escape",
+              "reach", "flee", "evacuate", "repair",
+              "destroy", "sabotage", "disarm", "claim", "capture",
+              "aktivier", "erreich", "stiehl", "entwend", "liefer",
+              "entkomm", "flieh", "evakuiier", "reparier",
+              "zerstoer", "zerstör", "sabotag", "entwaffne", "erober" };
+
+        public static string WachzonePolarity(string objective,
+                                              bool objectiveForEmpire)
+        {
+            var t = objective ?? "";
+            if (t.Trim().Length == 0) return "neutral";
+            var words = t.ToLowerInvariant()
+                        .Split(new[] { ' ', '\t', '\n', '\r', '-', ',', ';',
+                                        ':', '.', '!', '?' },
+                               StringSplitOptions.RemoveEmptyEntries);
+            bool protect = false, work = false;
+            foreach (var k in WzProtectVerbs)
+                foreach (var w in words)
+                    if (w.StartsWith(k, StringComparison.Ordinal))
+                    { protect = true; break; }
+            if (!protect)
+                foreach (var k in WzWorkVerbs)
+                    foreach (var w in words)
+                        if (w.StartsWith(k, StringComparison.Ordinal))
+                        { work = true; break; }
+            if (!protect && !work) return "neutral";
+            // Perspective mirror: a protect verb in the REBEL task list
+            // says the Rebels defend -> the Imperium storms ("jagt"); in
+            // the IMPERIAL task list the Imperium itself defends
+            // ("schuetzt"). A work verb mirrors the same way the other
+            // direction.
+            if (protect) return objectiveForEmpire ? "schuetzt" : "jagt";
+            return objectiveForEmpire ? "jagt" : "schuetzt";
+        }
+
         // ---------------------------------------------------------- counter
         // Mission-END derivation (wounded-focus-magnet fix, T. 03.11).
         // The victory counter decides WHICH target law is right: a woundAll

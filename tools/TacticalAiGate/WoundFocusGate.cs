@@ -4,12 +4,12 @@
 //   A) DeriveCounter - the mission's own text decides the end-condition law
 //      (untouched by P88).
 //   B) woundAll counter -> healthy-first slot (order law untouched); the
-//      wound ECONOMY now halves there too - the old "no wound economy" was
-//      the absence of the retired x2, the new W = 1/2 applies uniformly.
+//      wound ECONOMY now cuts there too - the old "no wound economy" was
+//      the absence of the retired x2, the new W = 1/3 applies uniformly.
 //   C) the old ERLEDBAR killable-gated x2 is DEAD (P88 B1): a wounded hero
-//      halves his rank value (W = 1/2 inside W x F x (B + Zuschlaege)) and
+//      cuts his rank value to a third (W = 1/3 inside W x F x (B + Zuschlaege)) and
 //      NO attacker EV can buy him the lead - the anti-magnet purpose is now
-//      served by the halving itself, stronger than the old gate ever did.
+//      served by the cut itself, stronger than the old gate ever did.
 // The old "blanket x2 canon must not move" law is superseded by T.'s
 // ruling; these pins record the new direction, hand-derived below.
 using System;
@@ -57,7 +57,7 @@ public static class WoundFocusGate
         // bait = GREEN (threat 2/3), healthy = BLUE (threat 5/6): both rows
         // carry the same printed hardness (F = 10/9), so the healthy threat
         // leads the healthy bait on plain threat (2/3 < 5/6) and a wounded
-        // bait shrinks further (x 1/2). Under P88 NO case in this file can
+        // bait shrinks further (x 1/3). Under P88 NO case in this file can
         // put the wounded bait first - every pin below is the new direction.
         return OverlordFocus.Rank(cands, "eliminate", counter, null, 0, null, attackerEv);
     }
@@ -90,34 +90,34 @@ public static class WoundFocusGate
             "WC::no_end_sentence_is_null");
         Eq(null, WorldEventVector.DeriveCounter(null), "WC::empty_is_null");
 
-        // ------------------------------------- C) P88: wounded halves, ever
+        // ------------------------------------- C) P88: wounded cut to a third, ever
         var bait = Card("G", 4);                       // wounded bar 4, green 2/3
-        var halvedGreen = new Rational(10, 27);        // 2/3 x 10/9 x 1/2
+        var thirdGreen  = new Rational(20, 81);        // 2/3 x 10/9 x 1/3
         var plainGreen  = new Rational(20, 27);        // 2/3 x 10/9
         var blueEcon    = new Rational(25, 27);        // 5/6 x 10/9
 
         // finisher figure (EV 5 >= printed wounded bar 4): the OLD law gave
-        // x2 and the lead; P88 halves the wounded hero regardless of EV -
-        // the healthy threat stays first, the bait shrinks to half.
+        // x2 and the lead; P88 cuts the wounded hero regardless of EV -
+        // the healthy threat stays first, the bait shrinks to a third.
         var r = Rank(bait, true, null, new Rational(5));
         Eq("Healthy", r[0].HeroId, "WC::wounded_never_leads_even_for_a_finisher");
-        Eq(halvedGreen, r.First(x => x.HeroId == "Bait").ThreatEconomic,
-           "WC::wounded_econ_is_halved_exact");
+        Eq(thirdGreen, r.First(x => x.HeroId == "Bait").ThreatEconomic,
+           "WC::wounded_econ_is_cut_exact");
         Eq(blueEcon, r[0].ThreatEconomic, "WC::healthy_econ_hardness_scaled");
 
-        // weak figure (EV 3): same halving - the EV parameter is inert
+        // weak figure (EV 3): same cut - the EV parameter is inert
         // (its ERLEDBAR gate died with the x2).
         r = Rank(bait, true, null, new Rational(3));
         Eq("Healthy", r[0].HeroId, "WC::ungated_wounded_is_not_a_magnet");
         var baitRow = r.First(x => x.HeroId == "Bait");
-        Eq(halvedGreen, baitRow.ThreatEconomic, "WC::wounded_econ_ev_inert");
+        Eq(thirdGreen, baitRow.ThreatEconomic, "WC::wounded_econ_ev_inert");
         Eq(new Rational(2, 3), baitRow.Threat, "WC::threat_key_never_multiplied");
 
-        // round-level projection (no figure EV): same halving, no canon x2.
+        // round-level projection (no figure EV): same cut, no canon x2.
         r = Rank(bait, true, null, null);
-        Eq("Healthy", r[0].HeroId, "WC::projection_wounded_still_halved");
-        Eq(halvedGreen, r.First(x => x.HeroId == "Bait").ThreatEconomic,
-           "WC::projection_econ_halved");
+        Eq("Healthy", r[0].HeroId, "WC::projection_wounded_still_cut");
+        Eq(thirdGreen, r.First(x => x.HeroId == "Bait").ThreatEconomic,
+           "WC::projection_econ_cut");
 
         // healthy hero: EV never matters (no wound state, W = 1).
         r = Rank(bait, false, null, new Rational(3));
@@ -126,11 +126,11 @@ public static class WoundFocusGate
 
         // ------------------------------------------------ B) woundAll law
         // healthy-first BEFORE threat economy - order law untouched; the
-        // wounded bait's econ now halves THERE TOO (P88: W is uniform in
+        // wounded bait's econ now cuts THERE TOO (P88: W is uniform in
         // eliminate/attrition, the old special was the absence of the x2).
         r = Rank(bait, true, "woundAll", new Rational(5));
         Eq("Healthy", r[0].HeroId, "WC::woundall_healthy_first_beats_econ");
-        Eq(halvedGreen, r[1].ThreatEconomic, "WC::woundall_wound_halved_too");
+        Eq(thirdGreen, r[1].ThreatEconomic, "WC::woundall_wound_cut_too");
         Eq("card", r[0].Basis, "WC::woundall_label_card_rows");
 
         // ------------------------------------------------ B2) PlayerFinale

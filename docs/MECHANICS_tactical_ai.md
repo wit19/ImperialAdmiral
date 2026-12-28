@@ -3299,7 +3299,10 @@ sein. Konzept: CONCEPT_zielwert_leben_verteidigung_v2.md (Beschlüsse B1-B3
 dort, hier die Umsetzung).
 
 - **Verwundet kehrt um** (B1): der alte Fertig-machen-Chip x2 gestrichen;
-  Verwundete halbieren den Zielwert (W = 1/2, symmetrische Umkehr). Gilt
+  ein Verwundeter zählt beim Zielwert nur noch ein Drittel (W = 1/3,
+  Umkehr der alten Regel; dev.5
+  28.12.: der erste Schritt auf 1/2 ließ einen doppelt beschossenen
+  Verwundeten trotzdem vorn, der Rückzug greift jetzt tiefer). Gilt
   pauschal in eliminate/attrition, auch im woundAll-Rennen (der alte x2 hatte
   dort keine Ausnahme, der neue W auch nicht).
 - **Verwundbarkeit** (B2): F = Anker / Z mit Z = gedruckter Lebenswert
@@ -3360,6 +3363,14 @@ dort, hier die Umsetzung).
   deny_proxy_fallback sortiert sich entsprechend um (Han, Fenn, verwundeter
   Gaarkhan zuletzt) — die Proxy-Verweigerung selbst (Karten-Zeilen führen)
   bleibt unangetastet. Harness und Gates nach beide Änderungen ALL PASS.
+- **Wund-Faktor tiefer** (dev.5, T.-Direktive 28.12.): 1/2 → **1/3**.
+  Begründung aus T.'s Gegenprobe: bei 1/2 blieb ein doppelt beschossener
+  Verwundeter (Ballung +24 in der Klammer) trotzdem deutlich vorn — das
+  Rückzugssignal muss gegen die Zuschläge bestehen können. Sieben
+  Zielwert-Felder der Goldvektoren skalieren exakt ×⅔; der Vergeltungs-Pin
+  p87_vergeltung_zuschlag_rang_vier kippt in der Reihenfolge: der
+  verwundete Gaarkhan mit Vergeltungs-Zuschlag fällt hinter den gesunden
+  Han Solo — genau die neue Doktrinwirkung. Harness und Gates ALL PASS.
 - Harness 48036 Checks ALL PASS, Vollkompil APP 295/TESTS 10 rc=0.
-version v1.0.11-dev.4 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
+version v1.0.11-dev.5 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
 diesem Hop; DataStore-Zeile und Build-Stamp paarweise gesetzt).

@@ -24,7 +24,7 @@
      "hero": "Gaarkhan",
      "marked": false,
      "threat": "5/6",
-     "threat_econ": "25/69",
+     "threat_econ": "50/207",
      "wounded": true
     },
     {
@@ -105,7 +105,7 @@
      "hero": "Han Solo",
      "marked": false,
      "threat": "7/2",
-     "threat_econ": "7/4",
+     "threat_econ": "7/6",
      "wounded": true
     },
     {
@@ -1555,7 +1555,7 @@
      "marked": false,
      "reaktion": true,
      "threat": "5/6",
-     "threat_econ": "25/69",
+     "threat_econ": "50/207",
      "wounded": true
     },
     {
@@ -1664,7 +1664,7 @@
      "hero": "Gaarkhan",
      "marked": false,
      "threat": "5/6",
-     "threat_econ": "25/69",
+     "threat_econ": "50/207",
      "wounded": true
     },
     {
@@ -1757,7 +1757,7 @@
      "hero": "Gaarkhan",
      "marked": false,
      "threat": "5/6",
-     "threat_econ": "25/69",
+     "threat_econ": "50/207",
      "wounded": true
     },
     {
@@ -1850,7 +1850,7 @@
      "hero": "Gaarkhan",
      "marked": false,
      "threat": "5/6",
-     "threat_econ": "25/69",
+     "threat_econ": "50/207",
      "wounded": true
     },
     {
@@ -3183,7 +3183,7 @@
      "hero": "Gaarkhan",
      "marked": false,
      "threat": "5/6",
-     "threat_econ": "385/69",
+     "threat_econ": "770/207",
      "wounded": true
     },
     {
@@ -3263,21 +3263,21 @@
    "counter": null,
    "expect": [
     {
-     "basis": "card",
-     "hero": "Gaarkhan",
-     "marked": false,
-     "reaktion": true,
-     "threat": "5/6",
-     "threat_econ": "325/69",
-     "wounded": true
-    },
-    {
      "basis": "economy",
      "hero": "Han Solo",
      "marked": false,
      "threat": "7/2",
      "threat_econ": "7/2",
      "wounded": false
+    },
+    {
+     "basis": "card",
+     "hero": "Gaarkhan",
+     "marked": false,
+     "reaktion": true,
+     "threat": "5/6",
+     "threat_econ": "650/207",
+     "wounded": true
     },
     {
      "basis": "card",

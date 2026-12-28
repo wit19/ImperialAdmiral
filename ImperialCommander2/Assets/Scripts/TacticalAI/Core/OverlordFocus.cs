@@ -45,7 +45,7 @@
 //                     healthy->wounded counter, a wounded hero is already
 //                     counted), then the sim ChipKey verbatim (healer last)
 //                     - counter law outranks economics. P88 (T. 28.12.):
-//                     the wound multiplier is W=1/2 on the Klammer endpoint
+//                     the wound multiplier is W=1/3 on the Klammer endpoint
 //                     for EVERY race posture (wounded retreat, B1) - under
 //                     woundAll the healthy-first slot stands unchanged and
 //                     now agrees with the economy instead of fighting it.
@@ -64,7 +64,7 @@
 //                     P88 (T. ruling 28.12., CONCEPT_zielwert v2): the old
 //                     finish-economy x2 (and its ERLEDBAR killable gate) is
 //                     RETIRED. New law: Rang = W x F x (B + Zuschlaege),
-//                     W = 1/2 for wounded (race postures; the wounded hero
+//                     W = 1/3 for wounded (race postures; the wounded hero
 //                     retreats - worse target), F = HardnessAnchor(40/3,
 //                     roster median Z) / (Maxleben including bonuses + defense block EV) -
 //                     soft heroes with weak defense rise, fresh tanks sink.
@@ -356,15 +356,17 @@ namespace TacticalAI.Core
         /// B1): the OLD law said finishing a wounded hero costs about half,
         /// so his value carried x2. T. reversed the doctrine: a wounded hero
         /// RETREATS and is the worse target - Verwundete rutschen im Ranking
-        /// nach unten. Wounded now counts HALF (x1/2, exact rational -
-        /// NEVER a hidden stat bonus, fairness canon unchanged). Symmetric
-        /// flip of the old constant; it rides the SAME seam law: the Klammer
+        /// nach unten. Wounded counts a THIRD (x1/3 - dev.5 follow-up
+        /// ruling of 28.12.: the first step x1/2 left a focused wounded
+        /// hero on top, the retreat must cut deeper; exact rational -
+        /// NEVER a hidden stat bonus, fairness canon unchanged). It rides
+        /// the SAME seam law: the Klammer
         /// endpoint in Rank (Rang = W x F x (B + Zuschlaege)), never inside
         /// the additions. Race postures only (eliminate/attrition); under
         /// protect/stall the wound penalty is already REAL card-back data
         /// (tempo, shrinking attribute dice, M11b) - unchanged.
         public static readonly Rational WoundEconomy =
-            new Rational(1, 2);
+            new Rational(1, 3);
 
         /// P88 hardness anchor (fixed like the M16 anchors, never a live
         /// average): the MEDIAN Z over the printed 21-hero base roster
@@ -685,7 +687,7 @@ namespace TacticalAI.Core
             // P88 KLAMMER-ENDPUNKT (T. ruling 28.12., v2 §2): the sum in the
             // Klammer is COMPLETE now (base + objective credit + strain +
             // card surcharge + Vergeltung/Ballung). Only here the two outer
-            // factors land: Rang = W x F x (B + Zuschlaege). W = 1/2 on a
+            // factors land: Rang = W x F x (B + Zuschlaege). W = 1/3 on a
             // wounded hero (race only, B1); F = the hardness law (race only,
             // null = inert). B3 law visible: a shot-at soft hero gets the
             // additions MULTIPLIED, not just added - the valuable target is
@@ -897,8 +899,8 @@ namespace TacticalAI.Core
         {
             // P88 (T. ruling 28.12.): the WOUND multiplier LEFT this seam.
             // The old x2 (finish economy + ERLEDBAR gate + woundAll special)
-            // is retired; the new W = 1/2 (B1) rides the Klammer endpoint in
-            // Rank as W x F x (B + Zuschlaege), so the wound halves the SUM
+            // is retired; the new W = 1/3 (B1) rides the Klammer endpoint in
+            // Rank as W x F x (B + Zuschlaege), so the wound cuts the SUM to a third
             // including Vergeltung/Ballung - symmetric flip of where the old
             // constant sat would have half-priced the additions too. The
             // attackerDamageEv parameter stays for caller parity; its old

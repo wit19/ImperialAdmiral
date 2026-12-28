@@ -664,11 +664,20 @@ namespace TacticalAI.Core
             // focusRung 4 (ORD-Schiene, B9) fuehrt die Vergeltung nicht mehr
             // als Spitzen-Slot, sie wirkt als Punkt-Zuschlag auf der
             // Oekonomie-Stufe: der Fakt-Schuetze (reactionHero, ueber
-            // ReactionHeroFor aufgeloest) traegt +10, der Masken-Verdacht
+            // ReactionHeroFor aufgeloest) traegt +2, der Masken-Verdacht
             // (vergeltungHero, der Resolver nennt ihn nur ohne Fakt) die
-            // Haelfte +5 (B5). Ballung zaehlt +12 je Angriff dieser Runde
-            // (P87-dev.2, T. 27.12.: +5 -> +12 - ein Angriff soll sichtbar
-            // nachziehen, nicht nur mitreden). UNGEDECKELT (B7): die Summe
+            // Haelfte +1 (B5; dev.6 28.12., T.-Beschluss nach Skalen-
+            // rechnung: die alten +10/+5 waren das 4-10-fache der typischen
+            // Bedrohungs-Klammer (0,5..3 Schaden/Runde) und haben jede
+            // Drohung, Wunde und Haerte uebertoennt - Variante A skaliert
+            // die Zuschlaege auf die Klammer-Skala: Vergeltung verdoppelt
+            // den typischen Wert, Ballung fuehrt bei weicher gleichartiger
+            // Bedrohung die Ballung zusammen, ohne einen Verwundeten per
+            // Zuschlag an die Spitze schiessen zu koennen). Ballung zaehlt
+            // +1 je Angriff dieser Runde
+            // (P87-dev.2, T. 27.12.: +5 -> +12; dev.6: +12 -> +1 - ein
+            // Angriff soll sichtbar nachziehen, nicht nur mitreden).
+            // UNGEDECKELT (B7): die Summe
             // laeuft mit den bisherigen flachen
             // Zuschlaegen (Explosion, Druck) und darf in Ausnahmen die
             // Prozentgesetz-Bande ueberholen - dokumentierte Grenze, Playtest
@@ -678,8 +687,8 @@ namespace TacticalAI.Core
             if (focusRung >= 4)
                 foreach (var r in rows)
                 {
-                    int vz = (r.Reaktion ? 10 : 0) + (r.Vergeltung ? 5 : 0)
-                             + r.C.Ballung * 12;
+                    int vz = (r.Reaktion ? 2 : 0) + (r.Vergeltung ? 1 : 0)
+                             + r.C.Ballung;
                     if (vz > 0 && r.Econ.HasValue)
                         r.Econ = r.Econ.Value + vz;
                 }

@@ -3175,17 +3175,9 @@
   },
   {
    "_comment": "P87 B3/B7: Kanon-Lage (kein reaction-Block), rung 4: Gaarkhan traegt Ballung 1 (eine Aktivierung dieser Runde hatte ihn schon als nachweislich angreifbares Ziel) -> Oekonomie-Zuschlag +12: 5/3 + 12 = 41/3 ueberholt Han Solos 7/2 - deterministischer Flip, kein Wuerfel. Ohne Ballung fuehrte Han Solo (Kanon reaction_on-Reihenfolge ohne Key). UNGEDECKELT ist durch die lineare Formel konstruiert; +12/Angriff ist die gewichtete ground truth dieses Pins (dev.2, T. 27.12.: +5 -> +12).",
+   "comment": "dev.6 28.12. (T. Variante A): Ballung zählt +1 je Angriff statt +12 - auf der Klammer-Skala der Bedrohung (typisch 0,5..3). Ein einzelner Ballungs-Angriff hebt das Wundpaar nicht mehr: der verwundete Gaarkhan bleibt mit (5/6+1) x 1/3 x 20/23 = 110/207 hinter dem gesunden Han Solo (7/2) - Handnachrechnung deckungsgleich. Der Fallname ist historisches Markenzeichen des dev.2-Versuchs (+12); er pinnt jetzt die GEKEHRTE Wirkung: Rückzug gilt auch unter Beschuss. Vergeltungs-Fakt demnächst separat gepinnt (Fall vergeltung_zuschlag).",
    "counter": null,
    "expect": [
-    {
-     "ballung": "1",
-     "basis": "card",
-     "hero": "Gaarkhan",
-     "marked": false,
-     "threat": "5/6",
-     "threat_econ": "770/207",
-     "wounded": true
-    },
     {
      "basis": "economy",
      "hero": "Han Solo",
@@ -3201,6 +3193,15 @@
      "threat": "19/10",
      "threat_econ": "19/10",
      "wounded": false
+    },
+    {
+     "ballung": "1",
+     "basis": "card",
+     "hero": "Gaarkhan",
+     "marked": false,
+     "threat": "5/6",
+     "threat_econ": "110/207",
+     "wounded": true
     },
     {
      "basis": "proxy",
@@ -3260,6 +3261,7 @@
   },
   {
    "_comment": "P87 B2/B5: reaction_on unveraendert, aber rung 4 -> der Fakt-Schuetze fuehrt NICHT mehr als Spitzen-Slot, er traegt +10 auf der Oekonomie-Stufe: 5/3 + 10 = 35/3. Der reaktion-Key bleibt als Signal auf der Zeile (record discipline), das basis-Token faellt auf den Kanal der Zeile zurueck - Gaarkhan traegt eine Heldenkarte, also card (kanon-null-Naht: unter dem reaktion-Slot verbarg sich immer schon der card-Kanal). alt->neu: basis reaktion -> card, threat_econ 5/3 -> 35/3, Reihenfolge zahlgleich (hier gewinnt der Schuetze auch mit Zuschlag).",
+   "comment": "dev.6 28.12. (T. Variante A): Vergeltungs-Fakt +2 (Maske +1) statt +10/+5 - die alten Gewichte waren das 4-10-fache der Bedrohungs-Klammer. Der verwundete Fakt-Schütze Gaarkhan trägt (5/6+2) x 1/3 x 20/23 = 170/207 (Handrechnung deckungsgleich) und bleibt hinter Han Solo (7/2) und Fenn (19/10): Vergeltung priorisiert innerhalb der Ökonomie, sie überlebt mehrfache Bedrohungsvorteile und niemals den Rückzug. Ein GESUNDER Fakt-Schütze mit gleicher Bedrohung wird dagegen deutlich nach vorn gehoben (Fall reaktion_on: +2 auf der Klammer).",
    "counter": null,
    "expect": [
     {
@@ -3272,20 +3274,20 @@
     },
     {
      "basis": "card",
-     "hero": "Gaarkhan",
-     "marked": false,
-     "reaktion": true,
-     "threat": "5/6",
-     "threat_econ": "650/207",
-     "wounded": true
-    },
-    {
-     "basis": "card",
      "hero": "Fenn Signis",
      "marked": false,
      "threat": "19/10",
      "threat_econ": "19/10",
      "wounded": false
+    },
+    {
+     "basis": "card",
+     "hero": "Gaarkhan",
+     "marked": false,
+     "reaktion": true,
+     "threat": "5/6",
+     "threat_econ": "170/207",
+     "wounded": true
     },
     {
      "basis": "proxy",

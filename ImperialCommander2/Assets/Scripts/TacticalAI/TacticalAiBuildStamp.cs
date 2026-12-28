@@ -8,6 +8,6 @@
     /// release section). No game behavior reads it; log-only.</summary>
     public static class TacticalAiBuildStamp
     {
-        public const string Value = "v1.0.11-dev.5";
+        public const string Value = "v1.0.11-dev.6";
     }
 }

@@ -4973,26 +4973,26 @@ namespace TacticalAI
             // card prints, the EXPLAIN cell shows why they outscore dice.
             if (dec.ThreatBonus.HasValue && !dec.ThreatBonus.Value.IsZero)
                 parts.Add(TF(L.ordThreatBonus, dec.ThreatBonus.Value.ToString()));
+            if (dec.ThreatEconomic.HasValue)
+                // P89b (T. question 28.12., "steht der neue Rankingwert auch
+                // im Erklärtext?"): the panel's first number is NOW the
+                // final target value (Rang = W x F x (B + Zuschlaege)) -
+                // the old panel showed only the base B.
+                parts.Add(TF(L.ordRankTotal, dec.ThreatEconomic.Value.ToString()));
             if (dec.Threat.HasValue)
             {
                 // M15 F2 (T. 05.11): the EXPLAIN cell shows the REAL
                 // arithmetic with the meaning of each operand - not prose
-                // about how the calculation works. Exact rational strings
-                // (24 x 13/6 + 15 = 67), so a human can re-add the sum.
-                // Operands ride on protect/stall card rows; everywhere else
-                // (eliminate race = pure damage EV, curation rows) the single
-                // number IS the damage - ordThreat says exactly that now.
-                parts.Add(dec.ThreatDamage.HasValue && dec.ThreatBand.HasValue
-                               && dec.ThreatRange.HasValue
-                    ? TF(L.ordThreatCalcRunner, dec.Threat.Value.ToString(),
-                         dec.ThreatDamage.Value.ToString(),
-                         dec.BestPool ?? "-",
-                         (dec.ThreatBand ?? 0).ToString(),
-                         (dec.ThreatRange ?? 0).ToString())
-                    : TF(L.ordThreat, dec.Threat.Value.ToString()));
+                // about how the calculation works. Exact rational strings,
+                // so a human can re-add the product. P89: the runner calc
+                // clause is retired with the percent law - one law, one
+                // base line, the hardness clause names the factor.
+                parts.Add(TF(L.ordThreat, dec.Threat.Value.ToString()));
             }
             else parts.Add(TF(L.focusFirepower));
             if (dec.Wounded) parts.Add(TF(L.focusWounded));
+            if (dec.Verwundbarkeit.HasValue && dec.Verwundbarkeit.Value != Tac.Rational.One)
+                parts.Add(TF(L.ordRankHardness, dec.Verwundbarkeit.Value.ToString()));
             // M11d: only when the pressure actually fired this round
             if (dec.StrainDruck.HasValue && dec.StrainDruck.Value == Tac.StrainPressure.Druck)
                 parts.Add(TF(L.ordStrainPressure));

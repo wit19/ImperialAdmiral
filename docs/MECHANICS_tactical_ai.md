@@ -3426,6 +3426,19 @@ dort, hier die Umsetzung).
   m15: Biv mit Item315 +3 Leben → Z=52/3 → F=10/13 → 35/39). In allen
   Fall-Ordnungen ohne Härtungs- oder Wund-Asymmetrie bleibt die Sieger-
   reihenfolge erhalten. Harness 48036 Checks ALL PASS, Gate ALL PASS.
+- **Erklärtext auf den Zielwert** (P89b, T.-Frage 28.12. „In dem Erklärtext
+  steht nun auch der neue Rankingwert?“): Nein stand er nicht — das Popup
+  zeigte nur die Grundbedrohung. Jetzt Erstzahl des Panels = Zielwert
+  (ordRankTotal), dazu neu die Verwundbarkeits-Klausel (ordRankHardness,
+  nur bei F != 1); Grundbedrohungs-Zeile sagt nun „Grundlage des
+  Zielwerts“. Nebenfund beim Prüfen: drei Gesetz-Texte aus der P88-Aera
+  waren unübersetzt geblieben und behaupteten noch das alte x2 —
+  focusWounded („fertig machen zählt doppelt“), ordFocusBasisEconomy
+  („Verwundeten fertig machen (x2)“) und ordRuleEconomy („die x2-Regel für
+  fertige Wunden“); alle drei auf die Drittel-Regel gezogen. Der
+  Läufer-Rechenzweig (ordThreatCalcRunner, 60/40-Prozent-Text) ist samt
+  Key aus allen 11 Sprachstores entfernt. Harness 48036 ALL PASS, alle
+  Gates ALL PASS.
 - Harness 48036 Checks ALL PASS, Vollkompil APP 295/TESTS 10 rc=0.
-version v1.0.11-dev.8 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
+version v1.0.11-dev.9 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
 diesem Hop; DataStore-Zeile und Build-Stamp paarweise gesetzt).

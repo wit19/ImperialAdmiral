@@ -294,7 +294,7 @@
   "restLine": "Skip this action: Imperial figures have no Endurance value, so resting would gain them nothing. The figure stays where it is.",
   "interactLine": "Interact: perform an interaction the mission allows (e.g. open an adjacent door, provided the mission has not locked it).",
   "focusPrefix": "primary target:",
-  "focusWounded": "this hero is wounded – finishing him off counts double (unless the mission objective is to wound all heroes – then unwounded heroes come first)",
+  "focusWounded": "this hero is wounded – his target value counts as one third (a wound-all objective still puts unwounded heroes first)",
   "focusFirepower": "highest firepower among the remaining heroes (attack dice, then health)",
   "ordFocusReaktion": "— retaliation for the shot at {0}",
   "ordFocusAngreifbar": "— provably within this figure's reach",
@@ -332,7 +332,7 @@
   "ordFocusBasisChip": "Mission objective 'wound all heroes': hitting a hero who is already wounded does not advance the objective, so unwounded heroes are attacked first — among them: healer cards first, then supporters, then fast runners, then high damage; after that, threat decides",
   "ordFocusBasisObjactor": "objective actor — takes priority over the 'wound all heroes' role order and over threat; +1 per the printed rule",
   "ordFocusBasisConditioned": "printed Condition requirement",
-  "ordFocusBasisEconomy": "finish off the wounded (x2)",
+  "ordFocusBasisEconomy": "primary-target value",
   "ordFocusBasisPrinted": "printed values only",
   "ordFocusBasisReaktion": "retaliation for the shot at this figure",
   "ordFocusBasisWachzone": "guard duty at the mission object",
@@ -404,8 +404,9 @@
   "apTreeOfficerEliteHunter": "<b>Attack point available?</b>\n<color=#FFD76A>    Executive Order → choose an imperial figure in range (movement or attack; only one of the two, never both; spends your attack point, overrides foreign doctrine):</color>\n<color=#FFD76A>        Movement → it moves up to 2 spaces: toward the focus zone, away from it, or sideways.</color>\n<color=#FFD76A>        Attack → a target for it: it fires on the zone hero, otherwise the primary target.</color>\n<color=#FFD76A>    No Executive Order? → Zone hero: range + free line of sight? → attack it yourself; otherwise primary target if shootable.</color>\n<color=#FFD76A>    Neither command nor attack? → Move (rule below).</color>\n<b>Attack point(s) spent? → Move.</b>\n<color=#FFD76A>Move (rule): Hold position, or up to {0} spaces.</color>",
   "apTreeOfficerKeepHunter": "<b>Attack point available?</b>\n<color=#FFD76A>    Order possible? → an imperial figure in range: it moves up to 2 spaces (spends your attack point, overrides foreign doctrine) – toward the focus zone, away from it, or sideways.</color>\n<color=#FFD76A>    Emergency? → fight as your doctrine allows. Emergencies: you are under fire; a hero stands directly next to you; mission objective acutely threatened and only you can intervene; last surviving Imperial group.</color>\n<color=#FFD76A>    No emergency? → do not attack on your own: give your order, then hold cover behind the ordered group – never drift farther from your nearest Imperial ally than you are right now. No cover to hold? → one step back, never forward.</color>\n<color=#FFD76A>    Neither command nor attack? → Move (rule below).</color>\n<b>Attack point(s) spent? → Move.</b>\n<color=#FFD76A>Move (rule): Hold position, or up to {0} spaces toward the focus zone. Never drift farther from your nearest Imperial ally than you are right now.</color>",
   "apTreeOfficerEliteKeepHunter": "<b>Attack point available?</b>\n<color=#FFD76A>    Executive Order → movement only, never an attack (spends your attack point, overrides foreign doctrine):</color>\n<color=#FFD76A>        Movement → it moves up to 2 spaces: toward the focus zone, away from it, or sideways.</color>\n<color=#FFD76A>    Emergency? → fight as your doctrine allows. Emergencies: you are under fire; a hero stands directly next to you; mission objective acutely threatened and only you can intervene; last surviving Imperial group.</color>\n<color=#FFD76A>    No emergency? → do not attack on your own: give your order, then hold cover behind the ordered group – never drift farther from your nearest Imperial ally than you are right now. No cover to hold? → one step back, never forward.</color>\n<color=#FFD76A>    Neither command nor attack? → Move (rule below).</color>\n<b>Attack point(s) spent? → Move.</b>\n<color=#FFD76A>Move (rule): Hold position, or up to {0} spaces. Never drift farther from your nearest Imperial ally than you are right now.</color>",
-  "ordThreat": "threat {0} = raw weapon damage per round (printed dice incl. items) — kill/wound posture: only damage counts",
-  "ordThreatCalcRunner": "threat {0} = 60% × weapon damage {1}/round (dice {2}) ÷ 8/3 + 40% × speed band {3}/3 — hold/delay posture: damage weighs most; range is already factored into the average (best exchange space per range space)",
+  "ordThreat": "threat {0} = raw weapon damage per round (printed dice incl. items) — base of the target value",
+  "ordRankTotal": "target value {0}",
+  "ordRankHardness": "× vulnerability {0} (soft targets rise, armored heroes sink)",
   "ordThreatEnergy": "incl. energy bonus {0}/round (value of the costlier weapon beyond the printed dice)",
   "ordThreatExplosion": "incl. blast +{0}/round (flat bonus for Fenn's printed blast ability — half the printed value)",
   "ordThreatBonus": "incl. +{0}/round (each printed extra attack adds half an attack value — e.g. Gideon's cards or Loku's recon-token synergy; only counted when the active card side has it printed)",
@@ -499,6 +500,6 @@
   "ordRuleAxis": "the mission axis",
   "ordRuleZone": "the guard-zone rule",
   "ordRuleObjactor": "the objective-actor priority",
-  "ordRuleEconomy": "the x2 rule for finishing wounded heroes"
+  "ordRuleEconomy": "the one-third rule for wounded heroes"
  }
 }

@@ -114,9 +114,9 @@ public class UITacticalAI
 	// M13c (T. 30.10): ordRoundFocus + focusNoChance REMOVED from the
 	// focus-target WHY line (the "all groups converge...; no chance" tail).
 	public string ordThreat, ordMarked;
-	// M15 F2: the EXPLAIN threat CALCULATION (operands in the message:
-	// {0}=threat {1}=damage exchange {2}=mobility {3}=dice pool).
-	public string ordThreatCalcRunner;
+	// P89b: the single-law explain clauses - final target value first, the
+	// hardness factor named (runner calc clause retired with the M16 law).
+	public string ordRankTotal, ordRankHardness;
 	public string ordThreatEnergy;
 	public string ordThreatExplosion;
 	// M25: flat extra-attack / Verstaerkung clause

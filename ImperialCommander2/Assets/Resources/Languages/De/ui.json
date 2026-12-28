@@ -294,7 +294,7 @@
   "restLine": "Diese Aktion bleibt unverrichtet: Imperiale Figuren haben keinen Ausdauer-Wert – Rasten würde ihnen nichts bringen. Die Figur bleibt stehen.",
   "interactLine": "Interaktion: eine von der Mission erlaubte Interaktion ausführen (z. B. eine angrenzende Tür öffnen, sofern die Mission sie nicht gesperrt hat).",
   "focusPrefix": "Primärziel: ",
-  "focusWounded": "er ist verwundet – fertig machen zählt doppelt (außer das Missionsziel verlangt: alle Helden verwunden – dann gelten Gesunde zuerst)",
+  "focusWounded": "er ist verwundet – sein Zielwert zählt nur ein Drittel (das Missionsziel „alle Helden verwunden“ stellt trotzdem Gesunde zuerst)",
   "focusFirepower": "größte Feuerkraft unter den übrigen Helden (Angriffswürfel, dann Lebenspunkte)",
   "ordFocusReaktion": " — Vergeltung für den Schuss auf {0}",
   "ordFocusAngreifbar": " — nachweislich in Reichweite dieser Figur",
@@ -332,7 +332,7 @@
   "ordFocusBasisChip": "Missionsziel 'alle Helden verwunden': Ein Treffer auf einen bereits Verwundeten bringt das Ziel nicht weiter, deshalb werden Gesunde zuerst angegriffen — unter ihnen: Heiler-Karten zuerst, dann Supporter, dann schnelle Läufer, dann hoher Schaden; danach entscheidet die Bedrohung",
   "ordFocusBasisObjactor": "Missionsziel-Akteur — Zielvorrang vor der Rollenfolge 'alle Helden verwunden' und vor der Bedrohung; +1 laut gedruckter Regel",
   "ordFocusBasisConditioned": "gedruckte Condition-Bedingung",
-  "ordFocusBasisEconomy": "Verwundeten fertig machen (x2)",
+  "ordFocusBasisEconomy": "Primärziel-Wert",
   "ordFocusBasisPrinted": "nur gedruckte Werte",
   "ordFocusBasisReaktion": "Vergeltung für den Schuss auf diese Figur",
   "ordFocusBasisWachzone": "Wache am Missionsobjekt",
@@ -404,8 +404,9 @@
   "apTreeOfficerEliteHunter": "<b>Angriffspunkt verfügbar?</b>\n<color=#FFD76A>    Vollstreckungsbefehl → eine imperiale Figur in Reichweite für den Befehl wählen (nur Bewegung oder Angriff; nur eines von beiden, nie beides; verbrauchte Angriffspunkt, überstimmt fremde Doktrin):</color>\n<color=#FFD76A>        Bewegung → sie zieht sich bis zu 2 Felder: in Richtung der Fokuszone, von ihr weg oder seitlich.</color>\n<color=#FFD76A>        Angriff → ein Ziel für sie: sie schießt auf den Zone-Helden, sonst das Primärziel.</color>\n<color=#FFD76A>    Kein Vollstreckungsbefehl? → Zone-Held: Reichweite + freie Sichtlinie? → selbst angreifen; sonst Primärziel, wenn beschießbar.</color>\n<color=#FFD76A>    Weder Befehl noch Angriff? → Bewegung (Regel unten).</color>\n<b>Angriffspunkt(e) verbraucht? → Bewegung.</b>\n<color=#FFD76A>Bewegung (Regel): Stellung halten, oder bis zu {0} Felder ziehen.</color>",
   "apTreeOfficerKeepHunter": "<b>Angriffspunkt verfügbar?</b>\n<color=#FFD76A>    Befehl möglich? → imperiale Figur in Reichweite: sie zieht sich bis zu 2 Felder (verbrauchte Angriffspunkt, überstimmt fremde Doktrin) – in Richtung der Fokuszone, von ihr weg oder seitlich.</color>\n<color=#FFD76A>    Notfall? → kämpfe, wie es deine Doktrin erlaubt. Notfälle: du stehst unter Feuer; ein Held steht direkt neben dir; Missionsziel akut bedroht, nur du greifst ein; letzte lebende imperiale Gruppe.</color>\n<color=#FFD76A>    Kein Notfall? → nicht selbst angreifen: Befehl geben, dann Deckung hinter der befohlenen Gruppe halten – nie weiter vom nächsten imperialen Verbündeten weg als du gerade entfernt bist. Keine Deckung haltbar? → Schritt zurück, nie vor.</color>\n<color=#FFD76A>    Weder Befehl noch Angriff? → Bewegung (Regel unten).</color>\n<b>Angriffspunkt(e) verbraucht? → Bewegung.</b>\n<color=#FFD76A>Bewegung (Regel): Stellung halten, oder bis zu {0} Felder in Richtung der Fokuszone ziehen. Dabei nie weiter vom nächsten imperialen Verbündeten weg als du gerade entfernt bist.</color>",
   "apTreeOfficerEliteKeepHunter": "<b>Angriffspunkt verfügbar?</b>\n<color=#FFD76A>    Vollstreckungsbefehl → nur Bewegung, nie ein Angriff (verbrauchte Angriffspunkt, überstimmt fremde Doktrin):</color>\n<color=#FFD76A>        Bewegung → sie zieht sich bis zu 2 Felder: in Richtung der Fokuszone, von ihr weg oder seitlich.</color>\n<color=#FFD76A>    Notfall? → kämpfe, wie es deine Doktrin erlaubt. Notfälle: du stehst unter Feuer; ein Held steht direkt neben dir; Missionsziel akut bedroht, nur du greifst ein; letzte lebende imperiale Gruppe.</color>\n<color=#FFD76A>    Kein Notfall? → nicht selbst angreifen: Befehl geben, dann Deckung hinter der befohlenen Gruppe halten – nie weiter vom nächsten imperialen Verbündeten weg als du gerade entfernt bist. Keine Deckung haltbar? → Schritt zurück, nie vor.</color>\n<color=#FFD76A>    Weder Befehl noch Angriff? → Bewegung (Regel unten).</color>\n<b>Angriffspunkt(e) verbraucht? → Bewegung.</b>\n<color=#FFD76A>Bewegung (Regel): Stellung halten, oder bis zu {0} Felder ziehen. Dabei nie weiter vom nächsten imperialen Verbündeten weg als du gerade entfernt bist.</color>",
-  "ordThreat": "Bedrohung {0} = reiner Waffenschaden/Runde (gedruckte Würfel inkl. Items) — Postur Töten/Verwunden: nur der Schaden zählt",
-  "ordThreatCalcRunner": "Bedrohung {0} = 60% × Waffenschaden {1}/Runde (Würfel {2}) ÷ 8/3 + 40% × Tempo-Band {3}/3 — Postur Halten/Verzögern: Schaden wiegt am schwersten; die Reichweite steckt schon im Schnitt (bestes Tauschfeld pro Reichweitenfeld)",
+  "ordThreat": "Bedrohung {0} = reiner Waffenschaden/Runde (gedruckte Würfel inkl. Items) – Grundlage des Zielwerts",
+  "ordRankTotal": "Zielwert {0}",
+  "ordRankHardness": "× Verwundbarkeit {0} – weiche Ziele steigen, gepanzerte sinken",
   "ordThreatEnergy": "inkl. Energie-Zuschlag {0}/Runde (Wert der teureren Waffe über die gedruckten Würfel hinaus)",
   "ordThreatExplosion": "inkl. Explosion +{0}/Runde (Pauschale für Fenns gedruckte Blast-Fähigkeit — halber Kartenwert)",
   "ordThreatBonus": "inkl. +{0}/Runde (je gedruckter Extra-Angriff ein halber Angriffswert — z. B. Gideons Karten oder Lokus Spähmarken-Synergie; zählt nur, wenn die aktive Kartenseite sie printet)",
@@ -499,6 +500,6 @@
   "ordRuleAxis": "die Missionsachse",
   "ordRuleZone": "die Wachzonen-Regel",
   "ordRuleObjactor": "der Missionsziel-Vorrang",
-  "ordRuleEconomy": "die x2-Regel für fertige Wunden"
+  "ordRuleEconomy": "die Drittel-Regel für Verwundete"
  }
 }

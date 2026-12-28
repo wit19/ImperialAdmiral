@@ -24,7 +24,7 @@
      "hero": "Gaarkhan",
      "marked": false,
      "threat": "5/6",
-     "threat_econ": "5/3",
+     "threat_econ": "25/69",
      "wounded": true
     },
     {
@@ -97,7 +97,7 @@
      "hero": "Gaarkhan",
      "marked": false,
      "threat": "5/6",
-     "threat_econ": "5/6",
+     "threat_econ": "50/69",
      "wounded": false
     },
     {
@@ -105,7 +105,7 @@
      "hero": "Han Solo",
      "marked": false,
      "threat": "7/2",
-     "threat_econ": "7/2",
+     "threat_econ": "7/4",
      "wounded": true
     },
     {
@@ -170,7 +170,7 @@
      "hero": "Gaarkhan",
      "marked": true,
      "threat": "5/6",
-     "threat_econ": "5/6",
+     "threat_econ": "50/69",
      "wounded": false
     },
     {
@@ -215,7 +215,7 @@
      "hero": "Gaarkhan",
      "marked": true,
      "threat": "5/6",
-     "threat_econ": "5/6",
+     "threat_econ": "50/69",
      "wounded": false
     },
     {
@@ -736,7 +736,7 @@
      "hero": "Biv Bodhrik",
      "marked": false,
      "threat": "4/9",
-     "threat_econ": "4/9",
+     "threat_econ": "160/387",
      "wounded": false
     },
     {
@@ -817,8 +817,8 @@
      "basis": "card",
      "hero": "Murne Rin",
      "marked": false,
-     "threat": "26/75",
-     "threat_econ": "26/75",
+     "threat": "13/30",
+     "threat_econ": "52/147",
      "wounded": false
     }
    ],
@@ -994,7 +994,7 @@
      "hero": "Drokkatta",
      "marked": false,
      "threat": "7/6",
-     "threat_econ": "7/6",
+     "threat_econ": "140/129",
      "wounded": false
     },
     {
@@ -1002,7 +1002,7 @@
      "hero": "Biv Bodhrik",
      "marked": false,
      "threat": "7/6",
-     "threat_econ": "7/6",
+     "threat_econ": "140/129",
      "wounded": false
     }
    ],
@@ -1307,7 +1307,7 @@
      "hero": "Tress Hacnua",
      "marked": false,
      "threat": "13/6",
-     "threat_econ": "13/6",
+     "threat_econ": "65/27",
      "wounded": false
     },
     {
@@ -1315,7 +1315,7 @@
      "hero": "Onar Koma",
      "marked": false,
      "threat": "1/3",
-     "threat_econ": "1/3",
+     "threat_econ": "2/9",
      "wounded": false
     }
    ],
@@ -1430,7 +1430,7 @@
      "hero": "Jyn Odan",
      "marked": false,
      "threat": "7/3",
-     "threat_econ": "7/3",
+     "threat_econ": "280/99",
      "wounded": false
     },
     {
@@ -1555,7 +1555,7 @@
      "marked": false,
      "reaktion": true,
      "threat": "5/6",
-     "threat_econ": "5/3",
+     "threat_econ": "25/69",
      "wounded": true
     },
     {
@@ -1664,7 +1664,7 @@
      "hero": "Gaarkhan",
      "marked": false,
      "threat": "5/6",
-     "threat_econ": "5/3",
+     "threat_econ": "25/69",
      "wounded": true
     },
     {
@@ -1757,7 +1757,7 @@
      "hero": "Gaarkhan",
      "marked": false,
      "threat": "5/6",
-     "threat_econ": "5/3",
+     "threat_econ": "25/69",
      "wounded": true
     },
     {
@@ -1850,7 +1850,7 @@
      "hero": "Gaarkhan",
      "marked": false,
      "threat": "5/6",
-     "threat_econ": "5/3",
+     "threat_econ": "25/69",
      "wounded": true
     },
     {
@@ -1989,7 +1989,7 @@
      "hero": "Loku Kanoloa",
      "marked": false,
      "threat": "8/3",
-     "threat_econ": "8/3",
+     "threat_econ": "320/99",
      "wounded": false
     },
     {
@@ -1997,7 +1997,7 @@
      "hero": "Jyn Odan",
      "marked": false,
      "threat": "3/2",
-     "threat_econ": "3/2",
+     "threat_econ": "20/11",
      "wounded": false
     }
    ],
@@ -2248,7 +2248,7 @@
      "hero": "Diala Passil",
      "marked": false,
      "threat": "2",
-     "threat_econ": "2",
+     "threat_econ": "80/39",
      "wounded": false
     },
     {
@@ -2311,7 +2311,7 @@
      "hero": "Diala Passil",
      "marked": false,
      "threat": "2",
-     "threat_econ": "2",
+     "threat_econ": "80/39",
      "wounded": false
     }
    ],
@@ -2539,7 +2539,7 @@
      "hero": "Gaarkhan",
      "marked": false,
      "threat": "5/6",
-     "threat_econ": "5/6",
+     "threat_econ": "50/69",
      "wounded": false
     }
    ],
@@ -2807,7 +2807,7 @@
      "hero": "Gideon Argus",
      "marked": false,
      "threat": "1",
-     "threat_econ": "1",
+     "threat_econ": "20/17",
      "wounded": false
     }
    ],
@@ -2857,15 +2857,15 @@
      "hero": "Tress Hacnua",
      "marked": false,
      "threat": "13/6",
-     "threat_econ": "13/6",
+     "threat_econ": "65/27",
      "wounded": false
     },
     {
      "basis": "chip",
      "hero": "Shyla Varad",
      "marked": false,
-     "threat": "12/7",
-     "threat_econ": "12/7",
+     "threat": "2",
+     "threat_econ": "40/23",
      "wounded": false
     }
    ],
@@ -2914,8 +2914,8 @@
      "basis": "chip",
      "hero": "Onar Koma",
      "marked": false,
-     "threat": "10/27",
-     "threat_econ": "10/27",
+     "threat": "1/3",
+     "threat_econ": "20/81",
      "wounded": false
     },
     {
@@ -2923,7 +2923,7 @@
      "hero": "Biv Bodhrik",
      "marked": false,
      "threat": "7/6",
-     "threat_econ": "7/6",
+     "threat_econ": "140/129",
      "wounded": false
     }
    ],
@@ -3183,7 +3183,7 @@
      "hero": "Gaarkhan",
      "marked": false,
      "threat": "5/6",
-     "threat_econ": "41/3",
+     "threat_econ": "385/69",
      "wounded": true
     },
     {
@@ -3268,7 +3268,7 @@
      "marked": false,
      "reaktion": true,
      "threat": "5/6",
-     "threat_econ": "35/3",
+     "threat_econ": "325/69",
      "wounded": true
     },
     {

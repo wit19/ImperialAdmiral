@@ -787,20 +787,15 @@ namespace TacticalAI.Core
             if (card == null) return null;
             if (posture == "eliminate" || posture == "attrition")
             {
-                // P44 (T. ruling 21.11., bestanden; P42-Vorbild: Delta,
-                // niemals Status): printed-health DEVIATIONS price the
-                // kill. +N/-N Health (items 106/107/119/205/206/217/218/
-                // 302/315, personal rewards 11/16) shifts the hits needed
-                // to down the hero, so the elimination price scales by
-                // H/(H+delta) with H the card's printed healthy health.
-                // delta 0 -> factor 1 -> every canon row bit-identical.
-                // Runner threats (protect/stall) and the printed damage
-                // parts stay unscaled; a reward whose traeger is set
-                // (personal21 rides the J4X-7, not the hero) never counts.
-                // Without a card row (fallback candidates) the printed
-                // base is unknown: the law is inert there.
-                return EliminateEv(card, table, profile, wounded, defenderDefense, engage)
-                     * HealthKillFactor(card, table, profile);
+                // P88 (T. ruling 28.12., CONCEPT_zielwert_leben_verteidigung
+                // v2 B1/B2): P44's kill-cost factor H/(H+delta) LEAVES the
+                // elimination threat. The life number is priced ONCE, in the
+                // new hardness law (OverlordFocus.Verwundbarkeit: Z =
+                // card-health + bonuses + defense-block EV) - keeping the
+                // old factor here would price the same bonus twice, the
+                // M20 double-count lesson. HealthKillFactor stays alive for
+                // the wound-chip pricing (M22/M24, a different law).
+                return EliminateEv(card, table, profile, wounded, defenderDefense, engage);
             }
             if (posture == "protect" || posture == "stall")
             {

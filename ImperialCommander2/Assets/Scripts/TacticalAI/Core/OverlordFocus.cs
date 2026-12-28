@@ -44,31 +44,32 @@
 //                     leading TargetValue slot - every hit must move the
 //                     healthy->wounded counter, a wounded hero is already
 //                     counted), then the sim ChipKey verbatim (healer last)
-//                     - counter law outranks economics. The wound economy
-//                     x2 is OFF entirely under woundAll (finishing a hero
-//                     the counter already counts earns nothing). The M10b/
+//                     - counter law outranks economics. P88 (T. 28.12.):
+//                     the wound multiplier is W=1/2 on the Klammer endpoint
+//                     for EVERY race posture (wounded retreat, B1) - under
+//                     woundAll the healthy-first slot stands unchanged and
+//                     now agrees with the economy instead of fighting it.
+//                     The M10b/
 //                     Player-19 CARRIER keys (objective actor, then newest
 //                     engagement) sit BETWEEN the two slots - win condition
 //                     over threat estimation (PlayerFinale 15.11: healthy-
 //                     first had drifted below them and the empire kept
 //                     beating wounded heroes while a healthy hero who could
 //                     still END the mission stood untouched).
-//     3. economy    - posture-keyed threat x wound-economy multiplier. On
-//                     the M11b hero-card basis: expected damage of the real
-//                     printed dice pool (weapon + known loadout items)
+//     3. economy    - posture-keyed threat x wound factor x hardness law.
+//                     On the M11b hero-card basis: expected damage of the
+//                     real printed dice pool (weapon + known loadout items)
 //                     against the engaging imperial figure's defense, or the
-//                     real-tempo runner value under protect/stall. Cost/
-//                     benefit instead of the raw score: a wounded hero still
-//                     projects his printed threat until he is out, but costs
-//                     only about half the engagement to finish - the
-//                     danger-per-shot DENSITY doubles. Rational x2, exact.
-//                     KILLABLE GATE (wounded-focus fix): on the per-figure
-//                     ranking the x2 is earned only by figures whose printed
-//                     damage EV reaches the hero's printed wounded-side bar
-//                     (the sim ERLEDBAR law) - the x2 is the economy of
-//                     FINISHING, and a figure that cannot finish earns
-//                     nothing. The round-level projection (no figure EV)
-//                     keeps the classic blanket x2 the vectors pin.
+//                     real-tempo runner value under protect/stall.
+//                     P88 (T. ruling 28.12., CONCEPT_zielwert v2): the old
+//                     finish-economy x2 (and its ERLEDBAR killable gate) is
+//                     RETIRED. New law: Rang = W x F x (B + Zuschlaege),
+//                     W = 1/2 for wounded (race postures; the wounded hero
+//                     retreats - worse target), F = HardnessAnchor(40/3,
+//                     roster median Z) / (Maxleben including bonuses + defense block EV) -
+//                     soft heroes with weak defense rise, fresh tanks sink.
+//                     Vergeltung/Ballung sit INSIDE the Klammer (B3), so
+//                     hardness multiplies them. All rationals, exact.
 //                     M11d STRAIN PRESSURE (light, capped): a hero whose
 //                     table strain markers reached his printed reaction
 //                     buffer cannot pay his costly reactions for a moment ->
@@ -209,6 +210,11 @@ namespace TacticalAI.Core
         public bool Wounded;
         public Rational? Threat;            // printed threat BEFORE economy
         public Rational? ThreatEconomic;    // after the wound-economy multiplier
+        // P88: the hardness law F that multiplied this row's economy value
+        // (null = inert). FIELD ONLY on purpose - AsDict gains NO key (the
+        // harness compares key sets; a new key would break every pinned
+        // expect dict; record discipline: the number rides threat_econ).
+        public Rational? Verwundbarkeit;
         // M15 (Player-26 audit): the threat's operands, printed verbatim by
         // the EXPLAIN cell and the threat accounting. Populated ONLY on card
         // rows under protect/stall (where the threat is NOT just the damage
@@ -346,11 +352,76 @@ namespace TacticalAI.Core
             return creditRound > 0 && currentRound >= creditRound
                  && currentRound - creditRound <= 1;
         }
-        /// Wound economy: the engagement to FINISH a wounded hero costs about
-        /// half (the table tracker says so - public), while his printed threat
-        /// keeps projecting until he is out. Danger-per-shot density x2, exact
-        /// rational - NEVER a hidden stat bonus (fairness canon).
-        public static readonly Rational WoundEconomy = new Rational(2);
+        /// P88 (T. ruling 28.12., CONCEPT_zielwert_leben_verteidigung v2
+        /// B1): the OLD law said finishing a wounded hero costs about half,
+        /// so his value carried x2. T. reversed the doctrine: a wounded hero
+        /// RETREATS and is the worse target - Verwundete rutschen im Ranking
+        /// nach unten. Wounded now counts HALF (x1/2, exact rational -
+        /// NEVER a hidden stat bonus, fairness canon unchanged). Symmetric
+        /// flip of the old constant; it rides the SAME seam law: the Klammer
+        /// endpoint in Rank (Rang = W x F x (B + Zuschlaege)), never inside
+        /// the additions. Race postures only (eliminate/attrition); under
+        /// protect/stall the wound penalty is already REAL card-back data
+        /// (tempo, shrinking attribute dice, M11b) - unchanged.
+        public static readonly Rational WoundEconomy =
+            new Rational(1, 2);
+
+        /// P88 hardness anchor (fixed like the M16 anchors, never a live
+        /// average): the MEDIAN Z over the printed 21-hero base roster
+        /// (gesUnderhalt + the hero's printed defense-pool block EV; Z runs
+        /// 11 = soft white 10-health heroes up to 20 = Onar Koma). Median
+        /// Z = 40/3 (the twelve-K-die 12-health cluster, 9 roster members).
+        /// An average hero therefore lands at F ~ 1 - the new law keeps him
+        /// roughly where he stood before. Re-pin ONLY by T. ruling + vectors.
+        public static readonly Rational HardnessAnchor = new Rational(40, 3);
+
+        /// P88 (CONCEPT_zielwert_leben_verteidigung v2 §2): the hero's
+        /// HARDNESS Z = max health (printed card health + the loadout's
+        /// ±Health deviations - the Heldenbogen value INCLUDING bonuses,
+        /// T.'s B2 ruling) + V (his own defense pool's expected blocks per
+        /// roll, wounded side uses the printed wounded-side pool when it
+        /// exists). Verwundbarkeit F = anchor / Z: soft heroes with white
+        /// defense rise, fresh tanks sink. NO card and NO health on the
+        /// row (off-roster silent fixture) = no data = law inert (Null-
+        /// Law, F null). Race postures only - protect/stall keep their
+        /// untouched M16 percent law (D5 ruling).
+        public static Rational? Verwundbarkeit(FocusCandidate c, string posture,
+                                               HeroCardTable table)
+        {
+            if (posture != "eliminate" && posture != "attrition") return null;
+            // CARD-ONLY law (P88): H is the card's PRINTED health value
+            // (the 10..20 sheet scale). Card-less rows (off-roster sim rows,
+            // NPC proxies) live on a different, caller-defined health scale -
+            // mixing scales through one anchor would rank them by accident.
+            // No card = no data = law inert (Null-Law).
+            if (c == null || c.Card == null) return null;
+            Rational H;
+            {
+                int delta = table == null || c.Profile == null
+                    ? 0 : table.HealthDelta(c.Profile);
+                H = new Rational(System.Math.Max(1, c.Card.GesUnderhalt + delta));
+            }
+            Rational V = Rational.Zero;
+            {
+                string pool = c.Wounded && !string.IsNullOrEmpty(c.Card.VerteidigungVerwundet)
+                    ? c.Card.VerteidigungVerwundet : c.Card.Verteidigung;
+                if (!string.IsNullOrEmpty(pool))
+                    foreach (var ch in pool)
+                    {
+                        // printed letters map onto the dice table colours
+                        // (K = schwarz/Black, W = weiss/White); anything the
+                        // dice table does not know (an em-dash print = no
+                        // defense at all, Onar's law) reads inert.
+                        string col = ch == 'K' ? "Black"
+                                   : ch == 'W' ? "White" : ch.ToString();
+                        try { V = V + Dice.DefenseExpectation(col); }
+                        catch (KeyNotFoundException) { }
+                    }
+            }
+            var Z = H + V;
+            if (Z.IsZero) return null;
+            return HardnessAnchor / Z;
+        }
 
         public static Rational? ThreatBase(HeroThreatProfile p, string posture)
         {
@@ -373,12 +444,12 @@ namespace TacticalAI.Core
         {
             var t = ThreatBase(p, posture);
             if (!t.HasValue) return null;
-            // Wound economy applies where REMOVING the threat is the goal
-            // (damage race): finishing a wounded hero costs about half, so his
-            // printed threat carries double finishing efficiency. Under
-            // protect/stall the value is the runner's mission-denial threat -
-            // being wounded makes him LESS of a denier, not more, so the
-            // value stays the printed one (wounded still breaks ties, key 4).
+            // P88: WOUND now counts HALF in the damage races (a wounded hero
+            // retreats - worse target, T. ruling 28.12.); protect/stall keep
+            // the printed value (card-back tempo is the REAL penalty there).
+            // Rank's Klammer endpoint applies the same W on the full sum;
+            // this projection helper prices the base only (no additions, no
+            // hardness law inputs on a bare profile row).
             bool race = posture != "protect" && posture != "stall";
             return wounded && race ? t.Value * WoundEconomy : t;
         }
@@ -456,6 +527,8 @@ namespace TacticalAI.Core
                 Threat = ThreatOf(c, posture, defenderDefense, table, engage),
                 Econ = EconOf(c, posture, counter, defenderDefense, table,
                               engage, attackerDamageEv),
+                // P88: hardness law per row (race postures only; null = inert).
+                F = Verwundbarkeit(c, posture, table),
                 Parts = c.Card != null
                     ? HeroThreatModelV2.PartsOf(c.Card, table, c.Profile, c.Wounded,
                                                 posture, defenderDefense, engage)
@@ -604,6 +677,26 @@ namespace TacticalAI.Core
                         r.Econ = r.Econ.Value + vz;
                 }
 
+            // P88 KLAMMER-ENDPUNKT (T. ruling 28.12., v2 §2): the sum in the
+            // Klammer is COMPLETE now (base + objective credit + strain +
+            // card surcharge + Vergeltung/Ballung). Only here the two outer
+            // factors land: Rang = W x F x (B + Zuschlaege). W = 1/2 on a
+            // wounded hero (race only, B1); F = the hardness law (race only,
+            // null = inert). B3 law visible: a shot-at soft hero gets the
+            // additions MULTIPLIED, not just added - the valuable target is
+            // the soft one you already fight. protect/stall rows: both
+            // factors null/1, every M16 percent-law vector bit-identical.
+            bool p88Race = posture != "protect" && posture != "stall";
+            foreach (var r in rows)
+                if (r.Econ.HasValue && p88Race &&
+                    (r.F.HasValue || r.C.Wounded))
+                {
+                    var v = r.Econ.Value;
+                    if (r.C.Wounded) v = v * WoundEconomy;
+                    if (r.F.HasValue) v = v * r.F.Value;
+                    r.Econ = v;
+                }
+
             var ranked = StableSort(rows, (x, y) => Compare(x, y, woundAll,
                                                             focusRung >= 4));
 
@@ -614,6 +707,7 @@ namespace TacticalAI.Core
                 Wounded = x.C.Wounded,
                 Threat = x.Threat,
                 ThreatEconomic = x.Econ,
+                Verwundbarkeit = x.F,
                 // M15 operands: ride ONLY on the card rows of a runner race
                 // (protect/stall) - there the threat is a SUM and the
                 // operands are the honest print. Eliminate card rows already
@@ -796,43 +890,24 @@ namespace TacticalAI.Core
                                 EngagementEffects engage = null,
                                 Rational? attackerDamageEv = null)
         {
-            var t = ThreatOf(c, posture, defenderDefense, table, engage);
-            if (!t.HasValue) return null;
-            // WOUNDED-FOCUS FIX (T. playtest reasoning 03.11), part 1 —
-            // counter law: a woundAll END (healthy == 0, VictoryCounter.
-            // Progress counts wounded-or-worse) is ALREADY satisfied by every
-            // wounded hero. Finishing him earns ZERO counter progress, so the
-            // wound economy would magnetise the whole army onto the one
-            // target where no hit matters - the perfect rebel decoy. Under a
-            // woundAll counter there is NO wound economy at all: fresh damage
-            // belongs on the healthy (the healthy-first slot at key 2 does
-            // the ordering; this kills the x2 that fought against it).
-            if (c.Wounded && counter == "woundAll") return t;
-            // same wound-economy law as ThreatEconomic: doubling applies in
-            // the REMOVING races only; on card rows under protect/stall the
-            // wounded penalty is already REAL (card-back tempo, M11b).
-            bool race = posture != "protect" && posture != "stall";
-            if (!(c.Wounded && race)) return t;
-            // Part 2 — KILLABLE GATE: the x2 is the ECONOMY OF FINISHING
-            // ("about half the engagement left"), so a figure earns it only
-            // where it can plausibly finish the wounded hero: his printed
-            // WOUNDED-side bar must fit inside this figure's printed damage
-            // EV — the sim's ERLEDBAR law (VictoryHelpers.Killable, M9-F6),
-            // not a blanket "someone somewhere could". Weak-damage figures
-            // rank the wounded hero at plain printed threat, so the army
-            // spreads over the healthy threats instead of converging on the
-            // bait it cannot finish. No EV passed (round projection) or no
-            // printed bar (off-roster sim rows) = the classic blanket x2.
-            if (attackerDamageEv.HasValue && c.Card != null
-                && c.Card.VerwundetesGesundheit > 0
-                && attackerDamageEv.Value < new Rational(c.Card.VerwundetesGesundheit))
-                return t;
-            return t * WoundEconomy;
+            // P88 (T. ruling 28.12.): the WOUND multiplier LEFT this seam.
+            // The old x2 (finish economy + ERLEDBAR gate + woundAll special)
+            // is retired; the new W = 1/2 (B1) rides the Klammer endpoint in
+            // Rank as W x F x (B + Zuschlaege), so the wound halves the SUM
+            // including Vergeltung/Ballung - symmetric flip of where the old
+            // constant sat would have half-priced the additions too. The
+            // attackerDamageEv parameter stays for caller parity; its old
+            // gate died with the x2. woundAll's healthy-first ORDER stays in
+            // the Compare slots untouched - there it is even in service of
+            // the new direction.
+            return ThreatOf(c, posture, defenderDefense, table, engage);
         }
 
         sealed class Row
         {
             public FocusCandidate C;
+            // P88: hardness law value for this row (null = inert, race only).
+            public Rational? F;
             public Rational? Threat;
             public Rational? Econ;
             // M15: threat operands (card rows only - PartsOf is card-based).

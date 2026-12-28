@@ -3291,5 +3291,60 @@ Umsetzung).
   unberührt; Vergeltung +10/+5 unverändert). Pin p87_ballung_hebt_wundpaar
   erwartet seither 5/3+12=41/3 (Spitzenplatz unverändert, Zahl neu); alle
   übrigen Pins ballung-frei und damit zahlgleich.
-version v1.0.11-dev.2 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
+## P88 - 28.12.2026: Zielwert = Verwundbarkeit x (Bedrohung + Zuschläge) (T. Entscheide 27./28.12.)
+
+Ausgang: T.'s Frage, wie Maximalleben und Verteidigerwürfel in die
+Bedrohungswertung fließen - ein weiches Ziel soll das bevorzugte Primärziel
+sein. Konzept: CONCEPT_zielwert_leben_verteidigung_v2.md (Beschlüsse B1-B3
+dort, hier die Umsetzung).
+
+- **Verwundet kehrt um** (B1): der alte Fertig-machen-Chip x2 gestrichen;
+  Verwundete halbieren den Zielwert (W = 1/2, symmetrische Umkehr). Gilt
+  pauschal in eliminate/attrition, auch im woundAll-Rennen (der alte x2 hatte
+  dort keine Ausnahme, der neue W auch nicht).
+- **Verwundbarkeit** (B2): F = Anker / Z mit Z = gedruckter Lebenswert
+  (Heldenbogen-Wert + Lebens-Boni/-Abweichungen aus Ausrüstung und Belohnungen
+  - die P44-Delta-Summe, unverändert wiederverwendet) + Block-Erwartungswert
+  des gedruckten Verteidiger-Pools. Würfelsyntax wie beim Angriffs-EV, nur
+  spiegelverkehrt (schwarz K = 4/3, weiß W = 1; Wundseite liest den
+  Wundseite-Pool; unlesbare Druckzeichen wie der Gedankenstrich bei Onar =
+  keine Verteidigung = inert). Kartenlose Zeilen (Sim-Reihen, NPC-Proxies)
+  haben keinen gedruckten Lebenswert - dort bleibt das Gesetz inert
+  (fail-closed statt erfundener Basis; die Sim-Gesundheit lebt auf einer
+  anderen Skala und würde über einen gemeinsamen Anker Äpfel mit Birnen
+  vergleichen).
+- **Anker 40/3, nicht 6** (Korrektur an Konzept §2, vor Umsetzung
+  aufgefallen): die gedruckten Lebenswerte liegen auf der 10..14er-Skala,
+  nicht bei 6 - die Konzept-Ableitung traf die echten Daten nicht. Der Anker
+  ist jetzt der Mediane Z über die 21 Helden des Grundrosters (Spanne 11 bei
+  den weißen 10er-Helden bis 20 bei Onar Koma; Modus-Cluster 12 mit
+  Schwarz-Pool, Z = 40/3, hält die Medianhälfte). Zweck wie gehabt: ein
+  Durchschnittheld bleibt bei F ~ 1, weiche Ziele steigen (Jyn/Loku/Mak ~
+  1,21), Panzer sinken (Onar 2/3). Fester Anker wie die M16-Anker, Wandern
+  nur per T.-Ruling und Vektoren.
+- **P44-Faktor raus aus der Bedrohung** (M20-Doppelzählungs-Lektion): der
+  Faktor H/(H+delta) hat den Lebensbonus ein erstes Mal bepreist, ab jetzt
+  bepreist ihn nur noch Z. HealthKillFactor lebt nur als Schadensterm des
+  Wund-Chips weiter (M22/M24-Ketten-Gesetz, keine Ranking-Rechnung, bleibt
+  unberührt). personal_rewards-Harness neu bemessen: Bedrohung-Zeilen müssen
+  mit und ohne Lebens-Delta bit-identisch sein; der Faktor-API-Wert bleibt
+  als Chip-Preis gepinnt.
+- **Zuschläge in die Klammer** (B3): Vergeltung (+10 Fakt / +5 Maske) und
+  Feuerballung (+12 je Angriff dieser Runde, seit P87-dev.2) werden nicht
+  mehr nach x2 bzw. xF addiert, sondern innen - Härte und Wundfaktor wirken
+  damit auch auf sie. Zielwert = W x F x (B + Zuschläge); die P87-Zuschläge
+  wandern von Kopf-Slots in die Ökonomie (P87), diese Tranche verschiebt sie
+  in die Klammer.
+- **Vektoren**: 24 Felder in 16 Goldvektoren aus dem --record-Lauf neu
+  gepinnt, jede geänderte Zeile unabhängig handnachgerechnet
+  (Zielwert = W x F x (B + Alt-Zuschlag)); zwei p44-Chip-Fälle tragen die
+  Correction, dass ihr threat-Feld den alten P44-Faktor eingebacken trug und
+  ihn ehrlich verliert (Shyla 12/7 -> 2, Onar 10/27 -> 1/3). In allen
+  21 Fallordnungen: null Rangwechsel - die neue Regel ändert in den
+  Altsituationen Zahlen, nicht Sieger. Der erste Pin, der das neue Gesetz
+  als Siegerwechsel kodiert hält: m11b_equal_threat_investment_tie - Murne mit
+  Laminate-Rüstung (+3 Leben) rutscht bei gleicher Bedrohung hinter den
+  ungerüsteten Fenn (52/147 < 14/15).
+- Harness 48036 Checks ALL PASS, Vollkompil APP 295/TESTS 10 rc=0.
+version v1.0.11-dev.3 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
 diesem Hop; DataStore-Zeile und Build-Stamp paarweise gesetzt).

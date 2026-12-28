@@ -139,11 +139,14 @@ namespace TacticalAiHarness
                       (b.Value.Bonus - a.Value.Bonus).ToString());
             }
 
-            // ---- 4c) P44 health-delta law (T. ruling 21.11., hand-pinned)
-            // factor = H/(H+delta) from printed facts only; the eliminate
-            // AND attrition threat scale by exactly that rational, the
-            // runner postures (protect/stall) must stay bit-identical, and
-            // a carrier reward / cardless hero must give factor 1.
+            // ---- 4c) P44 health-delta law (T. ruling 21.11.) — RE-scoped
+            // by P88 (T. ruling 27.12.): the printed-health deviation no
+            // longer scales the elimination/attrition THREAT (the old factor
+            // left the ranking economy; hardness Verwundbarkeit = anchor/Z
+            // owns it now, pinned in overlord_focus m11b cases). The kill-
+            // factor API stays pinned alive for its sole remaining consumer,
+            // the chip damage term (M22 law untouched). Threat rows must be
+            // bit-identical with and without health deltas (both postures).
             foreach (var rawH in Json.AsList(v.ContainsKey("health_law") ? v["health_law"] : new List<object>()))
             {
                 var hc = Json.AsDict(rawH);
@@ -162,7 +165,7 @@ namespace TacticalAiHarness
                     var tBare = Threat(hero, bareP2, post);
                     var tWith = Threat(hero, withP2, post);
                     Check("reward.health[" + nm + "]." + post,
-                          (tBare * want).ToString(), tWith.ToString());
+                          tBare.ToString(), tWith.ToString());
                 }
                 var pBare = Threat(hero, bareP2, "protect");
                 var pWith = Threat(hero, withP2, "protect");

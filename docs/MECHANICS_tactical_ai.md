@@ -3714,3 +3714,23 @@ EN+DE-Stämme weiter (Fallback, nicht Hauptpfad). Am Gesetz selbst ändert
 sich nichts: kein Canonvektor bewegt sich (Feed-Vektoren tragen ihren
 Regeltext im Payload, Replay unverändert), Zweit-Engine und 138/138-Parität
 bleiben gültig, sie beschreiben jetzt den Hauptpfad jedes Languages.
+
+
+## P95 - 29.12.2026: Auch die Objektzeile liest ihr englisches Original (T.-Einwand: "warum nicht auch da cachen?")
+
+Bisher las das Objekt-Gesetz den bereits uebersetzten Laufzeitstring mit
+EN+DE-Staemmen - der Grund war kein Konzept, sondern ein Denkfehler von mir:
+ich hatte "das Feed-Feld muss in der Spielersprache bleiben" (Anzeige und
+Helden-Namensabgleich, vrai) mit "das Gesetz kann nur Uebersetztes sehen"
+(faux) verwechselt. Die Objektzeile kommt als Laufzeitstring
+(gameVars.currentObjective aus dem ChangeObjective-Kurztext oder der
+startingObjective-Zeile, beide in-place ueberschrieben, ohne GUID an der
+Lesestelle), also cache die Injektion jetzt das UebersetzungsPAAR
+(localisiert -> authorisiertes English, erste Aufzeichnung gewinnt) und der
+Feed fuehrt ein zweites Feld objectiveEnglish. Die Gesetze lesen English
+(DerivePosture inkl. der rein-englischen Schutz-/Angriffs-/Stillstand-
+Schluesselwortlisten, die in fremdsprachigen Spielen bisher lautlos nie
+trafen - einen Altfehler, den P95 mit behebt); Anzeige, Klartextfeld und
+Namensabgleich bleiben Spielersprache, der Zaehlersuffix bleibt lokal (das
+Gesetz liest den Verbsatz). Kein Canonvektor traegt objectiveEnglish ->
+alle Replays fallen auf die alte Lesart zurueck, Harness 48073 bitgleich.

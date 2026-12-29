@@ -34,6 +34,18 @@ namespace TacticalAI.Core
         // material - Schicht 1). Set at MissionStart from the bridge's
         // collected briefing text; per-mission transient, not replayed.
         public string MissionRules = "";
+        // P95: the AUTHORED English objective line (display and hero-name
+        // matching keep the localized Objective - the LAW lanes read this
+        // one; empty = field absent in the feed -> law falls to Objective,
+        // bit-identical to the pre-P95 replay).
+        public string ObjectiveEnglish = "";
+
+        /// Law-facing objective: English original when the feed carried
+        /// one (P95), localized line otherwise (Null-Law).
+        public string LawObjective()
+        {
+            return string.IsNullOrEmpty(ObjectiveEnglish) ? Objective : ObjectiveEnglish;
+        }
         // M10b: hero credited with the LAST objective progress (public
         // activation-order attribution, "" = unknown/none). Event-derived,
         // never a position read - the app cannot see hero cells.
@@ -589,7 +601,11 @@ namespace TacticalAI.Core
                         // rules text; absent = legacy payload -> layered
                         // polarity falls to the objective verb law).
                         v.MissionRules = e.Str("missionRules") ?? "";
-                        v.Posture = DerivePosture(e.Str("objective"),
+                        // P95: law lane reads the English original when the
+                        // payload carried one (display + designation keep the
+                        // localized Objective above).
+                        v.ObjectiveEnglish = e.Str("objectiveEnglish") ?? "";
+                        v.Posture = DerivePosture(v.LawObjective(),
                                                   e.Str("priorityTarget"),
                                                   e.Long("roundLimit", -1),
                                                   v.ObjectiveForEmpire,
@@ -600,6 +616,7 @@ namespace TacticalAI.Core
                         break;
                     case "ObjectiveChange":
                         v.Objective = e.Str("objective") ?? v.Objective;
+                        v.ObjectiveEnglish = e.Str("objectiveEnglish") ?? "";
                         ApplyDesignation(v, v.Objective, e.Round);
                         v.ObjectiveChanged = true;             // Player-21-b: from here on
                         v.ObjectiveSinceRound = e.Round;       // fresh spawns = the phase's garrison
@@ -717,7 +734,7 @@ namespace TacticalAI.Core
                         // wiring already answers (CONCEPT_missionsachse 2.2).
                         // No victory facts -> exact M8/F5 law (Null-Law).
                         v.RoundLimit = e.Long("roundLimit", -1);
-                        v.Posture = DerivePosture(v.Objective, v.PriorityTarget, v.RoundLimit,
+                        v.Posture = DerivePosture(v.LawObjective(), v.PriorityTarget, v.RoundLimit,
                                                   v.ObjectiveForEmpire,
                                                   v.ImperialWinBy, v.RebelWinBy,
                                                   missionRules: v.MissionRules);
@@ -744,7 +761,7 @@ namespace TacticalAI.Core
                                 v.EscapeSections.Sort(StringComparer.Ordinal);
                             }
                         }
-                        v.Posture = DerivePosture(v.Objective, v.PriorityTarget, v.RoundLimit,
+                        v.Posture = DerivePosture(v.LawObjective(), v.PriorityTarget, v.RoundLimit,
                                                   v.ObjectiveForEmpire,
                                                   v.ImperialWinBy, v.RebelWinBy,
                                                   missionRules: v.MissionRules);

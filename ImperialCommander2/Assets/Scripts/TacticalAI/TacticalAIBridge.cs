@@ -759,7 +759,7 @@ namespace TacticalAI
                         try
                         {
                             wzPol = Tac.WorldEventVector.WachzonePolarityLayered(
-                                v.Objective, v.ObjectiveForEmpire, v.MissionRules);
+                                v.LawObjective(), v.ObjectiveForEmpire, v.MissionRules);
                         }
                         catch { }
                         LastWachzoneSections = wzPol == "jagt"

@@ -21,6 +21,31 @@ namespace Saga
 			System.Guid, string> EnglishTextBoxTexts =
 			new System.Collections.Generic.Dictionary<System.Guid, string>();
 
+		// P95 (T. ruling 29.12.: "warum rettest du bei der Objektzeile
+		// nicht auch das Original?"): the objective line reaches the feed
+		// as a RUNTIME string (gameVars.currentObjective - written from the
+		// ChangeObjective action text or the missionProperties
+		// startingObjective), so no GUID is available at the read site.
+		// The injection records the translation PAIRS instead: localized
+		// string -> authored English. The tactical AI reads its law field
+		// from this map (all languages see the same measured English
+		// vocabulary - and the pre-P95 English-only keyword lists stop
+		// silently missing in non-English games); the localized string
+		// stays the display and hero-name-matching channel, untouched.
+		public static readonly System.Collections.Generic.Dictionary<
+			string, string> EnglishOfLocalizedObjective =
+			new System.Collections.Generic.Dictionary<string, string>();
+
+		static void RecordObjectivePair( string localized, string english )
+		{
+			if ( string.IsNullOrEmpty( localized ) || string.IsNullOrEmpty( english ) )
+				return;
+			if ( localized == english )
+				return;                                     // English mode: nothing to map
+			if ( !EnglishOfLocalizedObjective.ContainsKey( localized ) )
+				EnglishOfLocalizedObjective[ localized ] = english;   // first wins
+		}
+
 
 		public static TranslationController Instance
 		{
@@ -60,6 +85,10 @@ namespace Saga
 					Debug.Log( "InjectTranslation()::Injecting translation into loaded Mission..." );
 
 					//mission properties
+					// P95 pair record: English original before overwrite.
+					if ( !string.IsNullOrEmpty( translation.missionProperties.startingObjective ) )
+						RecordObjectivePair( translation.missionProperties.startingObjective,
+							mission.missionProperties.startingObjective );
 					mission.missionProperties.startingObjective = translation.missionProperties.startingObjective;
 					mission.missionProperties.missionInfo = translation.missionProperties.missionInfo;
 					mission.missionProperties.additionalMissionInfo = translation.missionProperties.additionalMissionInfo;
@@ -205,6 +234,16 @@ namespace Saga
 											ChangeObjective changeObjective = missionEA as ChangeObjective;
 											TranslatedChangeObjective translatedChangeObjective = translatedEA as TranslatedChangeObjective;
 
+											// P95 pair record: English originals
+											// before overwrite (the short line is
+											// what OnChangeObjective stores into
+											// gameVars.currentObjective; the long
+											// line is recorded too - some missions
+											// display it first).
+											RecordObjectivePair( translatedChangeObjective.shortText,
+												changeObjective.theText );
+											RecordObjectivePair( translatedChangeObjective.longText,
+												changeObjective.longText );
 											changeObjective.theText = translatedChangeObjective.shortText;
 											changeObjective.longText = translatedChangeObjective.longText;
 											break;

@@ -539,7 +539,9 @@ namespace TacticalAI
                 var obj = gv.currentObjective;
                 if (!string.Equals(obj ?? "", _objective ?? ""))
                 {
-                    Append("ObjectiveChange", round, P("objective", obj ?? ""));
+                    Append("ObjectiveChange", round, new Dictionary<string, object>
+                        { { "objective", obj ?? "" },
+                          { "objectiveEnglish", EnglishObjective(obj ?? "") } });
                     _objective = obj ?? "";
                 }
             });
@@ -597,6 +599,7 @@ namespace TacticalAI
             Append("MissionStart", _round, new Dictionary<string, object>
             {
                 { "objective", objective },
+                { "objectiveEnglish", EnglishObjective(objective) },
                 { "priorityTarget", mp != null ? mp.priorityTargetType.ToString() : "Rebel" },
                 // M8/F5: the user's roundLimitToggle decides whether a clock
                 // exists at all (setting 0 = off: the game never runs the
@@ -2013,6 +2016,7 @@ namespace TacticalAI
             log.Add(Mk(1, "MissionStart", round, new Dictionary<string, object>
             {
                 { "objective", objective },
+                { "objectiveEnglish", EnglishObjective(objective) },
                 { "priorityTarget", mp != null ? mp.priorityTargetType.ToString() : "Rebel" },
                 // M8/F5: re-log must state the clock the GAME will honour.
                 { "roundLimit", EffectiveRoundLimit(sd != null ? sd.gameVars : null, mp) },
@@ -2194,6 +2198,28 @@ namespace TacticalAI
         {
             try { return DataStore.mission?.missionProperties; }
             catch { return null; }
+        }
+
+        // P95: the objective line reaches the feed as a runtime string
+        // (gameVars.currentObjective), so the English original is recovered
+        // from the injection's pair cache, not a GUID. A counter suffix the
+        // game appends at runtime ("... Konsolen online: 0/3") keeps its
+        // tail - the verb law reads the leading sentence anyway.
+        static string EnglishObjective(string localized)
+        {
+            if (string.IsNullOrEmpty(localized)) return "";
+            try
+            {
+                string en;
+                if (Saga.TranslationController.EnglishOfLocalizedObjective
+                        .TryGetValue(localized, out en)) return en;
+                int dot = localized.IndexOf('.');
+                if (dot > 0 && Saga.TranslationController.EnglishOfLocalizedObjective
+                        .TryGetValue(localized.Substring(0, dot), out en))
+                    return en + localized.Substring(dot);
+            }
+            catch { }
+            return localized;
         }
 
         // P94 Schicht 1: collect the mission's PRINTED briefing/rules text

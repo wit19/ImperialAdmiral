@@ -468,8 +468,6 @@
   "ordActTagBlocker": "It holds the block before the attackers of its zone strike.",
   "ordActTagBuff": "It supports first, so the buff is in place.",
   "ordActTagReceiver": "It acts before its support, so the buff is not wasted.",
-  "ordActTagFinisher": "It strikes last: the others clear the way first.",
-  "ordActTagWindow": "It keeps its early slot - moved back it would just stand in the heroes' fire.",
   "ordCmdHead": "Command: {0}",
   "ordCmdLabelHunt": "Attack",
   "ordCmdLabelStall": "Hold the line",

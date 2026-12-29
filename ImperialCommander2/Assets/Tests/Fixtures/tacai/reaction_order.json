@@ -1032,14 +1032,14 @@
       ],
       "expect": {
         "pick": "S3",
-        "why": "TACTICAL next r4 -> Stormtrooper |WS:4000|basis:1| ; vor TIE |Basis:0|basis:0| — Verwundet und schlagstark: Sprung an die Spitze",
+        "why": "TACTICAL next r4 -> Stormtrooper |WS:4000|basis:2| ; vor TIE |Basis:0|basis:0| — Verwundet und schlagstark: Sprung an die Spitze",
         "basis": {
           "order": [
             "T1",
+            "S1",
             "S3",
             "B1",
-            "S2",
-            "S1"
+            "S2"
           ],
           "miss": ""
         }
@@ -1470,10 +1470,10 @@
         "basis": {
           "order": [
             "D",
+            "A",
             "B",
             "C",
-            "E",
-            "A"
+            "E"
           ],
           "miss": ""
         },

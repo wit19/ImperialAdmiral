@@ -22,11 +22,12 @@
 // logged in the order card's why-text):
 //     buff_before_receiver            support before its attack receivers
 //     blocker_before_attached_attack  blocker before attackers it covers
-//     finisher_last                   highest damage potential activates last
-//                                     - EXCEPT the P50 attack-window law: a
-//                                       candidate with a hero ring believed
-//                                       in its OWN zone stays at its lifted
-//                                       rank and strikes when it activates
+//     (P99 29.12., T.: "finisher_last haben wir verworfen - Entferne das
+//      Gesetz komplett": the tail pull for the highest damage potential is
+//      GONE. The damage-first doctrine rides its remaining laws: the P67
+//      attack cascade (every attackable group before every non-attackable
+//      one), the P68 death sentence (endangered strikers lead), and the
+//      P59 wounded-striker jump in the reaction layer.)
 //
 // Skill binding (concept 6, NO new RNG pot): the planner consumes the skill
 // rng handed in by the caller (make_skill_rng stream) and reuses the T2b
@@ -37,7 +38,7 @@
 //     S2  strength-efficiency order, chains still off
 //     S3  chains + rough efficiency with seeded missers (miss_rate swap,
 //         exactly two rng draws per round when the miss fires)
-//     S4  chains + full efficiency + finisher-last, rare missers
+//     S4  chains + full efficiency, rare missers (finisher-last retired P99)
 //     S5  full chain optimisation, no missers; tempo law at full weight
 //
 // Determinism: no wall-clock, no own Random - PlanRound() is a pure function
@@ -90,8 +91,10 @@ namespace TacticalAI.Core
         // P66 (T. 03.12., Player-45 Ruling R5): the mission names this group
         // as CRITICAL ("Besiegt Weiss" class): defeating it moves the
         // scenario machinery (Player-22 critical fact channel). A VIP is NOT
-        // a finisher - the finisher law assumes its gun survives to the tail
-        // slot; for the enemy's victory objective the tail is an execution.
+        // a finisher - the retired P99 tail-pull law assumed its gun
+        // survives to the tail slot; for the enemy's victory objective the
+        // tail is an execution, so the VIP rides its own law (ApplySlotVip)
+        // instead.
         // Default false = every pre-P66 vector bit-identical (Null-Law).
         public bool CriticalGroup;
         // P66 (T. 03.12., Player-45 Ruling R6): PRINTED elite command
@@ -276,7 +279,7 @@ namespace TacticalAI.Core
         public static readonly Rational DefaultFit = Rational.One;
 
         /// Groups whose activation consumes an attack (receiver of buffs,
-        /// attacker that a blocker "attaches" to, candidate finisher).
+        /// attacker that a blocker "attaches" to).
         public static readonly string[] AttackPatterns = { "aggressive", "hunter" };
         /// The order in which the planner names hard slots (deterministic).
         /// Player-24: "receiver_before_buff" rides beside buff_before_receiver -
@@ -285,8 +288,7 @@ namespace TacticalAI.Core
         /// of the chain any more.
         public static readonly string[] HardSlots =
             { "buff_before_receiver", "receiver_before_buff",
-              "blocker_before_attached_attack",
-              "blocker_before_attached_attack", "finisher_last" };
+              "blocker_before_attached_attack" };
 
         static bool IsAttackPattern(string pattern)
         {
@@ -412,10 +414,11 @@ namespace TacticalAI.Core
         ///               planner never owns a Random of its own
         /// ringZones   : zone ids carrying a hero-ring belief (belief.py output)
         /// contestZone : zone id the doctrine currently contests (public/belief)
-        /// counter     : active VictoryCounter (colors the finisher-last why;
-        ///               P51 - no counter exempts the P50 attack window:
-        ///               woundAll books wounds as they land, so its biggest
-        ///               damage source strikes as early as it can)
+        /// counter     : active VictoryCounter. Since P99 the planner
+        ///               consumes it nowhere (it only colored the retired
+        ///               finisher-last why); the parameter stays for caller
+        ///               stability and the counter law itself lives in the
+        ///               duty/target layers (woundAll healthy-first etc.)
         public static OrderPlan PlanRound(int roundNo, List<GroupFacts> groups,
                                           Dictionary<string, DeploymentCard> cards,
                                           string posture, SkillProfile skill, IRandom rng,
@@ -490,8 +493,9 @@ namespace TacticalAI.Core
                 why[w.Facts.GroupId] = new List<string>();
             }
 
-            // P50: the ring feed drives the finisher attack-window law too,
-            // OUTSIDE the matrix branch - build it once, up front. Empty or
+            // P50-era feed note (P99): the ring feed drove the finisher
+            // attack-window law too; that law is removed - the set still
+            // feeds the matrix lift, the cascade and the VIP law. Empty or
             // null = no knowledge = today's laws, bit-identical canon.
             var ringSet = new HashSet<string>();
             if (ringZones != null) foreach (var z in ringZones) ringSet.Add(z == null ? null : z.ToString());
@@ -507,7 +511,7 @@ namespace TacticalAI.Core
             }
             else
             {
-                // (ringSet built once above - shared with the finisher law)
+                // (ringSet built once above - shared with cascade and VIP)
                 // M14f gate: the Naehesuch map is a tier-3 decision tool -
                 // the ladder upstream fills it only for S3+, but a caller
                 // that hands one in early still sees today's canon plan.
@@ -570,25 +574,27 @@ namespace TacticalAI.Core
                 // jeder nicht-angriffsfähigen") - a heavy two sections away
                 // never out-weighs a shooter at the hero's face. Every
                 // special law that must ride above (chain head, deploy
-                // head, blocker) already ran; VIP and finisher run right
-                // behind and stay consistent by construction (the finisher
-                // tail-pull lives in block B, the attackable finisher keeps
-                // its P50 window place inside A, vip_early takes the head
-                // over the whole cascade). Null-Law: flag off, ring
-                // unknown or empty -> bit-identical canon plan.
+                // head, blocker) already ran; the VIP law rides right
+                // behind and stays consistent by construction (vip_early
+                // takes the head over the whole cascade). Null-Law: flag
+                // off, ring unknown or empty -> bit-identical canon plan.
                 if (attackCascade)
                     ApplyAttackCascade(order, tags, why, ringSet, zoneAdjacency,
                                        expectedDamageByZone, cards);
-                ApplySlotFinisher(order, tags, why, counter, ringSet, zoneAdjacency);
+                // P99 (T. 29.12.): the finisher tail pull is REMOVED - the
+                // strongest shooter keeps its cascade/efficiency rank and
+                // strikes as early as that rank puts it. The P50 attack
+                // window rode on that pull as its exception; with the pull
+                // gone, the window law has nothing to except from and left
+                // with it (tags finisher_last + attack_window are retired).
                 // P66 (T. 03.12., Player-45 Ruling R5): the VIP law rides
-                // right behind the finisher step (the two are exclusive by
-                // law: a critical group is no finisher candidate).
+                // behind the cascade step.
                 ApplySlotVip(order, tags, why, ringSet, zoneAdjacency);
             }
 
-            // Player-24 after-slot follow law (T. 04.11 Go): the finisher
-            // step can PULL the receiver out from under an after-decision
-            // (receiver = strongest attacker = classic finisher candidate).
+            // Player-24 after-slot follow law (T. 04.11 Go): a later slot
+            // law can PULL the receiver out from under an after-decision
+            // (the VIP moves; since P99 no finisher pull exists any more).
             // The Befehlszeitpunkt decision then re-anchors the supporter
             // directly behind the receiver — quiet re-move: tag + why were
             // recorded by the chain step and must not double-print.
@@ -643,7 +649,8 @@ namespace TacticalAI.Core
             // slot right where the swap frees it — still ahead of everyone
             // behind). Only plain-buff groups left -> head stands (the law
             // cannot outvote an all-officer order). Runs AFTER the missa step
-            // and after finisher_last, so no later law can undo it; S1 index
+            // and after the remaining slot laws, so no later law can undo
+            // it; S1 index
             // canon untouched (old-app level stays the old-app level).
             if (prof != null && level != "S1" && order.Count > 1)
                 while (order[0].Facts.Supporter && order[0].Facts.MovementBuffOnly)
@@ -868,80 +875,6 @@ namespace TacticalAI.Core
                                "Blockade vor dem angeh\u00e4ngten Angriff halten");
         }
 
-        /// finisher_last: the highest damage potential sees the pre-damage and
-        /// activates last. The 3.4.1 exception (kill would change the focus of
-        /// the next group) is respected: finisher must be an ATTACK group;
-        /// woundAll counters want fresh damage anyway, so the last slot stays
-        /// correct.
-        /// P50 attack-window law (T. 25.11.): hero and Imperial activations
-        /// INTERLEAVE, so a damage group pulled to the tail while a hero ring
-        /// is believed around its own zone just stands in the heroes' fire
-        /// for the whole round without returning it. Such a candidate keeps
-        /// its (ring-lifted) efficiency rank and strikes the moment it
-        /// activates; a candidate that CANNOT reach a hero still goes last on
-        /// purpose - the heroes must cross the open ground to reach it.
-        /// Honest fail-closed: no ring feed (null/empty) or an unknown own
-        /// zone keeps today's tail pull, bit-identical. P51 (T. 25.11.): the
-        /// window also overrides the woundAll counter - the counter books a
-        /// wound the moment damage lands, so parking the biggest damage
-        /// source to the tail works AGAINST 'wound all heroes'; the counter
-        /// only keeps coloring the why-text of the pull.
-        static void ApplySlotFinisher(List<GroupFactsWithEv> order,
-                                      Dictionary<string, List<string>> tags,
-                                      Dictionary<string, List<string>> why,
-                                      string counter = null,
-                                      HashSet<string> ringSet = null,
-                                      Dictionary<string, string[]> zoneAdjacency = null)
-        {
-            if (order.Count < 2)
-                return;
-            GroupFactsWithEv fin = null;
-            Rational best = Rational.Zero;
-            bool haveBest = false;
-            for (int i = 0; i < order.Count - 1; i++)
-            {
-                var w = order[i];
-                if (!IsAttackPattern(w.Facts.Pattern) || !(w.Facts.VitalityFrac > Rational.Zero))
-                    continue;  // standing figures only - liveness, not strength
-                // P66 (T. 03.12., Player-45 R5): the mission's VIP is NEVER
-                // the finisher - the tail slot presumes the gun survives the
-                // round; the enemy's victory objective does not. The VIP
-                // rides its own law (ApplySlotVip) instead.
-                if (w.Facts.CriticalGroup)
-                    continue;
-                // P55 (T. 28.11. Regelfakt): the strongest PRINTED shooter is
-                // the finisher even when nearly dead - wounds never dethrone
-                // the gun (the old x VitalityFrac crowned healthy mediums).
-                var key = w.PrintedEvTotal;
-                // max(key, -index): ties keep the EARLIER index (Python max
-                // keeps the first maximum; -index breaks ties to lower index).
-                bool better = !haveBest || key > best ||
-                              (key == best && w.Facts.Index < fin.Facts.Index);
-                if (better) { best = key; fin = w; haveBest = true; }
-            }
-            if (fin == null)
-                return;
-            // P50: the candidate's OWN zone carries a hero ring belief ->
-            // targets are within reach NOW -> the tail slot is a punishment,
-            // not a plan. Same channel the x5/4 matrix lift already prices.
-            // P51: NO counter exemption - woundAll counts wounds as they
-            // land, so an attackable damage dealer strikes early there too.
-            bool attackWindow = RingTouch(ringSet, fin.Facts.Zone, zoneAdjacency);
-            if (attackWindow)
-            {
-                tags[fin.Facts.GroupId].Add("attack_window");
-                why[fin.Facts.GroupId].Add(
-                    "Angriffsfenster offen: der Finisher bleibt vorn und schlaegt frueher zu");
-                return;
-            }
-            order.Remove(fin);
-            order.Add(fin);
-            tags[fin.Facts.GroupId].Add("finisher_last");
-            why[fin.Facts.GroupId].Add(
-                "Finisher zuletzt: sieht die Vorsaeden und stoest zu" +
-                (counter == "woundAll" ? " (Zaehler will frischen Schaden)" : ""));
-        }
-
         // -- P68 Todesurteil (T. rulings 03.12., Player-45 doctrine round 2) --
         /// The verdict: expected rebel damage against the group's LAST
         /// KNOWN section (PlanZones.ExpectedDamageByZone - heroes at their
@@ -1115,10 +1048,10 @@ namespace TacticalAI.Core
         //    EFFICIENCY rank stands: it fights, and the matrix already
         //    prices that.
         //  * undamaged AND nobody in reach -> tail. Nothing to answer yet;
-        //    like the finisher it lets the heroes step into fire first.
+        //    it lets the heroes step into fire first.
         //  * light damage (< 1/3), no ring -> rank stands (the documented
         //    middle band: no law claims it).
-        // S4/S5 only (the finisher tier - low rungs stay the honest
+        // S4/S5 only (the slot-law tier - low rungs stay the honest
         // handicap). Multiple VIPs: the law runs per critical group in
         // current order; the first head-move wins the head slot.
         public static readonly Rational VipEarlyDamage = new Rational(1, 3);
@@ -1173,8 +1106,9 @@ namespace TacticalAI.Core
 
         /// Quiet re-anchoring of the after-decisions (see the follow law in
         /// PlanRound): moves only, no tags, no why - the chain step already
-        /// stated the law. before-decisions need nothing: the finisher can
-        /// only pull the receiver FURTHER behind the supporter, never ahead.
+        /// stated the law. before-decisions need nothing: a later slot move
+        /// can only pull the receiver FURTHER behind the supporter, never
+        /// ahead.
         static void ReapplyAfterSlots(List<GroupFactsWithEv> order,
                                        Dictionary<string, List<string>> tags,
                                        Dictionary<string, CommandTimingDecision> timing)

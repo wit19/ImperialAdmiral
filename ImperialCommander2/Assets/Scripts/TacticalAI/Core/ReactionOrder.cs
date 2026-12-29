@@ -18,12 +18,11 @@
 //   R2 Schutzpflicht (skill >= S3): an ObjectiveChange credit OR a strike
 //            against the mission-named figure landed THIS round, AND the
 //            candidate is a guard anchor (pattern guard / the mission
-//            objective names this figure - Guardhold law) OR the PlanRound
-//            finisher with symbolic target proximity (the hero ledger shows
-//            an "at:<figure>" anchor this round, or the objective names the
-//            finisher itself). This is the Palpatine case: the S4/S5
-//            finisher_last slot is automatically overruled by the overlay -
-//            finisher_last stays PlanRound law, no points-fudging against it.
+//            objective names this figure - Guardhold law). The old third
+//            arm - the PlanRound finisher with symbolic target proximity
+//            (the Palpatine case: the finisher_last tail slot overruled by
+//            the overlay) - left WITH the finisher law (P99 29.12.): there
+//            is no tail slot to overrule any more.
 //   R1 Vergeltung (skill >= S2): this figure was shot within an open hero
 //            window THIS round (R-A LastShot* attribution).
 //   R3 Eindringling (skill >= S2): this figure arrived THIS round and its
@@ -319,7 +318,6 @@ namespace TacticalAI.Core
 
             // -- basis: PlanRound over the known pending figures ---------------
             var planPos = new Dictionary<string, int>(StringComparer.Ordinal);
-            string finisherId = null;
             if (knownFacts.Count > 0)
             {
                 var plan = BasisPlan(roundNo, knownFacts, catalog, postureE, prof,
@@ -344,8 +342,6 @@ namespace TacticalAI.Core
                 {
                     var s = plan.Slots[i];
                     planPos[s.GroupId] = i;
-                    if (s.Tags != null && s.Tags.Contains("finisher_last"))
-                        finisherId = s.GroupId;
                 }
             }
             // Unknown block: priority==1 leads, then index order, then id -
@@ -427,9 +423,7 @@ namespace TacticalAI.Core
                 if (rung >= 3 && live && (objEvent || strikeEvent))
                 {
                     bool guardAnchor = f.Pattern == "guard" || named;
-                    bool finisherNear = finisherId != null && finisherId == id
-                        && (named || LedgerAtThisRound(view, id, vround));
-                    if (guardAnchor || finisherNear)
+                    if (guardAnchor)
                     {
                         c.Cls = ClassProtect; c.Push = "R2";
                         if (strikeEvent && (!objEvent || !seqVisible(objSeq) || strikeSeq >= objSeq))
@@ -775,18 +769,6 @@ namespace TacticalAI.Core
         }
 
         static bool seqVisible(long seq) { return seq > 0; }
-
-        /// Symbolic proximity per the Last-Seen-Ledger (R-B): the hero's
-        /// latest anchor THIS round is "at:<group>" - a public presence fact
-        /// (hypothesis kind for hits; consumers of proximity read exactly
-        /// this symbol, never a coordinate).
-        static bool LedgerAtThisRound(FeedWorldView view, string groupId, int vround)
-        {
-            foreach (var h in view.Heroes)
-                if (h.LastSeenRound == vround && h.LastSeenZone == "at:" + groupId)
-                    return true;
-            return false;
-        }
 
         // Account segment of one candidate for the debug why-line. Shape per
         // card spec:  |R2:3001(seq 41)|basis:2|  (seq omitted when the event

@@ -468,8 +468,6 @@
   "ordActTagBlocker": "Sie hält die Blockade, bevor die Angreifer ihrer Zone losschlagen.",
   "ordActTagBuff": "Sie unterstützt zuerst, damit die Stärkung sitzt.",
   "ordActTagReceiver": "Sie handelt vor der Unterstützung, damit die Stärkung nicht verpufft.",
-  "ordActTagFinisher": "Sie schlägt als Letzte zu – die anderen arbeiten vorher vor.",
-  "ordActTagWindow": "Sie behält ihren frühen Platz – zurückgezogen stünde sie nur im Heldenfeuer.",
   "ordCmdHead": "Befehl: {0}",
   "ordCmdLabelHunt": "Angriff",
   "ordCmdLabelStall": "Aufhalten",

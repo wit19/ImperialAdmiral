@@ -534,8 +534,9 @@ namespace TacticalAiHarness
                     // der Einsatzwert kennt kein Vitalitaets-Gewicht mehr,
                     // das Gleichgewicht faellt auf den Index zurueck (der
                     // gesunde darf nicht mehr kraft Rabatt vorziehen).
-                    // S3: volle Staerke-Effizienz OHNE finisher_last-Pull,
-                    // sonst maskiert der Nachzug des Finishers den Rabatt.
+                    // S3 ran this pair pre-P99 to keep the finisher pull out
+                    // of the reading; today the pull exists nowhere (P99) and
+                    // the S3 shape is kept bit-identical as a history pin.
                     var p55pair = new List<GroupFacts>
                     {
                         new GroupFacts("W", 0, "DG046", "AT-DP", "aggressive", 1,
@@ -549,10 +550,16 @@ namespace TacticalAiHarness
                     var r55 = p55plan.Slots.ToDictionary(z => z.GroupId, z => z.Rank);
                     Check("order_plan.p55.wounded_not_demoted", true,
                           r55["W"] < r55["F"]);
-                    // P55 B (finisher identification, T. 28.11. Regelfakt):
-                    // the strongest PRINTED shooter is the finisher even when
-                    // it is nearly dead - wounds never dethrone the gun. Old
-                    // key (EV x VitalityFrac) crowned the healthy medium.
+                    // P55 B was: the strongest PRINTED shooter is the
+                    // finisher even when it is nearly dead. P99 (T. 29.12.)
+                    // retired the finisher tail pull with the law - the
+                    // P55 Regelfakt itself SURVIVES (wounds never dethrone
+                    // the printed gun) but its consequence flipped: the
+                    // strongest printed shooter now keeps its efficiency
+                    // rank and STRIKES FIRST. The nearly-dead heavy H must
+                    // carry no finisher tag and must outrank the healthy
+                    // medium M - ever since P55 the printed EV, not the
+                    // vitality, decides who leads.
                     {
                         var p55fin = new List<GroupFacts>
                         {
@@ -566,9 +573,10 @@ namespace TacticalAiHarness
                             new string[0], null, null);
                         var fTag = fp55.Slots.ToDictionary(z => z.GroupId, z => z.Tags);
                         var fRank = fp55.Slots.ToDictionary(z => z.GroupId, z => z.Rank);
-                        Check("order_plan.p55.finisher_printed_strength", true,
-                              fTag["H"].Contains("finisher_last") &&
-                              fRank["H"] == fp55.Slots.Count - 1);
+                        Check("order_plan.p99.finisher_law_gone", true,
+                              !fTag["H"].Contains("finisher_last") &&
+                              !fTag["M"].Contains("finisher_last") &&
+                              fRank["H"] < fRank["M"]);
                     }
                 }
 

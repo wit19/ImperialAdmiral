@@ -8,7 +8,8 @@
 // desc inside block A), the cascade applies to ALL groups incl. guards and
 // supporters (special laws ride above), S4/S5 only (efficiency tiers).
 // Hand-pinned LAWS (SectionsAttackCascade.cs is the expectation - never
-// --record). Roster cards mirror attack_window: TUSK = DG021 (printed
+// --record). Roster cards carried over from the retired attack_window
+// fixture (P99): TUSK = DG021 (printed
 // higher damage EV), WEAK = DG009; both run pattern "aggressive" here so
 // the posture fit row is identical and EV alone decides efficiency.
 // Null-Law: flag off, ring null/empty, or S3 => bit-identical canon.

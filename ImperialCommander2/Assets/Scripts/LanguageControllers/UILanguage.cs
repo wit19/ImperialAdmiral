@@ -245,8 +245,7 @@ public class UITacticalAI
 	// argument. Primärziel: head/retaliation {0}=hero name; compare
 	// {0}=runner-up hero name.
 	public string ordActHead, ordActEfficiencyFirst, ordActEfficiencyOrder;
-	public string ordActTagBlocker, ordActTagBuff, ordActTagReceiver,
-	              ordActTagFinisher, ordActTagWindow;
+	public string ordActTagBlocker, ordActTagBuff, ordActTagReceiver;
 	public string ordCmdHead, ordCmdLabelHunt, ordCmdLabelStall,
 	              ordCmdLabelProtect;
 	public string ordCmdWhyHunt, ordCmdWhyHuntEnd, ordCmdWhyStall,

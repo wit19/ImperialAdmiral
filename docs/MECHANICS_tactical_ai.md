@@ -3830,3 +3830,56 @@ Canon-Zeilenbewegung: lage_key_count-Pin 12->15 (genau die drei
 suspect-Zeilen; jede Alt-Zeile bit-identisch, kein Konsumenten-Vektor
 bewegt). Harness 48114 ALL PASS (48103 zahlgleich + 7), Gate ALL PASS,
 Vollkompil APP 295/TESTS 10 rc=0.
+
+
+## P99 - 29.12.2026: Finisher-Gesetz entfernt (T. nach HOTH9-Playtest-Log)
+
+Ausloeser: Player.log (release-StandaloneWindows64-v1.0.11-dev.19, HOTH9
+Runde 1) - die Schneetruppen (groesster gedruckter Schadens-EV, Muster
+Vorstoss) tragen why "Finisher zuletzt: sieht die Vorsaeden und stoest zu"
+tags=[finisher_last] auf Planplatz 5. T.: "Das Gesetz finisher_last haben
+wir verworfen. Das soll gar nicht mehr genutzt werden. Das haben wir doch
+als 'Dumm' erkannt und entfernt. Entferne das finisher last Gesetz
+komplett!" Ehrliche Chronik-Notiz dazu: die Verwerfung war NIE protokolliert -
+git-Historie kennt nur die Weichzeichnung (P50 25.11. Angriffsfenster-
+Ausnahme, P51 25.11. Fenster ohne Zaehler-Ausnahme, P66 03.12. VIP-
+Ausnahme), kein Commit entfernt je das Gesetz; das Playtest-Gefuehl
+"schon entfernt" traf auf ein Gesetz, das in dev.19 weiter feuerte.
+Entfernung ist daher HEUTIGE Entscheidung, nicht Vollzug eines alten.
+
+Gesetz raus (OrderPlan.cs ApplySlotFinisher samt Aufruf, HardSlots-Eintrag,
+tags finisher_last + attack_window): kein Rundenplan zieht die scharfste
+Waffe mehr ans Heck. Die P50/P51-Angriffsfenster-Ausnahme war nur die
+Ausnahme VON diesem Nachzug - ohne Nachzug nichts mehr auszunehmen, sie
+geht mit. Die Schaden-zuerst-Doktrin bleibt unangetastet und ungestaerkt:
+P67-Angriffs-Kaskade (jede angriffsfaehige Gruppe vor jeder nicht-
+angriffsfaehigen), P68-Todesurteil (wer vor ihrem eigenen Zug sterben
+wuerde, aktiviert zuerst, schadensstaerkste zuerst), P59-Verwundeten-Sprung
+(Reaktionsschicht, Klasse 4). Der groesste Schoerer aktiviert ab sofort auf
+seinem Rang - die Staerke-Effizienz-Matrix bepreist Reichweite bereits,
+der natuerliche Rang liegt vorn. P55-Regelfakt (Wunden senken die
+Feuerkraft nie) UEBERLEBT und wirkt jetzt umgekehrt: die fast tote schwere
+Waffe fuehrt das Feld an statt es zu beschliessen (Pin
+order_plan.p99.finisher_law_gone). ReactionOrder: R2-Dritter-Arm
+finisherNear (Palpatine-Anker: Finisher-Heckslot wurde vom Overlay
+ueberschrieben) war Totcode ohne Tag und ist samt LedgerAtThisRound
+gefallen - Schutzpflicht bleibt guard-Anker + Missionsnamens-Anker.
+
+UI: Tags finisher_last/attack_window hatten Popup-Zeilen
+(ordActTagFinisher/ordActTagWindow) - beide Keys aus allen 11 ui.json +
+beide Felder aus UILanguage.cs (P89b-OP; Feldloeschung im selben Commit,
+damit die EN-Merge nicht auf dem fehlenden Feld NullRef laeuft, 11/11
+Completeness PASS).
+
+Disclosed Canon-Bewegung (record-published, jede Zeile handgeprueft):
+order_plan.json 16 Faelle (genau die S4/S5 x 4 Posturen x 2 Seeds, S1/S2/S3
+und null bit-identisch) + 2 trace-Vektoren - in jedem der fruehere Heck-
+G0 (hochster Printed EV, volle Vitalitaet) zurueck auf seinen
+Effizienz-Rang, finisher_last-Tag und why-Zeile raus; reaction_order.json
+rc_pattern_stability (basis-Ordnung + basis:1->2 derwhy-Zeile, Pick
+unberoehrt) und rc_tie_break (basis-Ordnung, walk-Pin unveraendert);
+section_consumers.json sd_wachzone_bedrohung (nur rung4-basis-Zahlen +1
+durch den rang Rueckkehrer, Auswahl-Gesetze zahlgleich). Fixtures
+attack_window.json + SectionsAttackWindow.cs geloescht (-30 Checks).
+Harness 48084 ALL PASS (48114 - 30 geloeschte, 0 Canon-Faelle verloren),
+Gate ALL PASS, Vollkompil APP 295/TESTS 10 rc=0, taboo 12/12.

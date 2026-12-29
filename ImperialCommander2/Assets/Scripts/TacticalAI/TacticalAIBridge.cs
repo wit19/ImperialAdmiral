@@ -5231,8 +5231,6 @@ namespace TacticalAI
                             else if (t == "buff_before_receiver") tagLine = UIx.ordActTagBuff;
                             else if (t == "receiver_before_buff"
                                      || t == "sterbefenster_receiver_first") tagLine = UIx.ordActTagReceiver;
-                            else if (t == "finisher_last") tagLine = UIx.ordActTagFinisher;
-                            else if (t == "attack_window") tagLine = UIx.ordActTagWindow;
                             else continue;   // remaining tags: Debug only
                             if (!string.IsNullOrEmpty(tagLine)) line += "\n" + tagLine;
                         }

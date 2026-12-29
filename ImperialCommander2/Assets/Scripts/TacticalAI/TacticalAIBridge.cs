@@ -758,8 +758,8 @@ namespace TacticalAI
                         var wzPol = "neutral";
                         try
                         {
-                            wzPol = Tac.WorldEventVector.WachzonePolarity(
-                                v.Objective, v.ObjectiveForEmpire);
+                            wzPol = Tac.WorldEventVector.WachzonePolarityLayered(
+                                v.Objective, v.ObjectiveForEmpire, v.MissionRules);
                         }
                         catch { }
                         LastWachzoneSections = wzPol == "jagt"

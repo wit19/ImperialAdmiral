@@ -3612,3 +3612,81 @@ APP 295/TESTS 10 rc=0, alle Gates ALL PASS.
 
 version v1.0.11-dev.12 (P35 lockstep - RELEASE AKT 27.12. v1.0.10 liegt unter
 diesem Hop; DataStore-Zeile und Build-Stamp paarweise gesetzt).
+
+
+## P94 - 29.12.2026: Schichten-Polarität - die gedruckten Missionsregeln sagen, wer arbeitet (T.-Idee + Rulings 29.12.)
+
+Ausgangslage (T.-Einwand gegen die Playtest-Ableitung): statt die Rollenableitung
+aus Spiel-Regeldateien zu erbetteln (hoth9rules.txt - abgelehnt, das stammt aus
+Imperial Commander 2 selbst), trägt jede Mission ihre Arbeitsteilung schon in sich:
+Ihre **gedruckten Briefing-Sätze** - genau die Text-Boxen, die der Tisch laut
+vorliest - nennen Seite und Objekt ("The Rebels lose when the captive is defeated",
+"Imperial figures can attack civilians"). Wer am Objekt arbeitet, ist Public
+Briefing Material, dieselbe Klasse wie die Achsen-Events (P33-H4b).
+
+**Gesetz (WorldEventVector, drei Schichten, attack-priority über alle):**
+1. `WinClauseWorker(missionRules)` - liest NUR Sätze mit Gewinn-/Verlustwort
+   (Mechanik-Prosa ist Tabu: die 138er-Sweep fing sonst Einheiten-Statzeilen wie
+   "x-8 droids ... attack" als Scheinarbeiter). Ankerseite S gewonnen + Objekt
+   geändert => S arbeitet; S verloren + Objekt geändert => die Gegenseite
+   arbeitet. Imperium-Akteur + Arbeitsverb + Objekt im Satz => das Imperium
+   arbeitet (Pattern B). Combat-Grenzen: Änderung an imperiumseigenen Körpern
+   ist Kampf, nicht Objektarbeit; defeat-Wörter zählen nur an Gefangenen- und
+   Flüchtlingskörpern in Imperium-gewinnt-/Rebellen-verlieren-Sätzen (HOTH2-
+   Klasse: das Imperium jagt das fliehende Objekt). change-Wort-Fenster = 6
+   Tokens, nur berechtigte change-Wörter verankern das Fenster (Jabba-11-Satz:
+   "...kallenn is defeated and both power cells are destroyed" - das Fenster
+   gehört "destroyed", nicht dem rausgefilterten "defeated"; der Zwilling hatte
+   hier zuerst falsch, die C#-Fassung ist Gesetz).
+   1b. `ObjectiveActorWorker(objective)` - nur wenn Schicht 1 schwieg: die
+   Objektzeile selbst nennt das Imperium als Arbeiter ("Stop the Empire from
+   binding...", "Lose less than 5 supply caches") => jagt. Halt: ein
+   Imperium-Noun direkt hinter Kampfverb ("Defeat Imperial figures") ist das
+   KampfZIEL, nicht der Arbeiter (CORE26-Fehllesung, gemessen).
+   B2. **Ability-Worker-Pass** (T.-Ruling Empire 13: "Da sollen die Rebellen
+   die Bürger beschützen und das Imperium jagt die Bürger"): kein
+   Gewinn-/Verlustsatz über das Objekt, aber die gedruckte Fähigkeitszeile
+   "imperial figures can attack civilians" nennt die Rolle. Gesetz:
+   Imperium-Akteur + LEBENDES Missionsobjekt (Zivilisten, Flüchtlinge,
+   Gefangene, Informanten, Helden; Türen und Objekte mit Defense-Werten sind
+   Prosa - Hoth 13 "can attack the door" bleibt stumm) + explizite
+   Angriffsfähigkeit ('can' direkt vor attack/kill-Verb, oder Modal +
+   Attack-Verb im selben Satz) + keine Negation => jagt. Gemessen: 3 Korpus-
+   treffer (Empire 13, Core 14, Other 11), alle drei GT=jagt, null Schaden
+   auf den 87 schuetzt-Zeilen.
+2. `WachzonePolarity` - das P92-Wortgesetz, Arbeits- und Schutz-Vokabular um
+   die gemessenen Lücken verbreitert (investigate/interrogate/locate/rescue/
+   find/release/open/secure + DE-Stämme; keep/stay auf der Schutzseite).
+3. Stumm (keine Regeltexte, keine lesbare Vokabel) => "neutral" = Kanon
+   (Null-Law - ohne missionRules-Feld im Feed verhält sich alles exakt wie
+   vor P94, replay-pflichtig: der Resync-Log trägt missionRules).
+
+**Wire (Unity):** `WorldEventsUnity.CollectMissionRules()` sammelt zur Laufzeit
+jede ShowTextBox.theText (globalEvents + mapSections + eventGroups über
+GetEventFromGUID, dedupliziert) und legt sie als `missionRules` ins
+MissionStart-Payload (und in den Resync-Re-log - kein Amnesie-Fenster nach
+Save/Load). `DerivePosture` bekam den optionalen `missionRules`-Parameter;
+Wachzone-Lane (Bridge) und Ökonomie-Lane lesen dieselbe
+`WachzonePolarityLayered` - EINE Wahrheit (P93-Gesetz bleibt).
+
+**QA (Zweit-Engine p94_layer1.py, 138 Missionen, 120 mit Regeltext):**
+Vokabel-Parität C#-Arrays gegen Zwilling maschinell gedifft: EXAKT.
+Entscheidungs-Parität über alle 138: 138/138. Simulierter Missionsverlauf
+(138 Start-Phasen + 37 Spät-Phasen = 175 geloggte Entscheidungen): jagt=>
+eliminate in allen 175, null Verletzung; Doktrin-Ketten (objektbedroher/
+timer_bediener/Jagdkette) 100 % posture-konsistent. GT-Tabelle: **jagt 29/29**
+erreicht (das alte Wortgesetz allein: 17/29), **0** von 87 schuetzt-Missionen
+falsch auf jagt gedreht. Empire 13 hält als einzige Zeile, in der GT und
+Missionstext-Logik auseinanderlaufen, seit T.s Ruling jagt-Linie (B2-Pass) -
+gepinnt durch die Fähigkeitszeile. Die 7 Postur-Phasenwechsel im Verlauf sind
+inhaltlich geprüft (Fluchtphasen => stall, "Defend the main computer" =>
+jagt/eliminate). Hoth 9 (Playtest-Auslöser): "Defend the security consoles"
+=> jagt => eliminate mit Jagdkette, kein objektbedroher mehr.
+
+**Canon:** ein einziger disclosed Flip - `m23_empire_verbless_clock_stays_stall`
+=> `m23_empire_workverb_clock_storms` (stall => eliminate): die Prämisse
+"verbless" existiert nicht mehr, seit "Interrogate" ein lesbares Arbeitsverb
+ist. Re-base über record-Zweitmaschine + m26_merge_drift (Byte-Stil-Beweis),
+Diff = 3 Zeilen, alle anderen 448 world_feed-Vektoren bit-identisch.
+Harness 48073 Checks ALL PASS, TacticalAiGate ALL PASS, Vollkompil
+APP 295/TESTS 10 rc=0.

@@ -608,6 +608,8 @@ namespace TacticalAI
                 // objective line as the IMPERIAL task list - a fact the
                 // table itself states (chosen campaign), not a hidden read.
                 { "objectiveForEmpire", _objectiveForEmpire ? 1L : 0L },
+                // P94 Schicht 1: printed briefing rules (WinClauseWorker).
+                { "missionRules", CollectMissionRules() },
             });
             _objective = objective;   // MissionStart is the objective baseline;
                                       // ObjectiveChange only fires on real change.
@@ -2018,6 +2020,10 @@ namespace TacticalAI
                 { "missionType", mp != null ? mp.missionType.ToString() : "Story" },
                 // M23: re-log must state the perspective the GAME authors by.
                 { "objectiveForEmpire", ObjectiveIsImperialDirective() ? 1L : 0L },
+                // P94: state law - the re-log carries what the poll can
+                // read, else a save/load would amnesiate Schicht 1 and the
+                // posture would silently drift after a reload.
+                { "missionRules", CollectMissionRules() },
                 { "resync", true },
             }));
             int seq = 2;
@@ -2188,6 +2194,50 @@ namespace TacticalAI
         {
             try { return DataStore.mission?.missionProperties; }
             catch { return null; }
+        }
+
+        // P94 Schicht 1: collect the mission's PRINTED briefing/rules text
+        // - every Text Box the author wrote (global events, section events,
+        // event groups resolved through the game's own GUID lookup). This
+        // is the text the table reads aloud to the player, localized at
+        // load - public briefing material, the same class the axis feed
+        // already consumes. The WinClauseWorker reads its side-anchored
+        // win/lose sentences from here. Null-safe: unreadable mission ->
+        // "" -> Schicht 1 silent (Null-Law).
+        static string CollectMissionRules()
+        {
+            try
+            {
+                var m = DataStore.mission;
+                if (m == null) return "";
+                var sb = new System.Text.StringBuilder();
+                var seen = new HashSet<System.Guid>();
+                System.Action<Saga.MissionEvent> walk = ev =>
+                {
+                    if (ev == null || ev.eventActions == null) return;
+                    foreach (var a in ev.eventActions)
+                    {
+                        var tb = a as Saga.ShowTextBox;
+                        if (tb != null && !string.IsNullOrEmpty(tb.theText))
+                            sb.Append(tb.theText).Append('\n');
+                    }
+                };
+                if (m.globalEvents != null)
+                    foreach (var ev in m.globalEvents)
+                        if (seen.Add(ev.GUID)) walk(ev);
+                if (m.mapSections != null)
+                    foreach (var s in m.mapSections)
+                        if (s != null && s.missionEvents != null)
+                            foreach (var ev in s.missionEvents)
+                                if (seen.Add(ev.GUID)) walk(ev);
+                if (m.eventGroups != null)
+                    foreach (var g in m.eventGroups)
+                        if (g != null && g.missionEvents != null)
+                            foreach (var gid in g.missionEvents)
+                                if (seen.Add(gid)) walk(m.GetEventFromGUID(gid));
+                return sb.ToString();
+            }
+            catch { return ""; }
         }
 
         // name -> card id resolution over deployed public state (never hidden).

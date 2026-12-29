@@ -2068,7 +2068,7 @@
    }
   },
   {
-   "name": "m23_empire_verbless_clock_stays_stall",
+   "name": "m23_empire_workverb_clock_storms",
    "events": [
     {
      "kind": "MissionStart",
@@ -2084,11 +2084,11 @@
     }
    ],
    "expect": {
-    "canon": "mission=vector|m23_empire_verbless_clock_stays_stall\nround=1\nposture=stall\nobjective=Interrogate the informants (&informants&/2)\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=1\n",
+    "canon": "mission=vector|m23_empire_workverb_clock_storms\nround=1\nposture=eliminate\nobjective=Interrogate the informants (&informants&/2)\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=1\n",
     "hash": "0f0b1998fb215a4accf646f9233f709e144ed9a15e19c54dc6c653861bcddd60",
     "objective": "Interrogate the informants (&informants&/2)",
     "objective_actor": "",
-    "posture": "stall",
+    "posture": "eliminate",
     "round": 1,
     "seq": 1,
     "threat": 0

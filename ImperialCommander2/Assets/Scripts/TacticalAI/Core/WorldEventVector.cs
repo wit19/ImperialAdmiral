@@ -1,4 +1,4 @@
-// M5 Scope B (concept 3.3.1b): deterministic projection of the passive
+﻿// M5 Scope B (concept 3.3.1b): deterministic projection of the passive
 // world-feed history into a planner-facing view of the world ("Tac.World
 // Sicht"). PURE mapping - replay the append-only public events in seq order;
 // no RNG, no clock, no hidden state, no estimation: a group nobody wounded
@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Text;
 
 namespace TacticalAI.Core
@@ -29,6 +30,10 @@ namespace TacticalAI.Core
         // must stay hash-stable).
         public bool ObjectiveForEmpire = false;
         public string Objective = "";
+        // P94: the mission's printed rules sentences (WinClauseWorker
+        // material - Schicht 1). Set at MissionStart from the bridge's
+        // collected briefing text; per-mission transient, not replayed.
+        public string MissionRules = "";
         // M10b: hero credited with the LAST objective progress (public
         // activation-order attribution, "" = unknown/none). Event-derived,
         // never a position read - the app cannot see hero cells.
@@ -580,10 +585,15 @@ namespace TacticalAI.Core
                         // M23: perspective fact (absent = legacy rebel-side
                         // reading); set BEFORE the derivation reads it.
                         v.ObjectiveForEmpire = e.Long("objectiveForEmpire", 0) != 0;
+                        // P94 Schicht 1 material (bridge-collected briefing
+                        // rules text; absent = legacy payload -> layered
+                        // polarity falls to the objective verb law).
+                        v.MissionRules = e.Str("missionRules") ?? "";
                         v.Posture = DerivePosture(e.Str("objective"),
                                                   e.Str("priorityTarget"),
                                                   e.Long("roundLimit", -1),
-                                                  v.ObjectiveForEmpire);
+                                                  v.ObjectiveForEmpire,
+                                                  missionRules: v.MissionRules);
                         ApplyDesignation(v, v.Objective, e.Round);   // initial public designation
                         v.ObjectiveChanged = false;
                         v.ObjectiveSinceRound = e.Round;   // Player-21-b: phase clock
@@ -709,7 +719,8 @@ namespace TacticalAI.Core
                         v.RoundLimit = e.Long("roundLimit", -1);
                         v.Posture = DerivePosture(v.Objective, v.PriorityTarget, v.RoundLimit,
                                                   v.ObjectiveForEmpire,
-                                                  v.ImperialWinBy, v.RebelWinBy);
+                                                  v.ImperialWinBy, v.RebelWinBy,
+                                                  missionRules: v.MissionRules);
                         break;
                     case "VictoryConditions":
                         // P33-H4b (CONCEPT_missionsachse §1): the mission's
@@ -735,7 +746,8 @@ namespace TacticalAI.Core
                         }
                         v.Posture = DerivePosture(v.Objective, v.PriorityTarget, v.RoundLimit,
                                                   v.ObjectiveForEmpire,
-                                                  v.ImperialWinBy, v.RebelWinBy);
+                                                  v.ImperialWinBy, v.RebelWinBy,
+                                                  missionRules: v.MissionRules);
                         break;
                     case "MissionObject":
                         // P33-H4c (CONCEPT_missionsachse §2.4): one event per
@@ -1060,7 +1072,8 @@ namespace TacticalAI.Core
 
         public static string DerivePosture(string objective, string priorityTarget, long roundLimit,
                                            bool objectiveForEmpire = false,
-                                           string imperialWinBy = "", string rebelWinBy = "")
+                                           string imperialWinBy = "", string rebelWinBy = "",
+                                           string missionRules = null)
         {
             // P33-H4b ACHSEN-GESETZ FIRST (CONCEPT_missionsachse 2.2, T.
             // 08.11: posture=stall R1-R5 despite ModifyRndLimit-DISABLE was
@@ -1108,7 +1121,13 @@ namespace TacticalAI.Core
             // polarity lists carry EN + DE stems (P92 law), so both feed
             // readings derive the same role. schuetzt/neutral keep the exact
             // chain below (Null-Law - today's canon for defending missions).
-            if (WachzonePolarity(objective, objectiveForEmpire) == "jagt")
+            // P94: LAYERED polarity (win-clause worker + objective actor +
+            // widened verb law, see WachzonePolarityLayered) - the economy
+            // lane reads exactly what the Wachzone lane reads (EINE
+            // Wahrheit). missionRules null/empty -> Schicht 1 silent, the
+            // widened verb law alone (measured sweep 29.12.).
+            if (WachzonePolarityLayered(objective, objectiveForEmpire,
+                                        missionRules) == "jagt")
                 return "eliminate";
             var words = ((objective ?? "") + " " + (priorityTarget ?? "")).ToLowerInvariant()
                         .Split(new[] { ' ', '\t', '\n', '\r', '-', ',', ';', ':', '.', '!', '?' },
@@ -1164,6 +1183,294 @@ namespace TacticalAI.Core
               "aktivier", "erreich", "stiehl", "entwend", "liefer",
               "entkomm", "flieh", "evakuiier", "reparier",
               "zerstoer", "zerstör", "sabotag", "entwaffne", "erober" };
+        // P94 (T. ruling 29.12., 138-mission sweep): widened work verbs -
+        // the sweep measured the gaps ("Interrogate the informants", "Find
+        // the Landing", "Release the docking clamps" read neutral before;
+        // all of them name the side WORKING the objective, exactly the
+        // verbs the Wachzone question turns on). keep/stay join the protect
+        // side for the same reason. Word-boundary law unchanged.
+        static readonly string[] WzWorkVerbsP94 =
+            { "investigat", "identify", "interrogat", "locate", "rescue",
+              "retriev", "disable", "deactivat", "download", "upload",
+              "secure", "open", "release", "free", "find", "untersuch",
+              "identifizier", "vernehm", "aufspur", "aufspür", "rette",
+              "abschalt", "finde", "freigeb" };
+        static readonly string[] WzProtectVerbsP94 =
+            { "keep", "stay", "halten", "bleib" };
+
+        // ==================================================== P94 Schicht 1
+        // WIN-CLAUSE WORKER RECOGNITION (concept CONCEPT_polaritaet_schichten,
+        // twin p94_layer1.py - law and vocabulary ported letter-exact, the
+        // twin is the standing second engine). Material: the mission's own
+        // printed rules sentences (the localized Text Box texts the table
+        // reads aloud - public briefing material, the same class P33-H4b
+        // already consumes for the axis). Side-anchored law:
+        //   S WIN  + object changed -> S works it
+        //   S LOSE + object changed -> the OTHER side works it
+        // mechanics prose is TABU: only sentences carrying a win/lose word
+        // are read at all (the sweep caught 'imperial figure can attack the
+        // door' and 'x-8 droids ... attack' - unit stat lines - firing a
+        // false worker). Word tokens + StartsWith only, never substring
+        // ('closed' contains 'lose' - a measured sweep artifact).
+        // Combat guards: a change acting on IMPERIAL bodies is combat, not
+        // mission-object work; defeat/wound words count ONLY for captive
+        // bodies (refugees/prisoners) inside an imperial-win or rebel-lose
+        // sentence - the HOTH2 class (Imperium hunts the fleeing object).
+        static readonly string[] WcWin =
+            { "gewinn", "sieg", "win", "wins" };
+
+        static readonly string[] WcLose =
+            { "kann nicht mehr", "lose", "loses", "lost", "scheiter", "verlier", "verlor" };
+
+        static readonly string[] WcReb =
+            { "helden", "heroes", "rebellen", "rebellischen", "rebels" };
+
+        static readonly string[] WcImpWords =
+            { "imperi", "imperial", "imperiale", "imperials", "imperisten", "imperium", "stormtrooper",
+              "vader" };
+
+        static readonly string[] WcActor =
+            { "empire", "imperi", "imperial", "imperials", "imperium", "stormtrooper", "vader" };
+
+        static readonly string[] WcActive =
+            { "arrest", "arrests", "attack", "attacks", "bind", "binds", "capture", "captures", "find",
+              "finds", "interrogate", "interrogates", "investigate", "investigates", "locate", "locates",
+              "rescue", "rescues", "transfer", "transfers" };
+
+        static readonly string[] WcObj =
+            { "antenna", "artefakt", "artifact", "aufzeichnung", "beams", "belt", "cache", "captive", "cargo",
+              "civilian", "clamp", "code", "comlink", "console", "core", "crate", "data", "documents",
+              "dokument", "door", "droid", "empfangs", "feralo", "fluchtling", "flüchtling", "fracht",
+              "gefangene", "generator", "holocam", "informant", "informanten", "informer", "keycard", "kiste",
+              "klammer", "konsole", "krieger", "launch", "lieferung", "lorn", "plans", "power", "prisoner",
+              "protester", "record", "recruit", "refugee", "schalter", "senator", "sendeanlage", "sensor",
+              "server", "shipment", "siege wall", "signal", "site", "speeder", "stabilizer", "standort",
+              "switch", "terminal", "tracker", "transmitter", "träger", "tür", "valve", "vent", "wookiee" };
+
+        static readonly string[] WcChange =
+            { "abducted", "abgegeben", "abgelegt", "absorb", "absorbed", "activate", "activated", "aktiviert",
+              "arrest", "arrested", "ascends", "aufgespurt", "aufgespürt", "ausgeschaltet", "befreit", "bind",
+              "bound", "capture", "captured", "claim", "claimed", "deactivate", "deactivated", "deaktiviert",
+              "defeated", "deliver", "delivered", "deposited", "destroy", "destroyed", "detained", "disable",
+              "disabled", "discard", "discarded", "download", "downloaded", "eliminated", "enter", "entered",
+              "enters", "entfernt", "entnommen", "entwendet", "escape", "escaped", "extinguished", "extract",
+              "extracted", "extrahiert", "festgenommen", "find", "found", "free", "freed", "gather",
+              "gathered", "geborgen", "gebunden", "gefesselt", "gefunden", "geliefert", "gerettet",
+              "gesichert", "gestohlen", "identified", "identifiziert", "identify", "interrogate",
+              "interrogated", "investigate", "investigated", "launch", "launches", "locate", "located",
+              "open", "opened", "recover", "recovered", "release", "released", "remove", "removed", "repair",
+              "repaired", "repariert", "rescue", "rescued", "retrieve", "retrieved", "secure", "secured",
+              "sliced", "steal", "stolen", "transfer", "transferred", "untersucht", "upload", "uploaded",
+              "verhaftet", "vernommen", "zerstort", "zerstört", "übergeben", "übermittelt" };
+
+        static readonly string[] WcBodies =
+            { "admiral", "agent", "at-st", "atst", "blaise", "bossk", "captain", "commander", "gameror",
+              "gamorean", "gann", "general", "imperi", "imperial", "jabba", "jabbas", "jann", "kayn",
+              "leutnant", "lieutenant", "maul", "officer", "offizier", "probe", "stormtrooper", "stormtrupp",
+              "terro", "vader", "vesyne", "weiss", "zeta" };
+
+        static readonly string[] WcDefeat = { "defeated", "eliminated" };
+
+        static readonly string[] WcCaptive =
+            { "captive", "fluchtling", "flüchtling", "gefangene", "hostage",
+              "prisoner", "protester", "recruit", "refugee", "refugie" };
+
+        static readonly string[] WcCombatPre =
+            { "ambush", "attack", "defeat", "defeats", "destroy", "kill" };
+
+        // B2 ABILITY-WORKER pass (T. ruling 29.12., Empire 13: the mission
+        // prints NO win/lose clause about its object - the only printed fact
+        // naming the Imperium's role is the ability line "imperial figures
+        // can attack civilians". Measured law: an ability sentence with an
+        // imperial actor + a LIVING mission object + the explicit capability
+        // to attack says the Imperium hunts it -> jagt. Living targets only:
+        // the Hoth 13 line "an imperial figure can attack the door" is
+        // object-stat prose (doors have defense values) and stays silent -
+        // the measured sweep split (Jabba 11 "have been defeated ... can
+        // interact", Other 40 "cannot declare attacks", Hoth 11 present
+        // continuous) is exactly why the pattern needs: actor + living
+        // object + no negation word + ('can' DIRECTLY before an attack
+        // verb OR modal somewhere + attack verb somewhere). 3 corpus hits
+        // (Empire 13, Core 14, Other 11) - all three GT jagt, zero damage
+        // on the 87 schuetzt rows. DE stems for the localized feed.
+        static readonly string[] WcLiving =
+            { "civilian", "zivilist", "refugee", "fluchtling", "flüchtling",
+              "prisoner", "gefangene", "captive", "recruit", "protester",
+              "hostage", "refugie", "informant", "informer", "hero", "held" };
+        static readonly string[] WcModal = { "can", "könn" };
+        static readonly string[] WcAttackHard =
+            { "attack", "kill", "toet", "töt", "erleg", "angreif" };
+        static readonly string[] WcNeg =
+            { "not", "nicht", "cannot", "cant", "keine", "never", "nie" };
+
+        static readonly string[] WcEmpire =
+            { "empire", "imperial", "imperium" };
+
+        static readonly string[] WcBObjExtra =
+            { "luke", "protesters", "informants", "refugees", "caches",
+              "prisoners" };
+
+        static readonly char[] WcSep = new[]
+            { ' ', '\t', '\n', '\r', '-', ',', ';', ':', '!', '?', '"', '\'',
+              '(', ')', '{', '}', '*', '{', '}' };
+
+        static List<string> WcTokens(string raw)
+        {
+            var s = System.Text.RegularExpressions.Regex
+                .Replace(raw ?? "", "<[^>]*>", " ").ToLowerInvariant();
+            var list = new List<string>();
+            foreach (var t in s.Split(WcSep))
+                if (t.Length > 0) list.Add(t);
+            return list;
+        }
+
+        static bool WcHas(string[] stems, List<string> toks)
+        {
+            foreach (var st in stems)
+                foreach (var tk in toks)
+                    if (tk.StartsWith(st, StringComparison.Ordinal)) return true;
+            return false;
+        }
+
+        static bool WcAny(List<string> toks, params string[][] groups)
+        {
+            foreach (var g in groups) if (WcHas(g, toks)) return true;
+            return false;
+        }
+
+        /// Schicht 1: who WORKS the mission object, read from the printed
+        /// win/lose sentences. "jagt" - the Imperium works it, "schuetzt" -
+        /// the Rebels work it, null - nothing printed/decidable (Null-Law,
+        /// the caller falls to the objective verb law).
+        public static string WinClauseWorker(string rules)
+        {
+            if (string.IsNullOrEmpty(rules)) return null;
+            bool jagt = false, schuetzt = false;
+            foreach (var raw in rules.Split(
+                         new[] { '.', '!', '?', '\n', ';' },
+                         StringSplitOptions.RemoveEmptyEntries))
+            {
+                var toks = WcTokens(raw);
+                if (toks.Count == 0) continue;
+                if (!WcHas(WcWin.Concat(WcLose).ToArray(), toks))
+                    continue;          // win/lose sentences ONLY
+                bool isWin = WcHas(WcWin, toks);
+                // Pattern B: an imperial actor doing mission work on an
+                // object in a win/lose sentence ("...when Darth Vader
+                // attacks Luke").
+                if (WcHas(WcActor, toks) && WcHas(WcActive, toks) &&
+                    WcAny(toks, WcObj, WcBObjExtra))
+                { jagt = true; continue; }
+                bool hasReb = WcHas(WcReb, toks);
+                bool hasImp = WcHas(WcImpWords, toks);
+                if (hasReb == hasImp) continue;   // ambiguous side: honest skip
+                // first ELIGIBLE change token (defeat-family gated to the
+                // captive class, see law comment).
+                int ci = -1;
+                for (int i = 0; i < toks.Count; i++)
+                {
+                    bool defeat = false, plain = false;
+                    foreach (var d in WcDefeat)
+                        if (toks[i].StartsWith(d, StringComparison.Ordinal)) defeat = true;
+                    if (!defeat)
+                    {
+                        foreach (var c in WcChange)
+                            if (toks[i].StartsWith(c, StringComparison.Ordinal)) plain = true;
+                        if (plain) { ci = i; break; }
+                        continue;
+                    }
+                    bool captive = WcHas(WcCaptive, toks);
+                    bool impWin = hasImp && isWin;
+                    bool rebLose = hasReb && !isWin;
+                    if (captive && (impWin || rebLose)) { ci = i; break; }
+                }
+                if (ci < 0) continue;
+                var window = toks.GetRange(Math.Max(0, ci - 6),
+                                           Math.Min(toks.Count - Math.Max(0, ci - 6), 8));
+                if (WcHas(WcBodies, window)) continue;  // change hits IMPERIAL bodies
+                if (!WcHas(WcObj, window)) continue;    // not a mission object
+                if (hasReb) { if (isWin) schuetzt = true; else jagt = true; }
+                else { if (isWin) jagt = true; else schuetzt = true; }
+            }
+            // B2 ability-worker pass (see array comment - measured law).
+            if (!jagt)
+                foreach (var raw in rules.Split(
+                             new[] { '.', '!', '?', '\n', ';' },
+                             StringSplitOptions.RemoveEmptyEntries))
+                {
+                    var toks = WcTokens(raw);
+                    if (toks.Count == 0) continue;
+                    if (!WcHas(WcActor, toks) || !WcHas(WcLiving, toks))
+                        continue;
+                    if (WcHas(WcNeg, toks)) continue;
+                    bool contraction = false;
+                    for (int i = 0; i + 1 < toks.Count; i++)
+                        if (toks[i] == "can" && toks[i + 1] == "t")
+                            contraction = true;      // can't = negation
+                    if (contraction) continue;
+                    bool adj = false;
+                    for (int i = 0; i + 1 < toks.Count; i++)
+                        if (toks[i] == "can")
+                            foreach (var v in WcAttackHard)
+                                if (toks[i + 1].StartsWith(v,
+                                        StringComparison.Ordinal)) adj = true;
+                    bool modal = WcHas(WcModal, toks) && WcHas(WcAttackHard, toks);
+                    if (adj || modal) { jagt = true; break; }
+                }
+            if (jagt) return "jagt";            // attack-priority (P92 direction law)
+            if (schuetzt) return "schuetzt";
+            return null;
+        }
+
+        /// Schicht 1b: the objective line itself can NAME the Imperium as
+        /// the worker ("Stop the Empire from binding...", "...than the
+        /// Empire") or state the rebel LOSS over a changed object ("Lose
+        /// less than 5 supply caches"). Guard: an imperium noun sitting
+        /// directly behind a combat verb ("Defeat Imperial figures") is the
+        /// COMBAT TARGET, not a worker - reading a worker out of it was the
+        /// CORE26 sweep miss.
+        static string ObjectiveActorWorker(string objective)
+        {
+            var toks = WcTokens(objective);
+            if (toks.Count == 0) return null;
+            int firstImp = -1;
+            for (int i = 0; i < toks.Count; i++)
+                if (toks[i].StartsWith("imperi", StringComparison.Ordinal) ||
+                    toks[i].StartsWith("empire", StringComparison.Ordinal))
+                { firstImp = i; break; }
+            if (firstImp >= 0 &&
+                WcAny(toks, WcActive, WcChange) &&
+                !(from j in Enumerable.Range(Math.Max(0, firstImp - 2),
+                                             Math.Min(firstImp, 2))
+                  where WcHas(WcCombatPre, new List<string> { toks[j] })
+                  select j).Any())
+                return "jagt";
+            if (WcHas(WcLose, toks) && WcHas(WcChange, toks) && WcHas(WcObj, toks))
+                return "jagt";
+            return null;
+        }
+
+        /// THE layered polarity (dev.13): Schicht 1 win-clause worker,
+        /// Schicht 1b objective actor, Schicht 2 the printed objective verb
+        /// law (WachzonePolarity, lists widened P94), Schicht 3 = null ->
+        /// caller keeps the canon. Cross-layer attack priority: ANY layer
+        /// that says the Imperium must work makes it storm - a wrong early
+        /// storm costs comfort, a garrison instead of a storm costs the
+        /// mission (P92 direction law, measured on all 138 missions).
+        public static string WachzonePolarityLayered(string objective,
+                                                     bool objectiveForEmpire,
+                                                     string missionRules)
+        {
+            var l2 = WachzonePolarity(objective, objectiveForEmpire);
+            var l1 = WinClauseWorker(missionRules);
+            // twin law: the win-clause reading outranks the objective-actor
+            // reading of the SAME line - the actor fallback speaks only
+            // while the rules text stayed silent.
+            var l1b = l1 != null ? null : ObjectiveActorWorker(objective);
+            if (l1 == "jagt" || l1b == "jagt" || l2 == "jagt") return "jagt";
+            return l1 ?? l1b ?? l2;
+        }
+
 
         public static string WachzonePolarity(string objective,
                                               bool objectiveForEmpire)
@@ -1175,12 +1482,12 @@ namespace TacticalAI.Core
                                         ':', '.', '!', '?' },
                                StringSplitOptions.RemoveEmptyEntries);
             bool protect = false, work = false;
-            foreach (var k in WzProtectVerbs)
+            foreach (var k in WzProtectVerbs.Concat(WzProtectVerbsP94))
                 foreach (var w in words)
                     if (w.StartsWith(k, StringComparison.Ordinal))
                     { protect = true; break; }
             if (!protect)
-                foreach (var k in WzWorkVerbs)
+                foreach (var k in WzWorkVerbs.Concat(WzWorkVerbsP94))
                     foreach (var w in words)
                         if (w.StartsWith(k, StringComparison.Ordinal))
                         { work = true; break; }

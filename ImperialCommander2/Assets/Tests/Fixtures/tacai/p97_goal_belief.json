@@ -1,0 +1,12 @@
+{
+  "_comment": "P97 (T.-Ruling 29.12., card t_58b649de, follow-up to P96): goal pressure only where a hero is BELIEVED. Doctrine.HeroBelievedGoalZones keeps a mined critical section only when the caller's hero-belief predicate (bridge: SectionSpace.HeroSharpAt, the one P63 held-law fact truth) says some hero's latest FACT anchor stands in that zone. Null-Law: a null predicate (no belief layer - the feed-less legacy shape) passes every zone, bit-identical to every pre-P97 board. hoth9_playtest_anchor is the playtest bug itself: the consoles are mined, the log shows all four heroes' fact anchors at the start section - the goal key must stay silent. VECTOR DISCIPLINE: all relations hand-pinned.",
+  "belief_cases": [
+    { "name": "nulllaw_passthrough",       "zones": ["C1", "C2"],            "sharp": null,                    "expect": ["C1", "C2"] },
+    { "name": "keeps_believed_zone",       "zones": ["C1", "C2"],            "sharp": ["C2"],                  "expect": ["C2"] },
+    { "name": "drops_unbelieved_zones",    "zones": ["C1"],                  "sharp": [],                      "expect": [] },
+    { "name": "hoth9_playtest_anchor",     "zones": ["SectionC_consoles"],   "sharp": ["SectionA_start"],      "expect": [] },
+    { "name": "zones_absent",              "zones": null,                    "sharp": ["C1"],                  "expect": [] },
+    { "name": "dupe_zones_collapse",       "zones": ["C1", "C1"],            "sharp": ["C1"],                  "expect": ["C1"] },
+    { "name": "believed_plus_unbelieved",  "zones": ["C1", "C2", "C3"],      "sharp": ["C2", "X9"],            "expect": ["C2"] }
+  ]
+}

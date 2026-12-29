@@ -342,6 +342,30 @@ namespace TacticalAI.Core
             return polarityVerdict == "jagt";
         }
 
+        /// P97 (T.-Ruling 29.12., follow-up to P96, card t_58b649de): goal
+        /// pressure ONLY where a hero is BELIEVED. The critical-sections
+        /// goal leg used to fire on mined sections alone - the dice then
+        /// paid +5 toward zones the feed itself proves empty of every hero,
+        /// and the panel line "Helden werden am Missionsziel vermutet"
+        /// claimed an observation nobody made. Law: keep a zone only when
+        /// the caller's hero-belief predicate says a hero's latest FACT
+        /// anchor stands there (the bridge feeds SectionSpace.HeroSharpAt,
+        /// the ONE P63 held-law truth - no second belief rail is minted).
+        /// Null-Law: a null predicate (no belief layer at all - the legacy
+        /// feed-less shape) passes every zone through, bit-identical to
+        /// every pre-P97 board. The escape-zone leg of the caller is a
+        /// different rail and stays ungated (the race to the exit is a
+        /// real action under every polarity and every belief state).
+        public static HashSet<string> HeroBelievedGoalZones(
+            IEnumerable<string> criticalZones, Func<string, bool> heroBelievedIn)
+        {
+            var kept = new HashSet<string>();
+            if (criticalZones == null) return kept;
+            foreach (var z in criticalZones)
+                if (heroBelievedIn == null || heroBelievedIn(z)) kept.Add(z);
+            return kept;
+        }
+
         // ------------------------------------------------------ selection
         /// Selection — AppView ONLY (type boundary).
         /// P37c (card t_e80246ed, concept §8 W4): the optional

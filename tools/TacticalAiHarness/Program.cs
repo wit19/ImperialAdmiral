@@ -133,6 +133,7 @@ namespace TacticalAiHarness
             Run("hero_w.json", SecHeroW);
             Run("world_feed.json", SecWorldFeed);
             Run("p96_polarity_gate.json", SecPolarityGate);    // P96 (T.-Ruling 29.12., Playtest 'Weisses Rauschen' dev.16-Log): Polaritaetsgesetz auf der Doctrine-Schiene - jagt kehrt die Terminal-Strukturpostur defend auf hunt und unterdrueckt die goal-Kritische-Sektionen-Leitung; schuetzt/neutral/kein Urteil = Strukturpostur bit-identisch (Null-Law); Anker: die wörtliche HOTH9-Feedzeile durch die echte Verdict-Schicht
+            Run("p97_goal_belief.json", SecGoalBelief);        // P97 (T.-Ruling 29.12., card t_58b649de, P96-Nebenbefund): goal-Druck nur bei Heldenbefund in der Zone - HeroBelievedGoalZones haelt nur Zonen, in denen ein Helden-FACT-Anker steht (Bridge fuettert SectionSpace.HeroSharpAt); null-Praedikat (kein Glauber-Layer) = jede Zone durchgelassen, bit-identisch (Null-Law); Anker: HOTH9-Konsolen gemined, Helden-Fakten an der Startzone -> goal-Schluessel bleibt stumm
             Run("overlord_focus.json", SecOverlordFocus);
             Run("strain_budget.json", SecStrainBudget);
             Run("keyword_rules.json", SecKeywordRules);

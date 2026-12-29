@@ -6001,7 +6001,19 @@ namespace TacticalAI
             var goal = new HashSet<string>();
             if (!Tac.Doctrine.GoalKeysSuppressed(_lastWzPolarity) &&
                 LastCriticalSections != null)
-                foreach (var z in LastCriticalSections) goal.Add(z);
+            {
+                // P97 (card t_58b649de): a mined section only proves an
+                // object is THERE; the goal key pays only where a hero is
+                // actually BELIEVED - SectionSpace.HeroSharpAt, the one
+                // P63 held-law fact truth. No belief layer (no feed) = the
+                // predicate stays null and every zone passes (Null-Law,
+                // bit-identical legacy).
+                var believed = LastSectionSpace != null
+                    ? (Func<string, bool>)LastSectionSpace.HeroSharpAt
+                    : null;
+                foreach (var z in Tac.Doctrine.HeroBelievedGoalZones(
+                    LastCriticalSections, believed)) goal.Add(z);
+            }
             if (fv.EscapeSections != null)
                 foreach (var z in fv.EscapeSections) goal.Add(z);
             if (goal.Count > 0 && LastSdZones != null &&

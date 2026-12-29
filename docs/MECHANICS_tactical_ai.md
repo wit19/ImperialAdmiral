@@ -3759,3 +3759,47 @@ APP 295/TESTS 10 ---
 
 Das Gesetz selbst war und ist richtig - der Playtest
 bestaetigt es nach dem Fix indirekt (gleicher Input, festgenagelte Antwort).
+
+
+## P96 - 29.12.2026: Polaritaetsgesetz auf der Doctrine-Schiene
+
+Zweiter HOTH9-Playtest nach dev.16: Feed ehrlich (feedPosture=eliminate,
+wzPolaritaet=jagt), aber MissionPosture() entschied allein "Terminal auf
+Brett => defend" - der defend-Zeile (blocker +15, aggressive -25) warf die
+Suchdroide in "blocker" gegen das Objekt, das die eigene Seite stuermen
+muss, und goal_stall behauptete Missionsziel-Druck, den die gedruckten
+Regeln verneinen. Neues Core-Gesetz (Doctrine, rein, handgepinnt):
+PolarityGatePosture kehrt die Terminal-Strukturpostur defend NUR bei jagt
+auf hunt (nichts zu bewachen, wenn die Rebellen verteidigen);
+schuetzt/neutral/kein Urteil = bit-identisch (Null-Law); der Ally-Zweig der
+Postur ist ein anderes Faktum und bleibt ungegate (T.-Preisgabe:
+Terminal-Zweig only). GoalKeysSuppressed unterdrueckt bei jagt die
+Kritische-Sektionen-Zielschiene; die Fluchtzonen-Leitung bleibt eigen.
+Nebenbefund: die once-perround Lage-Logzeile feuerte mitten im Deployment
+und druckte halbleere Brett-Zahlen - sie reitet jetzt die erste Aktivierung
+und zeigt, was die Wuerfel wirklich trugen; Forensik postureGate
+terminal->hunt. Fixture p96_polarity_gate.json (11 Cases / 13 Checks),
+Anker: die woertliche HOTH9-Feedzeile durch die echte Verdict-Schicht.
+Kein Canonvektor bewegt.
+
+
+## P97 - 29.12.2026: goal-Druck nur bei Heldenbefund in der Zone
+
+P96-Nebenbefund (Karte t_58b649de): die goal_*-Schluessel zahlten +5 auf
+geminede Kritische-Sektionen-Zonen, ohne je nach Helden zu fragen - der
+dev.16-Log trug goal_eliminate, waehrend zwei Zeilen weiter oben derselbe
+Feed alle vier Helden-Fakten an der Startzone auswies; die Panelzeile
+"Helden werden am Missionsziel vermutet" behauptete eine Beobachtung, die
+niemand gemacht hatte. P96 schwieg nur bei jagt; dieses Gesetz ist
+polaritaetsunabhaengig: HeroBelievedGoalZones haelt eine geminede Zone nur,
+wenn der Praedikat-Layer des Aufrufers einen Helden-FACT-Anker in ihr sieht
+- die Bridge fuettert SectionSpace.HeroSharpAt (das eine P63-Held-Gesetz,
+keine zweite Glauber-Schiene). Null-Law: null-Praedikat (kein
+Glauber-Layer) laesst jede Zone durch, bit-identisch. Die Fluchtzonen-
+Leitung bleibt eigen und ungegate (Wettlauf zum Ausgang ist unter jeder
+Polaritaet und jedem Glauberzustand eine echte Aktion). Panelzeile
+ordCmdGoal reitet den goal_-Schluessel - Stille ohne Schluessel ist
+automatisch, kein UI-Key geaendert. Fixture p97_goal_belief.json (7
+Handverifikations-Vektoren), Anker hoth9_playtest_anchor = der
+Playtest-Bug selbst (Konsolen gemined, Helden-Fakten an der Startzone ->
+goal leer). Kein Canonvektor bewegt.

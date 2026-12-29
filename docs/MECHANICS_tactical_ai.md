@@ -3883,3 +3883,26 @@ durch den rang Rueckkehrer, Auswahl-Gesetze zahlgleich). Fixtures
 attack_window.json + SectionsAttackWindow.cs geloescht (-30 Checks).
 Harness 48084 ALL PASS (48114 - 30 geloeschte, 0 Canon-Faelle verloren),
 Gate ALL PASS, Vollkompil APP 295/TESTS 10 rc=0, taboo 12/12.
+
+
+## P100 - 29.12.2026: Loth-Katze (Elite) Datenfehler behoben (T.-Playtest-Meldung nach v1.0.11)
+
+Ausloeser: T. mit Kartenfoto + Screenshot (Mission "Kenne deinen Feind"/HOTH11):
+"Der Blitz macht 2 Schaden und nicht einen wie in der App angezeigt."
+Befund: CardData-Raw-Lane DG061 surges = "{B}: +2 {H}" (korrekt, gedrucktes
++2). Das Laufzeit-Autoritaets-Sprach-Overlay (Karte-Ueberschreib-Gesetz
+M13f: Overlay gewinnt ueber CardData) schrieb fuer DG061 "{B}: +1 {H}" -
+Kopie-Fehler von der Basis-Karte DG060 (deren +1 ist korrekt). 7 der 11
+Stores waren falsch (Br De En Hu Nl No Ru), 4 Stores trugen das gedruckte
++2 (Es Fr It Pl) - der interne Widerspruch ist der Daten-Beweis fuer +2.
+Wirkung: App-Zeile "1) : +1" UND Bedrohungs-/Schadensrechnung mit +1
+(Overlay-Lane ist Runtime-Wahrheit fuer beides). Fix: genau eine Zeile pro
+Store, nur im DG061-Block (Block-Anker naechste '"id": "DG0'-Zeile),
+DG060-Block ausdruecklich unberuehrt, Parse-Beweis je Datei (Fabrik-
+Trailing-Commas fuer den Beweis entfernt), 11/11 Stores zeigen danach +2.
+Harness 48084 zahlgleich ALL PASS (Canon haengt an der Raw-Lane, nicht am
+Overlay), Gate rc=0, Vollkompil APP 295/TESTS 10 rc=0, taboo 12/12.
+Stamp v1.0.12-dev.1 (erster Dev-Hop nach dem Release-Akt, beide Zeilen).
+Lehre: Overlay-Pflege muss Basis- und Elite-Karte als VERSCHIEDENE Zeilen
+behandeln - Copy-Paste vom Basis-Block auf den Elite-Block ist genau die
+M13f-Falle, die dieses Gesetz schon einmal dokumentiert hat.

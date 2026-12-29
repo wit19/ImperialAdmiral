@@ -176,6 +176,16 @@ namespace TacticalAI.Core
             // (campaign expansion code); the posture law reads it. Absent = 0
             // = the legacy reading (attack verbs belong to the enemy).
             "objectiveForEmpire",
+            // P94/P95 (playtest-lesson 29.12., HOTH9 log): MissionStart
+            // carries missionRules (printed briefing material) and
+            // objectiveEnglish (authored English objective line). BOTH
+            // shipped registered-nowhere at first - Validate threw, the
+            // poll isolated the error and the WHOLE MissionStart/Objective
+            // Change event died: polarity read neutral, the feed went blind,
+            // blockers formed at the objective. Same failure class as the
+            // Player-22 "critical" lesson two paragraphs below. New key =
+            // register here AND ship a fixture case that carries it.
+            "missionRules", "objectiveEnglish",
             // Player-19: the group's DISPLAY NAME on Spawn (the same name the
             // table reads on the deployment card - public). The designation
             // law needs it to catch name collisions (Ivan Talos / Verena

@@ -2180,6 +2180,44 @@
     "seq": 1,
     "threat": 0
    }
+  },
+  {
+   "name": "p95_vocab_hoth9",
+   "_comment": "Playtest guard 29.12. (HOTH9 De-log): MissionStart and ObjectiveChange carrying missionRules + objectiveEnglish must pass Validate (both keys died unregistered in dev.13/15 - poll threw, whole events died, polarity went blind, blockers formed at the objective) and the law must read jagt: posture=eliminate.",
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Verteidigt die Sicherheitskonsolen. Konsolen online: 3/3",
+      "objectiveEnglish": "Defend the security consoles. Consoles online: 3/3",
+      "missionRules": "The Rebels win when all consoles have been switched online and the escape shuttle has reached the map edge. The Imperials win when all Rebel figures are wounded.",
+      "objectiveForEmpire": 0,
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "p95-vocab-mission",
+      "missionType": "Story"
+     }
+    },
+    {
+     "kind": "ObjectiveChange",
+     "round": 4,
+     "payload": {
+      "objective": "Verteidigt die Sicherheitskonsolen. Konsolen online: 2/3",
+      "objectiveEnglish": "Defend the security consoles. Consoles online: 2/3"
+     }
+    }
+   ],
+   "expect": {
+    "canon": "mission=vector|p95_vocab_hoth9\nround=4\nposture=eliminate\nobjective=Verteidigt die Sicherheitskonsolen. Konsolen online: 2/3\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=2\n",
+    "hash": "4ca0c8992558876092e31d8480ed8d7a8deb8f7af280c7c9813e492c5bae0fb0",
+    "objective": "Verteidigt die Sicherheitskonsolen. Konsolen online: 2/3",
+    "objective_actor": "",
+    "posture": "eliminate",
+    "round": 4,
+    "seq": 2,
+    "threat": 0
+   }
   }
  ]
 }

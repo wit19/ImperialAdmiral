@@ -3734,3 +3734,28 @@ trafen - einen Altfehler, den P95 mit behebt); Anzeige, Klartextfeld und
 Namensabgleich bleiben Spielersprache, der Zaehlersuffix bleibt lokal (das
 Gesetz liest den Verbsatz). Kein Canonvektor traegt objectiveEnglish ->
 alle Replays fallen auf die alte Lesart zurueck, Harness 48073 bitgleich.
+
+
+## P95b - 29.12.2026: Playtest HOTH9 - die Wortliste frisst das neue Feld (mein Fehler, dokumentiert)
+
+Der deutsche Playtest zeigte Blockierer-Doktrin und "Helden am Objekt" statt
+jagt. Ursache nicht das Gesetz, sondern der Kanal: P94 und P95 hatten zwei
+neue Payload-Keys (missionRules, objectiveEnglish) erzeugt, aber NICHT in
+WorldEventFeed.PayloadKeys registriert. Validate warf, der Poll isolierte
+den Fehler, und MissionStart sowie ObjectiveChange starben COMPLETE - das
+Gesetz sah weder Regeln noch Objekt, fiel auf neutral, die neutral-Schiene
+vermutet Helden am Missionsobjekt, die Truppen stellten sich als
+Blockierer am Objekt auf. Die
+Player-22-Lehre steht wortwoertlich in derselben Datei: neuer key = hier
+registrieren UND Fixture-Fall, der den key durch Validate traegt. Der
+Guard fehlte, weil die Zweit-Engine-Fixtures die keys nie trugen - die
+48073-Paritaet prüfte nur die alte Payload-Form.
+
+Behoben: beide keys registriert; Fixture-Fall p95_vocab_hoth9 spielt den
+Playtest nach (objektivdeutsch, englisches Gesetz, Regeltext,
+posture=eliminate festgenagelt) - ohne Registrierung faellt
+jetzt die Harness. Damit gesichert: Harness 48083 ALL PASS, Gate ALL PASS, Vollkompil
+APP 295/TESTS 10 ---
+
+Das Gesetz selbst war und ist richtig - der Playtest
+bestaetigt es nach dem Fix indirekt (gleicher Input, festgenagelte Antwort).

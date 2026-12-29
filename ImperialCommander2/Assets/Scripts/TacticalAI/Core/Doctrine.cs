@@ -310,6 +310,38 @@ namespace TacticalAI.Core
             return "hunt";
         }
 
+        /// P96 (T.-Ruling 29.12., Playtest 'Weisses Rauschen' dev.16-Log):
+        /// the POLARITY LAW rides the doctrine lane. A board terminal says
+        /// only that a terminal EXISTS - the printed mission directive says
+        /// WHOSE object it is. While WachzonePolarity says "jagt" (the
+        /// Rebels defend the object / the Imperium storms it), there is
+        /// nothing to defend and nothing to block: the structural
+        /// "defend" posture is wrong no matter how many terminals sit on
+        /// the map, and the mission runs hunt. "schuetzt" (the Imperium
+        /// itself defends) and "neutral"/unknown (Null-Law) keep the
+        /// structural posture bit-identical. Pure function of public,
+        /// already-parsed facts; the Ally-priority branch of the bridge's
+        /// MissionPosture is a DIFFERENT fact and stays ungated.
+        public static string PolarityGatePosture(string structuralPosture,
+                                                 string polarityVerdict)
+        {
+            if (structuralPosture == "defend" && polarityVerdict == "jagt")
+                return "hunt";
+            return structuralPosture;
+        }
+
+        /// P96 part 2 (T.-Ruling 29.12.): on a jagt mission the Rebels have
+        /// no action to perform AT their own objective - the goal-pressure
+        /// flag (goal_* LAGE keys and the honest "Helden werden am
+        /// Missionsziel vermutet" panel line that rides it) must not be
+        /// set. Escape zones ride their own rail (the race to the exit is
+        /// a real action regardless of polarity) and are NOT gated here -
+        /// the caller keeps that leg untouched.
+        public static bool GoalKeysSuppressed(string polarityVerdict)
+        {
+            return polarityVerdict == "jagt";
+        }
+
         // ------------------------------------------------------ selection
         /// Selection — AppView ONLY (type boundary).
         /// P37c (card t_e80246ed, concept §8 W4): the optional

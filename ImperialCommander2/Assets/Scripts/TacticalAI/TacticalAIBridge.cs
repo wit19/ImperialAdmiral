@@ -321,6 +321,12 @@ namespace TacticalAI
         static string _doctrineBase;
         static string _doctrineEffective;
         static bool _phaseShiftAnnounced;
+        // P96 (T. 29.12.): the round's polarity verdict as the SD-ZONES
+        // feed-pull computed it ("jagt"/"schuetzt"/"neutral"/null = no
+        // feed yet). MissionPosture's terminal branch and the LAGE goal
+        // leg consult it - no verdict, no gate (Null-Law).
+        static string _lastWzPolarity;
+        static bool _polarityGateAnnounced;
         // _splitAnnounced REMOVED (T. 02.11, Unity CS0414): the Personas
         // commit fa8597f added it with its session reset but no consumer ever
         // existed - dead state, deleted rather than silenced.
@@ -415,6 +421,8 @@ namespace TacticalAI
             _interiorAnchorsAtBuild = null;
             _doctrineBase = null;
             _doctrineEffective = null;
+            _lastWzPolarity = null;
+            _polarityGateAnnounced = false;
             _patternRoll.Clear();
             _phaseShiftAnnounced = false;
             _guardBandCount = 0;
@@ -762,6 +770,11 @@ namespace TacticalAI
                                 v.LawObjective(), v.ObjectiveForEmpire, v.MissionRules);
                         }
                         catch { }
+                        // P96: the verdict rides the static - the doctrine
+                        // lane (MissionPosture terminal branch, LAGE goal
+                        // leg) consults it. Stays null when the layer threw
+                        // (feed-less legacy shape).
+                        _lastWzPolarity = wzPol;
                         LastWachzoneSections = wzPol == "jagt"
                             ? null : LastCriticalSections;
                         LastSdZones = Tac.SectionConsumers.PlanZones(
@@ -5271,9 +5284,25 @@ namespace TacticalAI
                 // (the player surface carries the Befehl outcome instead;
                 // T. reads Player.log as his forensic explain UI).
                 if (_patternRoll.TryGetValue(groupId, out var rolled))
+                {
+                    // P96: the once-per-round `lage` breadcrumb rides the
+                    // FIRST activated group's roll - after the deployment
+                    // events have ended, so the keys printed here are the
+                    // ones the dice actually ran under (the old spot fired
+                    // inside the catalog build DURING deployment and could
+                    // print half-deployed board numbers). posture= is the
+                    // effective doctrine posture the plan runs.
+                    if (_lageLoggedRound != CurrentRound())
+                    {
+                        _lageLoggedRound = CurrentRound();
+                        Debug.Log("TacticalAIBridge::lage r" + CurrentRound()
+                                  + " posture=" + _doctrineEffective
+                                  + " keys=[" + string.Join(",", _lageKeysRound.ToArray()) + "]");
+                    }
                     Debug.Log("TacticalAIBridge::patternRoll " + groupId +
                               ": " + rolled + " planPosture=" + _doctrineEffective +
                               " lage=[" + string.Join(",", _lageKeysRound.ToArray()) + "]");
+                }
                 // T. 02.11 (request 1): the focus-target reasoning moved
                 // out of the action area into this section - since
                 // CONCEPT_panel_klartext_v2 §3 the Primärziel section below
@@ -5769,7 +5798,27 @@ namespace TacticalAI
                     m.missionProperties.priorityTargetType == Saga.PriorityTargetType.Ally) return "defend";
                 if (m.mapEntities != null)
                     foreach (var e in m.mapEntities)
-                        if (e != null && e.entityType == Saga.EntityType.Terminal) return "defend";
+                        if (e != null && e.entityType == Saga.EntityType.Terminal)
+                        {
+                            // P96 (T.-Ruling 29.12.): the polarity law rides
+                            // the doctrine lane. A terminal only proves an
+                            // object EXISTS; the printed directive says who
+                            // defends it. "jagt" = the Rebels hold the
+                            // object -> the Imperium storms: nothing to
+                            // defend, nothing to block -> hunt. "schuetzt"/
+                            // "neutral"/no-verdict keep the structural
+                            // defend bit-identical (Null-Law).
+                            var gated = Tac.Doctrine.PolarityGatePosture(
+                                "defend", _lastWzPolarity);
+                            if (gated != "defend" && !_polarityGateAnnounced)
+                            {
+                                _polarityGateAnnounced = true;
+                                Debug.Log("TacticalAIBridge::postureGate " +
+                                          "terminal->hunt [wzPolaritaet=" +
+                                          _lastWzPolarity + "]");
+                            }
+                            return gated;
+                        }
                 return "hunt";
             }
             catch (Exception e)
@@ -5942,8 +5991,16 @@ namespace TacticalAI
             // Heroes the ring feed believes at the mission goal (mined
             // critical sections) or inside an escape zone: one row per
             // believed zone, capped at two (+10 cap, concept §2).
+            // P96 (T.-Ruling 29.12.): on a jagt mission the Rebels have no
+            // action AT their own objective - the goal leg from the mined
+            // critical sections does not fire there (its pressure row and
+            // the "Helden werden am Missionsziel vermutet" panel line that
+            // rides it would claim pressure the printed rules deny). The
+            // escape-zone leg stays: the race to the exit is a real action
+            // under every polarity.
             var goal = new HashSet<string>();
-            if (LastCriticalSections != null)
+            if (!Tac.Doctrine.GoalKeysSuppressed(_lastWzPolarity) &&
+                LastCriticalSections != null)
                 foreach (var z in LastCriticalSections) goal.Add(z);
             if (fv.EscapeSections != null)
                 foreach (var z in fv.EscapeSections) goal.Add(z);
@@ -6049,8 +6106,15 @@ namespace TacticalAI
 
         /// Applies the LAGE rows for the round's keys additively (unknown
         /// key -> identity) and records what bent the dice this round - the
-        /// Befehl wording in ExplainFor reads _lageKeysRound, the playtest
-        /// log gets one `lage` line per round.
+        /// Befehl wording in ExplainFor reads _lageKeysRound.
+        /// P96 (T. 29.12.): the once-per-round `lage` breadcrumb MOVED out
+        /// of here to the activation-side patternRoll block. This method
+        /// first ran inside the catalog classification DURING the
+        /// deployment events - the line then printed half-deployed board
+        /// numbers (dev.16 HOTH9 r1: against_stall from 1 deployed group,
+        /// though every actual dice roll of that round re-computed WITHOUT
+        /// it). The printed line now shows the keys the first activated
+        /// group's dice really ran under.
         static Dictionary<string, int> ApplyLageRows(Tac.PatternWeightTable tbl,
                                                      Dictionary<string, int> dist,
                                                      string posture)
@@ -6058,13 +6122,6 @@ namespace TacticalAI
             var keys = LageKeys(posture);
             _lageKeysRound = keys;
             if (keys.Count == 0) return dist;
-            if (_lageLoggedRound != CurrentRound())
-            {
-                _lageLoggedRound = CurrentRound();
-                Debug.Log("TacticalAIBridge::lage r" + CurrentRound()
-                          + " posture=" + posture
-                          + " keys=[" + string.Join(",", keys.ToArray()) + "]");
-            }
             foreach (var k in keys)
             {
                 var row = tbl.LageRow(k);

@@ -1,0 +1,23 @@
+{
+ "_comment": "P96 (T. ruling 29.12., Playtest 'Weisses Rauschen' dev.16 log: HOTH9 ran planPosture=defend on the terminal heuristic while feedPosture=eliminate and wzPolaritaet=jagt - the doctrine layer ignored the polarity law and rolled blocker at the rebel-defended consoles). Hand-pinned vectors for the two Core seam functions Doctrine.PolarityGatePosture and Doctrine.GoalKeysSuppressed. Law: a board terminal only proves an object EXISTS; the printed directive says WHOSE object it is - jagt (rebels defend / imperium storms) flips the structural defend to hunt and suppresses the critical-section goal leg; schuetzt and neutral/absent verdicts keep the structural posture bit-identical (Null-Law). The Ally-priority branch of MissionPosture is a different fact and is NOT gated by this seam. The hoth9_anchor case walks the REAL verdict layer over the literal playtest feed line (mirrors the p95_vocab_hoth9 posture=eliminate pin) and demands the doctrine posture that follows from it.",
+ "gate_cases": [
+  { "name": "defend_jagt_hunt", "structural": "defend", "verdict": "jagt", "expect": "hunt" },
+  { "name": "defend_schuetzt_stays", "structural": "defend", "verdict": "schuetzt", "expect": "defend" },
+  { "name": "defend_neutral_stays", "structural": "defend", "verdict": "neutral", "expect": "defend" },
+  { "name": "defend_empty_verdict_stays", "structural": "defend", "verdict": "", "expect": "defend" },
+  { "name": "defend_null_verdict_stays", "structural": "defend", "expect": "defend" },
+  { "name": "hunt_jagt_unchanged", "structural": "hunt", "verdict": "jagt", "expect": "hunt" },
+  { "name": "hunt_neutral_unchanged", "structural": "hunt", "verdict": "neutral", "expect": "hunt" }
+ ],
+ "goal_cases": [
+  { "name": "goal_jagt_suppressed", "verdict": "jagt", "expect": true },
+  { "name": "goal_schuetzt_allowed", "verdict": "schuetzt", "expect": false },
+  { "name": "goal_neutral_allowed", "verdict": "neutral", "expect": false },
+  { "name": "goal_null_allowed", "expect": false }
+ ],
+ "hoth9_anchor": {
+  "objective": "Verteidigt die Sicherheitskonsolen. Konsolen online: 0/3",
+  "expect_verdict": "jagt",
+  "expect_posture": "hunt"
+ }
+}

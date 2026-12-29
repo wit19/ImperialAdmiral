@@ -132,6 +132,7 @@ namespace TacticalAiHarness
             Run("hero_profiles.json", SecHeroProfiles);
             Run("hero_w.json", SecHeroW);
             Run("world_feed.json", SecWorldFeed);
+            Run("p96_polarity_gate.json", SecPolarityGate);    // P96 (T.-Ruling 29.12., Playtest 'Weisses Rauschen' dev.16-Log): Polaritaetsgesetz auf der Doctrine-Schiene - jagt kehrt die Terminal-Strukturpostur defend auf hunt und unterdrueckt die goal-Kritische-Sektionen-Leitung; schuetzt/neutral/kein Urteil = Strukturpostur bit-identisch (Null-Law); Anker: die wörtliche HOTH9-Feedzeile durch die echte Verdict-Schicht
             Run("overlord_focus.json", SecOverlordFocus);
             Run("strain_budget.json", SecStrainBudget);
             Run("keyword_rules.json", SecKeywordRules);

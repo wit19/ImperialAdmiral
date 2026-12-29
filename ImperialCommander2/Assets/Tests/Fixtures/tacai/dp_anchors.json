@@ -1,7 +1,7 @@
 {
  "_meta": {
   "file": "dp_anchors.json",
-  "law": "M14c P25-C2 (card t_15ea0fba): DP ranked choice with mission-objective anchors. Expect blocks generated INDEPENDENTLY by tools/gen_dp_anchor_fixture.py (Python mirror of the Core law), same discipline as sim-exported vectors; seed-hash tie chain unchanged (TieKey -> name -> guid). Empire11 data pin (informant GUID + section) runs against the SHIPPED table file, zero fixtures, inside the harness. playtest-20.12 (HOTH7 DP finding): anchor_live_cases pins the per-row liveWhen polarity (completion-by-activation stations ride while NOT active; every legacy row keeps the momentary law)."
+  "law": "M14c P25-C2 (card t_15ea0fba): DP ranked choice with mission-objective anchors. Expect blocks generated INDEPENDENTLY by tools/gen_dp_anchor_fixture.py (Python mirror of the Core law), same discipline as sim-exported vectors; seed-hash tie chain unchanged (TieKey -> name -> guid). Empire11 data pin (informant GUID + section) runs against the SHIPPED table file, zero fixtures, inside the harness. playtest-20.12 (HOTH7 DP finding): anchor_live_cases pins the per-row liveWhen polarity (completion-by-activation stations ride while NOT active; every legacy row keeps the momentary law). P101 (29.12., HOTH11 'Know Your Enemy' playtest, T.): printed-entrance class 'always' - a visible door whose authored text names a hidden objective anchors from round one at the door position; the shipped HOTH11 table + door rows are pinned against the SHIPPED files (zero fixtures)."
  },
  "rank_cases": [
   {
@@ -575,6 +575,70 @@
       "100,200",
       "11111111-1111-1111-1111-111111111111",
       "pending"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "always_pending",
+   "note": "P101 printed-entrance law (T. 29.12., HOTH11): a closed door still anchors - always polarity, entity NOT active -> live",
+   "liveWhen": "always",
+   "isActive": false,
+   "expect": true
+  },
+  {
+   "name": "always_open",
+   "note": "always polarity is phase-blind: open door -> live too",
+   "liveWhen": "always",
+   "isActive": true,
+   "expect": true
+  },
+  {
+   "name": "parse_always_value",
+   "note": "the shipped column value 'always' parses as the always class (not the fail-open active default)",
+   "file": "HOTHX.json",
+   "expectCount": 1,
+   "expectLiveWhen": "always",
+   "table": {
+    "columns": [
+     "missionFile",
+     "entityGuid",
+     "entityPosition",
+     "sectionGuid",
+     "liveWhen"
+    ],
+    "rows": [
+     [
+      "HOTHX.json",
+      "aaaaaaaa-bbbb-cccc-dddd-3",
+      "1020,1000",
+      "11111111-1111-1111-1111-111111111111",
+      "always"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "parse_always_case",
+   "note": "value match is OrdinalIgnoreCase like the inactive column",
+   "file": "HOTHX.json",
+   "expectCount": 1,
+   "expectLiveWhen": "always",
+   "table": {
+    "columns": [
+     "missionFile",
+     "entityGuid",
+     "entityPosition",
+     "sectionGuid",
+     "liveWhen"
+    ],
+    "rows": [
+     [
+      "HOTHX.json",
+      "aaaaaaaa-bbbb-cccc-dddd-4",
+      "10,20",
+      "11111111-1111-1111-1111-111111111111",
+      "ALWAYS"
      ]
     ]
    }

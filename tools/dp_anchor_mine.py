@@ -127,7 +127,11 @@ META = {
              "action types subset of {3,15,17} with a ModifyVariable - flips "
              "its isActive to true and never to false), so the anchor rides "
              "while the entity is NOT active; 'active' = the shipped momentary "
-             "law (anchor while isActive). P37a adds the dutyAnchors section "
+             "law (anchor while isActive). P101 (T. 29.12., HOTH11 playtest) "
+             "adds 'always': a VISIBLE type-6 door whose authored theText "
+             "names a hidden objective anchors from round one at the DOOR "
+             "position (printed entrance, public geometry - never the hidden "
+             "token coordinate). P37a adds the dutyAnchors section "
              "(same document, own columns): per duty mission the mined "
              "targetField/markerToken anchors of the fourth mechanical rule, "
              "data-exists re-resolved - a separate channel, never mixed into "
@@ -177,6 +181,8 @@ def main():
             fail("%s: not a mission object" % mfile)
         ents = {str(e.get("GUID", "")).lower(): e
                 for e in mission.get("mapEntities", []) if isinstance(e, dict)}
+        door_emitted = set()   # P101: at most one entrance row per door
+        door_rows = []
         for guid, etype, section in hits:
             e = ents.get(guid)
             if e is None:
@@ -188,7 +194,43 @@ def main():
             if live_sec != section.lower():
                 fail("%s: table section %s != live mapSectionOwner %s for %s"
                      % (mfile, section, live_sec, guid))
-            rows.append([mfile, guid, pos, live_sec, live_when(mission, guid)])
+            when = live_when(mission, guid)
+            rows.append([mfile, guid, pos, live_sec, when])
+            # P101 printed-entrance law (T. 29.12., HOTH11 "Know Your
+            # Enemy" playtest): if the objective is a HIDDEN token (active
+            # polarity, authored isActive == false - the phase law keeps it
+            # silent until discovery), the mission's OWN door prose anchors
+            # the deployment from round one: a VISIBLE type-6 door whose
+            # authored theText names the objective ("... where Ivan Talos
+            # is ...") gets its own row with liveWhen "always". Public
+            # geometry only - the door sits on the board, no hidden token
+            # coordinate is ever used before the phase law allows it.
+            # Mention by name, never by bare proximity (calibration
+            # 29.12.: proximity would anchor 197 rows incl. BESPIN clue
+            # hunts with meaningless "nearest door"; the mention rule
+            # fires on 7 doors in 4 missions, each a printed entrance).
+            if when == "active" and \
+                    (e.get("entityProperties") or {}).get("isActive") is False:
+                obj_name = str(e.get("name") or "").strip()
+                if len(obj_name) >= 4:
+                    for de in mission.get("mapEntities", []):
+                        if not isinstance(de, dict) or de.get("entityType") != 6:
+                            continue
+                        dkey = str(de.get("GUID", "")).lower()
+                        if dkey in door_emitted:
+                            continue
+                        dtext = ((de.get("entityProperties") or {})
+                                 .get("theText") or "")
+                        if obj_name.lower() not in dtext.lower():
+                            continue
+                        dpos = de.get("entityPosition")
+                        if not isinstance(dpos, str) or "," not in dpos:
+                            continue
+                        door_emitted.add(dkey)
+                        door_rows.append([mfile, dkey, dpos,
+                                          str(de.get("mapSectionOwner", "")).lower(),
+                                          "always"])
+        rows += door_rows
 
     rows.sort(key=lambda r: (r[0].lower(), r[1]))
 

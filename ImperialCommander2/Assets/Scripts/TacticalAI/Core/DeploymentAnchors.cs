@@ -237,14 +237,21 @@ namespace TacticalAI.Core
                 double x, y;
                 if (!TryPosition(pos, out x, out y)) continue;    // unreadable position: absent
                 // playtest-20.12 polarity column: OPTIONAL (a row without the
-                // cell exists), only the exact value "inactive" flips; any
-                // other value reads as the legacy "active" (fail-open into
-                // the shipped momentary law).
+                // cell exists), only the exact values flip - "inactive"
+                // (completion-by-activation) and "always" (P101 printed
+                // entrance law, T. 29.12.: the visible door the briefing
+                // names anchors from round one, no phase truth). Any other
+                // value reads as the legacy "active" (fail-open into the
+                // shipped momentary law).
                 var liveWhen = "active";
-                if (iLive >= 0 && cells.Count > iLive &&
-                    string.Equals((Json.AsStr(cells[iLive]) ?? "").Trim(),
-                                  "inactive", StringComparison.OrdinalIgnoreCase))
-                    liveWhen = "inactive";
+                if (iLive >= 0 && cells.Count > iLive)
+                {
+                    var cell = (Json.AsStr(cells[iLive]) ?? "").Trim();
+                    if (string.Equals(cell, "inactive", StringComparison.OrdinalIgnoreCase))
+                        liveWhen = "inactive";
+                    else if (string.Equals(cell, "always", StringComparison.OrdinalIgnoreCase))
+                        liveWhen = "always";
+                }
                 list.Add(new DeployAnchor { EntityGuid = guid, SectionGuid = sec, X = x, Y = y,
                     LiveWhen = liveWhen });
             }
@@ -260,6 +267,12 @@ namespace TacticalAI.Core
         /// Harness-pinned: dp_anchors.json anchor_live_cases.</summary>
         public static bool AnchorLive(string liveWhen, bool isActiveNow)
         {
+            // P101 (T. 29.12., HOTH11 "Know Your Enemy" playtest): the
+            // printed-entrance class - a VISIBLE door the mission brief
+            // names as the way to the objective anchors its deployment
+            // regardless of the door's own open/closed flag. Public
+            // geometry, no hidden coordinate.
+            if (liveWhen == "always") return true;
             return liveWhen == "inactive" ? !isActiveNow : isActiveNow;
         }
 

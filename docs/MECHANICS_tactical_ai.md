@@ -3906,3 +3906,51 @@ Stamp v1.0.12-dev.1 (erster Dev-Hop nach dem Release-Akt, beide Zeilen).
 Lehre: Overlay-Pflege muss Basis- und Elite-Karte als VERSCHIEDENE Zeilen
 behandeln - Copy-Paste vom Basis-Block auf den Elite-Block ist genau die
 M13f-Falle, die dieses Gesetz schon einmal dokumentiert hat.
+
+
+## P101 Landen am gedruckten Eingang (29.12.2026 nach HOTH11-Playtest 'Kenne deinen Feind')
+
+Der Playtest: Runde-2-Aufstellung HOTH11, die AI nimmt DP 'links', obwohl alle
+Rebellen zwingend durch die Tuer zum Kommandozentrum müssen. Ursache: Ivan Talos
+startet versteckt (authored isActive=false, Aufdeckung per Tuer-Interaktion), die
+DP-Anker-Law (M14c P25-C2) sieht das Ziel erst NACH der Aufdeckung — der
+Zeitpunkt, an dem Abfangen zu spaet ist.
+
+Drittes liveWhen 'always' (DeploymentAnchors.AnchorLive, phasenblind true;
+unbekannte Spaltenwerte bleiben Fail-open 'active' — alter Fallback unveraendert).
+Kern-Verbraucher unveraendert: LoadAnchors ruft pro Tabellen-Eintrag genau einmal
+AnchorLive — die always-Zeile lebt immer, die hidden-Zeile behaelt ihr P20-Moment
+(Aufdeckungs-Moment bleibt Gesetz fuer die Token-Position selbst).
+
+Miner-Regel (tools/dp_anchor_mine.py): eigene Tuer-Zeile nur wenn (a) Ziel
+active-Polaritaet traegt UND authored isActive=false (startversteckt), (b) ein
+SICHTBARER type-6-Door dieselbe Mission bewohnt, (c) der authored theText der Tuer
+den Ziel-Namen nennt (>=4 Zeichen, lower-contains). Nennung, nie Naehe:
+Kalibrierlauf 29.12. — Naehe-Anker (40mm) haette 197 Zeilen in 33 Missionen
+gesetzt, darunter BESPIN25/28/30 Hinweisjagden mit inhaltleerer 'naechste Tuer'-
+Setzung (die dort benannten Rebellen-Namen sind HINWEIS-Kandidaten, keine
+Aufenthalts-Koordinaten); die Nennungsregel liefert 7 Tueren in 4 Missionen
+(HOTH11, OTHER13 x3, OTHER27 x2, TWIN5), jede eine gedruckte Tuer, deren Text das
+Ziel wörtlich nennt; Distanz-Screen gegen die Naehe-Schein-Treffer: real 16-26 mm,
+Schein 168-399 mm. Miner liest dafuer die LEBENDEN objectiveTriggers statt der
+Tabellen-Kopie (Kolumne liveWhen ist 20.12-Abschrift, S.3646 caveat gilt weiter);
+Nebenbefund OTHER13: authored isActive=true traegt das P20-Ziel, aber das
+Trigger-Skript feuert isCompleted beim Schalter-Flip — completion-by-activation,
+die Zeile bleibt 'inactive' (P20-Kanon), und die Tuer-Zeile kommt wegen (a) nie.
+
+Daten: 598->605 Zeilen, Diff-Beweis = reine Plus-Zeilen + eine META-notiz-Zeile,
+0 bestehende Bestellungen veraendert. HOTH11: 1->2 Zeilen (Talos active, Door 1
+1020,1000 immer, Sektion identisch zum gruenen DP).
+
+Pins: 4 Fixture-Faelle anchor_live_cases (8->12: always phasenblind pending+open;
+parse 'always'; parse 'ALWAYS' case-insensitive) + 8 Shipped-Pins shipped.hoth11.*
+(rowCount 2, Tuer-Zeile da, Pos+Y+Sektion, Tuer-GUID auf der ECHTEN Missionskarte
+[data-exists-Law], hidden-Zeile bleibt active). WIKI-Kapitel 'The briefing's door
+is a target too (December 29)' unter Laws of deployment (Digest 41 Laws).
+
+Harness 48098 ALL PASS (48084 zahlgleich + 14), Gate ALL PASS, Vollkompil APP
+295/TESTS 10 rc=0, taboo 12/12. Stamp v1.0.12-dev.2 (beide Zeilen).
+Lehre: Anker-Laws duerfen keine Positions-Fakten vor ihrer Freigabe-Leitung
+lesen — der Ausgangspunkt des Rebellen ist oeffentlich (die Tuer steht auf dem
+Brett), das Versteck nicht; die Nennung im Missionstext macht die Tuer zum
+oeffentlichen Ziel-Anker, ohne das Versteck zu leaken.

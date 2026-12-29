@@ -164,6 +164,38 @@ namespace TacticalAiHarness
                         Check("shipped.missionSection", START_SEC, Json.AsStr(ent["mapSectionOwner"]));
                     }
                 }
+
+                // P101 (T. 29.12., HOTH11 "Know Your Enemy" playtest): the
+                // printed-entrance class against the SHIPPED files. The
+                // mined Talos row stays the authored momentary row; exactly
+                // one 'always' door row (the Door 1 the briefing names)
+                // rides next to it, and its GUID must exist on the live
+                // mission map (data-exists law).
+                var hoth11 = DeploymentAnchors.RowsForMission(root, "HOTH11.json");
+                Check("shipped.hoth11.rowCount", 2L, (long)hoth11.Count);
+                var doorRow = hoth11.FirstOrDefault(r => r.LiveWhen == "always");
+                Check("shipped.hoth11.doorRowExists", true, doorRow != null);
+                if (doorRow != null)
+                {
+                    Check("shipped.hoth11.doorPos", 1020.0, doorRow.X);
+                    Check("shipped.hoth11.doorPosY", 1000.0, doorRow.Y);
+                    Check("shipped.hoth11.doorSection", START_SEC, doorRow.SectionGuid);
+                    var hothMission = RepoFile("Resources", "SagaMissions", "Hoth", "HOTH11.json");
+                    Check("shipped.hoth11.missionFileExists", true, hothMission != null);
+                    if (hothMission != null)
+                    {
+                        var hm = Json.AsDict(Json.Parse(File.ReadAllText(hothMission)));
+                        var dent = Json.AsList(hm["mapEntities"])
+                            .Select(x => Json.AsDict(x))
+                            .FirstOrDefault(e => string.Equals(Json.AsStr(e["GUID"]),
+                                           doorRow.EntityGuid, StringComparison.OrdinalIgnoreCase));
+                        Check("shipped.hoth11.doorOnLiveMap", true, dent != null);
+                    }
+                }
+                // the hidden objective row itself keeps the momentary law
+                Check("shipped.hoth11.tokenRowPolarity", "active",
+                      hoth11.FirstOrDefault(r => r.LiveWhen == "active") != null
+                          ? "active" : "missing");
             }
 
             // ---------------- playtest-20.12 anchor polarity (HOTH7 DP law)

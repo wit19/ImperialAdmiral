@@ -1,0 +1,12 @@
+{
+  "_comment": "P98 (T. clarify ruling 29.12., card t_da6c3cc9, follow-up to P97): tier 2 of the goal rail - DOSIERED pressure on the 40% belief line. Doctrine.SuspectGoalZones keeps a mined critical section that holds an unresolved multi-entry deploy CANDIDATE (bridge: SectionSpace.HeroDeployCandidateAt - some hero's printed entry-set lists the zone AND that hero has no fact anchor yet) but no hero FACT (sharp predicate = HeroSharpAt). Null-Law twice over: null sharp predicate or null candidate predicate -> EMPTY (the fact tier already runs ungated without a belief layer, so every feed-less board stays bit-identical). A sharply believed zone belongs to the fact tier (excluded - the caller pays goal_<p> +5, suspect pays +2). VECTOR DISCIPLINE: all relations hand-pinned.",
+  "suspect_cases": [
+    { "name": "candidate_fires",        "zones": ["C1"],           "sharp": [],           "cand": ["C1"],            "expect": ["C1"] },
+    { "name": "fact_beats_suspect",     "zones": ["C1"],           "sharp": ["C1"],       "cand": ["C1"],            "expect": [] },
+    { "name": "candidate_elsewhere",    "zones": ["C1"],           "sharp": [],           "cand": ["X9"],            "expect": [] },
+    { "name": "multi_zone_mixed",       "zones": ["C1", "C2"],     "sharp": ["C2"],       "cand": ["C1", "C2"],      "expect": ["C1"] },
+    { "name": "nulllaw_no_belief_layer","zones": ["C1"],           "sharp": null,         "cand": ["C1"],            "expect": [] },
+    { "name": "nulllaw_no_candidate",   "zones": ["C1"],           "sharp": [],           "cand": null,              "expect": [] },
+    { "name": "zones_absent",           "zones": null,             "sharp": [],           "cand": ["C1"],            "expect": [] }
+  ]
+}

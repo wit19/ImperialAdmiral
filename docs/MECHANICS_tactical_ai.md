@@ -3803,3 +3803,30 @@ automatisch, kein UI-Key geaendert. Fixture p97_goal_belief.json (7
 Handverifikations-Vektoren), Anker hoth9_playtest_anchor = der
 Playtest-Bug selbst (Konsolen gemined, Helden-Fakten an der Startzone ->
 goal leer). Kein Canonvektor bewegt.
+
+
+## P98 - 29.12.2026: goal-Druck dosiert nach Glaubenslinie (Multi-Entry-Kandidaten)
+
+T.-Einwand gegen P97: "wenn ein Held deployt wird, dann ignorierst du seine
+Position?" - Nein fuer Einzel-Entry (deploy-fakt ist Fakt-Anker, goal-Key
+feuer ab Runde 1), ja fuer den engen Rand MULTI-Entry: die gedruckte
+Anweisung "die HAELFTE der Helden hier" x2 liefert pro Held nur eine MENGE
+moeglicher Sektionen, keine Einzel-Behauptung, bis der erste Ring-Befund
+die Paarung aufloest (P63-Disziplin: die KI liest nie Koordinaten). Ist
+eine Kandidatenzone das Missionsziel, schwieg das P97-Gate. T.-Wahl per
+clarify-Frage: DOSIERT nach der vorhandenen 40%-Glaubenslinie, nicht Voll
+und nicht stumm. Neues Core-Gesetz (Doctrine, rein, handgepinnt):
+SuspectGoalZones - Zone mit ungeklaertem Multi-Entry-Kandidat
+(SectionSpace.HeroDeployCandidateAt: Menge >1, Held ohne jeden FACT-Anker;
+erste Sichtung toetet die Kandidatur - dieselbe Ledger-Wahrheit, keine
+zweite Glauber-Schiene) und ohne scharfen FACT zahlt suspect_<p> +2 statt
++5; scharfe Fakten zahlen zuerst, die Zwei-Zonen-Kappe ist geteilt; Null-
+Law doppeltes (null-Praedikat = leer). Panel: Moeglichkeits-Zeile
+ordCmdGoalSuspect neu in 11 Stores (En fleet-gesetzlich byte-exakt in 10,
+De uebersetzt; schweigt, wo die Fakten-Zeile spricht), Fakten-Zeile
+ordCmdGoal auf die Fakten-Stufe gehoben ("Am Missionsziel wurden Helden
+eingesetzt oder gesichtet" - deploy-fakt ist ein Fakt). Disclosed
+Canon-Zeilenbewegung: lage_key_count-Pin 12->15 (genau die drei
+suspect-Zeilen; jede Alt-Zeile bit-identisch, kein Konsumenten-Vektor
+bewegt). Harness 48114 ALL PASS (48103 zahlgleich + 7), Gate ALL PASS,
+Vollkompil APP 295/TESTS 10 rc=0.

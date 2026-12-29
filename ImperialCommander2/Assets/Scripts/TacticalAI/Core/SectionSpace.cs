@@ -288,6 +288,28 @@ namespace TacticalAI.Core
             return false;
         }
 
+        /// P98 (card t_da6c3cc9, T. clarify ruling 29.12.): an UNRESOLVED
+        /// deployment candidate - some hero's multi-entry set (printed
+        /// "HALF of the heroes here" x2) still lists this section AND that
+        /// hero has no fact anchor yet. The first real observation resolves
+        /// the pairing (the hero stands at his anchor, his candidate set
+        /// stops claiming), so a sighting kills this claim - exactly the
+        /// P63 discipline, no second belief rail. Table knowledge from the
+        /// printed entry fields, never a coordinate.
+        public bool HeroDeployCandidateAt(string section)
+        {
+            if (string.IsNullOrEmpty(section)) return false;
+            foreach (var kv in _heroEntrySet)
+            {
+                if (kv.Value.Count < 2) continue;             // single entry = fact anchor
+                string had;
+                _heroInSection.TryGetValue(kv.Key, out had);
+                if (!string.IsNullOrEmpty(had)) continue;     // sighted: pairing resolved
+                if (kv.Value.Contains(section)) return true;
+            }
+            return false;
+        }
+
         public string HeroInSection(string hero)
         {
             string s;

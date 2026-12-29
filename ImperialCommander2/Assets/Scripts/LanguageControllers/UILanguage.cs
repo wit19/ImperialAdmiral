@@ -251,7 +251,7 @@ public class UITacticalAI
 	              ordCmdLabelProtect;
 	public string ordCmdWhyHunt, ordCmdWhyHuntEnd, ordCmdWhyStall,
 	              ordCmdWhyStallEnd, ordCmdWhyProtect, ordCmdWhyProtectEnd;
-	public string ordCmdFavor, ordCmdAgainst, ordCmdGoal;
+	public string ordCmdFavor, ordCmdAgainst, ordCmdGoal, ordCmdGoalSuspect;
 	// role clause when the rolled group pattern reads defensive while the
 	// round direction is the attack (T. Nexu screenshot 25.12.: "Blockierer"
 	// + "Befehl: Angriff" reads as a contradiction without it).

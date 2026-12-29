@@ -6016,11 +6016,32 @@ namespace TacticalAI
             }
             if (fv.EscapeSections != null)
                 foreach (var z in fv.EscapeSections) goal.Add(z);
-            if (goal.Count > 0 && LastSdZones != null &&
+            // P98 (card t_da6c3cc9, T. clarify ruling 29.12.): tier 2 - an
+            // UNRESOLVED multi-entry deployment names candidate sections
+            // from the printed entry fields; where a candidate is a mined
+            // critical section and no hero FACT stands there, the goal
+            // pressure pays dosiert on the 40% belief line (suspect_<p>,
+            // +2 row) and the panel line becomes a possibility. Sharp
+            // facts pay first (goal_<p>, +5); the two-zone cap is SHARED.
+            // The first ring sighting resolves the pairing and kills the
+            // suspect (SectionSpace.HeroDeployCandidateAt) - same ledger,
+            // no second belief rail. No belief layer = no suspects at all
+            // (Null-Law: the fact tier already runs ungated there).
+            var suspect = new HashSet<string>();
+            if (!Tac.Doctrine.GoalKeysSuppressed(_lastWzPolarity) &&
+                LastCriticalSections != null && LastSectionSpace != null)
+                foreach (var z in Tac.Doctrine.SuspectGoalZones(
+                    LastCriticalSections,
+                    zz => LastSectionSpace.HeroSharpAt(zz),
+                    zz => LastSectionSpace.HeroDeployCandidateAt(zz)))
+                    if (!goal.Contains(z)) suspect.Add(z);
+            if ((goal.Count > 0 || suspect.Count > 0) && LastSdZones != null &&
                 LastSdZones.RingZones != null)
             {
                 int n = LastSdZones.RingZones.Count(z => goal.Contains(z));
                 for (int i = 0; i < n && i < 2; i++) keys.Add("goal_" + p);
+                int m = LastSdZones.RingZones.Count(z => suspect.Contains(z));
+                for (int i = 0; i < m && n + i < 2; i++) keys.Add("suspect_" + p);
             }
             return keys;
         }
@@ -6100,6 +6121,12 @@ namespace TacticalAI
             if (_lageKeysRound.Contains("goal_" + p)
                 && !string.IsNullOrEmpty(L.ordCmdGoal))
                 outp += "\n" + L.ordCmdGoal;
+            // P98: the possibility clause rides the suspect tier alone -
+            // where a fact stands, the fact line above already speaks.
+            if (_lageKeysRound.Contains("suspect_" + p)
+                && !_lageKeysRound.Contains("goal_" + p)
+                && !string.IsNullOrEmpty(L.ordCmdGoalSuspect))
+                outp += "\n" + L.ordCmdGoalSuspect;
             // Role clause when the ROLLED pattern reads defensive under an
             // attack direction (T. Nexu screenshot 25.12.: "Blockierer" +
             // "Befehl: Angriff" reads as a contradiction without it - the

@@ -100,7 +100,13 @@ namespace TacticalAiHarness
             Check("massive_filter_drops_hunter", false, filt.ContainsKey("hunter"));
 
             // ---------------------- LAGE rows (CONCEPT_panel_klartext_v2 §2)
-            Check("lage_key_count", 12L, (long)t.LageMods.Count);
+            // P98 (card t_da6c3cc9, T. clarify ruling 29.12.): 12 -> 15 -
+            // the three suspect_* rows (unresolved multi-entry deploy
+            // candidates pay the dosiert 40%-belief-line row) join the
+            // shelf. Disclosed canon line move: the weight-asset diff is
+            // exactly those three rows, every pre-existing LAGE row byte-
+            // identical, every consumer vector unchanged.
+            Check("lage_key_count", 15L, (long)t.LageMods.Count);
             foreach (var lk in new[] { "stall_end", "protect_end", "eliminate_end",
                 "favor_eliminate", "favor_stall", "favor_protect",
                 "against_eliminate", "against_stall", "against_protect",

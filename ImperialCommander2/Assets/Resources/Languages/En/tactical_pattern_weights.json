@@ -2,7 +2,7 @@
  "_meta": {
   "file": "tactical_pattern_weights.json",
   "schema": "tacai.pattern_weights/1",
-  "note": "PUBLIC data (fairness rule): per-group doctrine weight distributions for the M13u per-round pattern dice. Rolled doctrine = row weights + posture modifier row (defend = terminal/escort in play) + skill modifier rows (skillModifiers: per campaign-skill id carried by a deployed undefeated hero, additive clamp 0; a row flagged $massiveExempt never applies to Massive groups - printed Massive ignores area damage, so a Massive base may still lawfully block the lane against a splash hero) + loadout combo rows (loadoutCombos: hero id x required item/skill ids carried together by the SAME deployed undefeated hero - an item is generic gear, the combo encodes whose printed sheet makes it bite; $massiveExempt works the same way) + printed-law filter, drawn with the mission seed. First matching row wins. No hidden modifiers ever Language law (Player-19, 03.11): every shipped card is pinned by ids - group ids are identical in ALL language stores, display names are not, so ids decide for the shipped roster and nameMatch stays only the net for custom imports. A role row without ids that its EN names hit is a bug. LAGE rows (lageModifiers, CONCEPT_panel_klartext_v2 25.12): additive scenario rows keyed by mission-situation names - <posture>_end (timed mission, last quarter), favor_*/against_* (own fielded groups vs living heroes >=1.5 / <=0.7), goal_* (one row per zone the ring feed believes hero-occupied at the mission goal / an escape zone, capped at two). Public inputs only; no clock/no heroes/no ring -> no key -> dice bit-identical (Null-Law)."
+  "note": "PUBLIC data (fairness rule): per-group doctrine weight distributions for the M13u per-round pattern dice. Rolled doctrine = row weights + posture modifier row (defend = terminal/escort in play) + skill modifier rows (skillModifiers: per campaign-skill id carried by a deployed undefeated hero, additive clamp 0; a row flagged $massiveExempt never applies to Massive groups - printed Massive ignores area damage, so a Massive base may still lawfully block the lane against a splash hero) + loadout combo rows (loadoutCombos: hero id x required item/skill ids carried together by the SAME deployed undefeated hero - an item is generic gear, the combo encodes whose printed sheet makes it bite; $massiveExempt works the same way) + printed-law filter, drawn with the mission seed. First matching row wins. No hidden modifiers ever Language law (Player-19, 03.11): every shipped card is pinned by ids - group ids are identical in ALL language stores, display names are not, so ids decide for the shipped roster and nameMatch stays only the net for custom imports. A role row without ids that its EN names hit is a bug. LAGE rows (lageModifiers, CONCEPT_panel_klartext_v2 25.12): additive scenario rows keyed by mission-situation names - <posture>_end (timed mission, last quarter), favor_*/against_* (own fielded groups vs living heroes >=1.5 / <=0.7), goal_* (one row per zone carrying a hero FACT at the mission goal - deploy-fakt or ring sighting - / an escape zone, capped at two), suspect_* (P98: mined-goal zone holding an unresolved multi-entry deploy candidate of a not-yet-sighted hero pays the dosiert row on the 40% belief line; sharp facts pay first and the two-zone cap is shared). Public inputs only; no clock/no heroes/no ring -> no key -> dice bit-identical (Null-Law)."
  },
  "postureModifiers": {
   "defend": {
@@ -58,6 +58,16 @@
   },
   "goal_protect": {
    "guard": 5
+  },
+  "suspect_eliminate": {
+   "aggressive": 2,
+   "hunter": 2
+  },
+  "suspect_stall": {
+   "blocker": 2
+  },
+  "suspect_protect": {
+   "guard": 2
   }
  },
  "skillModifiers": {

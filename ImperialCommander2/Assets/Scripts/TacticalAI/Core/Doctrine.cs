@@ -366,6 +366,30 @@ namespace TacticalAI.Core
             return kept;
         }
 
+        /// P98 (T. clarify ruling 29.12., card t_da6c3cc9): tier 2 of the
+        /// goal rail - DOSIERED pressure on the 40% belief line. A mined
+        /// critical section that holds an unresolved multi-entry deploy
+        /// CANDIDATE (SectionSpace.HeroDeployCandidateAt) but no hero FACT
+        /// pays a weaker row (suspect_<p>, +2) and the panel line reads as
+        /// a possibility. Null-Law twice over: a null sharp predicate (no
+        /// belief layer) or a null candidate predicate returns EMPTY - the
+        /// suspect tier never speaks where the fact tier already runs
+        /// ungated, so every feed-less board stays bit-identical. A zone
+        /// that IS sharply believed belongs to the fact tier (excluded
+        /// here - the caller pays it as goal_<p> with full +5).
+        public static HashSet<string> SuspectGoalZones(
+            IEnumerable<string> criticalZones,
+            Func<string, bool> heroBelievedIn, Func<string, bool> deployCandidateIn)
+        {
+            var suspects = new HashSet<string>();
+            if (criticalZones == null) return suspects;
+            if (heroBelievedIn == null || deployCandidateIn == null)
+                return suspects;                              // Null-Law
+            foreach (var z in criticalZones)
+                if (deployCandidateIn(z) && !heroBelievedIn(z)) suspects.Add(z);
+            return suspects;
+        }
+
         // ------------------------------------------------------ selection
         /// Selection — AppView ONLY (type boundary).
         /// P37c (card t_e80246ed, concept §8 W4): the optional

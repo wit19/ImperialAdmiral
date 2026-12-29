@@ -1292,7 +1292,9 @@ namespace TacticalAI.Core
         // object + no negation word + ('can' DIRECTLY before an attack
         // verb OR modal somewhere + attack verb somewhere). 3 corpus hits
         // (Empire 13, Core 14, Other 11) - all three GT jagt, zero damage
-        // on the 87 schuetzt rows. DE stems for the localized feed.
+        // on the 87 schuetzt rows. DE stems stay for the ledger-fallback
+        // (rule material is authored English via the TranslationController
+        // GUID ledger - T. ruling "hart englisch parsen", same pass).
         static readonly string[] WcLiving =
             { "civilian", "zivilist", "refugee", "fluchtling", "flüchtling",
               "prisoner", "gefangene", "captive", "recruit", "protester",

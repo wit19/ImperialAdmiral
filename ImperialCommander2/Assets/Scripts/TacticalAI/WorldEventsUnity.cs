@@ -2218,8 +2218,21 @@ namespace TacticalAI
                     foreach (var a in ev.eventActions)
                     {
                         var tb = a as Saga.ShowTextBox;
-                        if (tb != null && !string.IsNullOrEmpty(tb.theText))
-                            sb.Append(tb.theText).Append('\n');
+                        if (tb == null || string.IsNullOrEmpty(tb.theText)) continue;
+                        // P94 (T. 29.12., "hart englisch parsen"): the law
+                        // material is the AUTHORED English sentence - the
+                        // translation controller's GUID ledger carries it
+                        // across the in-place injection. Untranslated boxes
+                        // and English-mode games are already English; only a
+                        // missing ledger entry falls back to the localized
+                        // text (where the law still reads its EN+DE stems).
+                        string text = tb.theText;
+                        string authored;
+                        if (Saga.TranslationController.EnglishTextBoxTexts
+                                .TryGetValue(tb.GUID, out authored) &&
+                            !string.IsNullOrEmpty(authored))
+                            text = authored;
+                        sb.Append(text).Append('\n');
                     }
                 };
                 if (m.globalEvents != null)

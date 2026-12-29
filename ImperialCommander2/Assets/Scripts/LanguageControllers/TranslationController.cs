@@ -8,6 +8,20 @@ namespace Saga
 	{
 		private static TranslationController _instance;
 
+		// P94 (T. ruling 29.12., "hart englisch parsen"): the mission rule
+		// law of the tactical AI must see the AUTHORED English sentences, not
+		// the player's translation - one law for all eleven language stores,
+		// no per-language vocabulary arms race. The injection below overwrites
+		// ShowTextBox.theText in place and the model has no sourceText slot
+		// for it, so this GUID ledger carries the English original across -
+		// the same sourceText law the entity/button texts already follow
+		// (P34-A1 chokepoints, line ~81/~90). First injection wins: the base
+		// mission file is always the English one.
+		public static readonly System.Collections.Generic.Dictionary<
+			System.Guid, string> EnglishTextBoxTexts =
+			new System.Collections.Generic.Dictionary<System.Guid, string>();
+
+
 		public static TranslationController Instance
 		{
 			get
@@ -172,6 +186,11 @@ namespace Saga
 											ShowTextBox mtb = missionEA as ShowTextBox;
 											TranslatedTextBox ttb = translatedEA as TranslatedTextBox;
 
+											// P34-A1/P94 chokepoint: the authored English
+											// survives the overwrite in the GUID ledger
+											// (first injection wins - base file is English).
+											if ( mtb != null && !EnglishTextBoxTexts.ContainsKey( mtb.GUID ) )
+												EnglishTextBoxTexts[ mtb.GUID ] = mtb.theText;
 											mtb.theText = ttb.tbText;
 											break;
 

@@ -3690,3 +3690,27 @@ ist. Re-base über record-Zweitmaschine + m26_merge_drift (Byte-Stil-Beweis),
 Diff = 3 Zeilen, alle anderen 448 world_feed-Vektoren bit-identisch.
 Harness 48073 Checks ALL PASS, TacticalAiGate ALL PASS, Vollkompil
 APP 295/TESTS 10 rc=0.
+
+
+## P94b - 29.12.2026: Regelpayload liest hart das englische Original (T.-Ruling 29.12., "hart englisch parsen")
+
+Frage hinter der Frage: warum trugen die P94-Regel-Vokabulare überhaupt
+DE-Stämme? Antwort des Spiels: `TranslationController` überschreibt
+ShowTextBox.theText IN-PLACE mit der Sprachversion des Players - ohne
+sourceText-Slot am Modell wäre das englische Original danach weg, und das
+Regelgesetz müsste für elf Stores elf Vokabulare pflegen (aussichtslos; die
+DE-Stämme waren nur die zwei bereits gemessenen Sprachen).
+
+Gesetz (derselbe Chokepoint wie die P34-A1 sourceText-Gesetze für Entity- und
+Button-Texte): die G7-Injektion zeichnet VOR dem Überschreiben das englische
+Original in die GUID-Ledger `TranslationController.EnglishTextBoxTexts`
+(erste Injektion gewinnt - die Basisdatei ist immer die englische).
+`CollectMissionRules` liest über das Ledger: das Gesetz sieht in ALLEN
+Sprachen denselben autorisierten Englischtext, das Gemessene (138er-Sweep,
+GT-Tabelle) gilt damit wörtlich auch im deutschen Playtest. Unübersetzte
+Boxen und englische Spiele sind ohnehin englisch; nur ein fehlender
+Ledger-Eintrag fällt auf die Sprachversion zurück - dort lesen die
+EN+DE-Stämme weiter (Fallback, nicht Hauptpfad). Am Gesetz selbst ändert
+sich nichts: kein Canonvektor bewegt sich (Feed-Vektoren tragen ihren
+Regeltext im Payload, Replay unverändert), Zweit-Engine und 138/138-Parität
+bleiben gültig, sie beschreiben jetzt den Hauptpfad jedes Languages.

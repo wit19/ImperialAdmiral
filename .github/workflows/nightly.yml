@@ -170,6 +170,10 @@ jobs:
       contents: write   # default GITHUB_TOKEN is read-only -> 403 on release create (run 50754378024)
     steps:
       - uses: actions/checkout@v4
+        with:
+          # full history: the changelog step diffs against the last
+          # stable tag (T. 29.12.: nightly text must say what changed)
+          fetch-depth: 0
       # The rolling release must READ as rolling (T. 25.12.): a reused tag
       # kept the ORIGINAL creation date - the nightly sank below fresh
       # version releases in the list - and the tag's auto source archive
@@ -187,6 +191,36 @@ jobs:
           gh release delete nightly --yes 2>/dev/null || true
           git tag -f nightly "$GITHUB_SHA"
           git push --force origin refs/tags/nightly
+      # Changelog since the last STABLE version tag (T. 29.12.): playtesters
+      # must see what THIS nightly carries beyond the last release; an
+      # unchanged tree says so honestly instead of repeating stale text.
+      - name: Changes since last release
+        id: changes
+        run: |
+          anchor=$(git tag -l 'v*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+          if [ -z "$anchor" ]; then
+            echo "body=_No version release tag found - no baseline to compare against._" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          base=$(git merge-base "$anchor" "$GITHUB_SHA" 2>/dev/null || echo "$anchor")
+          count=$(git rev-list --count "$base".."$GITHUB_SHA" 2>/dev/null || echo 0)
+          {
+            echo "body<<CHANGES_EOF"
+            if [ "$count" -eq 0 ]; then
+              echo "## Changes since $anchor"
+              echo ""
+              echo "No changes since $anchor - this nightly builds the same tree as the last release."
+            else
+              echo "## Changes since $anchor ($count commits)"
+              echo ""
+              git log --no-merges --pretty=format:'- %s' "$base".."$GITHUB_SHA" | head -60
+              if [ "$count" -gt 60 ]; then
+                echo ""
+                echo "_...and $((count-60)) more - full compare on GitHub._"
+              fi
+            fi
+            echo "CHANGES_EOF"
+          } >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with:
           pattern: nightly-*
@@ -212,6 +246,8 @@ jobs:
             Automated nightly players (Windows, Linux, macOS, Android).
             Android is signed with the official release key; desktop builds
             are unsigned and not notarized - by design for a nightly.
+
+            ${{ steps.changes.outputs.body }}
 
             **Playing a campaign - which "tree" are you on?**
 

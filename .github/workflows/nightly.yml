@@ -213,7 +213,7 @@ jobs:
             else
               echo "## Changes since $anchor ($count commits)"
               echo ""
-              git log --no-merges --pretty=format:'- %s' "$base".."$GITHUB_SHA" | head -60
+              git log --no-merges --pretty=tformat:'- %s' "$base".."$GITHUB_SHA" | head -60
               if [ "$count" -gt 60 ]; then
                 echo ""
                 echo "_...and $((count-60)) more - full compare on GitHub._"

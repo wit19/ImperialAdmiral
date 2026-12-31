@@ -1,4 +1,5 @@
-﻿using DG.Tweening;
+﻿using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -177,33 +178,39 @@ namespace Saga
 		// Three heroes plus the printed rule "four activation markers, at
 		// most two on one hero" - the app ships the fourth marker as this
 		// bonus token card. WHO carries the extra activation is the Rebel
-		// players' decision and can change; the token remembers it
-		// (HeroState.bonusHolderId/Name, JSON-persisted with the card).
+		// players' decision. T. ruling 31.12: it is ASKED ON EVERY FLIP -
+		// the holder rotates (the extra activation does not always go to
+		// the same hero), so a permanent assignment ("ask once, remember
+		// forever") contradicted the table and is retired. bonusHolderId/
+		// Name now record the LATEST choice only (card label and save
+		// round-trip), never a frozen owner.
 		// The flip is the same M6s-B7 turn-close carrier law as a hero's
 		// own chip - so it must name the CHOSEN HERO, never "Dummy Hero":
 		// a name no figure answers to would hand the tactical feed a
 		// phantom hero and strike credit to nobody (Null-Law).
 		// ------------------------------------------------------------------
+		bool completingBonusFlip;   // guards the visual re-flip in onChoice
+
 		void BonusChipFlip()
 		{
 			var hs = cardDescriptor.heroState;
 			if ( hs == null )
 				return;
 
-			if ( !string.IsNullOrEmpty( hs.bonusHolderId ) )
+			if ( completingBonusFlip )
+				return;   // programmatic re-flip from the chooser - already logged
+
+			if ( !activationToggle1.isOn )
 			{
-				// assigned: the flip closes the chosen hero's extra turn
-				hs.hasActivated[0] = activationToggle1.isOn;
-				if ( activationToggle1.isOn && DataStore.sagaSessionData != null )
-					DataStore.sagaSessionData.missionLogger.LogEvent( MissionLogType.GroupActivation, hs.bonusHolderName );
+				// OFF flip (manual or round-end reset): record the flag
+				// with the same hero-chip semantics as OnActivation1,
+				// never ask.
+				hs.hasActivated[0] = false;
 				return;
 			}
 
-			if ( !activationToggle1.isOn )
-				return;   // programmatic reset (round end) - nothing to ask
-
-			// unassigned: revert FIRST, then ask - the checkbox only ever
-			// flips ON once a real hero owns this marker.
+			// ask on EVERY flip. Revert FIRST, then ask - the checkbox
+			// only ever flips ON once a real hero owns this turn.
 			activationToggle1.isOn = false;
 			AskBonusHolder( completeFlip: true );
 		}
@@ -225,10 +232,23 @@ namespace Saga
 			var prompt = new QuestionPrompt();
 			prompt.theText = BonusChipPromptText();
 			prompt.includeCancel = true;
+			// Printed status-phase rule (DE Referenzhandbuch, AKTIVIERUNG):
+			// "Beim Spiel mit drei Helden muss am Ende jeder Runde der
+			// Held, der zwei Aktivierungsmarker hat, einen dieser Marker
+			// an einen anderen Helden seiner Wahl weitergeben." The next
+			// holder must therefore NOT be the previous one - the chooser
+			// only offers the OTHER heroes. First round (no previous
+			// holder) offers all of them.
+			var previousId = cardDescriptor.heroState != null
+				? cardDescriptor.heroState.bonusHolderId : null;
+			var shown = new List<DeploymentCard>();
 			foreach ( var h in sess.MissionHeroes )
 			{
 				if ( h == null || string.IsNullOrEmpty( h.name ) )
 					continue;
+				if ( !string.IsNullOrEmpty( previousId ) && h.id == previousId )
+					continue;   // the marker passes ON - never back to itself
+				shown.Add( h );
 				prompt.buttonList.Add( new ButtonAction() { buttonText = h.name } );
 			}
 			if ( prompt.buttonList.Count == 0 )
@@ -237,7 +257,7 @@ namespace Saga
 			var pb = evm.ShowPromptBox( prompt, null );
 			if ( pb == null )
 				return;   // no text to show - stays idle, honest no-op
-			var heroes = sess.MissionHeroes;
+			var heroes = shown;
 			pb.onChoice = i =>
 			{
 				if ( i < 0 || i >= heroes.Count )
@@ -251,7 +271,18 @@ namespace Saga
 				if ( qm != null )
 					qm.Show( BonusAssignedText( pick.name ) );
 				if ( completeFlip && !activationToggle1.isOn )
-					activationToggle1.isOn = true;   // re-enters OnActivation1 -> assigned path logs the hero
+				{
+					// Visual flip only - the M6s-B7 turn-close write and
+					// the GroupActivation log happen RIGHT HERE: the
+					// guarded re-entry through BonusChipFlip must not ask
+					// again (completingBonusFlip), so nobody else logs it.
+					completingBonusFlip = true;
+					activationToggle1.isOn = true;
+					completingBonusFlip = false;
+					cardDescriptor.heroState.hasActivated[0] = true;
+					if ( DataStore.sagaSessionData != null )
+						DataStore.sagaSessionData.missionLogger.LogEvent( MissionLogType.GroupActivation, pick.name );
+				}
 			};
 		}
 

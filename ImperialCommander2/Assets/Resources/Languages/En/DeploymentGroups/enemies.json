@@ -831,7 +831,7 @@
 		"abilities": [
 			{
 				"name": "Keep the Peace",
-				"text": "When a hostile figure declares an attack targeting a space adjacent to you, if that space does not contain a friendly GUARDIAN, you may suffer 1 {C}. If you do, the attack targets you instead."
+				"text": "When a hostile figure declares an attack targeting a space adjacent to you, if that space does not contain a friendly GUARDIAN, you may suffer 1 {C}. If you do, the attacker suffers 1 {C}. Limit 1 \"Keep the Peace\" ability used per attack."
 			}
 		],
 	},		
@@ -852,7 +852,7 @@
 		"abilities": [
 			{
 				"name": "Keep the Peace",
-				"text": "When a hostile figure declares an attack targeting a space adjacent to you, if that space does not contain a friendly GUARDIAN, you may suffer 1 {C}. If you do, the attack targets you instead."
+				"text": "When a hostile figure declares an attack targeting a space adjacent to you, if that space does not contain a friendly GUARDIAN, you may suffer 1 {C}. If you do, the attacker suffers 1 {C}. Limit 1 \"Keep the Peace\" ability used per attack."
 			}
 		],
 	},		
@@ -873,7 +873,7 @@
 		"abilities": [
 			{
 				"name": "Keep the Peace",
-				"text": "When a hostile figure declares an attack targeting a space adjacent to you, if that space does not contain a friendly GUARDIAN, you may suffer 1 {C}. If you do, the attack targets you instead."
+				"text": "When a hostile figure declares an attack targeting a space adjacent to you, if that space does not contain a friendly GUARDIAN, you may suffer 1 {C}. If you do, the attacker suffers 1 {C}. Limit 1 \"Keep the Peace\" ability used per attack."
 			},
 			{
 				"name": "Squad Training",

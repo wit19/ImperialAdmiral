@@ -1454,7 +1454,7 @@
 					"{Q} Move 3 to attack {R1}.",
 					"{A} Move 2 to reposition 3.",
 					"{A} Move 6 to reposition 3.",
-					"{-} KEEP THE PEACE: If this figure is adjacent to one or more non-Guardian Imperial figures, one Rebel in line of sight suffers 1 {C}. Limit once per Rebel.",
+					"{-} KEEP THE PEACE: If a Rebel declares an attack targeting a space adjacent to this figure that contains no friendly Guardian, this figure may suffer 1 {C}; the attacker then suffers 1 {C}. Limit once per attack.",
 				]
 			},
 		],
@@ -1468,7 +1468,7 @@
 					"{Q} Move 3 to attack {R1}.",
 					"{A} Move 2 to reposition 3.",
 					"{A} Move 6 to reposition 3.",
-					"{-} KEEP THE PEACE: If this figure is adjacent to one or more non-Guardian Imperial figures, one Rebel in line of sight suffers 1 {C}. Limit once per Rebel.",
+					"{-} KEEP THE PEACE: If a Rebel declares an attack targeting a space adjacent to this figure that contains no friendly Guardian, this figure may suffer 1 {C}; the attacker then suffers 1 {C}. Limit once per attack.",
 				]
 			},
 		],
@@ -1482,7 +1482,7 @@
 					"{Q} Move 4 to attack {R1}.",
 					"{A} Move 2 to reposition 3.",
 					"{A} Move 6 to reposition 3.",
-					"{-} KEEP THE PEACE: If this figure is adjacent to one or more non-Guardian Imperial figures, one Rebel in line of sight suffers 1 {C}. Limit once per Rebel.",
+					"{-} KEEP THE PEACE: If a Rebel declares an attack targeting a space adjacent to this figure that contains no friendly Guardian, this figure may suffer 1 {C}; the attacker then suffers 1 {C}. Limit once per attack.",
 				]
 			},
 		],

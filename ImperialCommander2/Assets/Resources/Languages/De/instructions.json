@@ -1454,7 +1454,7 @@
 					"{Q} Bewegung 3, um {R1} anzugreifen.",
 					"{A} Bewegung 2, um in Position 3 zu gelangen.",
 					"{A} Bewegung 6, um in Position 3 zu gelangen.",
-					"{-} ORDNUNGSHÜTER: Falls sich diese Figur benachbart zu einer oder mehreren imperialen Nicht-Wächter-Figuren befindet, erleidet ein Rebell in Sichtlinie 1 {C}. Maximal einmal pro Rebell.",
+					"{-} ORDNUNGSHÜTER: Wenn ein Rebell einen Angriff gegen ein Feld angrenzend zu dieser Figur deklariert, auf dem sich kein befreundeter Wächter befindet, darf diese Figur 1 {C} erleiden; der Angreifer erleidet dann 1 {C}. Nur einmal pro Angriff.",
 				]
 			},
 		],
@@ -1468,7 +1468,7 @@
 					"{Q} Bewegung 3, um {R1} anzugreifen.",
 					"{A} Bewegung 2, um in Position 3 zu gelangen.",
 					"{A} Bewegung 6, um in Position 3 zu gelangen.",
-					"{-} ORDNUNGSHÜTER: Falls sich diese Figur benachbart zu einer oder mehreren imperialen Nicht-Wächter-Figuren befindet, erleidet ein Rebell in Sichtlinie 1 {C}. Maximal einmal pro Rebell.",
+					"{-} ORDNUNGSHÜTER: Wenn ein Rebell einen Angriff gegen ein Feld angrenzend zu dieser Figur deklariert, auf dem sich kein befreundeter Wächter befindet, darf diese Figur 1 {C} erleiden; der Angreifer erleidet dann 1 {C}. Nur einmal pro Angriff.",
 				]
 			},
 		],
@@ -1482,7 +1482,7 @@
 					"{Q} Bewegung 4, um {R1} anzugreifen.",
 					"{A} Bewegung 2, um in Position 3 zu gelangen.",
 					"{A} Bewegung 6, um in Position 3 zu gelangen.",
-					"{-} ORDNUNGSHÜTER: Falls sich diese Figur benachbart zu einer oder mehreren imperialen Nicht-Wächter-Figuren befindet, erleidet ein Rebell in Sichtlinie 1 {C}. Maximal einmal pro Rebell.",
+					"{-} ORDNUNGSHÜTER: Wenn ein Rebell einen Angriff gegen ein Feld angrenzend zu dieser Figur deklariert, auf dem sich kein befreundeter Wächter befindet, darf diese Figur 1 {C} erleiden; der Angreifer erleidet dann 1 {C}. Nur einmal pro Angriff.",
 				]
 			},
 		],

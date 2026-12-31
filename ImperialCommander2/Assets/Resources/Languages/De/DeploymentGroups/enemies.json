@@ -831,7 +831,7 @@
 		"abilities": [
 			{
 				"name": "Ordnungshüter",
-				"text": "Wenn eine feindliche Figur einen Angriff gegen ein Feld angrenzend zu dir erklärt, auf dem sich keine befreundete GUARDIAN-Figur befindet, darfst du 1 {C} erleiden. Falls du das tust, zielt der Angriff stattdessen auf dich."
+				"text": "Sobald eine feindliche Figur einen Angriff deklariert, der auf ein zu dir benachbartes Feld zielt, das keinen befreundeten WÄCHTER enthält, darfst du 1 {C} erleiden. Tust du das, erleidet der Angreifer 1 {C}. Nur 1 „Ordnungshüter“-Fähigkeit pro Angriff."
 			}
 		],
 	},		
@@ -852,7 +852,7 @@
 		"abilities": [
 			{
 				"name": "Ordnungshüter",
-				"text": "Wenn eine feindliche Figur einen Angriff gegen ein Feld angrenzend zu dir erklärt, auf dem sich keine befreundete GUARDIAN-Figur befindet, darfst du 1 {C} erleiden. Falls du das tust, zielt der Angriff stattdessen auf dich."
+				"text": "Sobald eine feindliche Figur einen Angriff deklariert, der auf ein zu dir benachbartes Feld zielt, das keinen befreundeten WÄCHTER enthält, darfst du 1 {C} erleiden. Tust du das, erleidet der Angreifer 1 {C}. Nur 1 „Ordnungshüter“-Fähigkeit pro Angriff."
 			}
 		],
 	},		
@@ -873,7 +873,7 @@
 		"abilities": [
 			{
 				"name": "Ordnungshüter",
-				"text": "Wenn eine feindliche Figur einen Angriff gegen ein Feld angrenzend zu dir erklärt, auf dem sich keine befreundete GUARDIAN-Figur befindet, darfst du 1 {C} erleiden. Falls du das tust, zielt der Angriff stattdessen auf dich."
+				"text": "Sobald eine feindliche Figur einen Angriff deklariert, der auf ein zu dir benachbartes Feld zielt, das keinen befreundeten WÄCHTER enthält, darfst du 1 {C} erleiden. Tust du das, erleidet der Angreifer 1 {C}. Nur 1 „Ordnungshüter“-Fähigkeit pro Angriff."
 			},
 			{
 				"name": "Truppenausbildung",

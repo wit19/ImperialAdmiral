@@ -3954,3 +3954,41 @@ Lehre: Anker-Laws duerfen keine Positions-Fakten vor ihrer Freigabe-Leitung
 lesen — der Ausgangspunkt des Rebellen ist oeffentlich (die Tuer steht auf dem
 Brett), das Versteck nicht; die Nennung im Missionstext macht die Tuer zum
 oeffentlichen Ziel-Anker, ohne das Versteck zu leaken.
+
+---
+
+## 31.12. Drei Tisch-Fixes aus dem Playtest (T.) — Bonus-Rotation + zwei Karten-Prints
+
+(1) BONUS-TOKEN (SagaHGPrefab.cs): Die Frage "Wer bekommt die Bonus-Aktivierung?"
+wurde einmal beantwortet und dann dauerhaft gemerkt — Tischregel ist das Gegenteil:
+DE Referenzhandbuch, Statusphase: der Holder muss den Marker am Rundenende "an einen
+anderen Helden seiner Wahl weitergeben". BonusChipFlip fragt jetzt bei JEDEM
+manuellen ON-Flip; AskBonusHolder blendet den bisherigen Holder aus (erste Runde: alle
+drei); GroupActivation-Log schreibt den Gewaehlten (M6s-B7-Kette unveraendert,
+completingBonusFlip-Guard gegen Rekursion); OFF-Flip schreibt hasActivated=false wie
+beim Helden-Chip; bonusHolderId/Name nur noch Letztwahl-Rekord.
+
+(2) BESPIN-SICHERHEITSKRAEFTE DG033-035: Ordnungshüter-Wirkung war eine andere
+Faehigkeit ("zielt der Angriff stattdessen auf dich"). Print (Foto-OCR + englisches
+Rulebook 'Keep the Peace'): 1 C selbst erleiden, der ANGREIFENDE erleidet 1 C, "Nur 1
+Ordnungshüter-Faehigkeit pro Angriff". instructions.json DG033-035 enthielt eine
+erfundene Nahkampf-Aura (Rebell in Sichtlinie, einmal pro Rebell) — ersetzt durch
+echte Ausloeser-Wirkung, Limit einmal pro ANGRIFF. De+En, 12 Zeilen; 9 leere
+Overlays fallen zurueck, nichts zu tun.
+
+(3) AGENT BLAISE DG079 DE: Paraphrase ("Truppeneinsatz", "Einsatzkosten", Wort
+"Bedrohung") ersetzt durch Print-Wortlaut aus dem DE-FAQ (Kartentext "Agent
+aktivieren: Führe eine optionale Aufstellung aus. Bei dieser Aufstellung werden
+die Aufstellungskosten aller SPION- und TROOPER-Gruppen um 1 verringert.";
+"Bedrohung: Erhöhe {D} um 1."). EN war bereits wortgleich zum Rulebook-OCR,
+Surges stimmen (+1H x2, Durchschlagen 2, +3 Zielsicherheit);
+VillainOptions-EnName-Matcher unangetastet.
+
+Beweis: JSON-Edits count-asserted mit Klammer-Strip-Validierung (trailing-comma-
+Dateien); Harness 48098 ALL PASS (zahlgleich), Gate ALL PASS, Vollkompil APP
+295/TESTS 10 rc=0. WIKI: Bonus-Token-Abschnitt im Golden-Rule-Kapitel + neues Law
+'Das gedruckte Wort ist die Faehigkeit / The printed word is the ability (December
+31)' unter Printed truth (Digest 42 Laws). Stamp v1.0.12-dev.3 (beide Zeilen),
+gen_whats_new.py neu gelaufen. Lehre: Karte-Text ist Print-Fakt wie eine Kosten-
+Zeile — transkribieren, nie nacherzaehlen; eine paraphrasierte Wirkung ist eine
+andere Faehigkeit mit dem richtigen Namen.

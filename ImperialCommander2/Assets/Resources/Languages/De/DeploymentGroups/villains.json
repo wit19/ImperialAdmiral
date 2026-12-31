@@ -234,11 +234,11 @@
 		"abilities": [
 			{
 				"name": "{A} Agent aktivieren",
-				"text": "Führe einen optionalen Truppeneinsatz durch. Senke dabei die Einsatzkosten von SPION- und TROOPER-Gruppen um 1."
+				"text": "Führe eine optionale Aufstellung aus. Bei dieser Aufstellung werden die Aufstellungskosten aller SPION- und TROOPER-Gruppen um 1 verringert."
 			},
 			{
 				"name": "{B} Bedrohung",
-				"text": "Erhöhe die Bedrohung um 1."
+				"text": "Erhöhe {D} um 1."
 			}
 		],
 	},

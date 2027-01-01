@@ -1365,18 +1365,6 @@
 		"surges": [],
 		"abilities": [
 			{
-				"name": "{B} Meuchlerdolch",
-				"text": "Nachdem dieser Angriff abgeschlossen ist, wähle eine benachbarte feindliche Figur und wirf 1 roten Würfel. Diese Figur erleidet {H} in Höhe der {H}-Ergebnisse."
-			},
-			{
-				"name": "Verschwörung",
-				"text": "Wirf deinen Angriffspool plus 1 gelben Würfel. Für jedes {B}-Ergebnis, bis zu maximal 3, erhältst du oder eine benachbarte befreundete Figur 1 Wild-Marker."
-			},
-			{
-				"name": "Flink",
-				"text": "Zu Beginn deiner Aktivierung erhältst du 2 Bewegungspunkte."
-			},
-			{
 				"name": "Gestalt",
 				"text": "Wenn du aufgestellt wirst, darfst du 1 Form-Karte deiner Wahl aus dem Vorrat nehmen."
 			},
@@ -1399,18 +1387,6 @@
 		"surges": [],
 		"abilities": [
 			{
-				"name": "{B} Meuchlerdolch",
-				"text": "Nachdem dieser Angriff abgeschlossen ist, wähle eine benachbarte feindliche Figur und wirf 1 roten Würfel. Diese Figur erleidet {H} in Höhe der {H}-Ergebnisse."
-			},
-			{
-				"name": "Verschwörung",
-				"text": "Wirf deinen Angriffspool plus 1 gelben Würfel. Für jedes {B}-Ergebnis, bis zu maximal 3, erhältst du oder eine benachbarte befreundete Figur 1 Wild-Marker."
-			},
-			{
-				"name": "Flink",
-				"text": "Zu Beginn deiner Aktivierung erhältst du 2 Bewegungspunkte."
-			},
-			{
 				"name": "Gestalt",
 				"text": "Wenn du aufgestellt wirst, darfst du 1 Form-Karte deiner Wahl aus dem Vorrat nehmen."
 			},
@@ -1432,18 +1408,6 @@
 		"keywords": [],
 		"surges": [],
 		"abilities": [
-			{
-				"name": "{B} Meuchlerdolch",
-				"text": "Nachdem dieser Angriff abgeschlossen ist, wähle eine benachbarte feindliche Figur und wirf 1 roten Würfel. Diese Figur erleidet {H} in Höhe der {H}-Ergebnisse."
-			},
-			{
-				"name": "Verschwörung",
-				"text": "Wirf deinen Angriffspool plus 1 gelben Würfel. Für jedes {B}-Ergebnis, bis zu maximal 3, erhältst du oder eine benachbarte befreundete Figur 1 Wild-Marker."
-			},
-			{
-				"name": "Flink",
-				"text": "Zu Beginn deiner Aktivierung erhältst du 2 Bewegungspunkte."
-			},
 			{
 				"name": "Gestalt",
 				"text": "Wenn du aufgestellt wirst, darfst du 1 Form-Karte deiner Wahl aus dem Vorrat nehmen."

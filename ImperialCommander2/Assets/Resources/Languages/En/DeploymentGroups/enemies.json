@@ -1365,18 +1365,6 @@
 		"surges": [],
 		"abilities": [
 			{
-				"name": "{B} Assassin's Blade",
-				"text": "After this attack resolves, choose an adjacent hostile figure and roll 1 red die. That figure suffers {H} equal to the {H} results."
-			},
-			{
-				"name": "Conspire",
-				"text": "Roll your attack pool plus 1 yellow die. For each {B} result, to a maximum of 3, you or an adjacent friendly figure gains 1 wild token."
-			},
-			{
-				"name": "Fleet",
-				"text": "At the start of your activation, gain 2 movement points."
-			},
-			{
 				"name": "Shape",
 				"text": "When you are deployed, you may gain 1 Form card of your choice from the supply."
 			},
@@ -1399,18 +1387,6 @@
 		"surges": [],
 		"abilities": [
 			{
-				"name": "{B} Assassin's Blade",
-				"text": "After this attack resolves, choose an adjacent hostile figure and roll 1 red die. That figure suffers {H} equal to the {H} results."
-			},
-			{
-				"name": "Conspire",
-				"text": "Roll your attack pool plus 1 yellow die. For each {B} result, to a maximum of 3, you or an adjacent friendly figure gains 1 wild token."
-			},
-			{
-				"name": "Fleet",
-				"text": "At the start of your activation, gain 2 movement points."
-			},
-			{
 				"name": "Shape",
 				"text": "When you are deployed, you may gain 1 Form card of your choice from the supply."
 			},
@@ -1432,18 +1408,6 @@
 		"keywords": [],
 		"surges": [],
 		"abilities": [
-			{
-				"name": "{B} Assassin's Blade",
-				"text": "After this attack resolves, choose an adjacent hostile figure and roll 1 red die. That figure suffers {H} equal to the {H} results."
-			},
-			{
-				"name": "Conspire",
-				"text": "Roll your attack pool plus 1 yellow die. For each {B} result, to a maximum of 3, you or an adjacent friendly figure gains 1 wild token."
-			},
-			{
-				"name": "Fleet",
-				"text": "At the start of your activation, gain 2 movement points."
-			},
 			{
 				"name": "Shape",
 				"text": "When you are deployed, you may gain 1 Form card of your choice from the supply."

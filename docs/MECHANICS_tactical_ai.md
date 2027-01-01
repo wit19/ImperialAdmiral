@@ -4033,3 +4033,80 @@ gelaufen. Lehre: Karten-Zahlen sind so Print-Fakt wie Karten-Text (Law vom
 31.12.) - ein Kostenfeld, das niemand explizit pflegt, driftet; der Abgleich
 gegen ein externes Datenset ist in Minuten machbar und haelt als Ankerzahl
 fest: 184 Referenzkarten, 117 App-Karten, 72 Name-Gruppen.
+
+
+---
+
+## Formkarten: der Mensch setzt die Gestalt, die AI kaempft damit (01.01.)
+
+Ausloeser: Bespin-Playtest. Auf der Gestaltwandler-Karte standen die
+Faehigkeiten aller drei Formkarten als Union, und die Legacy-Aktivierungs-
+anweisungen wuerfelten pro Aktivierung eine erfundene "Formvariante" -
+inklusive einer SHAPESHIFT-Faehigkeit (besiegte Figur auf die Deployement-
+Karte nehmen), die es auf keinem Print gibt. T.-Regel 01.01.: "Die
+Gestaltwandlung managed der menschliche Spieler ... Powertoken managed der
+menschliche spieler. Dann setze A+B+C um. Mit dem von dir nachgewiesenem
+Timing."
+
+A (Print-Wahrheit der Karte): DG053/054/055 tragen wieder den gedruckten
+Shape/Shift-Punkt (En wortgleich RRG, De uebersetzt, 9 Stores EN-Kopie).
+FormCard-Datensatz + form_cards.json in 11 Stores: 3 Forms mit
+maschinenlesbaren Feldern (accuracyMod, swapRedToBlue, moveAtActivation,
+conspireYellowDice, losThroughFigures), locale-invariant; FormCardsGate
+(216 Checks) nagelt beides - Print-Lane "Shape/Shift-Paar oder leer" und
+Byte-Identitaet der Maschine-Felder ueber alle 11 Stores. Fehlurteil unterwegs,
+ehrlich protokolliert: nach der Union-Entfernung schienen die 9 Nicht-
+EN/DE-Stores "leer als Regression" - ein EN-Kopie-Nachzug wurde gebaut und
+vom FormCardsGate zurecht verworfen (27 FAILs). Gegenprobe gegen HEAD:
+die GlowPuff-Union lebte NUR in En+De, die 9 Stores waren VOR dem Projekt
+leer (die FR-Datei ist echtes Uebersetzungsmaterial - "Curieux/Après que" -
+dorthin gehoert keine EN-Kopie). FR-User haben also nie Faehigkeiten an
+dieser Karte verloren. Rueckbau auf leer, Gate 216 Checks ALL PASS. Beim
+EN-Kopie-Versuch war ausserdem die Re-Indentierung eines Block-Slices auf
+ein fehlendes ']' hereingefallen (Br-Store brotzen-repariert) - die Lehre
+gegen Slicing statt Praefix-Ersetzung bleibt gueltig.
+
+B (Mensch verwaltet): FormPrompts baut die Dialoge zur Laufzeit (kein
+Scene-Edit). Shape feuert an allen Deploy-Chokepoints (Ende der Multi-
+Deploy-Koroutine + DoDeployGroup-Ende, Dedupe-Guard gegen Doppelfrage),
+Shift an IncreaseRound - vor der ersten Aktivierung der Runde. Timing-
+Begruendung (T. nachgefragt, Antwort gilt): print "At the start of each
+round"; Aktivierungs-Timing waere Hausregel MIT Informations-Vorteil
+(der Mensch saehte den Rebellenzug erst und tauschte dann perfekt) und
+Plan-Widerspruch (die Reihenfolge wird zu Rundenanfang aus Schaden pro
+Runde gerechnet). Runde 1: nur Shape, die Shift-Frage waere dieselbe
+Netto-Wahl. Uniqueity (Consolidated Rules): gehaltene Forms anderer
+lebender Gruppen = grau "(in Gebrauch)"; besiegt => Form zurueck in den
+Vorrat (Halter-Zhlung filtert lebende Gruppen). Zustand auf
+DeploymentCard.activeFormCardId, save-persistiert, Null-Law: alte Staende
+= formlos = alles beim Alten. Kartenpanel zeigt die gehaltene Form
+(formShown-Key, 11/11). Legacy (Tactical OFF): kein Prompt, bit-identisch;
+die erfundenen instructions.json-Zeilen der OFF-Schiene sind als Follow-up
+markiert und bewusst NICHT angefasst (ohne echte Form-Zustandsmaschine waere
+jeder Ersatz-Text dort again nur Tisch-Theater).
+
+C (AI kaempft mit gedruckten Werten): FormLaw (Core, rein, deterministisch)
+laegt die Form als Record-Overlay ueber die Katalog-Position - Surges:
+Form-Box vor Base-Box; Accuracy-Bar -> KwAcc-Token "+N Accuracy"; Rifleman
+-> 1 roter Wuerfel im Pool wird blau; Fleet -> +2 auf die Speed-Lane (die
+Aktivierungs-MP); PriorityTarget -> Token, konsumiert im zentralen
+Angriffskonzentrat Focus.AttackGeometryOk: Figuren blocken die Sichtlinie
+nur fuer DIESEN Angreifer nicht, Waende/Tueren bleiben. Conspire: kein
+Token-System in der App, Tokens fuehrt der Mensch - der gelbe Wuerfel hat
+keinen AI-Hebel, nichts wird vorgetaeuscht. Null-Law: formlose Fact-
+Menge liefert dieselbe Instanz zurueck, Base-Karten werden nie mutiert;
+der Katalog-Aufbau (EnsureCatalog, beide Pfade) faehrt das Overlay, ein
+Formwechsel wirft den Rundenplan (InvalidateFormPlan -> naechste
+Aktivierung baut neu, deterministisch wie der P33-H4b-Midround-Pfad).
+
+Beweis: Harness 48120 ALL PASS (48098 zahlgleich + 22 neue form_law-
+Handpins: Overlay-Effekte, Null-Law-Identitaet per ReferenceEquals,
+UNIQUEITY-Filter, FromRecord-Endwerte Speed/Pool/Keywords/SurgeLines);
+Gate ALL PASS (FormCardsGate 216); Vollkompil APP 298/TESTS 10 rc=0
+(295 + FormCard.cs + FormLaw.cs + FormPrompts.cs). Stamp v1.0.12-dev.5;
+ehrlich: dev.3/dev.4 waren Stamp-only-Hops, die Konstante blieb dev.2 -
+dieser Hop zieht beide Zeilen gleich (Lockstep wiederher). ui.json: 7 neue
+Keys x 11 Stores (formShape/formShift/formNone/formKeep/formActive/
+formInUse/formShown), Zeilen-Surgery mit Comma-Regel + Parse-Beweis +
+Landeobjekt-Assert. Lehre: das Formular-Gate (UiCompleteness) haelt von
+allein - es sah die 7 Keys 11/11 ohne Nacharbeit.

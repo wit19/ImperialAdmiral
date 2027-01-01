@@ -234,6 +234,13 @@ public class UITacticalAI
 	// Punkt 2 (T. 01.11.): doctrine phase disclosure - one-shot QM at
 	// the defend->hunt flip and the EXPLAIN line naming both phases.
 	public string ordPhaseShiftQM, ordPhaseExplain, ordPhaseDefend, ordPhaseHunt;
+	// FORM CARDS (HoteE shapeshifters, 01.01.): the human Shape/Shift
+	// dialogs (FormPrompts). {0} = the group's card name. formActive/
+	// formInUse decorate the form buttons (printed uniqueity law: only one
+	// copy of each form in play - held forms are shown, not selectable).
+	public string formShape, formShift, formNone, formKeep, formActive, formInUse;
+	// formShown: card-panel header of the held form (DynamicCardPrefab).
+	public string formShown;
 	public string ordPatternRoll;
 	// T. 02.11 (popup declutter): EXPLAIN section header + the focus
 	// target reasoning line that moved out of the action area.

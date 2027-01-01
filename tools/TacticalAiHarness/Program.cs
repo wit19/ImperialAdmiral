@@ -189,6 +189,7 @@ namespace TacticalAiHarness
             // massive_interior.json is the ground truth.
             Run("massive_interior.json", SecInterior);
             Run("engagement_fresh.json", SecEngagement);    // P86 (T. ruling 27.12.): Engagements-Frische - Kredit gilt in R und R+1, ab R+2 erloschen ausser neu verdient; Null-Law (0 nie); kein Rueckwaertslesen; Playtest-Replay Shyla r2 -> r3 fresh, r4..r8 nicht; Wieder-Verdienst (hand-pinned)
+            Run("form_law.json", SecFormLaw);    // FORM LAW (T. ruling 01.01., HoteE-Gestaltwandler): Record-Overlay (Surge-Box-Reihenfolge Form zuerst, +N Accuracy Token, Rifleman Rot->Blau, Fleet Speed-Lane, PriorityTarget-Token), Null-Law-Identitaet (formlos == dieselbe Instanz), UNIQUEITY-Filter, FromRecord-Endwerte (MP-Budget, Pool, Keywords) - handgepinnt
 
             Console.WriteLine("== summary: " + (TotalFails == 0 ? "ALL PASS" : "FAILURES") +
                               " | checks=" + TotalChecks + " fails=" + TotalFails);

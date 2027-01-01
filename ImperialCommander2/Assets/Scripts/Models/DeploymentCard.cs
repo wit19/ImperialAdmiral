@@ -22,6 +22,13 @@ public class DeploymentCard : IEquatable<DeploymentCard>
 	public string expansion;
 	//[JsonIgnore]
 	public string ignored;
+	/// <summary>FORM CARD state (Heart of the Empire shapeshifters). The
+	/// printed Shape/Shift abilities are managed by the HUMAN player - the
+	/// app only remembers WHICH form card the group currently holds, by the
+	/// machine id from Languages/&lt;loc&gt;/form_cards.json (FORMCLW...).
+	/// null/empty = no form (printed base card). Purely additive save
+	/// field: old saves carry nothing here and load unchanged.</summary>
+	public string activeFormCardId;
 	public bool isElite;
 	//[JsonIgnore]
 	public string subname;

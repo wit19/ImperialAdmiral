@@ -1,0 +1,94 @@
+[
+	{
+		"id": "FORMCLW001",
+		"name": "Streetrat",
+		"subname": "Clawdite Shapeshifter",
+		"matchesIds": [
+			"DG053",
+			"DG054",
+			"DG055"
+		],
+		"order": 1,
+		"accuracyMod": 0,
+		"swapRedToBlue": false,
+		"moveAtActivation": 2,
+		"conspireYellowDice": 0,
+		"conspireMaxTokens": 0,
+		"losThroughFigures": false,
+		"abilities": [
+			{
+				"name": "{B} Meuchlerdolch",
+				"text": "Nachdem dieser Angriff abgeschlossen ist, wähle eine benachbarte feindliche Figur und wirf 1 roten Würfel. Diese Figur erleidet {H} in Höhe der {H}-Ergebnisse."
+			},
+			{
+				"name": "Flink",
+				"text": "Zu Beginn deiner Aktivierung erhältst du 2 Bewegungspunkte."
+			}
+		],
+		"surges": [
+			"{B}: +1 {H}",
+			"{B}: Du erhältst 1 {h}"
+		]
+	},
+	{
+		"id": "FORMCLW002",
+		"name": "Senator",
+		"subname": "Clawdite Shapeshifter",
+		"matchesIds": [
+			"DG053",
+			"DG054",
+			"DG055"
+		],
+		"order": 2,
+		"accuracyMod": 1,
+		"swapRedToBlue": false,
+		"moveAtActivation": 0,
+		"conspireYellowDice": 1,
+		"conspireMaxTokens": 3,
+		"losThroughFigures": false,
+		"abilities": [
+			{
+				"name": "{A} Verschwörung",
+				"text": "Wirf deinen Angriffspool plus 1 gelben Würfel. Für jedes {B}-Ergebnis, bis zu maximal 3, erhältst du oder eine benachbarte befreundete Figur 1 Wild-Marker."
+			}
+		],
+		"surges": [
+			"{B}: +1 {H}",
+			"{B}: Regenerieren 2 {H}",
+			"{B}: Du erhältst 1 {h}"
+		],
+		"accuracyLine": "+1 Zielsicherheit"
+	},
+	{
+		"id": "FORMCLW003",
+		"name": "Scout",
+		"subname": "Clawdite Shapeshifter",
+		"matchesIds": [
+			"DG053",
+			"DG054",
+			"DG055"
+		],
+		"order": 3,
+		"accuracyMod": 2,
+		"swapRedToBlue": true,
+		"moveAtActivation": 0,
+		"conspireYellowDice": 0,
+		"conspireMaxTokens": 0,
+		"losThroughFigures": true,
+		"abilities": [
+			{
+				"name": "Scharfschütze",
+				"text": "Wenn du einen Angriff ansagst, ersetze 1 roten Würfel in deinem Angriffspool durch 1 blauen Würfel."
+			},
+			{
+				"name": "Bevorzugtes Ziel",
+				"text": "Figuren blockieren die Sichtlinie für deine Angriffe nicht."
+			}
+		],
+		"surges": [
+			"{B}: Durchschlagen 2",
+			"{B}: +1 {H}, +2 Zielsicherheit"
+		],
+		"accuracyLine": "+2 Zielsicherheit"
+	}
+]

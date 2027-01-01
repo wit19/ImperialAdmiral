@@ -5543,7 +5543,14 @@ namespace TacticalAI
 
         static void EnsureCatalog()
         {
-            if (_catalog != null) return;
+            if (_catalog != null)
+            {
+                // held forms can change between catalog builds (Shape at
+                // deploy, Shift at round start) - keep the catalog honest
+                // on the fast path too.
+                ApplyFormOverlays();
+                return;
+            }
             _catalog = new Dictionary<string, Tac.DeploymentCard>();
             // M4 (T. 29.10): doctrines are SITUATION-driven. The mission
             // posture decides whether anyone may guard AT ALL; the printed
@@ -5582,6 +5589,101 @@ namespace TacticalAI
             var sb = new System.Text.StringBuilder("TacticalAIBridge::doctrines planPosture=" + posture + ":");
             foreach (var kv in _catalog) sb.Append(' ').Append(kv.Key).Append('=').Append(kv.Value.Pattern);
             Debug.Log(sb.ToString());
+            ApplyFormOverlays();
+        }
+
+        // ================= FORM CARDS (HoteE shapeshifters) ==============
+        // Thomas ruling 01.01.: the HUMAN manages Shape/Shift (and the
+        // power tokens); the app remembers the held form on the session
+        // card (DeploymentCard.activeFormCardId) and the AI fights with
+        // its printed values - public table data, fairness intact.
+        // The overlay rewrites ONLY the per-id catalog entry through
+        // Tac.FormLaw (lane encoding, Core-pure); the base card objects
+        // are kept aside untouched, so a formless roster stays
+        // bit-identical to every pre-form canon run (Null-Law).
+        static readonly Dictionary<string, Tac.DeploymentCard> _formBase =
+            new Dictionary<string, Tac.DeploymentCard>();
+        static readonly HashSet<string> _formOverlaid = new HashSet<string>();
+
+        /// <summary>Drop stale overlays and (re)build the catalog entry of
+        /// every living group holding a form card. Deterministic in the
+        /// session state - no RNG, safe to call from every EnsureCatalog
+        /// path. Unknown stored ids (renamed data asset) degrade to the
+        /// base card with a warning, never to a guess.</summary>
+        static void ApplyFormOverlays()
+        {
+            if (_catalog == null) return;
+            var pool = DataStore.deployedEnemies;
+            var now = new Dictionary<string, string>();   // card id -> form id
+            if (pool != null)
+                foreach (var cd in pool)
+                {
+                    if (cd == null || cd.isDummy || cd.currentSize <= 0) continue;
+                    if (string.IsNullOrEmpty(cd.activeFormCardId)) continue;
+                    if (!_catalog.ContainsKey(cd.id)) continue;   // legacy lane card
+                    if (!now.ContainsKey(cd.id)) now[cd.id] = cd.activeFormCardId;
+                }
+            foreach (var stale in new List<string>(_formOverlaid))
+                if (!now.ContainsKey(stale) && _formBase.TryGetValue(stale, out var b))
+                {
+                    _catalog[stale] = b;
+                    _formOverlaid.Remove(stale);
+                    _formBase.Remove(stale);
+                    Debug.Log("FORM_OVERLAY::cleared " + stale);
+                }
+            foreach (var kv in now)
+            {
+                var frow = DataStore.FormRowEn(kv.Value);
+                if (frow == null)
+                {
+                    Debug.LogWarning("FORM_OVERLAY::" + kv.Key + " unknown form id " +
+                                     kv.Value + " - base card stays");
+                    continue;
+                }
+                global::DeploymentCard scd = null;
+                foreach (var cd in pool)
+                    if (cd != null && cd.id == kv.Key && !cd.isDummy && cd.currentSize > 0)
+                    { scd = cd; break; }
+                if (scd == null) continue;
+                if (!_formBase.ContainsKey(kv.Key)) _formBase[kv.Key] = _catalog[kv.Key];
+                var facts = new Tac.FormFacts
+                {
+                    Name = frow.name ?? "",
+                    Surges = frow.surges ?? new string[0],
+                    AccuracyMod = frow.accuracyMod,
+                    SwapRedToBlue = frow.swapRedToBlue,
+                    FleetMp = frow.moveAtActivation,
+                    LosThroughFigures = frow.losThroughFigures,
+                    ConspireYellowDice = frow.conspireYellowDice,
+                };
+                try
+                {
+                    var rec = Tac.FormLaw.OverlayRecord(ToRecord(scd), facts);
+                    var core = Tac.DeploymentCard.FromRecord(rec);
+                    core.Pattern = _formBase[kv.Key].Pattern;   // doctrine lane stays
+                    _catalog[kv.Key] = core;
+                    _formOverlaid.Add(kv.Key);
+                    Debug.Log("FORM_OVERLAY::" + kv.Key + " form=" + kv.Value +
+                              " speed=" + core.Speed + " kw=" + string.Join(",", core.Keywords) +
+                              " surges=" + core.SurgeLines.Length);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning("FORM_OVERLAY::" + kv.Key + " rebuild failed: " + e.Message);
+                }
+            }
+        }
+
+        /// <summary>Shape/Shift answer from the human: the held form
+        /// changed, and the catalog values this round's cached plan baked
+        /// are stale. Same invalidation channel the P33-H4b midround replan
+        /// uses (_planRound = -1 -> next activation rebuilds through the
+        /// deterministic path) - no new machine, no immediate rebuild.</summary>
+        public static void InvalidateFormPlan()
+        {
+            _planRound = -1;
+            Debug.Log("TacticalAIBridge::FORM plan invalidation - round plan rebuilds " +
+                      "with the form now held under the deployment card");
         }
 
         /// Punkt-2 phase rule: compute base/effective doctrine posture for

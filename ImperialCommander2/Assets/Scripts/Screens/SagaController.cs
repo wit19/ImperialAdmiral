@@ -1245,7 +1245,15 @@ namespace Saga
 			// trigger (that event type does not exist in this codebase - see
 			// PR draft deviations). Default OFF: no planner call, no behaviour.
 			if ( TacticalAI.TacticalAISettings.Enabled )
+			{
 				TacticalAI.TacticalAIBridge.OnNewRound( DataStore.sagaSessionData.gameVars.round );
+				// FORM CARDS: Shift is printed "At the start of each round"
+				// - asked here, before the round's first activation. The
+				// answer invalidates the just-built plan (InvalidateForm-
+				// Plan), so the rebuild carries the new form's printed
+				// damage when the round plan ranks by damage per round.
+				FormPrompts.ShiftOnRoundStart();
+			}
 		}
 
 		public void OnPauseThreat( Toggle t )

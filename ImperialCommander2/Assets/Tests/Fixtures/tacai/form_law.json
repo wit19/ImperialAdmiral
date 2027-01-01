@@ -1,0 +1,67 @@
+{
+  "_comment": "FORM LAW vectors (HoteE shapeshifter, 01.01.). Base lanes = the DG053 printed truth from Languages/En/DeploymentGroups/enemies.json (Shape/Shift ability lane, surges EMPTY - the form boxes are NOT part of the base card). Facts = machine fields of Languages/En/form_cards.json (FormCardsGate pins their locale identity). Every expected value hand-recomputed; Null-Law twin carries the same-instance identity.",
+  "base": {
+    "id": "DG053",
+    "name": "Clawdite Shapeshifter",
+    "miniSize": "Small1x1",
+    "speed": 4,
+    "health": 6,
+    "attackType": "Ranged",
+    "attacks": [
+      "Red",
+      "Green"
+    ],
+    "surges": [],
+    "keywords": []
+  },
+  "forms": {
+    "streetrat": {
+      "surges": [
+        "{B}: +1 {H}",
+        "{B}: Gain 1 {h}"
+      ],
+      "accuracyMod": 0,
+      "swapRedToBlue": false,
+      "fleetMp": 2,
+      "losThroughFigures": false,
+      "conspireYellowDice": 0
+    },
+    "senator": {
+      "surges": [
+        "{B}: +1 {H}",
+        "{B}: Recover 2 {H}",
+        "{B}: Gain 1 {h}"
+      ],
+      "accuracyMod": 1,
+      "swapRedToBlue": false,
+      "fleetMp": 0,
+      "losThroughFigures": false,
+      "conspireYellowDice": 1
+    },
+    "scout": {
+      "surges": [
+        "{B}: Pierce 2",
+        "{B}: +1 {H}, +2 Accuracy"
+      ],
+      "accuracyMod": 2,
+      "swapRedToBlue": true,
+      "fleetMp": 0,
+      "losThroughFigures": true,
+      "conspireYellowDice": 0
+    }
+  },
+  "expect": {
+    "streetrat_speed": "6",
+    "streetrat_surge_count": "2",
+    "streetrat_first": "{B}: +1 {H}",
+    "streetrat_keyword_count": "0",
+    "senator_speed": "4",
+    "senator_keyword": "+1 Accuracy",
+    "senator_surge_last": "{B}: Gain 1 {h}",
+    "scout_attack0": "Blue",
+    "scout_attack1": "Green",
+    "scout_keyword_acc": "+2 Accuracy",
+    "scout_priority_token": "PriorityTarget",
+    "scout_surge_count": "2"
+  }
+}

@@ -271,6 +271,10 @@ namespace Saga
 
 			//add it to deployed enemies
 			DataStore.deployedEnemies.Add( cardDescriptor );
+			// FORM CARDS: event/reinforcement deploys that skip the
+			// multi-deploy coroutine reach Shape here (dedup guard keeps
+			// popup deploys - which run BOTH paths - at one prompt).
+			FormPrompts.ShapeOnDeploy( cardDescriptor );
 			//if it's FROM the dep hand, remove it
 			//should have already been removed *IF* it's from DeploymentPopup
 			//otherwise it just got (up/down)graded to/from Elite or it's from the event action
@@ -386,6 +390,13 @@ namespace Saga
 				while ( !done )
 					yield return null;
 			}
+
+			// FORM CARDS: Shape belongs to deployment ("When you are
+			// deployed, you may gain 1 Form card"). Asked once every
+			// deploy visual finished (no race with the deploy message
+			// boxes); self-gating tactical mode + form family + dedup.
+			foreach ( DeploymentCard enemy in enemyToAdd )
+				FormPrompts.ShapeOnDeploy( enemy );
 
 			callback?.Invoke();
 		}

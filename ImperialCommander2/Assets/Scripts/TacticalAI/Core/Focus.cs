@@ -146,6 +146,14 @@ namespace TacticalAI.Core
         {
             var card = attacker.Card;
             bool sameSpace = Intersects(cells, targetCells);
+            // FORM LAW / PRIORITY TARGET (HoteE Scout form, printed
+            // "Figures do not block line of sight for your attacks"): the
+            // dynamic figure blockers drop out for this attacker only -
+            // walls, doors and blocking terrain keep blocking. Token set
+            // by the FormLaw overlay when the group holds that form card.
+            bool throughFigures = FormLaw.LosThroughFigures(card);
+            var blockers = throughFigures ? null
+                : (figureCells != null ? new List<Cell>(figureCells) : (List<Cell>)null);
             if (card.AttackType == "Melee" && !card.HasReach)
             {
                 // melee: adjacent or same space (RefGuide MELEE verbatim)
@@ -156,15 +164,13 @@ namespace TacticalAI.Core
                 // Reach: melee attack up to 2 spaces away, LOS required (verbatim)
                 bool ok = CountSpaces(world.Board, cells, targetCells) <= 2;
                 if (!ok || !withLos) return ok;
-                return world.Los.HasLos(cells, targetCells,
-                                        figureCells != null ? new List<Cell>(figureCells) : (List<Cell>)null,
+                return world.Los.HasLos(cells, targetCells, blockers,
                                         MassiveBlocking(world, attacker));
             }
             // ranged: any hostile within LOS; focus metric = not inside own way,
             // geometry alone is unconstrained -> legal from any standable cell
             if (!withLos) return true;
-            return world.Los.HasLos(cells, targetCells,
-                                    figureCells != null ? new List<Cell>(figureCells) : (List<Cell>)null,
+            return world.Los.HasLos(cells, targetCells, blockers,
                                     MassiveBlocking(world, attacker));
         }
 

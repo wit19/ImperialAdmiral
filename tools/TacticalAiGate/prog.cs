@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using TacticalAI;
 class P {
     static void Eq(object a, object b, string m) { if (!Equals(a, b)) { Console.WriteLine("FAIL: " + m + " (" + a + " != " + b + ")"); Environment.ExitCode = 1; } else Console.WriteLine("ok: " + m); }
@@ -53,6 +53,7 @@ class P {
         DutyScrubGate.Run();   // P37d (t_ffc705af): Briefing-Scrub Zaehlt gescrubte Saetze je Duty-Mission x Sprache gegen Inventar (7x11), QA-BLOCKED-Liste, Corpus-Leak-Scan (andere Missionen byte-identisch), Mission-Liste aus dem dutyAnchors-Artefakt
         NeutralPreyGate.Run(args);   // P38 (t_11ebb843): NEUTRALE-Beute-Zensus - Producer-Mirror + echte Core-Ableitung ueber alle ausgelieferten Missionen, docs/CENSUS_beute_objekte.md fail-closed gegen-gerechnet (Modus 'census': Tabelle drucken)
         MassiveInteriorGate.Run();   // P41b (t_1b28a273): Interior-Gesetz Massive - Census-vs-Datei-Gleichheit der Crosswalk-Zeilentabelle, FAQ-v4-Vollständigkeit (137 Innen-Seiten + Core 38/39) fail-closed, Enumerations-Lücken-/Seitenasymmetrie-Guard (Core 37A/37B, Hoth 21B, Twin 7B...), Vier-Zustands-Ableitung auf echter CORE4-Karte; P41c (t_a2e54ec9): Override runtime==census BEIDE Richtungen, Gefilterte DP-Pools (FilterPoolPin, 95 Missionen), Seam-/Builder-Sourcecontract
+        FormCardsGate.Run();   // Formkarten (HoteE-Gestaltwandler): 11 Stores, Maschinenfeld-Identitaet De/En, Mirror-Bytegleichheit, Family-Guard gegen DG056-Repoint, Union-Negativpin ueber alle Sprach-Overlays
         Console.WriteLine(Environment.ExitCode == 0 ? "ALL PASS" : "FAILURES");
     }
 }

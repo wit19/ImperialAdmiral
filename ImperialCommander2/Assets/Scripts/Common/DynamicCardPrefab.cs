@@ -307,6 +307,44 @@ public class DynamicCardPrefab : MonoBehaviour
 			tt.text += "</size>";
 		}
 
+		// FORM CARD block (HoteE shapeshifter, 01.01.): the form card adds
+		// its text box to the deployment card at the table - the panel
+		// shows what the human placed under it (FormPrompts stores the
+		// choice on the session card; the AI reads the same row).
+		var form = DataStore.ActiveFormOf( card );
+		if ( form != null )
+		{
+			GameObject gof = new GameObject( "form" );
+			gof.layer = 5;
+			gof.transform.SetParent( abilityContainer.transform );
+			gof.transform.localScale = Vector3.one;
+			gof.transform.localEulerAngles = Vector3.zero;
+			gof.transform.localPosition = Vector3.zero;
+
+			TextMeshProUGUI ft = gof.AddComponent<TextMeshProUGUI>();
+			ft.color = new Color( 0.9f, 0.7f, 0.2f, 1 );
+			string headFmt = DataStore.uiLanguage?.uiTacticalAI?.formShown;
+			if ( string.IsNullOrEmpty( headFmt ) ) headFmt = "Active form: {0}";
+			ft.text = $"<size=25><b><color=orange>{string.Format( headFmt, Utils.ReplaceGlyphs( form.name ) )}</color></b>";
+			if ( form.abilities != null )
+			{
+				for ( int i = 0; i < form.abilities.Length; i++ )
+				{
+					string aName = Utils.ReplaceGlyphs( form.abilities[i].name );
+					string item = Utils.ReplaceGlyphs( form.abilities[i].text );
+					if ( !string.IsNullOrEmpty( aName ) )
+						ft.text += $"<br><b><color=orange>{aName}:</color></b> {item}";
+					else
+						ft.text += $"<br>{item}";
+				}
+			}
+			if ( !string.IsNullOrEmpty( form.accuracyLine ) )
+				ft.text += $"<br>{Utils.ReplaceGlyphs( form.accuracyLine )}";
+			if ( form.surges != null && form.surges.Length > 0 )
+				ft.text += "<br>" + string.Join( "<br>", form.surges );
+			ft.text += "</size>";
+		}
+
 		//scroll to top
 		var rt = abilityContainer.GetComponent<RectTransform>();
 		abilityContainer.transform.localPosition = new Vector3( abilityContainer.transform.localPosition.x, -rt.rect.size.y, 0 );

@@ -206,6 +206,13 @@ namespace Saga
 					json = sr.ReadToEnd();
 				}
 				DataStore.deployedEnemies = JsonConvert.DeserializeObject<List<DeploymentCard>>( json );
+				//FORM CARD restore pin (HoteE shapeshifters): the
+				//activeFormCardId round-trip must be visible in Player.log
+				//on its own channel. Old saves carry no lane = no lines.
+				if ( DataStore.deployedEnemies != null )
+					foreach ( var fcd in DataStore.deployedEnemies )
+						if ( fcd != null && !string.IsNullOrEmpty( fcd.activeFormCardId ) )
+							Debug.Log( $"FORM_STATE::restored {fcd.id} '{fcd.name}' activeForm={fcd.activeFormCardId}" );
 
 				//deployed heroes
 				path = Path.Combine( basePath, "heroesallies.json" );

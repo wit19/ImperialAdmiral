@@ -1,0 +1,94 @@
+[
+	{
+		"id": "FORMCLW001",
+		"name": "Streetrat",
+		"subname": "Clawdite Shapeshifter",
+		"matchesIds": [
+			"DG053",
+			"DG054",
+			"DG055"
+		],
+		"order": 1,
+		"accuracyMod": 0,
+		"swapRedToBlue": false,
+		"moveAtActivation": 2,
+		"conspireYellowDice": 0,
+		"conspireMaxTokens": 0,
+		"losThroughFigures": false,
+		"abilities": [
+			{
+				"name": "{B} Assassin's Blade",
+				"text": "After this attack resolves, choose an adjacent hostile figure and roll 1 red die. That figure suffers {H} equal to the {H} results."
+			},
+			{
+				"name": "Fleet",
+				"text": "At the start of your activation, gain 2 movement points."
+			}
+		],
+		"surges": [
+			"{B}: +1 {H}",
+			"{B}: Gain 1 {h}"
+		]
+	},
+	{
+		"id": "FORMCLW002",
+		"name": "Senator",
+		"subname": "Clawdite Shapeshifter",
+		"matchesIds": [
+			"DG053",
+			"DG054",
+			"DG055"
+		],
+		"order": 2,
+		"accuracyMod": 1,
+		"swapRedToBlue": false,
+		"moveAtActivation": 0,
+		"conspireYellowDice": 1,
+		"conspireMaxTokens": 3,
+		"losThroughFigures": false,
+		"abilities": [
+			{
+				"name": "{A} Conspire",
+				"text": "Roll your attack pool plus 1 yellow die. For each {B} result, to a maximum of 3, you or an adjacent friendly figure gains 1 wild token."
+			}
+		],
+		"surges": [
+			"{B}: +1 {H}",
+			"{B}: Recover 2 {H}",
+			"{B}: Gain 1 {h}"
+		],
+		"accuracyLine": "+1 Accuracy"
+	},
+	{
+		"id": "FORMCLW003",
+		"name": "Scout",
+		"subname": "Clawdite Shapeshifter",
+		"matchesIds": [
+			"DG053",
+			"DG054",
+			"DG055"
+		],
+		"order": 3,
+		"accuracyMod": 2,
+		"swapRedToBlue": true,
+		"moveAtActivation": 0,
+		"conspireYellowDice": 0,
+		"conspireMaxTokens": 0,
+		"losThroughFigures": true,
+		"abilities": [
+			{
+				"name": "Rifleman",
+				"text": "When you declare an attack, replace 1 red die in your attack pool with 1 blue die."
+			},
+			{
+				"name": "Priority Target",
+				"text": "Figures do not block line of sight for your attacks."
+			}
+		],
+		"surges": [
+			"{B}: Pierce 2",
+			"{B}: +1 {H}, +2 Accuracy"
+		],
+		"accuracyLine": "+2 Accuracy"
+	}
+]

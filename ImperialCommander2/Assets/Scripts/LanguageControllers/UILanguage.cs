@@ -241,6 +241,11 @@ public class UITacticalAI
 	public string formShape, formShift, formNone, formKeep, formActive, formInUse;
 	// formShown: card-panel header of the held form (DynamicCardPrefab).
 	public string formShown;
+	// ordFormLine + effect fragments: the EXPLAIN disclosure row of the
+	// held form (TacticalAIBridge.FormExplainLine). Lists ONLY the printed
+	// values the AI fights with - never Conspire (human-managed tokens,
+	// no AI lever, T. ruling 01.01.).
+	public string ordFormLine, ordFormEffAcc, ordFormEffSwap, ordFormEffFleet, ordFormEffPriority;
 	public string ordPatternRoll;
 	// T. 02.11 (popup declutter): EXPLAIN section header + the focus
 	// target reasoning line that moved out of the action area.

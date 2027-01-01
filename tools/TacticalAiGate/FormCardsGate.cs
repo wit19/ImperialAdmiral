@@ -3,12 +3,12 @@
 //   1. Languages/<loc>/form_cards.json exists for all 11 stores, parses,
 //      and carries exactly the three printed form ids FORMCLW001/002/003;
 //   2. the EN file is the MACHINE lane: ten mirror stores byte-identical
-//      (ui.json mirror law), De carries translated DISPLAY fields but the
-//      SAME machine fields (id, subname, matchesIds, order, accuracyMod,
-//      swapRedToBlue, moveAtActivation, conspireYellowDice,
-//      conspireMaxTokens, losThroughFigures) and the same surge COUNT per
-//      row - the loader always feeds EN surges to the AI, a De count drift
-//      would mean a transcription error against the physical card;
+//      (ui.json mirror law) - since the T. ruling 01.01. (HoteE print
+//      owned in English only) ALL eleven stores including De are
+//      byte-identical; the machine fields (id, subname, matchesIds,
+//      order, accuracyMod, swapRedToBlue, moveAtActivation,
+//      conspireYellowDice, conspireMaxTokens, losThroughFigures) are
+//      EN tokens by law and the loader feeds the EN lane to the AI;
 //   3. accuracyMod agrees with the printed "+N Accuracy" value bar of the
 //      EN row (present iff non-zero);
 //   4. matchesIds exist in CardData/enemies.json and every matched printed
@@ -100,35 +100,16 @@ public static class FormCardsGate
                         Ok(d.ContainsKey(k), "En/" + fid + ": machine key " + k + " present");
                 }
             }
-            else if (loc != "De")
-            {
-                Ok(raw == enRaw, loc + ": form_cards.json byte-identical EN mirror");
-            }
             else
             {
-                // De: machine fields equal, display fields translated
-                foreach (var fid in FormIds)
-                {
-                    if (!byId.TryGetValue(fid, out var d) || !Machine(en, fid, out var e))
-                    { Ok(false, "De/" + fid + ": comparable row"); continue; }
-                    Ok(Json.AsStr(Json.Get(d, "id", "")) == fid, "De/" + fid + ": id lane holds the machine id");
-                    Ok(Json.AsStr(Json.Get(d, "subname", "")) == PrintName,
-                       "De/" + fid + ": subname stays the print correspondence");
-                    Ok(Join(Json.Get(d, "matchesIds", null)) == Join(Json.Get(e, "matchesIds", null)),
-                       "De/" + fid + ": matchesIds identical");
-                    Ok(Json.AsInt(Json.Get(d, "order", -1)) == Json.AsInt(Json.Get(e, "order", -2)),
-                       "De/" + fid + ": order identical");
-                    foreach (var k in new[] { "accuracyMod", "moveAtActivation",
-                        "conspireYellowDice", "conspireMaxTokens" })
-                        Ok(Json.AsInt(Json.Get(d, k, -1)) == Json.AsInt(Json.Get(e, k, -2)),
-                           "De/" + fid + ": " + k + " identical");
-                    foreach (var k in new[] { "swapRedToBlue", "losThroughFigures" })
-                        Ok(Json.AsBool(Json.Get(d, k, false)) == Json.AsBool(Json.Get(e, k, true)),
-                           "De/" + fid + ": " + k + " identical");
-                    Ok(Json.AsList(Json.Get(d, "surges", new List<object>())).Count ==
-                       Json.AsList(Json.Get(e, "surges", new List<object>())).Count,
-                       "De/" + fid + ": surge count matches the printed box");
-                }
+                // T. ruling 01.01.: the owned Heart of the Empire print is
+                // English ("Einen DE Print habe ich nicht ... nimm im
+                // deutschen einfach die englischen Originaltexte"), so the
+                // De store carries the EN original verbatim and joins the
+                // byte-identical mirror - card print is print, all 11
+                // stores (the former De display-lane exception is retired
+                // with that ruling).
+                Ok(raw == enRaw, loc + ": form_cards.json byte-identical EN mirror");
             }
         }
 
@@ -168,8 +149,15 @@ public static class FormCardsGate
                 var names = AbilityNamesFor(s, dgId);
                 if (names == null) { Ok(false, loc + "/" + dgId + ": card row found"); continue; }
                 bool clean = names.Count == 0 ||
-                    (loc == "En" && Eq(names, new[] { "Shape", "Shift" })) ||
-                    (loc == "De" && Eq(names, new[] { "Gestalt", "Wandler" }));
+                    ((loc == "En" || loc == "De") && Eq(names, new[] { "Shape", "Shift" }));
+                    // De carries the EN original (T. 01.01.: "Einen DE Print
+                    // habe ich nicht, da ich Heart of the Empire nur auf
+                    // Englisch besitze. Daher nimm im deutschen einfach die
+                    // englischen Originaltexte.") - card print lanes are
+                    // print facts, and the owned print is English; the
+                    // earlier self-translated pair (Gestalt/Wandler,
+                    // Meuchlerdolch/Flink/Verschwörung on the form cards)
+                    // is retired with that ruling.
                 Ok(clean, loc + "/" + dgId + ": abilities lane is the printed Shape/Shift pair or empty (got " +
                    string.Join("/", names) + ")");
             }

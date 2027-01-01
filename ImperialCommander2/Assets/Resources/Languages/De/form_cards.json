@@ -17,17 +17,17 @@
 		"losThroughFigures": false,
 		"abilities": [
 			{
-				"name": "{B} Meuchlerdolch",
-				"text": "Nachdem dieser Angriff abgeschlossen ist, wähle eine benachbarte feindliche Figur und wirf 1 roten Würfel. Diese Figur erleidet {H} in Höhe der {H}-Ergebnisse."
+				"name": "{B} Assassin's Blade",
+				"text": "After this attack resolves, choose an adjacent hostile figure and roll 1 red die. That figure suffers {H} equal to the {H} results."
 			},
 			{
-				"name": "Flink",
-				"text": "Zu Beginn deiner Aktivierung erhältst du 2 Bewegungspunkte."
+				"name": "Fleet",
+				"text": "At the start of your activation, gain 2 movement points."
 			}
 		],
 		"surges": [
 			"{B}: +1 {H}",
-			"{B}: Du erhältst 1 {h}"
+			"{B}: Gain 1 {h}"
 		]
 	},
 	{
@@ -48,16 +48,16 @@
 		"losThroughFigures": false,
 		"abilities": [
 			{
-				"name": "{A} Verschwörung",
-				"text": "Wirf deinen Angriffspool plus 1 gelben Würfel. Für jedes {B}-Ergebnis, bis zu maximal 3, erhältst du oder eine benachbarte befreundete Figur 1 Wild-Marker."
+				"name": "{A} Conspire",
+				"text": "Roll your attack pool plus 1 yellow die. For each {B} result, to a maximum of 3, you or an adjacent friendly figure gains 1 wild token."
 			}
 		],
 		"surges": [
 			"{B}: +1 {H}",
-			"{B}: Regenerieren 2 {H}",
-			"{B}: Du erhältst 1 {h}"
+			"{B}: Recover 2 {H}",
+			"{B}: Gain 1 {h}"
 		],
-		"accuracyLine": "+1 Zielsicherheit"
+		"accuracyLine": "+1 Accuracy"
 	},
 	{
 		"id": "FORMCLW003",
@@ -77,18 +77,18 @@
 		"losThroughFigures": true,
 		"abilities": [
 			{
-				"name": "Scharfschütze",
-				"text": "Wenn du einen Angriff ansagst, ersetze 1 roten Würfel in deinem Angriffspool durch 1 blauen Würfel."
+				"name": "Rifleman",
+				"text": "When you declare an attack, replace 1 red die in your attack pool with 1 blue die."
 			},
 			{
-				"name": "Bevorzugtes Ziel",
-				"text": "Figuren blockieren die Sichtlinie für deine Angriffe nicht."
+				"name": "Priority Target",
+				"text": "Figures do not block line of sight for your attacks."
 			}
 		],
 		"surges": [
-			"{B}: Durchschlagen 2",
-			"{B}: +1 {H}, +2 Zielsicherheit"
+			"{B}: Pierce 2",
+			"{B}: +1 {H}, +2 Accuracy"
 		],
-		"accuracyLine": "+2 Zielsicherheit"
+		"accuracyLine": "+2 Accuracy"
 	}
 ]

@@ -5498,6 +5498,17 @@ namespace TacticalAI
                         && !string.IsNullOrEmpty(UIx.ordExplainClamp))
                         line = (line == null ? "" : line + "\n") + TF(UIx.ordExplainClamp);
                 }
+                // FORM CARD (01.01.): a group holding a form card fights
+                // with its printed values - one disclosure row names the
+                // form and lists ONLY the values this AI actually uses:
+                // accuracy keyword, pool swap, Fleet MP, Priority Target
+                // LOS. Conspire is never listed - its yellow die buys
+                // power tokens the HUMAN manages (T. ruling), the AI has
+                // no lever there, and pretending a lever would be a
+                // dishonest disclosure.
+                var fLine = FormExplainLine(groupId);
+                if (fLine != null)
+                    line = (line == null ? "" : line + "\n") + fLine;
                 // request 3: never ship a lone header row.
                 if (line != null && Lh != null && line == Lh.ordExplainHead) return null;
                 return line;
@@ -5505,7 +5516,42 @@ namespace TacticalAI
             // Defensive default (unreachable since 02.11: ExplainLevelValues
             // is exactly { "none", "full" }).
             return null;
+        
+        /// <summary>One EXPLAIN row for the held form card (see the call
+        /// site for the law). Reads the EN machine lane (locale-invariant
+        /// by FormCardsGate) - same values the catalog overlay used.</summary>
+        static string FormExplainLine( string groupId )
+        {
+            try
+            {
+                var pool = DataStore.deployedEnemies;
+                if ( pool == null ) return null;
+                global::DeploymentCard scd = null;
+                foreach ( var cd in pool )
+                    if ( cd != null && cd.id == groupId && !string.IsNullOrEmpty( cd.activeFormCardId ) )
+                    { scd = cd; break; }
+                if ( scd == null ) return null;
+                var f = DataStore.FormRowEn( scd.activeFormCardId );
+                if ( f == null ) return null;
+                var L = UIx;
+                if ( L == null || string.IsNullOrEmpty( L.ordFormLine ) ) return null;
+                var effs = new List<string>();
+                if ( f.accuracyMod > 0 && !string.IsNullOrEmpty( L.ordFormEffAcc ) )
+                    effs.Add( TF( L.ordFormEffAcc, f.accuracyMod ) );
+                if ( f.swapRedToBlue && !string.IsNullOrEmpty( L.ordFormEffSwap ) )
+                    effs.Add( TF( L.ordFormEffSwap ) );
+                if ( f.moveAtActivation > 0 && !string.IsNullOrEmpty( L.ordFormEffFleet ) )
+                    effs.Add( TF( L.ordFormEffFleet, f.moveAtActivation ) );
+                if ( f.losThroughFigures && !string.IsNullOrEmpty( L.ordFormEffPriority ) )
+                    effs.Add( TF( L.ordFormEffPriority ) );
+                // Senator alone lists nothing (its only effect is the human's
+                // token lane) - and an empty effect list means no row at all.
+                if ( effs.Count == 0 ) return null;
+                return TF( L.ordFormLine, f.name, string.Join( ", ", effs ) );
+            }
+            catch { return null; }
         }
+}
 
         static string CurrentMissionAiMode()
         {

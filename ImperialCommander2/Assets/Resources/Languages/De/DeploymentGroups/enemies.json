@@ -1365,14 +1365,14 @@
 		"surges": [],
 		"abilities": [
 			{
-				"name": "Gestalt",
-				"text": "Wenn du aufgestellt wirst, darfst du 1 Form-Karte deiner Wahl aus dem Vorrat nehmen."
+			"name": "Shape",
+			"text": "When you are deployed, you may gain 1 Form card of your choice from the supply."
 			},
 			{
-				"name": "Wandler",
-				"text": "Zu Beginn jeder Runde darfst du deine Form-Karte mit einer anderen Form-Karte deiner Wahl tauschen."
+			"name": "Shift",
+			"text": "At the start of each round, you may switch your Form card with 1 other Form card of your choice."
 			}
-		],
+			],
 	},		
 	{
 		"name": "Clawditen-Gestaltwandler",
@@ -1387,14 +1387,14 @@
 		"surges": [],
 		"abilities": [
 			{
-				"name": "Gestalt",
-				"text": "Wenn du aufgestellt wirst, darfst du 1 Form-Karte deiner Wahl aus dem Vorrat nehmen."
+			"name": "Shape",
+			"text": "When you are deployed, you may gain 1 Form card of your choice from the supply."
 			},
 			{
-				"name": "Wandler",
-				"text": "Zu Beginn jeder Runde darfst du deine Form-Karte mit einer anderen Form-Karte deiner Wahl tauschen."
+			"name": "Shift",
+			"text": "At the start of each round, you may switch your Form card with 1 other Form card of your choice."
 			}
-		],
+			],
 	},		
 	{
 		"name": "Clawditen-Gestaltwandler (Elite)",
@@ -1409,14 +1409,14 @@
 		"surges": [],
 		"abilities": [
 			{
-				"name": "Gestalt",
-				"text": "Wenn du aufgestellt wirst, darfst du 1 Form-Karte deiner Wahl aus dem Vorrat nehmen."
+			"name": "Shape",
+			"text": "When you are deployed, you may gain 1 Form card of your choice from the supply."
 			},
 			{
-				"name": "Wandler",
-				"text": "Zu Beginn jeder Runde darfst du deine Form-Karte mit einer anderen Form-Karte deiner Wahl tauschen."
+			"name": "Shift",
+			"text": "At the start of each round, you may switch your Form card with 1 other Form card of your choice."
 			}
-		],
+			],
 	},		
 	{
 		"name": "Todestruppler",

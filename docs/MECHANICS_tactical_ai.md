@@ -3992,3 +3992,44 @@ Dateien); Harness 48098 ALL PASS (zahlgleich), Gate ALL PASS, Vollkompil APP
 gen_whats_new.py neu gelaufen. Lehre: Karte-Text ist Print-Fakt wie eine Kosten-
 Zeile — transkribieren, nie nacherzaehlen; eine paraphrasierte Wirkung ist eine
 andere Faehigkeit mit dem richtigen Namen.
+
+## 01.01. Voll-Kontrolle der Deployment-Karten gegen das Referenz-Datenset (T.)
+
+Kontrolllauf: alle 117 App-Katalogkarten (enemies 69 / villains 20 / allies 28)
+gegen die Maschine-Daten von lvisintini.github.io/imperial-assault-data
+(data/deployment-cards.json, 184 Karten; health, speed, Aufstellungs- und
+Verstaerkungskosten, Elite-Flag, Fraktion; Name-Abgleich mit Elite-/Hero-
+Suffix-Normalisierung, Plural-Folding, Luke-Unterscheidung ueber Subname).
+
+Ergebnis vorher: enemies.json 69/69 sauber (inkl. der am 29.12. in P100
+gefixten Loth-Katze). Alle Abweichungen sasssen in villains/allies:
+16 Aufstellungskosten unter Kartendruck (u.a. Vader 13 statt 18, Weiss 12
+statt 16, IG-88 10 statt 12; Allies: Luke Hero 7 statt 10, Chewbacca 12
+statt 15, Han 9 statt 12), 10 Trupp-Allies mit rcost 0 statt Print 2-6,
+2 Einzelwerte (Rebel Saboteur speed 4 statt 5; Echo Base Trooper (Elite)
+health 7 statt 8), 16 Allies mit isElite=false, deren Druckkarten Elite-
+Karten sind.
+
+rcost-Entscheid (T.-Frage: wird das bentigt?): JA, Feld existiert und ist
+live - DataStore.GetReinforcement (Pool-Bedingung rcost >= 0, Preis
+Max(1, rcost)), Fuzzy-Reinforce-Pool TacticalAIBridge, SagaDeploymentPopup.
+rcost 0 war kein "Verstaerkung aus", sondern Verstaerkung fuer 1 Bedrohung.
+Deshalb mit Print-Werten gefüllt, nicht ignoriert.
+
+Fix: 36 Karten, 42 Zeilen, ausschliesslich CardData/*.json (keine Sprach-
+Overlays beruehrt; Kosten/rcost/health/speed/isElite sind keine
+Ueberschreib-Lanes von SetCardTranslations - die Names-/Text-Lanes blieben
+unangetastet). Nach-Gegenprobe mit identischem Abgleich: 0 Restabweichungen
+ueber alle 117 Karten. Rueckwaerts: 63 Referenzkarten ohne Katalog-Gegen-
+stueck, ausnahmslos Skirmish-only (T.: Skirmish nicht relevant, duerfen
+fehlen); keine Kampagnenkarte fehlt. Nicht maschinell pruefbar über die
+Seite: Wuerfel- und Faehigkeitstexte (publiziert sie nicht; die bleiben
+gegen Print/OCR, zuletzt DG033-035/DG079 am 31.12.).
+
+Beweis: JSON-Edits count-asserted mit Klammer-Strip-Validierung pro Objekt-
+Span; Harness 48098 ALL PASS (zahlgleich), Gate ALL PASS, Vollkompil APP
+295/TESTS 10 rc=0. Stamp v1.0.12-dev.4 (beide Zeilen), gen_whats_new.py neu
+gelaufen. Lehre: Karten-Zahlen sind so Print-Fakt wie Karten-Text (Law vom
+31.12.) - ein Kostenfeld, das niemand explizit pflegt, driftet; der Abgleich
+gegen ein externes Datenset ist in Minuten machbar und haelt als Ankerzahl
+fest: 184 Referenzkarten, 117 App-Karten, 72 Name-Gruppen.

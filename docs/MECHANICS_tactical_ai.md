@@ -4110,3 +4110,38 @@ Keys x 11 Stores (formShape/formShift/formNone/formKeep/formActive/
 formInUse/formShown), Zeilen-Surgery mit Comma-Regel + Parse-Beweis +
 Landeobjekt-Assert. Lehre: das Formular-Gate (UiCompleteness) haelt von
 allein - es sah die 7 Keys 11/11 ohne Nacharbeit.
+
+
+### Nachtrag zum Formkarten-Hop: DE-Print-Ruling und EXPLAIN-Zeile (01.01., dev.6)
+
+T.-Ruling auf Nachfrage: "Einen DE Print habe ich nicht, da ich Heart of
+the Empire nur auf englisch besitze. Daher nimm dann einfach auch im
+deutschen die englischen Original Texte." Karten-Print ist Print-Fakt -
+und der erworbene Print ist englisch. De form_cards.json wird damit die
+byte-identische EN-Kopie, die De-Lanes DG053/054/055 tragen das gedruckte
+Shape/Shift-Paar im EN-Original; die Eigenuebersetzungen des Hops davor
+(Gestalt/Wandler, Meuchlerdolch/Flink/Verschwoerung) sind retired - im
+Gate-Kommentar steht das Ruling wuertlich. Das FormCardsGate wurde durch
+das Ruling VERSTAERKT: statt De-Sondervergleich jetzt 11/11
+Byte-Identitaet (216 auf 184 Checks, alle grin). Abgrenzung, die haelt:
+App-UI-Text (Dialoge, Panel-Zeilen) ist kein Karten-Print und bleibt
+deutsch - ui.json-De-Werte sind App-Eigensprache wie bei allen Keys vor
+ihnen.
+
+Punkt 1 des T.-Auftrags ("Setze Punkt 1 auch um"): ExplainFor
+(Bridge, ExplainLevel != none) haengt bei gehaltener Form eine
+Disclosure-Zeile an den EXPLAIN-Block - Formname + ausschliesslich die
+Werte, mit denen die AI kaempft (Accuracy-Token, Pool-Swap, Fleet-MP,
+PriorityTarget). Conspire wird nie genannt: gelber Wuerfel kauft
+Power-Token, die fuehrt der Mensch, die AI hat dort keinen Hebel - eine
+Zeile ueber einen Hebel, den sie nicht hat, ware unehrliche Disclosure.
+Senator ohne AI-seitigen Effekt listet keine Zeile statt einer leeren.
+Sensor-Gate der Zeile: ExplainLevel != none UND aktive
+activeFormCardId - formlose Aktivierungen und Tactical OFF bleiben
+bit-identisch. 5 neue ui-keys x 11 Stores (Zeilen-Surgery, Parse-Beweis,
+Landeobjekt-Assert; 9 EN-Kopien byte-exakt). Beweis: Harness 48120 ALL
+PASS, Gate ALL PASS (184), Vollkompil APP 298/TESTS 10 rc=0, taboo 12/12;
+beide Stamp-Zeilen v1.0.12-dev.6. Live-Nachweisfahrt (Playtest-Paket
+docs/PLAYTEST_formkarten.md, lokal): EMPIRE3/4/11+OTHER13 fuehren die
+Trio-Karten - verifiziert gegen die Missionsdateien; erwartete
+FORM_STATE::/FORM_OVERLAY::-Zeilenkette liegt im Paket.

@@ -326,7 +326,8 @@ namespace TacticalAI
                 foreach (var e in entities)
                 {
                     if (e == null || e.entityType != Saga.EntityType.DeploymentPoint) continue;
-                    var dpsec = e.mapSectionOwner.ToString().ToLowerInvariant();
+                    var dpsec = global::TacticalAI.SectionRehomeLive.Resolve(
+                        e.GUID.ToString(), e.mapSectionOwner.ToString()).ToLowerInvariant();
                     double x, y;
                     double[] ap;
                     if (authoredDp.TryGetValue(DpKey(e.GUID), out ap))

@@ -170,12 +170,14 @@ namespace TacticalAI.Core
         //  rows whose section is authored and whose runtimeSwapped is false).
         /// runtimeSwapped doors are SKIPPED: the table says the live feed is
         /// the truth there, and a wrong owner would poison the transit law.
-        public static Dictionary<string, string> DoorOwnersOf(object doc, string missionId)
+        public static Dictionary<string, string> DoorOwnersOf(
+            object doc, string missionId,
+            System.Collections.Generic.Dictionary<string, string> rehome = null)
         {
             var map = new Dictionary<string, string>(StringComparer.Ordinal);
             var md = MissionRow(doc, missionId);
             if (md == null) return map;
-            return CriticalDoorSections(md);
+            return CriticalDoorSections(md, rehome);
         }
 
         /// Sections that hold a MISSION-CRITICAL OBJECT for the mission
@@ -190,7 +192,12 @@ namespace TacticalAI.Core
         /// Sorted unique by section GUID (the GUID is the section's identity,
         /// not a coordinate - Loch-Gesetz untouched). No row => empty list:
         /// consumers read "no critical object known" and stay inert.
-        public static List<string> MissionCriticalSections(object doc, string missionId)
+        // F1: optional re-home map (Core.SectionRehome) - null keeps every
+        // harness reading bit-identical; the LIVE adapter passes the mission
+        // map so bucket-authored rows read their mined section.
+        public static List<string> MissionCriticalSections(
+            object doc, string missionId,
+            System.Collections.Generic.Dictionary<string, string> rehome = null)
         {
             var set = new HashSet<string>(StringComparer.Ordinal);
             var md = MissionRow(doc, missionId);
@@ -208,6 +215,8 @@ namespace TacticalAI.Core
                 if (type != "Terminal" && type != "Token" && type != "Crate") continue;
                 var sec = Json.AsStr(Json.Get(ed, "section", "")) ?? "";
                 if (sec.Length == 0) continue;
+                sec = SectionRehome.ResolveRow(rehome,
+                    Json.AsStr(Json.Get(ed, "entity", "")), sec);
                 set.Add(sec);
             }
             var l = new List<string>(set);
@@ -217,7 +226,9 @@ namespace TacticalAI.Core
 
         // Shared source of both products: entity GUID -> section, doors only,
         // unswapped, authored section non-empty (data-exists).
-        static Dictionary<string, string> CriticalDoorSections(Dictionary<string, object> md)
+        static Dictionary<string, string> CriticalDoorSections(
+            Dictionary<string, object> md,
+            System.Collections.Generic.Dictionary<string, string> rehome = null)
         {
             var map = new Dictionary<string, string>(StringComparer.Ordinal);
             object entsRaw;
@@ -233,7 +244,7 @@ namespace TacticalAI.Core
                 var guid = Json.AsStr(Json.Get(ed, "entity", "")) ?? "";
                 var sec = Json.AsStr(Json.Get(ed, "section", "")) ?? "";
                 if (guid.Length == 0 || sec.Length == 0) continue;
-                map[guid] = sec;
+                map[guid] = SectionRehome.ResolveRow(rehome, guid, sec);
             }
             return map;
         }
@@ -244,13 +255,15 @@ namespace TacticalAI.Core
         /// the pair A-B a door edge. A == B or unknown owner => no row (the
         /// pair stays unknown-PERMEABLE, never a wall). Deterministic order:
         /// hypothesis-row order, entity order within the row, deduped.
-        public static List<string[]> MissionDoorEdges(object doc, string missionId)
+        public static List<string[]> MissionDoorEdges(
+            object doc, string missionId,
+            System.Collections.Generic.Dictionary<string, string> rehome = null)
         {
             var rows = new List<string[]>();
             var seen = new HashSet<string>(StringComparer.Ordinal);
             var md = MissionRow(doc, missionId);
             if (md == null) return rows;
-            var owners = CriticalDoorSections(md);
+            var owners = CriticalDoorSections(md, rehome);
             object hypsRaw;
             if (!md.TryGetValue("sectionHypotheses", out hypsRaw)) return rows;
             var hyps = hypsRaw as List<object>;

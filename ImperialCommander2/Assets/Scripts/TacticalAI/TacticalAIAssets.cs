@@ -39,6 +39,12 @@ namespace TacticalAI
         // rewrites entity text per locale). Reader is
         // DeploymentAnchors.HeroEntriesForMission.
         const string HERO_ENTRY_PATH = "Data/taktische_hero_entries";
+        // F1 (CONCEPT_wachzone_sections_dengar, T. 02.01.): the section
+        // re-home table mined by tools/section_rehome_mine.py - bucket-
+        // authored objects into their tile-owned named section. The ONLY
+        // reader is Core.SectionRehome (via SectionRehomeLive); replacing
+        // ONLY the 11111111- catch-all, authored named sections win.
+        const string SECTION_REHOME_PATH = "Data/taktische_section_rehome";
         const string CAMPAIGN_ITEMS_PATH = "Languages/En/CampaignData/items";
         const string CAMPAIGN_SKILLS_PATH = "Languages/En/CampaignData/skills";
         // P42: personal side-mission reward cards (id/name/type/extra only —
@@ -60,6 +66,8 @@ namespace TacticalAI
         static bool _missionCriticalFailed;
         static object _dpAnchorRoot;
         static bool _dpAnchorFailed;
+        static object _sectionRehomeRoot;
+        static bool _sectionRehomeFailed;
         static object _heroEntryRoot;
         static bool _heroEntryFailed;
         static object _campaignItemsRoot;
@@ -214,6 +222,22 @@ namespace TacticalAI
                 if (_dpAnchorRoot == null && !_dpAnchorFailed)
                     _dpAnchorRoot = LoadJson(DP_ANCHOR_PATH, ref _dpAnchorFailed);
                 return _dpAnchorRoot;
+            }
+        }
+
+        /// <summary>F1 (T. 02.01.): tacai.section_rehome/1 - the section
+        /// re-home table (bucket objects into tile-owned named sections,
+        /// mine: tools/section_rehome_mine.py). Raw doc on purpose -
+        /// Core.SectionRehome via SectionRehomeLive is the ONLY reader;
+        /// missing/unparsable => null => empty map => every consumer keeps
+        /// reading the authored sections (Null-Law: today's behaviour).</summary>
+        public static object SectionRehomeRoot
+        {
+            get
+            {
+                if (_sectionRehomeRoot == null && !_sectionRehomeFailed)
+                    _sectionRehomeRoot = LoadJson(SECTION_REHOME_PATH, ref _sectionRehomeFailed);
+                return _sectionRehomeRoot;
             }
         }
 

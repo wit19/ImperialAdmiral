@@ -44,6 +44,7 @@ class P {
         MissionCriticalGate.Run();
         MissionFileNameGate.Run();   // P58 (Player-44): Nameplate-Gesetz - fileName-Feld == Diskname (OrdinalIgnoreCase, die Keying-Gesetz der Loader) ueber alle 138 Missionen, Plaketten eindeutig; totgesagte Datenbahn (DP-Anker/Hero-Entries/Duty-Truth) kann nie wieder still sterben
         SectionTrustGate.Run();
+        SectionRehomeGate.Run();   // F1 (CONCEPT_wachzone_sections_dengar, T. 02.01.): Rehome-Tabelle gegen echte Missionsdateien - jede Zeile: Objekt existiert, ist dort noch bucket-authorisiert, Typ+Name stimmen, und die Home-Sektion ist eine echte benannte Sektion derselben Mission; Census festgenagelt
         SectionTextGate.Run();
         UiCompletenessGate.Run();
         DeploymentFilterGate.Run();

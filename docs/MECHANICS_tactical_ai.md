@@ -4145,3 +4145,39 @@ beide Stamp-Zeilen v1.0.12-dev.6. Live-Nachweisfahrt (Playtest-Paket
 docs/PLAYTEST_formkarten.md, lokal): EMPIRE3/4/11+OTHER13 fuehren die
 Trio-Karten - verifiziert gegen die Missionsdateien; erwartete
 FORM_STATE::/FORM_OVERLAY::-Zeilenkette liegt im Paket.
+
+
+## P103 dev.7 - Sektions-Rehome (F1, 02.01.)
+
+Das Brett hat Geometrie, das Datenmodell hatte sie nicht sichtbar: Die
+Missionsdateien schreiben Terminal, Kisten, DP und Tuer ueberwiegend in die
+Fangkoerb-Sektion 11111111 ("Start Section"). Jede Schiene, die Sektionen
+liest - Wachzone, kritische Menge, DP-Distanz, Primaerziel-Akteur - sah
+dadurch "ein einziger grosser Raum": Die Wachzone war landesweit aktiv, der
+Primaerziel-Bericht behauptete Arbeit an Objekten, an denen nie ein Held
+stand, und Aktivierungsgewichte liefen an der Brett-Wirklichkeit vorbei.
+
+Rehome-Gesetz (T.-Ruling 02.01., D3): Ein Offline-Miner
+(tools/section_rehome_mine.py) bringt bucket-authorisierte Objekte in die
+benannte Sektion, deren KACHELN den Stand des Objekts besitzen. Gewichtung:
+jede Kachel einer BENANNTEN Sektion innerhalb T=120 stimmt mit 1/(d+10);
+kein Fangkoerb-Veto, keine Nahe Rates: der Sieger muss den Zweiten um
+Faktor 2 uebersteigen, sonst bleibt das Objekt ehrlich im Fangkoerb.
+917 Zeilen in 95 Missionen; shipped als Data/taktische_section_rehome.json
+(shape law wie die Anker-Tabelle, oeffentlich einsehbar - fairness rule).
+
+Lesart-Gesetz: Core.SectionRehome ersetzt NUR die Fangkoerb-Station eines
+Objekts; authorisiert benannte Sektionen gewinnen immer; ohne Zeile gilt
+die bisherige Lesung bit-genau (Null-Law). Ein Choke-Point
+(SectionRehomeLive, Mission-file-Key) fuellt alle 18 Entity-Lesstellen der
+Feed-, Bridge-, Anker- und Interior-Schiene UND die Sektions-Kopien der
+Minen-Zeilen (criticalEntities/Door in taktische_mission_critical.json) -
+die Bedingung des Reviews: nie zwei Schienen, zwei Wahrheiten ueber ein
+Objekt. SectionTrust-Leser nahmen eine optionale rehome-Karte an (null =
+alle Goldvektoren bit-genau).
+
+Beweis: Harness 48142 ALL PASS (48120 zahlgleich + 22 Handpins
+section_rehome.json), SectionRehomeGate ALL PASS (Tabelle gegen echte
+Missionsdateien: Objekt existiert, ist noch bucket-authorisiert, Typ+Name
+stimmen, Home ist echte benannte Sektion derselben Mission; Census fest),
+Vollkompil APP 300/TESTS 10 rc=0; beide Stamp-Zeilen v1.0.12-dev.7.

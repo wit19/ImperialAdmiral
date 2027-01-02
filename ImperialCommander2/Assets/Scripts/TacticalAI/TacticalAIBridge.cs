@@ -2322,7 +2322,8 @@ namespace TacticalAI
                 {
                     Key = key,
                     Section = x.mapSectionOwner == Guid.Empty
-                        ? "" : x.mapSectionOwner.ToString(),
+                        ? "" : SectionRehomeLive.Resolve(
+                            x.GUID.ToString(), x.mapSectionOwner.ToString()),
                     Tile = snap.StatusForDp(key),
                 });
             }
@@ -2609,7 +2610,7 @@ namespace TacticalAI
                         if (!string.IsNullOrEmpty(z)) objectiveSecs.Add(z);
                     var dpSecs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                     foreach (var x in dps)
-                        if (x != null) dpSecs.Add(x.mapSectionOwner.ToString());
+                        if (x != null) dpSecs.Add(SectionRehomeLive.Resolve(x.GUID.ToString(), x.mapSectionOwner.ToString()));
                     foreach (var bs in objectiveSecs)
                     {
                         if (interior.SectionStatusOf(bs) != Tac.SectionStatusT.Banned) continue;
@@ -2671,7 +2672,7 @@ namespace TacticalAI
                     {
                         Guid = x.GUID.ToString(),
                         Name = x.name ?? "",
-                        SectionGuid = x.mapSectionOwner.ToString(),
+                        SectionGuid = SectionRehomeLive.Resolve(x.GUID.ToString(), x.mapSectionOwner.ToString()),
                         X = x.entityPosition?.X ?? 0f,
                         Y = x.entityPosition?.Y ?? 0f,
                     });
@@ -2959,7 +2960,10 @@ namespace TacticalAI
                         list.Add(new Tac.DeployAnchor
                         {
                             EntityGuid = e.GUID.ToString(),
-                            SectionGuid = ent.mapSectionOwner.ToString(),
+                            // F1: bucket-authored anchor objects read their
+                            // mined section (CONCEPT_wachzone_sections F1).
+                            SectionGuid = SectionRehomeLive.Resolve(
+                                ent.GUID.ToString(), ent.mapSectionOwner.ToString()),
                             X = ent.entityPosition?.X ?? 0f,
                             Y = ent.entityPosition?.Y ?? 0f,
                         });
@@ -3180,7 +3184,8 @@ namespace TacticalAI
                                 double dy = (double)a.Y - (double)dp.entityPosition.Y;
                                 double d = Math.Sqrt(dx * dx + dy * dy);
                                 if (d < bestAny) bestAny = d;
-                                if (string.Equals(dp.mapSectionOwner.ToString(), a.SectionGuid,
+                                if (string.Equals(SectionRehomeLive.Resolve(dp.GUID.ToString(), dp.mapSectionOwner.ToString()),
+                                       a.SectionGuid,
                                         StringComparison.OrdinalIgnoreCase) && d < bestSame)
                                     bestSame = d;
                             }
@@ -3584,7 +3589,7 @@ namespace TacticalAI
                     if (!Guid.TryParse(g, out gid)) continue;
                     var e = map.GetEntity(gid);
                     if (e == null) continue;
-                    var s = e.mapSectionOwner.ToString();
+                    var s = SectionRehomeLive.Resolve(e.GUID.ToString(), e.mapSectionOwner.ToString());
                     if (s != "00000000-0000-0000-0000-000000000000" && !into.Contains(s))
                         into.Add(s);
                 }
@@ -3612,7 +3617,7 @@ namespace TacticalAI
                     if (e == null) continue;
                     var g = e.GUID.ToString();
                     if (usedDps != null && usedDps.Contains(g)) continue;
-                    var s = e.mapSectionOwner.ToString();
+                    var s = SectionRehomeLive.Resolve(e.GUID.ToString(), e.mapSectionOwner.ToString());
                     if (s == "00000000-0000-0000-0000-000000000000" || into.Contains(s)) continue;
                     into.Add(s);
                 }
@@ -3620,7 +3625,7 @@ namespace TacticalAI
                     foreach (var e in dps)
                     {
                         if (e == null) continue;
-                        var s = e.mapSectionOwner.ToString();
+                        var s = SectionRehomeLive.Resolve(e.GUID.ToString(), e.mapSectionOwner.ToString());
                         if (s == "00000000-0000-0000-0000-000000000000" || into.Contains(s)) continue;
                         into.Add(s);
                     }
@@ -3656,7 +3661,7 @@ namespace TacticalAI
                         if (!Guid.TryParse(g, out gid)) continue;
                         var e = map.GetEntity(gid);
                         if (e == null) continue;    // data-exists
-                        var s = e.mapSectionOwner.ToString();
+                        var s = SectionRehomeLive.Resolve(e.GUID.ToString(), e.mapSectionOwner.ToString());
                         if (s != "00000000-0000-0000-0000-000000000000" && !secs.Contains(s))
                             secs.Add(s);
                     }

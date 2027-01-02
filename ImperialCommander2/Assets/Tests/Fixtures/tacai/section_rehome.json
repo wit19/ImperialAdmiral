@@ -1,0 +1,39 @@
+{
+  "_note": "F1 hand-pinned LAWS (CONCEPT_wachzone_sections_dengar, T. 02.01.). Rows mimic the shipped re-home table shape; the trust block mimics the critical table. Expectations hand-computed, never recorded.",
+  "columns": ["missionFile", "entityGuid", "sectionGuid", "entityType", "entityName"],
+  "rows": [
+    ["HOTH3.json", "aaaaaaaa-0000-0000-0000-000000000001", "15830aba-8636-46f0-a923-a83a71c31db2", "terminal", "Console"],
+    ["HOTH3.json", "aaaaaaaa-0000-0000-0000-000000000002", "15830aba-8636-46f0-a923-a83a71c31db2", "crate", "Supply Crate"],
+    ["hoth3.json", "AAAAAAAA-0000-0000-0000-000000000003", "15830aba-8636-46f0-a923-a83a71c31db2", "dp", "Entry Field"],
+    ["HOTH3.json", "aaaaaaaa-0000-0000-0000-000000000004", "", "crate", "junk-empty-section"],
+    ["HOTH3.json", "aaaaaaaa-0000-0000-0000-000000000005"],
+    ["HOTH6.json", "bbbbbbbb-0000-0000-0000-000000000001", "22222222-0000-0000-0000-000000000002", "door", "Hatch"],
+    ["HOTH6.json", "bbbbbbbb-0000-0000-0000-000000000002", "11111111-1111-1111-1111-111111111111", "dp", "junk-bucket-row"],
+    ["  HOTH6.json  ", "bbbbbbbb-0000-0000-0000-000000000003", "33333333-0000-0000-0000-000000000004", "crate", "trimmed-file"]
+  ],
+  "cases": [
+    { "name": "r1_bucket_wird_reheime",  "mission": "HOTH3.json", "guid": "aaaaaaaa-0000-0000-0000-000000000001", "authored": "11111111-1111-1111-1111-111111111111", "expect": "15830aba-8636-46f0-a923-a83a71c31db2" },
+    { "name": "r2_authored_named_gewinnt", "mission": "HOTH3.json", "guid": "aaaaaaaa-0000-0000-0000-000000000001", "authored": "99999999-0000-0000-0000-000000000009", "expect": "99999999-0000-0000-0000-000000000009" },
+    { "name": "r3_bucket_ohne_zeile_bleibt", "mission": "HOTH3.json", "guid": "cccccccc-0000-0000-0000-000000000009", "authored": "11111111-1111-1111-1111-111111111111", "expect": "11111111-1111-1111-1111-111111111111" },
+    { "name": "r4_guid_case_insensitiv", "mission": "HOTH3.json", "guid": "aaaaaaaa-0000-0000-0000-000000000003", "authored": "11111111-1111-1111-1111-111111111111", "expect": "15830aba-8636-46f0-a923-a83a71c31db2" },
+    { "name": "r5_guid_fehlt_leer", "mission": "HOTH3.json", "guid": "", "authored": "11111111-1111-1111-1111-111111111111", "expect": "11111111-1111-1111-1111-111111111111" },
+    { "name": "r6_andere_mission_karte_leer", "mission": "OTHER.json", "guid": "aaaaaaaa-0000-0000-0000-000000000001", "authored": "11111111-1111-1111-1111-111111111111", "expect": "11111111-1111-1111-1111-111111111111" },
+    { "name": "r7_mission_key_case_insensitiv", "mission": "hOTH6.JSON", "guid": "bbbbbbbb-0000-0000-0000-000000000001", "authored": "11111111-1111-1111-1111-111111111111", "expect": "22222222-0000-0000-0000-000000000002" },
+    { "name": "r8_junk_row_bucket_wert_fehlt", "mission": "HOTH6.json", "guid": "bbbbbbbb-0000-0000-0000-000000000002", "authored": "11111111-1111-1111-1111-111111111111", "expect": "11111111-1111-1111-1111-111111111111" },
+    { "name": "r9_dateiname_getrimmt", "mission": "HOTH6.json", "guid": "bbbbbbbb-0000-0000-0000-000000000003", "authored": "11111111-1111-1111-1111-111111111111", "expect": "33333333-0000-0000-0000-000000000004" },
+    { "name": "r10_authored_leer_bleibt_leer", "mission": "HOTH3.json", "guid": "aaaaaaaa-0000-0000-0000-000000000001", "authored": "", "expect": "" }
+  ],
+  "trustDoc": {
+    "missions": [
+      {
+        "file": "M1.json",
+        "criticalEntities": [
+          { "entity": "aaaaaaaa-0000-0000-0000-000000000001", "name": "Console", "entityType": "Terminal", "section": "11111111-1111-1111-1111-111111111111" },
+          { "entity": "xxxxxxxx-0000-0000-0000-000000000009", "name": "Cache", "entityType": "Crate", "section": "55555555-0000-0000-0000-000000000006" },
+          { "entity": "yyyyyyyy-0000-0000-0000-000000000009", "name": "Old Token", "entityType": "Token", "section": "11111111-1111-1111-1111-111111111111", "runtimeSwapped": true },
+          { "entity": "bbbbbbbb-0000-0000-0000-000000000001", "name": "Hatch", "entityType": "Door", "section": "11111111-1111-1111-1111-111111111111" }
+        ]
+      }
+    ]
+  }
+}

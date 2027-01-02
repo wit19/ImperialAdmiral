@@ -24,6 +24,7 @@
     <Compile Include="MissionCriticalGate.cs" />
     <Compile Include="MissionFileNameGate.cs" />
     <Compile Include="SectionTrustGate.cs" />
+    <Compile Include="SectionRehomeGate.cs" />
     <Compile Include="SectionTextGate.cs" />
     <Compile Include="UiCompletenessGate.cs" />
     <Compile Include="DeploymentFilterGate.cs" />

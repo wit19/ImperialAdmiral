@@ -1,0 +1,6458 @@
+{
+ "_meta": {
+  "file": "taktische_section_rehome.json",
+  "schema": "tacai.section_rehome/1",
+  "generated_by": "tools/section_rehome_mine.py - regenerate, never hand-edit",
+  "note": "PUBLIC reviewable data (fairness rule, shape law like taktische_mission_critical.json): bucket-authored objects re-homed into their tile-owned named section (F1, CONCEPT_wachzone_sections_dengar, T. ruling 02.01.). Weighted tile vote inside T=120, top must outweigh runner-up by FACTOR=2, bucket tiles never vote; no winner = the entity stays in the catch-all section (honest unknown). Consumers replace ONLY the 11111111- catch-all value: an authored named section always wins. Sections/IDs printed for audit.",
+  "catch_all": "11111111-1111-1111-1111-111111111111",
+  "missions_total": 138,
+  "missions_with_rows": 95,
+  "rows_total": 917,
+  "census": {
+   "already_named": 783,
+   "ambiguous": 231,
+   "bucket_crate": 275,
+   "bucket_door": 188,
+   "bucket_dp": 1227,
+   "bucket_terminal": 81,
+   "homed_crate": 120,
+   "homed_door": 124,
+   "homed_dp": 636,
+   "homed_terminal": 37,
+   "no_named_sections": 551,
+   "out_of_range": 72,
+   "scanned_crate": 453,
+   "scanned_door": 260,
+   "scanned_dp": 1660,
+   "scanned_terminal": 181
+  }
+ },
+ "columns": [
+  "missionFile",
+  "entityGuid",
+  "sectionGuid",
+  "entityType",
+  "entityName"
+ ],
+ "rows": [
+  [
+   "BESPIN1.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "15830aba-8636-46f0-a923-a83a71c31db2",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "BESPIN1.json",
+   "5453fb24-e018-4a0a-9e2d-c1672c1c1463",
+   "15830aba-8636-46f0-a923-a83a71c31db2",
+   "dp",
+   "DP EWing 1"
+  ],
+  [
+   "BESPIN1.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "15830aba-8636-46f0-a923-a83a71c31db2",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "BESPIN1.json",
+   "5ec0d8cf-adfa-4bb8-b6c9-942b8ff21aea",
+   "15830aba-8636-46f0-a923-a83a71c31db2",
+   "dp",
+   "DP EWing 2"
+  ],
+  [
+   "BESPIN1.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "15830aba-8636-46f0-a923-a83a71c31db2",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "BESPIN1.json",
+   "6636d578-c880-4832-b403-ef10490a7e46",
+   "15830aba-8636-46f0-a923-a83a71c31db2",
+   "dp",
+   "DP Lando"
+  ],
+  [
+   "BESPIN1.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "15830aba-8636-46f0-a923-a83a71c31db2",
+   "dp",
+   "DP Blaise"
+  ],
+  [
+   "BESPIN1.json",
+   "a676531b-e462-448c-9b82-0a8a2b0d0416",
+   "15830aba-8636-46f0-a923-a83a71c31db2",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "BESPIN1.json",
+   "c085f4b4-d170-4bf5-ad23-5c21232a1895",
+   "15830aba-8636-46f0-a923-a83a71c31db2",
+   "door",
+   "Door"
+  ],
+  [
+   "BESPIN1.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "15830aba-8636-46f0-a923-a83a71c31db2",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "BESPIN1.json",
+   "d0145803-ce28-4e68-b6ad-272090154ec0",
+   "15830aba-8636-46f0-a923-a83a71c31db2",
+   "dp",
+   "DP Entrance"
+  ],
+  [
+   "BESPIN1.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "15830aba-8636-46f0-a923-a83a71c31db2",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "BESPIN1.json",
+   "fe729197-bdcb-4746-bf21-dc1ddbeb9625",
+   "15830aba-8636-46f0-a923-a83a71c31db2",
+   "dp",
+   "DP EWing 3"
+  ],
+  [
+   "BESPIN2.json",
+   "355a1752-0567-4bc7-93c3-eeea9ae6d797",
+   "7ab80052-0477-4dbf-94fa-b6c12065b55b",
+   "dp",
+   "DP Ugnaught 1"
+  ],
+  [
+   "BESPIN2.json",
+   "3f9f4446-1d6f-425a-8d39-b631d9530d8a",
+   "3e727d4e-8789-420d-89a0-4a8b69eccb41",
+   "dp",
+   "DP Trando 1"
+  ],
+  [
+   "BESPIN2.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "30bbf51f-f476-4953-bba2-05008390d748",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "BESPIN2.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "7ab80052-0477-4dbf-94fa-b6c12065b55b",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "BESPIN2.json",
+   "781d5728-b00a-4682-a1eb-caddef7384e2",
+   "3e727d4e-8789-420d-89a0-4a8b69eccb41",
+   "door",
+   "Cell Door 1"
+  ],
+  [
+   "BESPIN2.json",
+   "c7024d91-ac30-47af-bc16-ea2a4c5be50c",
+   "7ab80052-0477-4dbf-94fa-b6c12065b55b",
+   "dp",
+   "DP Trando 2"
+  ],
+  [
+   "BESPIN2.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "3e727d4e-8789-420d-89a0-4a8b69eccb41",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "BESPIN2.json",
+   "eaa7c701-6628-46d8-aebb-2fab427017ac",
+   "30bbf51f-f476-4953-bba2-05008390d748",
+   "door",
+   "Cell Door 2"
+  ],
+  [
+   "BESPIN2.json",
+   "fc832543-21c7-424a-b295-4cf8af6cd70e",
+   "7ab80052-0477-4dbf-94fa-b6c12065b55b",
+   "door",
+   "Cell Door 4"
+  ],
+  [
+   "BESPIN3.json",
+   "1109fbc8-1835-4e92-8d41-a069c8bfbc04",
+   "9a8e3c71-bc39-4c91-a15b-6eaab471d320",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "BESPIN3.json",
+   "1ebccf52-2047-44c4-8a10-017951b63124",
+   "9a8e3c71-bc39-4c91-a15b-6eaab471d320",
+   "door",
+   "Cell Door"
+  ],
+  [
+   "BESPIN3.json",
+   "5c1d90d4-9521-4074-8b53-94eb737d2860",
+   "93fc4e6d-c110-4519-975c-817d2e446b61",
+   "dp",
+   "DP Yellow 2"
+  ],
+  [
+   "BESPIN3.json",
+   "90e59ed2-d289-4d88-af4a-ed48a5313d56",
+   "93fc4e6d-c110-4519-975c-817d2e446b61",
+   "door",
+   "Command Center Door Right"
+  ],
+  [
+   "BESPIN3.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "9a8e3c71-bc39-4c91-a15b-6eaab471d320",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "BESPIN3.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "9a8e3c71-bc39-4c91-a15b-6eaab471d320",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "BESPIN4.json",
+   "01c44b0a-6c5a-4dbf-8f62-ab03874306bc",
+   "cca22836-296a-4c4b-b816-2ba1bae86266",
+   "door",
+   "Door North"
+  ],
+  [
+   "BESPIN4.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "cca22836-296a-4c4b-b816-2ba1bae86266",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "BESPIN4.json",
+   "27ea2766-2a05-48fb-ab86-0c3c6562fc25",
+   "cca22836-296a-4c4b-b816-2ba1bae86266",
+   "dp",
+   "DP Trando 2"
+  ],
+  [
+   "BESPIN4.json",
+   "2e35c1c1-e257-4195-ae0a-0b94cbd3e374",
+   "cca22836-296a-4c4b-b816-2ba1bae86266",
+   "dp",
+   "DP Green 4"
+  ],
+  [
+   "BESPIN4.json",
+   "3d3c0c17-bd59-4d5a-b316-770593838626",
+   "cca22836-296a-4c4b-b816-2ba1bae86266",
+   "dp",
+   "DP Wing Guard 2"
+  ],
+  [
+   "BESPIN4.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "cca22836-296a-4c4b-b816-2ba1bae86266",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "BESPIN4.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "cca22836-296a-4c4b-b816-2ba1bae86266",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "BESPIN4.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "cca22836-296a-4c4b-b816-2ba1bae86266",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "BESPIN4.json",
+   "6d128665-a1b7-43c5-b492-e7d536c32335",
+   "cca22836-296a-4c4b-b816-2ba1bae86266",
+   "dp",
+   "DP Wing Guard 1"
+  ],
+  [
+   "BESPIN4.json",
+   "7a341b2e-9a3d-4a99-8f62-d7a3c06c88aa",
+   "cca22836-296a-4c4b-b816-2ba1bae86266",
+   "dp",
+   "DP Wing Guard 3"
+  ],
+  [
+   "BESPIN4.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "cca22836-296a-4c4b-b816-2ba1bae86266",
+   "dp",
+   "DP Trando 1"
+  ],
+  [
+   "BESPIN4.json",
+   "c1ead48f-c57c-480e-b862-6a7d4afb19d0",
+   "cca22836-296a-4c4b-b816-2ba1bae86266",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "BESPIN4.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "cca22836-296a-4c4b-b816-2ba1bae86266",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "BESPIN4.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "cca22836-296a-4c4b-b816-2ba1bae86266",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "BESPIN4.json",
+   "ed97f0f2-a509-4c00-9171-b549e09b6615",
+   "cca22836-296a-4c4b-b816-2ba1bae86266",
+   "door",
+   "Door West"
+  ],
+  [
+   "BESPIN4.json",
+   "fb4efab0-243f-4635-af4a-964a8d088bc7",
+   "cca22836-296a-4c4b-b816-2ba1bae86266",
+   "dp",
+   "DP Probe Droid 1"
+  ],
+  [
+   "BESPIN4.json",
+   "fb5eeb50-1902-471f-81e6-bbb46630fb40",
+   "cca22836-296a-4c4b-b816-2ba1bae86266",
+   "door",
+   "Door East"
+  ],
+  [
+   "BESPIN5.json",
+   "09940e19-1dc4-45a5-b5e6-a170d6d8768f",
+   "f5c8f7fc-65d7-41c4-9812-8c4798ed111a",
+   "door",
+   "Safehouse Door"
+  ],
+  [
+   "BESPIN5.json",
+   "1158e6d7-9cfb-4f79-8a84-65afb0f6af0d",
+   "f5c8f7fc-65d7-41c4-9812-8c4798ed111a",
+   "dp",
+   "DP Wing Guard 2"
+  ],
+  [
+   "BESPIN5.json",
+   "4796a7a8-7615-4bf5-8292-4eb5c775e25d",
+   "f5c8f7fc-65d7-41c4-9812-8c4798ed111a",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "BESPIN5.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "f5c8f7fc-65d7-41c4-9812-8c4798ed111a",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "BESPIN5.json",
+   "5c61710c-a095-485a-9db8-d6a136095117",
+   "f5c8f7fc-65d7-41c4-9812-8c4798ed111a",
+   "door",
+   "Office Door"
+  ],
+  [
+   "BESPIN5.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "f5c8f7fc-65d7-41c4-9812-8c4798ed111a",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "BESPIN5.json",
+   "959305d3-ad2c-4018-a27e-b6c5dda7fe17",
+   "f5c8f7fc-65d7-41c4-9812-8c4798ed111a",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "BESPIN5.json",
+   "a06be217-99d2-42fa-a52b-fe25c90feae9",
+   "f5c8f7fc-65d7-41c4-9812-8c4798ed111a",
+   "dp",
+   "DP Yellow"
+  ],
+  [
+   "BESPIN5.json",
+   "ae504beb-f362-4c2e-ae43-dfeb68cb569b",
+   "f5c8f7fc-65d7-41c4-9812-8c4798ed111a",
+   "dp",
+   "DP Wing Guard 1"
+  ],
+  [
+   "BESPIN5.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "f5c8f7fc-65d7-41c4-9812-8c4798ed111a",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "BESPIN5.json",
+   "cb306ad8-d2f0-439b-aea7-73ac57808875",
+   "f5c8f7fc-65d7-41c4-9812-8c4798ed111a",
+   "dp",
+   "DP Lando"
+  ],
+  [
+   "BESPIN5.json",
+   "d47ee23f-da27-4aa2-ad91-8488ef774cb5",
+   "f5c8f7fc-65d7-41c4-9812-8c4798ed111a",
+   "dp",
+   "DP Wing Guard 3"
+  ],
+  [
+   "BESPIN5.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "f5c8f7fc-65d7-41c4-9812-8c4798ed111a",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "BESPIN5.json",
+   "f82186da-ea3f-42e9-9ec4-5afaa2c9bb0d",
+   "f5c8f7fc-65d7-41c4-9812-8c4798ed111a",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "CORE1.json",
+   "2252d135-34c0-437b-b7fc-4c850c6c3f24",
+   "bf444e72-ce40-4eb1-810b-57b7e1a7a287",
+   "dp",
+   "DP Weiss"
+  ],
+  [
+   "CORE1.json",
+   "24c2e935-1e0a-42e7-b744-b2235a14bb2b",
+   "bf444e72-ce40-4eb1-810b-57b7e1a7a287",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "CORE1.json",
+   "32c71483-fc5e-4de5-aecc-d484c0909b5e",
+   "bf444e72-ce40-4eb1-810b-57b7e1a7a287",
+   "dp",
+   "DP Probe Elite"
+  ],
+  [
+   "CORE1.json",
+   "48a5cba8-9a4c-490e-ab34-6b7ecd599681",
+   "fd7a53a2-a400-48ad-9cc2-c3ed042eafe9",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "CORE1.json",
+   "58afa5a8-f437-4b79-96a1-07f3c48da075",
+   "fd7a53a2-a400-48ad-9cc2-c3ed042eafe9",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "CORE1.json",
+   "628f5a4b-173e-44d6-ba37-a4d357b350ec",
+   "a35ed683-5641-420d-88c8-363f1c02a80f",
+   "door",
+   "Door East"
+  ],
+  [
+   "CORE1.json",
+   "7965c8a5-b117-48af-8f9c-2e02ba495178",
+   "fd7a53a2-a400-48ad-9cc2-c3ed042eafe9",
+   "door",
+   "Door South"
+  ],
+  [
+   "CORE1.json",
+   "98907d92-58b8-42fe-9fd8-23ae74f4ab98",
+   "bf444e72-ce40-4eb1-810b-57b7e1a7a287",
+   "door",
+   "Door North"
+  ],
+  [
+   "CORE1.json",
+   "ca801794-9cb7-40d6-b6eb-ef03bac35b22",
+   "fd7a53a2-a400-48ad-9cc2-c3ed042eafe9",
+   "dp",
+   "DP Nexu"
+  ],
+  [
+   "CORE1.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "bf444e72-ce40-4eb1-810b-57b7e1a7a287",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "CORE10.json",
+   "3cb4be6e-caea-4e62-8224-09b5c1aa9cba",
+   "bf5c70e2-e867-4eb7-bbda-1170d46f7c85",
+   "crate",
+   "Crate4"
+  ],
+  [
+   "CORE10.json",
+   "fcc78fba-1d53-45b2-a1b2-062a8e48f5da",
+   "bf5c70e2-e867-4eb7-bbda-1170d46f7c85",
+   "door",
+   "Junk Shop Door"
+  ],
+  [
+   "CORE12.json",
+   "1fc6927b-406d-46f7-b463-2ad999d37276",
+   "5e7368a3-e4de-41dc-8f8c-15b39b4fd967",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "CORE12.json",
+   "3cb4be6e-caea-4e62-8224-09b5c1aa9cba",
+   "5e7368a3-e4de-41dc-8f8c-15b39b4fd967",
+   "crate",
+   "Crate4"
+  ],
+  [
+   "CORE12.json",
+   "459d5606-fbad-45b3-975e-ea40e3aee3cb",
+   "5e7368a3-e4de-41dc-8f8c-15b39b4fd967",
+   "dp",
+   "DP Trando 1"
+  ],
+  [
+   "CORE12.json",
+   "502a7b0c-d9ed-4c18-a70d-f129b0d5a53d",
+   "5e7368a3-e4de-41dc-8f8c-15b39b4fd967",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "CORE12.json",
+   "5fa6b083-62d7-4430-b499-b9a7c5f128a1",
+   "5e7368a3-e4de-41dc-8f8c-15b39b4fd967",
+   "door",
+   "Command Room Door"
+  ],
+  [
+   "CORE12.json",
+   "b1bd42a5-9523-4cd2-b1ba-092ac7d19686",
+   "5e7368a3-e4de-41dc-8f8c-15b39b4fd967",
+   "dp",
+   "DP Trando 2"
+  ],
+  [
+   "CORE16.json",
+   "176b10a8-c74b-49c5-9237-42bef7d6af64",
+   "469cdf2a-ff30-495b-9963-bbe2484950b1",
+   "dp",
+   "DP Trando 2"
+  ],
+  [
+   "CORE16.json",
+   "1f2c16cb-de11-4ffe-a1c4-b879dc2bc9d2",
+   "469cdf2a-ff30-495b-9963-bbe2484950b1",
+   "dp",
+   "DP Red"
+  ],
+  [
+   "CORE16.json",
+   "2ed7fb22-2399-46ad-9897-9bf73cb27500",
+   "469cdf2a-ff30-495b-9963-bbe2484950b1",
+   "dp",
+   "DP Trando 1"
+  ],
+  [
+   "CORE16.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "469cdf2a-ff30-495b-9963-bbe2484950b1",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "CORE16.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "469cdf2a-ff30-495b-9963-bbe2484950b1",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "CORE16.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "469cdf2a-ff30-495b-9963-bbe2484950b1",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "CORE16.json",
+   "9ed84cad-5c35-44cf-9d48-8b381d4e18f0",
+   "469cdf2a-ff30-495b-9963-bbe2484950b1",
+   "door",
+   "Door 1"
+  ],
+  [
+   "CORE16.json",
+   "bef35689-5bf4-4492-9acb-96eedf1837f2",
+   "469cdf2a-ff30-495b-9963-bbe2484950b1",
+   "door",
+   "Door 2"
+  ],
+  [
+   "CORE16.json",
+   "c160696c-0c64-481f-a921-232a87e207a6",
+   "469cdf2a-ff30-495b-9963-bbe2484950b1",
+   "dp",
+   "DP E-Web"
+  ],
+  [
+   "CORE16.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "469cdf2a-ff30-495b-9963-bbe2484950b1",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "CORE16.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "469cdf2a-ff30-495b-9963-bbe2484950b1",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "CORE16.json",
+   "dd42f18e-e47b-4665-a0bf-0b4616624a14",
+   "469cdf2a-ff30-495b-9963-bbe2484950b1",
+   "dp",
+   "DP Yellow"
+  ],
+  [
+   "CORE17.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "cf809cfa-ae02-447e-b00e-e9090cf9cac2",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "CORE17.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "cf809cfa-ae02-447e-b00e-e9090cf9cac2",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "CORE17.json",
+   "4d04e15d-08bc-4a5b-971a-6fe9cf06f8d2",
+   "cf809cfa-ae02-447e-b00e-e9090cf9cac2",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "CORE17.json",
+   "58a58803-7b07-4743-b71c-5bbb36adbf02",
+   "cf809cfa-ae02-447e-b00e-e9090cf9cac2",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "CORE17.json",
+   "5ff06121-cb5a-44ae-ae43-bfb01ff3135e",
+   "cf809cfa-ae02-447e-b00e-e9090cf9cac2",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "CORE17.json",
+   "6a54830e-afc0-46a3-b94e-8e424f7f2dc4",
+   "cf809cfa-ae02-447e-b00e-e9090cf9cac2",
+   "dp",
+   "DP Red 1"
+  ],
+  [
+   "CORE17.json",
+   "719d803a-3c8c-4223-a7da-ac274e8c4f61",
+   "cf809cfa-ae02-447e-b00e-e9090cf9cac2",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "CORE17.json",
+   "7bd4c37b-6ce6-4348-9f26-4230ecf4fdc6",
+   "cf809cfa-ae02-447e-b00e-e9090cf9cac2",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "CORE17.json",
+   "7f20fe1d-9299-4fac-bb87-0dea00a9ae57",
+   "cf809cfa-ae02-447e-b00e-e9090cf9cac2",
+   "door",
+   "Cantina Door"
+  ],
+  [
+   "CORE17.json",
+   "949cacc3-50f6-4ff8-8ca5-d3b8e6bdb876",
+   "cf809cfa-ae02-447e-b00e-e9090cf9cac2",
+   "dp",
+   "DP Nexu"
+  ],
+  [
+   "CORE17.json",
+   "a22a2eda-d9c5-4a49-8893-8c3d6c0df2ce",
+   "cf809cfa-ae02-447e-b00e-e9090cf9cac2",
+   "dp",
+   "DP Szark"
+  ],
+  [
+   "CORE17.json",
+   "ce75ef2b-96d3-4ff5-90e3-d62ce242146b",
+   "cf809cfa-ae02-447e-b00e-e9090cf9cac2",
+   "dp",
+   "DP E-Web"
+  ],
+  [
+   "CORE17.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "cf809cfa-ae02-447e-b00e-e9090cf9cac2",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "CORE17.json",
+   "eacaa2ed-be08-4bb9-a4aa-38328fd8e5da",
+   "cf809cfa-ae02-447e-b00e-e9090cf9cac2",
+   "dp",
+   "DP Red 2"
+  ],
+  [
+   "CORE17.json",
+   "fa95e9cf-88f1-4e27-9ef4-1b8ac707ea08",
+   "cf809cfa-ae02-447e-b00e-e9090cf9cac2",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "CORE18.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "e3959072-5bd7-47d5-8088-a5b33dacaaa2",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "CORE18.json",
+   "303d7e87-91b7-4baa-aada-25b4929bb1c4",
+   "e3959072-5bd7-47d5-8088-a5b33dacaaa2",
+   "door",
+   "Door South"
+  ],
+  [
+   "CORE18.json",
+   "3cb4be6e-caea-4e62-8224-09b5c1aa9cba",
+   "e3959072-5bd7-47d5-8088-a5b33dacaaa2",
+   "crate",
+   "Crate4"
+  ],
+  [
+   "CORE18.json",
+   "4e155260-726f-4176-9c2f-d9d40cc32e7c",
+   "e3959072-5bd7-47d5-8088-a5b33dacaaa2",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "CORE18.json",
+   "52b29a4d-538d-4457-a589-0757815e32e0",
+   "e3959072-5bd7-47d5-8088-a5b33dacaaa2",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "CORE18.json",
+   "9b4287a6-e4fb-4048-ae9a-eb287b9a7615",
+   "e3959072-5bd7-47d5-8088-a5b33dacaaa2",
+   "dp",
+   "DP Trando 1"
+  ],
+  [
+   "CORE18.json",
+   "9c8232db-df85-434a-b95a-d112057fc386",
+   "e3959072-5bd7-47d5-8088-a5b33dacaaa2",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "CORE18.json",
+   "abf37bb0-3b26-4788-8ed1-31e9195fc397",
+   "e3959072-5bd7-47d5-8088-a5b33dacaaa2",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "CORE18.json",
+   "acebe4d5-58b3-44cd-830a-234f6f9f00b5",
+   "e3959072-5bd7-47d5-8088-a5b33dacaaa2",
+   "door",
+   "Door East"
+  ],
+  [
+   "CORE18.json",
+   "b9aa3efb-4404-4c3b-adec-5aa246fdb5a9",
+   "e3959072-5bd7-47d5-8088-a5b33dacaaa2",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "CORE18.json",
+   "cae9670a-cd7a-462a-beba-9282c270e636",
+   "e3959072-5bd7-47d5-8088-a5b33dacaaa2",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "CORE18.json",
+   "d16ca342-ceb7-4dc7-9b84-4b4e50ad3cf7",
+   "e3959072-5bd7-47d5-8088-a5b33dacaaa2",
+   "dp",
+   "DP Trando 2"
+  ],
+  [
+   "CORE18.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "e3959072-5bd7-47d5-8088-a5b33dacaaa2",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "CORE18.json",
+   "dfe7419d-4c6a-46c3-ae41-a62d9db43bad",
+   "e3959072-5bd7-47d5-8088-a5b33dacaaa2",
+   "door",
+   "Door West"
+  ],
+  [
+   "CORE18.json",
+   "e90e0cfb-7d95-4143-8e12-f90f124a0bb8",
+   "e3959072-5bd7-47d5-8088-a5b33dacaaa2",
+   "terminal",
+   "Terminal"
+  ],
+  [
+   "CORE19.json",
+   "052be7f6-b99d-4ee3-ab48-f0da39a47999",
+   "f2b6139b-c3b8-42ea-8f50-892800902805",
+   "dp",
+   "DP Nexu"
+  ],
+  [
+   "CORE19.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "f2b6139b-c3b8-42ea-8f50-892800902805",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "CORE19.json",
+   "2d9c8b6a-3ec8-4786-8c6a-793752910de3",
+   "f2b6139b-c3b8-42ea-8f50-892800902805",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "CORE19.json",
+   "3cb4be6e-caea-4e62-8224-09b5c1aa9cba",
+   "f2b6139b-c3b8-42ea-8f50-892800902805",
+   "crate",
+   "Crate4"
+  ],
+  [
+   "CORE19.json",
+   "565a4897-02e5-40c8-8644-c9694acafdd9",
+   "f2b6139b-c3b8-42ea-8f50-892800902805",
+   "terminal",
+   "Terminal 3"
+  ],
+  [
+   "CORE19.json",
+   "5ca83146-fb42-4b0d-9818-023cebd568f6",
+   "f2b6139b-c3b8-42ea-8f50-892800902805",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "CORE19.json",
+   "6c5019ff-6074-4979-b751-ef384553cbae",
+   "f2b6139b-c3b8-42ea-8f50-892800902805",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "CORE19.json",
+   "8822feb0-98f5-43ab-a88a-0e2946a86435",
+   "f2b6139b-c3b8-42ea-8f50-892800902805",
+   "dp",
+   "DP Yellow"
+  ],
+  [
+   "CORE19.json",
+   "8cb3f777-ce1b-4cdd-b9ab-7243a9805c15",
+   "f2b6139b-c3b8-42ea-8f50-892800902805",
+   "terminal",
+   "Terminal 2"
+  ],
+  [
+   "CORE19.json",
+   "9390c8f0-4e38-43d0-9bfd-a767f93a3cc5",
+   "f2b6139b-c3b8-42ea-8f50-892800902805",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "CORE19.json",
+   "dbf89821-87ea-4461-a8df-a84a3a9f94b8",
+   "f2b6139b-c3b8-42ea-8f50-892800902805",
+   "door",
+   "Cell Door"
+  ],
+  [
+   "CORE19.json",
+   "f9bf47e5-6555-47de-8500-135928e5d313",
+   "f2b6139b-c3b8-42ea-8f50-892800902805",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "CORE2.json",
+   "00acfb0d-b9be-47a3-abf3-f1516260886a",
+   "e219ad68-310f-4f12-af16-01de12f0aaac",
+   "dp",
+   "DP Red"
+  ],
+  [
+   "CORE2.json",
+   "0b1c0ae9-8fec-46c0-835d-f68031d2c2aa",
+   "e219ad68-310f-4f12-af16-01de12f0aaac",
+   "door",
+   "Outpost Door 1"
+  ],
+  [
+   "CORE2.json",
+   "213ef341-ae49-4a1c-88de-ff84c7dd2a76",
+   "e219ad68-310f-4f12-af16-01de12f0aaac",
+   "dp",
+   "DP Stormtrooper 1"
+  ],
+  [
+   "CORE2.json",
+   "32fbea41-c677-469e-bb9e-628e47e221bd",
+   "e219ad68-310f-4f12-af16-01de12f0aaac",
+   "dp",
+   "DP Green"
+  ],
+  [
+   "CORE2.json",
+   "61c15ba1-45d1-404c-aabc-62e2e4836a23",
+   "e219ad68-310f-4f12-af16-01de12f0aaac",
+   "dp",
+   "DP Yellow 1"
+  ],
+  [
+   "CORE2.json",
+   "71710954-71e1-4e6b-8f0f-906d301caba1",
+   "e219ad68-310f-4f12-af16-01de12f0aaac",
+   "terminal",
+   "Terminal1"
+  ],
+  [
+   "CORE2.json",
+   "8029660c-518c-4158-b9a2-0bc5c0aafd37",
+   "e219ad68-310f-4f12-af16-01de12f0aaac",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "CORE2.json",
+   "ad8ac2d1-90fb-4d3d-b36d-fdfb4b708d7f",
+   "e219ad68-310f-4f12-af16-01de12f0aaac",
+   "dp",
+   "DP Stormtrooper 2"
+  ],
+  [
+   "CORE2.json",
+   "c9b21ce9-c10d-43cf-8512-4af8035c9fab",
+   "e219ad68-310f-4f12-af16-01de12f0aaac",
+   "dp",
+   "DP Imperial Officer"
+  ],
+  [
+   "CORE2.json",
+   "cfb99e66-b766-4bf3-8ba1-87d070ee0e0b",
+   "e219ad68-310f-4f12-af16-01de12f0aaac",
+   "dp",
+   "DP Stormtrooper 3"
+  ],
+  [
+   "CORE2.json",
+   "ea09f556-2a0b-48fb-b30d-a8be3929b449",
+   "e219ad68-310f-4f12-af16-01de12f0aaac",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "CORE21.json",
+   "21e2e7b4-f220-494e-a57c-04b60132e5c2",
+   "31a5811f-8a5b-414f-b19f-7fce9ffbda4d",
+   "door",
+   "Door North 2"
+  ],
+  [
+   "CORE21.json",
+   "29921a86-7844-4ccd-ae5f-0e42db013f07",
+   "84494479-34c4-4aee-8f5d-a0841327d8a4",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "CORE21.json",
+   "372eda46-790d-413f-8868-fb957b83aa3b",
+   "84494479-34c4-4aee-8f5d-a0841327d8a4",
+   "terminal",
+   "Terminal 1"
+  ],
+  [
+   "CORE21.json",
+   "5a5bc238-88f3-435d-be5e-629d3771d4bc",
+   "84494479-34c4-4aee-8f5d-a0841327d8a4",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "CORE21.json",
+   "c96a2c5b-162d-443a-942b-6b7a1de2c296",
+   "31a5811f-8a5b-414f-b19f-7fce9ffbda4d",
+   "door",
+   "Door North 1"
+  ],
+  [
+   "CORE21.json",
+   "d6f9ff71-d855-4b6e-bbcc-018ec01babb0",
+   "84494479-34c4-4aee-8f5d-a0841327d8a4",
+   "door",
+   "Door East 2"
+  ],
+  [
+   "CORE22.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "71615b95-603c-4c4e-bc76-827e974bbd79",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "CORE22.json",
+   "3cb4be6e-caea-4e62-8224-09b5c1aa9cba",
+   "71615b95-603c-4c4e-bc76-827e974bbd79",
+   "crate",
+   "Crate4"
+  ],
+  [
+   "CORE22.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "71615b95-603c-4c4e-bc76-827e974bbd79",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "CORE22.json",
+   "51be9af0-25d2-48cb-928e-ac317e955839",
+   "71615b95-603c-4c4e-bc76-827e974bbd79",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "CORE22.json",
+   "5ee714c7-a0fe-4521-bf50-b1fc59ac3510",
+   "71615b95-603c-4c4e-bc76-827e974bbd79",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "CORE22.json",
+   "66b4dfbf-0def-4e6e-98e4-15c1e688bcb3",
+   "71615b95-603c-4c4e-bc76-827e974bbd79",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "CORE22.json",
+   "68eb6643-9df0-483a-bb84-87ded987096b",
+   "71615b95-603c-4c4e-bc76-827e974bbd79",
+   "door",
+   "Garage Door"
+  ],
+  [
+   "CORE22.json",
+   "71acd8d2-7960-49c3-a0fe-1cfcbb60a0c0",
+   "71615b95-603c-4c4e-bc76-827e974bbd79",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "CORE22.json",
+   "74b5297f-d7fa-4441-a631-b2fb4a053083",
+   "71615b95-603c-4c4e-bc76-827e974bbd79",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "CORE22.json",
+   "ab52eb62-7a78-40d3-9d2f-ebec7e96cd14",
+   "71615b95-603c-4c4e-bc76-827e974bbd79",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "CORE22.json",
+   "c903d3e4-cd49-4dba-8bad-47f702fc475d",
+   "71615b95-603c-4c4e-bc76-827e974bbd79",
+   "dp",
+   "DP Trando"
+  ],
+  [
+   "CORE24.json",
+   "0a3528d1-0413-45af-b357-1cfa82a1786e",
+   "d150d223-fe70-42a8-a613-270da42b1f54",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "CORE24.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "d150d223-fe70-42a8-a613-270da42b1f54",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "CORE24.json",
+   "284251c7-3e26-4f26-95ea-4ff0e91467c5",
+   "d150d223-fe70-42a8-a613-270da42b1f54",
+   "terminal",
+   "Terminal"
+  ],
+  [
+   "CORE24.json",
+   "3779f3aa-1355-4b6d-b1e1-7f492dcf3c76",
+   "d150d223-fe70-42a8-a613-270da42b1f54",
+   "door",
+   "Archive Door"
+  ],
+  [
+   "CORE24.json",
+   "3cb4be6e-caea-4e62-8224-09b5c1aa9cba",
+   "d150d223-fe70-42a8-a613-270da42b1f54",
+   "crate",
+   "Crate4"
+  ],
+  [
+   "CORE24.json",
+   "a376fe25-45c7-4022-8061-8cfe0e6fc3ed",
+   "d150d223-fe70-42a8-a613-270da42b1f54",
+   "dp",
+   "DP Droid"
+  ],
+  [
+   "CORE24.json",
+   "c19e2c85-90cc-4dac-a6ea-8bea8773eafd",
+   "d150d223-fe70-42a8-a613-270da42b1f54",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "CORE24.json",
+   "d6104e82-134f-4010-855c-bf56350f74ce",
+   "d150d223-fe70-42a8-a613-270da42b1f54",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "CORE24.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "d150d223-fe70-42a8-a613-270da42b1f54",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "CORE24.json",
+   "e1ceab8e-a548-40d2-8be7-995b7f3fdffa",
+   "d150d223-fe70-42a8-a613-270da42b1f54",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "CORE25.json",
+   "03cd1c03-caf6-4c20-b5c6-a1b2c163d73f",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "dp",
+   "DP Royal Guard 1"
+  ],
+  [
+   "CORE25.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "CORE25.json",
+   "2198fbd1-02c7-49b2-9da2-49a566009181",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "dp",
+   "DP Stormtrooper 1"
+  ],
+  [
+   "CORE25.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "CORE25.json",
+   "50fc6012-cfa8-4cc4-a118-a778944e64f1",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "dp",
+   "DP Nexu"
+  ],
+  [
+   "CORE25.json",
+   "63006403-ee59-48e4-ab1f-9cb3c1a3a230",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "door",
+   "Chamber Door"
+  ],
+  [
+   "CORE25.json",
+   "707bc37d-fd4c-4eca-9fc4-598548e51017",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "dp",
+   "DP Green 7"
+  ],
+  [
+   "CORE25.json",
+   "a3d8912a-e5e4-42de-a4fc-3059d2dae933",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "dp",
+   "DP Green 8"
+  ],
+  [
+   "CORE25.json",
+   "ba5e2aed-1eb8-4945-bd97-eee88724ec2e",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "dp",
+   "DP Green 4"
+  ],
+  [
+   "CORE25.json",
+   "bc418fee-bc8a-4ea8-9d85-bce3ad7831c3",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "dp",
+   "DP Stormtrooper 2"
+  ],
+  [
+   "CORE25.json",
+   "be14ce6f-8657-416b-86c9-23e6dd243a00",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "dp",
+   "DP Stormtrooper 3"
+  ],
+  [
+   "CORE25.json",
+   "c94c4371-3c65-44d5-9353-b66127d64738",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "dp",
+   "DP Green 6"
+  ],
+  [
+   "CORE25.json",
+   "ca7cc2a9-6f0f-4252-bc98-ef1d4e5b883f",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "CORE25.json",
+   "d20dde8e-bf9b-4bb7-afcb-7977d92fcd88",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "CORE25.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "CORE25.json",
+   "e3d3614e-ddae-4932-9eae-6d2c189e5aca",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "dp",
+   "DP Green 5"
+  ],
+  [
+   "CORE25.json",
+   "f00ab1aa-9b9b-4d68-ac97-c5df0fbf19a5",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "CORE25.json",
+   "f6e18112-9399-4da4-b28c-268849ee7b28",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "crate",
+   "Crate4"
+  ],
+  [
+   "CORE25.json",
+   "fdeda4b3-d6a0-4fd9-991e-93b7aeb4f5aa",
+   "7b8f9368-d0d7-4407-8fc6-c339eebedf34",
+   "dp",
+   "DP Royal Guard 2"
+  ],
+  [
+   "CORE26.json",
+   "02e20335-fcd4-41cb-abad-90e164d096f5",
+   "b2cde267-bb36-480b-bab9-7e29e5d1d100",
+   "dp",
+   "DP Trando 2"
+  ],
+  [
+   "CORE26.json",
+   "15d77011-bf93-46a3-bf56-f8168c2fd20d",
+   "b2cde267-bb36-480b-bab9-7e29e5d1d100",
+   "dp",
+   "DP Nexu"
+  ],
+  [
+   "CORE26.json",
+   "2038cf68-5c40-454c-81bf-7cbab4266145",
+   "b2cde267-bb36-480b-bab9-7e29e5d1d100",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "CORE26.json",
+   "36e50a1c-586e-49e4-acff-4c513f033724",
+   "b2cde267-bb36-480b-bab9-7e29e5d1d100",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "CORE26.json",
+   "3cb4be6e-caea-4e62-8224-09b5c1aa9cba",
+   "b2cde267-bb36-480b-bab9-7e29e5d1d100",
+   "crate",
+   "Crate4"
+  ],
+  [
+   "CORE26.json",
+   "414e4c55-71f2-4e0d-8aa9-7ced4edcba93",
+   "b2cde267-bb36-480b-bab9-7e29e5d1d100",
+   "door",
+   "Door 2"
+  ],
+  [
+   "CORE26.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "b2cde267-bb36-480b-bab9-7e29e5d1d100",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "CORE26.json",
+   "e3e3d735-2772-450d-8012-eb09f0d62f38",
+   "8178d5df-3cb1-4816-b5de-25b7a746d830",
+   "door",
+   "Door 1"
+  ],
+  [
+   "CORE27.json",
+   "093e9bbf-7878-4edf-b49c-02f05b544210",
+   "b28a9e93-458a-4830-ae05-2941b1f3c5e8",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "CORE27.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "b28a9e93-458a-4830-ae05-2941b1f3c5e8",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "CORE27.json",
+   "2a61f2ce-d9ca-4d2d-9158-14d6dfcca1fe",
+   "b28a9e93-458a-4830-ae05-2941b1f3c5e8",
+   "dp",
+   "DP Trando 2"
+  ],
+  [
+   "CORE27.json",
+   "3cb4be6e-caea-4e62-8224-09b5c1aa9cba",
+   "b28a9e93-458a-4830-ae05-2941b1f3c5e8",
+   "crate",
+   "Crate4"
+  ],
+  [
+   "CORE27.json",
+   "41e12dfb-e7c3-49d9-b74d-fc34e7596599",
+   "b28a9e93-458a-4830-ae05-2941b1f3c5e8",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "CORE27.json",
+   "595ecbe0-7bf4-40af-80c3-ef9c47b5c6df",
+   "b28a9e93-458a-4830-ae05-2941b1f3c5e8",
+   "door",
+   "Northern Door"
+  ],
+  [
+   "CORE27.json",
+   "650c985c-a2ab-4987-a761-45b6d069bfd6",
+   "b28a9e93-458a-4830-ae05-2941b1f3c5e8",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "CORE27.json",
+   "83dee095-bab5-4558-b567-42cd332bccb1",
+   "b28a9e93-458a-4830-ae05-2941b1f3c5e8",
+   "dp",
+   "DP E-Web"
+  ],
+  [
+   "CORE27.json",
+   "8ad88b9f-985d-4b94-87ee-9bf0c956ee05",
+   "b28a9e93-458a-4830-ae05-2941b1f3c5e8",
+   "dp",
+   "DP Trando 1"
+  ],
+  [
+   "CORE27.json",
+   "a37e6e30-9e81-4216-9f5e-26ec8e7039ef",
+   "b28a9e93-458a-4830-ae05-2941b1f3c5e8",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "CORE27.json",
+   "aaf59fb6-4eb2-4ded-8254-f1cf3d149dc3",
+   "b28a9e93-458a-4830-ae05-2941b1f3c5e8",
+   "door",
+   "Southern Door"
+  ],
+  [
+   "CORE27.json",
+   "cbf48fa6-c53b-4c37-8835-0aea17feacee",
+   "b28a9e93-458a-4830-ae05-2941b1f3c5e8",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "CORE27.json",
+   "f80742ed-2e5b-49a7-b13b-e3ea66cb17ae",
+   "b28a9e93-458a-4830-ae05-2941b1f3c5e8",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "CORE27.json",
+   "fbf3fd8b-ed37-48d8-885f-65f55641ceb2",
+   "b28a9e93-458a-4830-ae05-2941b1f3c5e8",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "CORE29.json",
+   "0a45fcb1-2c6a-4c21-9877-86be6dfba11e",
+   "74ae61bb-6ea6-4558-b615-451769b660d6",
+   "dp",
+   "DP Stormtrooper 1"
+  ],
+  [
+   "CORE29.json",
+   "0f6454f8-bc95-447e-ad51-72f7e4db9f1e",
+   "74ae61bb-6ea6-4558-b615-451769b660d6",
+   "terminal",
+   "Red Terminal"
+  ],
+  [
+   "CORE29.json",
+   "29cd84c0-58f9-47e9-8ced-432f5515d9e9",
+   "74ae61bb-6ea6-4558-b615-451769b660d6",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "CORE29.json",
+   "2f12d2ec-1b90-4b91-b043-9207d5d66d81",
+   "74ae61bb-6ea6-4558-b615-451769b660d6",
+   "door",
+   "Storage Room Door"
+  ],
+  [
+   "CORE29.json",
+   "3be15fdc-a062-48c8-9d31-794fa22dfb6b",
+   "74ae61bb-6ea6-4558-b615-451769b660d6",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "CORE29.json",
+   "49632046-382f-4407-9584-39f8c1c2f7fe",
+   "74ae61bb-6ea6-4558-b615-451769b660d6",
+   "terminal",
+   "Yellow Terminal 2"
+  ],
+  [
+   "CORE29.json",
+   "551def1d-2afe-4ea1-b828-27c9a2b18c0a",
+   "74ae61bb-6ea6-4558-b615-451769b660d6",
+   "dp",
+   "DP Stormtrooper 3"
+  ],
+  [
+   "CORE29.json",
+   "55c48f99-c50a-4219-a4f7-209f6c75e465",
+   "74ae61bb-6ea6-4558-b615-451769b660d6",
+   "dp",
+   "DP Elite ST 2"
+  ],
+  [
+   "CORE29.json",
+   "61c10a4f-dddd-4a68-9081-25c6def3540b",
+   "74ae61bb-6ea6-4558-b615-451769b660d6",
+   "door",
+   "Trash Compactor Door"
+  ],
+  [
+   "CORE29.json",
+   "644e7104-8a58-4189-84c2-d091fcc1f864",
+   "74ae61bb-6ea6-4558-b615-451769b660d6",
+   "dp",
+   "DP Elite Officer"
+  ],
+  [
+   "CORE29.json",
+   "69856693-788f-4357-8b7a-333a7dfdc330",
+   "74ae61bb-6ea6-4558-b615-451769b660d6",
+   "terminal",
+   "Yellow Terminal 1"
+  ],
+  [
+   "CORE29.json",
+   "719a6aeb-dfa5-4819-8a15-f05c55a23ec5",
+   "74ae61bb-6ea6-4558-b615-451769b660d6",
+   "door",
+   "Hallway Door"
+  ],
+  [
+   "CORE29.json",
+   "82225e76-06ab-4aec-9069-a5bec843b375",
+   "74ae61bb-6ea6-4558-b615-451769b660d6",
+   "dp",
+   "DP Stormtrooper 2"
+  ],
+  [
+   "CORE29.json",
+   "84c3e752-11bb-4ae5-b09d-17513513f2cf",
+   "74ae61bb-6ea6-4558-b615-451769b660d6",
+   "dp",
+   "DP Elite ST 1"
+  ],
+  [
+   "CORE29.json",
+   "d3d0ae17-f9cd-4516-8d5c-01b385b5080d",
+   "74ae61bb-6ea6-4558-b615-451769b660d6",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "CORE29.json",
+   "d5879e17-e5cc-4501-867f-4bdbac0cc5b6",
+   "74ae61bb-6ea6-4558-b615-451769b660d6",
+   "door",
+   "Cell Door"
+  ],
+  [
+   "CORE29.json",
+   "d992e442-5c6f-46ac-80d4-1b20cdeb4d04",
+   "74ae61bb-6ea6-4558-b615-451769b660d6",
+   "dp",
+   "DP Elite ST 3"
+  ],
+  [
+   "CORE29.json",
+   "e78a0a86-e764-49fd-82f2-77fe019574e4",
+   "74ae61bb-6ea6-4558-b615-451769b660d6",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "CORE30.json",
+   "21076d95-5a09-474a-aec2-9be53ff22711",
+   "1958cb03-c90d-4500-93a2-a4691ae676cf",
+   "door",
+   "Control Room Door"
+  ],
+  [
+   "CORE30.json",
+   "9925d6ca-a2d3-4297-b725-decf24a09fae",
+   "1958cb03-c90d-4500-93a2-a4691ae676cf",
+   "door",
+   "Exit Door"
+  ],
+  [
+   "CORE30.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "1958cb03-c90d-4500-93a2-a4691ae676cf",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "CORE31.json",
+   "1320db38-7dd3-4bd1-913f-fd1fd58e7416",
+   "2d94e8d4-c924-4904-ab9f-deba9b4436ae",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "CORE31.json",
+   "5af07f73-e1fe-4be2-ab15-0a1a6defa440",
+   "2d94e8d4-c924-4904-ab9f-deba9b4436ae",
+   "door",
+   "Facility Entrance"
+  ],
+  [
+   "CORE31.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "2d94e8d4-c924-4904-ab9f-deba9b4436ae",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "CORE31.json",
+   "df14b7ba-feb7-4d24-bb3b-6d086610804c",
+   "2d94e8d4-c924-4904-ab9f-deba9b4436ae",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "CORE32.json",
+   "23a27494-500c-4d9e-a99a-2c24f191845b",
+   "c2ff4e5e-ba01-45ac-ae4f-b85200b49688",
+   "dp",
+   "DP Trando 2"
+  ],
+  [
+   "CORE32.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "c2ff4e5e-ba01-45ac-ae4f-b85200b49688",
+   "dp",
+   "DP Trando 1"
+  ],
+  [
+   "CORE32.json",
+   "9327e697-b67c-4e81-a924-131885ea7944",
+   "c2ff4e5e-ba01-45ac-ae4f-b85200b49688",
+   "door",
+   "Store Room Door"
+  ],
+  [
+   "CORE32.json",
+   "ad2b2088-a892-41e7-8f2c-8bef889959e5",
+   "c2ff4e5e-ba01-45ac-ae4f-b85200b49688",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "CORE32.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "c2ff4e5e-ba01-45ac-ae4f-b85200b49688",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "CORE32.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "c2ff4e5e-ba01-45ac-ae4f-b85200b49688",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "CORE32.json",
+   "df4a89e8-fe54-43be-89e1-7c51374451d2",
+   "c2ff4e5e-ba01-45ac-ae4f-b85200b49688",
+   "door",
+   "Office Door"
+  ],
+  [
+   "CORE4.json",
+   "4c187d68-e400-497b-ac48-85a3a76aa5c6",
+   "f3a7cacd-a2af-4a3d-8ea5-fbe24b3c4cf6",
+   "dp",
+   "DP Royal 2"
+  ],
+  [
+   "CORE4.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "f3a7cacd-a2af-4a3d-8ea5-fbe24b3c4cf6",
+   "dp",
+   "DP Royal 1"
+  ],
+  [
+   "CORE6.json",
+   "006cbdac-0f3d-487f-903e-98cbd17e134b",
+   "f15242c6-7977-4e72-b494-5916a98112cf",
+   "door",
+   "Kitchen Door"
+  ],
+  [
+   "CORE6.json",
+   "01054b24-47b5-4060-9374-9f0209179fcf",
+   "f15242c6-7977-4e72-b494-5916a98112cf",
+   "dp",
+   "DP Trooper 2-1"
+  ],
+  [
+   "CORE6.json",
+   "14216442-71d3-49cf-bb4b-db8a5fdfbe7c",
+   "f15242c6-7977-4e72-b494-5916a98112cf",
+   "dp",
+   "DP Trooper 1-2"
+  ],
+  [
+   "CORE6.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "f15242c6-7977-4e72-b494-5916a98112cf",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "CORE6.json",
+   "2f8afa39-92be-40bc-8f87-9c870a66fe31",
+   "f15242c6-7977-4e72-b494-5916a98112cf",
+   "dp",
+   "DP IG-88"
+  ],
+  [
+   "CORE6.json",
+   "3cd4a0fe-9168-4c7e-b359-2025af5a187d",
+   "f15242c6-7977-4e72-b494-5916a98112cf",
+   "dp",
+   "DP Han Cantina"
+  ],
+  [
+   "CORE6.json",
+   "3ea3c392-0fa8-463e-9390-a6a631f9a28c",
+   "f15242c6-7977-4e72-b494-5916a98112cf",
+   "door",
+   "Back Room Door"
+  ],
+  [
+   "CORE6.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "f15242c6-7977-4e72-b494-5916a98112cf",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "CORE6.json",
+   "777b833b-9e23-4cc3-82b1-4989a5e9b226",
+   "f15242c6-7977-4e72-b494-5916a98112cf",
+   "dp",
+   "DP Trooper 2-3"
+  ],
+  [
+   "CORE6.json",
+   "8003d418-14a1-4e50-bf2b-33030f8a39ac",
+   "f15242c6-7977-4e72-b494-5916a98112cf",
+   "dp",
+   "DP Trooper 1-1"
+  ],
+  [
+   "CORE6.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "f15242c6-7977-4e72-b494-5916a98112cf",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "CORE6.json",
+   "920b5943-f77e-4bfd-a4d4-f18397a89ae3",
+   "f15242c6-7977-4e72-b494-5916a98112cf",
+   "dp",
+   "DP Trando 2"
+  ],
+  [
+   "CORE6.json",
+   "b9670acd-b75d-4a88-b0f2-153e64c5a8de",
+   "f15242c6-7977-4e72-b494-5916a98112cf",
+   "dp",
+   "DP Trooper 1-3"
+  ],
+  [
+   "CORE6.json",
+   "c50044ec-8cc6-490d-8ac3-ee69cdfbed62",
+   "f15242c6-7977-4e72-b494-5916a98112cf",
+   "dp",
+   "DP Trando 1"
+  ],
+  [
+   "CORE6.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "f15242c6-7977-4e72-b494-5916a98112cf",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "CORE6.json",
+   "f5f27ebc-bd8b-4c9d-bf55-368a1b702411",
+   "f15242c6-7977-4e72-b494-5916a98112cf",
+   "dp",
+   "DP Trooper 2-2"
+  ],
+  [
+   "CORE7.json",
+   "37062af8-9a50-41e8-8598-f485e1409d3a",
+   "5c4c8b55-0e94-4963-8764-a278b0606882",
+   "door",
+   "Cell Door"
+  ],
+  [
+   "CORE7.json",
+   "3dfb60c9-8d8f-4626-8303-6aaf1d15d471",
+   "0e67a13f-27a8-4c0b-9e5e-d9c42d94011f",
+   "door",
+   "Door 1"
+  ],
+  [
+   "CORE7.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "5c4c8b55-0e94-4963-8764-a278b0606882",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "CORE7.json",
+   "6b332adc-123b-4125-958c-2b81e9279ba9",
+   "5c4c8b55-0e94-4963-8764-a278b0606882",
+   "dp",
+   "DP Royal 1"
+  ],
+  [
+   "CORE7.json",
+   "a30ea7c2-b81f-4027-84c8-c96d71907bf8",
+   "5c4c8b55-0e94-4963-8764-a278b0606882",
+   "dp",
+   "DP Royal 2"
+  ],
+  [
+   "CORE7.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "0e67a13f-27a8-4c0b-9e5e-d9c42d94011f",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "CORE7.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "0e67a13f-27a8-4c0b-9e5e-d9c42d94011f",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "CORE8.json",
+   "41f20c85-3b6a-4787-94ee-69062318a17d",
+   "b18b419b-9db1-4b44-b4e2-99c0c0533b94",
+   "dp",
+   "DP Trando 2"
+  ],
+  [
+   "CORE8.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "b18b419b-9db1-4b44-b4e2-99c0c0533b94",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "CORE8.json",
+   "8097cb04-57da-4db7-bcf5-bf8a993cd0e3",
+   "b18b419b-9db1-4b44-b4e2-99c0c0533b94",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "CORE8.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "b18b419b-9db1-4b44-b4e2-99c0c0533b94",
+   "dp",
+   "DP Trando 1"
+  ],
+  [
+   "CORE8.json",
+   "8c09289b-ba73-41ff-9886-0a250156b64c",
+   "b18b419b-9db1-4b44-b4e2-99c0c0533b94",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "CORE8.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "b18b419b-9db1-4b44-b4e2-99c0c0533b94",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "CORE8.json",
+   "fdfc3470-0eda-4148-97bd-6daf4b69bc80",
+   "b18b419b-9db1-4b44-b4e2-99c0c0533b94",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "CORE9.json",
+   "1446ce51-f99d-48b3-b56a-288bf2b0f469",
+   "60da9b45-f367-45b3-8048-c8905bcfa85e",
+   "dp",
+   "DP Blue 1"
+  ],
+  [
+   "CORE9.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "60da9b45-f367-45b3-8048-c8905bcfa85e",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "CORE9.json",
+   "8e3750cf-4030-4843-8607-e82acb418193",
+   "60da9b45-f367-45b3-8048-c8905bcfa85e",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "CORE9.json",
+   "9fc3b8bc-68f4-4a9a-9e05-4770cda152c8",
+   "60da9b45-f367-45b3-8048-c8905bcfa85e",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "CORE9.json",
+   "c3a02b9d-4e3c-4579-a695-7e2f428c3213",
+   "60da9b45-f367-45b3-8048-c8905bcfa85e",
+   "dp",
+   "DP EE-Web"
+  ],
+  [
+   "CORE9.json",
+   "c4977125-9c07-4c70-9ba2-f7a4ffeed415",
+   "60da9b45-f367-45b3-8048-c8905bcfa85e",
+   "dp",
+   "DP Royal 1"
+  ],
+  [
+   "CORE9.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "60da9b45-f367-45b3-8048-c8905bcfa85e",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "EMPIRE1.json",
+   "5c3e51ed-22ac-4df7-ac35-30cb1d0f8609",
+   "88ad947e-8af3-4706-ae72-f75863bf6bbf",
+   "dp",
+   "DP Green 5"
+  ],
+  [
+   "EMPIRE10.json",
+   "0ac2d2a2-1658-4b3f-a611-65f116ecc962",
+   "9e3fc991-bf92-476e-ba20-d3ac8eac1a5b",
+   "dp",
+   "DP ERTrooper 1"
+  ],
+  [
+   "EMPIRE10.json",
+   "57965851-99ed-4098-a7d1-d76e5215a836",
+   "9e3fc991-bf92-476e-ba20-d3ac8eac1a5b",
+   "dp",
+   "DP EOfficer"
+  ],
+  [
+   "EMPIRE10.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "9e3fc991-bf92-476e-ba20-d3ac8eac1a5b",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "EMPIRE10.json",
+   "5d2e8b59-ba55-41d4-b4fb-8b7808f7c110",
+   "9e3fc991-bf92-476e-ba20-d3ac8eac1a5b",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "EMPIRE10.json",
+   "6c68ff60-fb04-4ca3-bde5-ecedb1544f67",
+   "9e3fc991-bf92-476e-ba20-d3ac8eac1a5b",
+   "door",
+   "Door 1"
+  ],
+  [
+   "EMPIRE10.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "9e3fc991-bf92-476e-ba20-d3ac8eac1a5b",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "EMPIRE10.json",
+   "978b0eb1-e487-4c9e-be86-73ebc82e7115",
+   "9e3fc991-bf92-476e-ba20-d3ac8eac1a5b",
+   "door",
+   "Door 2"
+  ],
+  [
+   "EMPIRE10.json",
+   "9b0ee5d7-1aeb-4cbf-bc9c-10fd5ee89de8",
+   "9e3fc991-bf92-476e-ba20-d3ac8eac1a5b",
+   "dp",
+   "DP Blue 1"
+  ],
+  [
+   "EMPIRE10.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "9e3fc991-bf92-476e-ba20-d3ac8eac1a5b",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "EMPIRE10.json",
+   "d33716cd-059b-4dfc-8bbb-2b9c3ce43b75",
+   "9e3fc991-bf92-476e-ba20-d3ac8eac1a5b",
+   "dp",
+   "DP Blue 2"
+  ],
+  [
+   "EMPIRE10.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "9e3fc991-bf92-476e-ba20-d3ac8eac1a5b",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "EMPIRE10.json",
+   "f0a6d2d6-f609-4516-99be-7d88ad6a31fa",
+   "9e3fc991-bf92-476e-ba20-d3ac8eac1a5b",
+   "dp",
+   "DP ERTrooper 2"
+  ],
+  [
+   "EMPIRE10.json",
+   "fede7ffe-11b8-4a52-bd0c-c6021da20bff",
+   "9e3fc991-bf92-476e-ba20-d3ac8eac1a5b",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "EMPIRE12.json",
+   "09d4827a-64e4-4ef2-a997-5cbd460a82f5",
+   "2913fd2c-ca3a-4adb-a084-46137f2a3d12",
+   "door",
+   "Cell Door"
+  ],
+  [
+   "EMPIRE14.json",
+   "248451bc-2b93-4faa-811e-1152a1abb8e2",
+   "96bb2d18-9384-4247-9813-487564b535d5",
+   "dp",
+   "DP RTrooper 1"
+  ],
+  [
+   "EMPIRE14.json",
+   "32da67c2-e698-427b-a253-ccbe7c82c425",
+   "96bb2d18-9384-4247-9813-487564b535d5",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "EMPIRE14.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "96bb2d18-9384-4247-9813-487564b535d5",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "EMPIRE14.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "96bb2d18-9384-4247-9813-487564b535d5",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "EMPIRE14.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "96bb2d18-9384-4247-9813-487564b535d5",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "EMPIRE14.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "01a99c71-4e7c-4757-a294-47b073c9f6cc",
+   "dp",
+   "DP Probe Droid 1"
+  ],
+  [
+   "EMPIRE14.json",
+   "a9fbd8d1-2108-430f-8a6a-a6a22b917b3f",
+   "96bb2d18-9384-4247-9813-487564b535d5",
+   "dp",
+   "DP Shuttle"
+  ],
+  [
+   "EMPIRE14.json",
+   "c2f017df-f10b-4375-89c2-a50148047f3f",
+   "96bb2d18-9384-4247-9813-487564b535d5",
+   "dp",
+   "DP Probe Droid 2"
+  ],
+  [
+   "EMPIRE14.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "01a99c71-4e7c-4757-a294-47b073c9f6cc",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "EMPIRE14.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "01a99c71-4e7c-4757-a294-47b073c9f6cc",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "EMPIRE14.json",
+   "f13bde19-8985-4944-b913-b3421625fd26",
+   "96bb2d18-9384-4247-9813-487564b535d5",
+   "dp",
+   "DP RTrooper 2"
+  ],
+  [
+   "EMPIRE15.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "ffa6e076-73df-443e-9a3e-8cbd9889e966",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "EMPIRE15.json",
+   "775e1e6a-61c8-46af-b636-e5e08324835f",
+   "ffa6e076-73df-443e-9a3e-8cbd9889e966",
+   "dp",
+   "DP Red 1"
+  ],
+  [
+   "EMPIRE15.json",
+   "7a92f444-963c-4f91-869b-40f405dc5a99",
+   "ffa6e076-73df-443e-9a3e-8cbd9889e966",
+   "dp",
+   "DP Red 2"
+  ],
+  [
+   "EMPIRE15.json",
+   "9ec01cd4-44d5-4381-88d2-8abd819eacd5",
+   "ffa6e076-73df-443e-9a3e-8cbd9889e966",
+   "door",
+   "Factory Door"
+  ],
+  [
+   "EMPIRE15.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "ffa6e076-73df-443e-9a3e-8cbd9889e966",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "EMPIRE15.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "ffa6e076-73df-443e-9a3e-8cbd9889e966",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "EMPIRE2.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "f9db52a0-8a6b-4cd3-8328-0aa09f74ceb4",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "EMPIRE2.json",
+   "32ad4cae-3b55-4992-952d-6c4f5b08a07a",
+   "f9db52a0-8a6b-4cd3-8328-0aa09f74ceb4",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "EMPIRE2.json",
+   "3cb4be6e-caea-4e62-8224-09b5c1aa9cba",
+   "f9db52a0-8a6b-4cd3-8328-0aa09f74ceb4",
+   "crate",
+   "Crate4"
+  ],
+  [
+   "EMPIRE2.json",
+   "43a075bf-e1d7-4454-8780-e74d26a88ce6",
+   "f9db52a0-8a6b-4cd3-8328-0aa09f74ceb4",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "EMPIRE2.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "f9db52a0-8a6b-4cd3-8328-0aa09f74ceb4",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "EMPIRE2.json",
+   "7acd9b82-3d8a-4417-92f0-7822422d5b58",
+   "f9db52a0-8a6b-4cd3-8328-0aa09f74ceb4",
+   "dp",
+   "DP Red"
+  ],
+  [
+   "EMPIRE2.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "f9db52a0-8a6b-4cd3-8328-0aa09f74ceb4",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "EMPIRE2.json",
+   "8ae6434c-9756-4d70-969e-c93f4011313b",
+   "f9db52a0-8a6b-4cd3-8328-0aa09f74ceb4",
+   "door",
+   "Door 1"
+  ],
+  [
+   "EMPIRE2.json",
+   "b71e6006-6bd6-4857-8fd1-dd1a3a1c0010",
+   "f9db52a0-8a6b-4cd3-8328-0aa09f74ceb4",
+   "door",
+   "Door 2"
+  ],
+  [
+   "EMPIRE2.json",
+   "bf3f9228-87bd-4402-8891-6981665d8179",
+   "f9db52a0-8a6b-4cd3-8328-0aa09f74ceb4",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "EMPIRE2.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "f9db52a0-8a6b-4cd3-8328-0aa09f74ceb4",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "EMPIRE2.json",
+   "e9b9cf41-2de2-41a5-9014-3f6c2bc576cb",
+   "f9db52a0-8a6b-4cd3-8328-0aa09f74ceb4",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "EMPIRE5.json",
+   "0c555ff8-9f5d-4431-a752-38d7d28e262a",
+   "5a6a42cb-7595-4289-a208-0e692d20682a",
+   "dp",
+   "DP ERTrooper 2"
+  ],
+  [
+   "EMPIRE5.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "5a6a42cb-7595-4289-a208-0e692d20682a",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "EMPIRE5.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "5a6a42cb-7595-4289-a208-0e692d20682a",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "EMPIRE5.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "5a6a42cb-7595-4289-a208-0e692d20682a",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "EMPIRE5.json",
+   "6f953905-0dcb-4b07-a101-5091116176e3",
+   "5a6a42cb-7595-4289-a208-0e692d20682a",
+   "dp",
+   "DP EOfficer"
+  ],
+  [
+   "EMPIRE5.json",
+   "7cd83023-78cf-4882-acaf-db24a7a75679",
+   "5a6a42cb-7595-4289-a208-0e692d20682a",
+   "dp",
+   "DP ERTrooper 1"
+  ],
+  [
+   "EMPIRE5.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "5a6a42cb-7595-4289-a208-0e692d20682a",
+   "dp",
+   "DP Royal Guard 1"
+  ],
+  [
+   "EMPIRE5.json",
+   "a12694de-e535-42b2-968b-87de9b9077c7",
+   "5a6a42cb-7595-4289-a208-0e692d20682a",
+   "dp",
+   "DP Vader"
+  ],
+  [
+   "EMPIRE5.json",
+   "c41a8bee-7837-4ddd-9d69-7ba67e601c34",
+   "5a6a42cb-7595-4289-a208-0e692d20682a",
+   "door",
+   "Door 1"
+  ],
+  [
+   "EMPIRE5.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "5a6a42cb-7595-4289-a208-0e692d20682a",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "EMPIRE5.json",
+   "d8422b78-613f-4590-a5f5-bda9f11326bc",
+   "5a6a42cb-7595-4289-a208-0e692d20682a",
+   "dp",
+   "DP Royal Guard 2"
+  ],
+  [
+   "EMPIRE5.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "5a6a42cb-7595-4289-a208-0e692d20682a",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "EMPIRE5.json",
+   "fb4ceba3-e55e-4014-95c3-df6720f3246b",
+   "5a6a42cb-7595-4289-a208-0e692d20682a",
+   "door",
+   "Door 2"
+  ],
+  [
+   "EMPIRE8.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "fedb1dc9-eb98-47cb-9d99-971fd5d13305",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "EMPIRE8.json",
+   "91310ae5-b7ee-433d-a735-5da54421cf25",
+   "fedb1dc9-eb98-47cb-9d99-971fd5d13305",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "EMPIRE8.json",
+   "b54a681d-2551-4865-ba0f-522d1d62e98b",
+   "fedb1dc9-eb98-47cb-9d99-971fd5d13305",
+   "terminal",
+   "Terminal"
+  ],
+  [
+   "EMPIRE8.json",
+   "befc2dbf-3a88-450f-a4f8-a7c7f03b3aa5",
+   "fedb1dc9-eb98-47cb-9d99-971fd5d13305",
+   "door",
+   "Foyer Door"
+  ],
+  [
+   "EMPIRE8.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "fedb1dc9-eb98-47cb-9d99-971fd5d13305",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "EMPIRE8.json",
+   "cd23acab-fdcb-4657-9a7a-f55c85a1c15f",
+   "fedb1dc9-eb98-47cb-9d99-971fd5d13305",
+   "dp",
+   "DP Sentry 2"
+  ],
+  [
+   "EMPIRE8.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "fedb1dc9-eb98-47cb-9d99-971fd5d13305",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "EMPIRE8.json",
+   "e5fa660d-851b-4efd-8dbe-d0105a50f4b7",
+   "fedb1dc9-eb98-47cb-9d99-971fd5d13305",
+   "dp",
+   "DP EOfficer"
+  ],
+  [
+   "EMPIRE8.json",
+   "f76808e6-db51-46bb-9fd9-a9d34fa11e48",
+   "fedb1dc9-eb98-47cb-9d99-971fd5d13305",
+   "dp",
+   "DP Sentry 1"
+  ],
+  [
+   "HOTH10.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "f197cce6-f509-4b9a-936f-8e4fdfc7e084",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "HOTH10.json",
+   "2e35c1c1-e257-4195-ae0a-0b94cbd3e374",
+   "f197cce6-f509-4b9a-936f-8e4fdfc7e084",
+   "dp",
+   "DP Green 4"
+  ],
+  [
+   "HOTH10.json",
+   "32d32da7-bd10-4985-93a0-764cd1a51677",
+   "f197cce6-f509-4b9a-936f-8e4fdfc7e084",
+   "dp",
+   "DP HK1"
+  ],
+  [
+   "HOTH10.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "f197cce6-f509-4b9a-936f-8e4fdfc7e084",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "HOTH10.json",
+   "4f24643c-3241-43e2-a967-c40733e2262d",
+   "f197cce6-f509-4b9a-936f-8e4fdfc7e084",
+   "dp",
+   "DP ETrooper 1"
+  ],
+  [
+   "HOTH10.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "f197cce6-f509-4b9a-936f-8e4fdfc7e084",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "HOTH10.json",
+   "5d2b70ef-db4b-4cd1-ae25-d87ad6442049",
+   "f197cce6-f509-4b9a-936f-8e4fdfc7e084",
+   "dp",
+   "DP ETrooper 2"
+  ],
+  [
+   "HOTH10.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "f197cce6-f509-4b9a-936f-8e4fdfc7e084",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "HOTH10.json",
+   "76361ba9-cd68-4c31-9647-fa8f63bcf768",
+   "f197cce6-f509-4b9a-936f-8e4fdfc7e084",
+   "dp",
+   "DP HK2"
+  ],
+  [
+   "HOTH10.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "f197cce6-f509-4b9a-936f-8e4fdfc7e084",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "HOTH10.json",
+   "883fbfb3-6b6a-4527-82e6-ab3f676e004d",
+   "f197cce6-f509-4b9a-936f-8e4fdfc7e084",
+   "dp",
+   "DP Green 5"
+  ],
+  [
+   "HOTH10.json",
+   "bf0e14fd-603c-4ceb-a78e-5b1688dcb29d",
+   "f197cce6-f509-4b9a-936f-8e4fdfc7e084",
+   "dp",
+   "DP ETrooper 3"
+  ],
+  [
+   "HOTH10.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "f197cce6-f509-4b9a-936f-8e4fdfc7e084",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "HOTH10.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "f197cce6-f509-4b9a-936f-8e4fdfc7e084",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "HOTH11.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "2ba144f1-d9f7-49c8-895a-4f3ee809bed9",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "HOTH11.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "2ba144f1-d9f7-49c8-895a-4f3ee809bed9",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "HOTH11.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "2ba144f1-d9f7-49c8-895a-4f3ee809bed9",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "HOTH11.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "2ba144f1-d9f7-49c8-895a-4f3ee809bed9",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "HOTH11.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "2ba144f1-d9f7-49c8-895a-4f3ee809bed9",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "HOTH11.json",
+   "a1724928-dfd2-482c-b800-215028355ea8",
+   "2ba144f1-d9f7-49c8-895a-4f3ee809bed9",
+   "door",
+   "Door 1"
+  ],
+  [
+   "HOTH11.json",
+   "cba28062-ab14-4ad6-83e3-693b6f7a386d",
+   "2ba144f1-d9f7-49c8-895a-4f3ee809bed9",
+   "dp",
+   "DP HK2"
+  ],
+  [
+   "HOTH11.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "2ba144f1-d9f7-49c8-895a-4f3ee809bed9",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "HOTH11.json",
+   "ea78719d-afa5-41f1-8c7b-85dc07544a49",
+   "2ba144f1-d9f7-49c8-895a-4f3ee809bed9",
+   "dp",
+   "DP HK1"
+  ],
+  [
+   "HOTH11.json",
+   "f2d7d473-a4e6-48c9-b194-73fb19964be9",
+   "2ba144f1-d9f7-49c8-895a-4f3ee809bed9",
+   "dp",
+   "DP EProbe Droid"
+  ],
+  [
+   "HOTH12.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "a7d59ef1-7ab0-45db-b4b5-0470f12a7b88",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "HOTH12.json",
+   "63f41c77-c534-444c-9b53-56a5ff06e3f9",
+   "a7d59ef1-7ab0-45db-b4b5-0470f12a7b88",
+   "dp",
+   "DP STrooper 2"
+  ],
+  [
+   "HOTH12.json",
+   "8d2f7d5a-bcc7-4280-b04f-e8c684739cf0",
+   "a7d59ef1-7ab0-45db-b4b5-0470f12a7b88",
+   "dp",
+   "DP STrooper 3"
+  ],
+  [
+   "HOTH13.json",
+   "73e5c1f4-e8d9-4069-bb88-c34ed857b200",
+   "c931f42b-3476-4e29-b45b-6b51338fcf9d",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "HOTH13.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "c931f42b-3476-4e29-b45b-6b51338fcf9d",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "HOTH13.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "c931f42b-3476-4e29-b45b-6b51338fcf9d",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "HOTH16.json",
+   "05124bc6-efc1-47bb-92da-965b887e8003",
+   "8ab01de5-106e-4214-b17c-83b8ed60c57b",
+   "door",
+   "Door Hallway"
+  ],
+  [
+   "HOTH3.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "8ce4c09d-8abf-4edb-b060-50d70b7d81bf",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "HOTH3.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "c52dcc75-f78d-4336-9299-d076cd372b3a",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "HOTH3.json",
+   "82da086a-78b4-4e76-8160-14997ab65b58",
+   "c52dcc75-f78d-4336-9299-d076cd372b3a",
+   "terminal",
+   "Terminal Blue"
+  ],
+  [
+   "HOTH3.json",
+   "84ed7cd1-4197-48ec-b967-e4690c5aaf48",
+   "c52dcc75-f78d-4336-9299-d076cd372b3a",
+   "door",
+   "Control Room Door"
+  ],
+  [
+   "HOTH3.json",
+   "92a365a6-e7fa-4a45-854c-a1a42e6348bf",
+   "29ede6f9-b8d6-41d2-ac32-3a520c718b61",
+   "door",
+   "Administration Door"
+  ],
+  [
+   "HOTH3.json",
+   "c15b4a37-acb8-474c-b837-e0479b2a8538",
+   "8ce4c09d-8abf-4edb-b060-50d70b7d81bf",
+   "door",
+   "Maintenance Door"
+  ],
+  [
+   "HOTH3.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "29ede6f9-b8d6-41d2-ac32-3a520c718b61",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "HOTH3.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "29ede6f9-b8d6-41d2-ac32-3a520c718b61",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "HOTH3.json",
+   "ffeb8e73-5967-48f5-a278-ab19e3c0148c",
+   "8ce4c09d-8abf-4edb-b060-50d70b7d81bf",
+   "dp",
+   "DP STrooper 1"
+  ],
+  [
+   "HOTH4.json",
+   "494b1c57-306d-4f3d-bfcb-c2419ceacac6",
+   "1554bbfb-e43e-452e-8457-e76beffeab98",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "HOTH4.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "1554bbfb-e43e-452e-8457-e76beffeab98",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "HOTH4.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "1554bbfb-e43e-452e-8457-e76beffeab98",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "HOTH4.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "1554bbfb-e43e-452e-8457-e76beffeab98",
+   "dp",
+   "DP Sorin"
+  ],
+  [
+   "HOTH4.json",
+   "908745d1-ad68-4b66-a85c-b8ff8d0c70b9",
+   "1554bbfb-e43e-452e-8457-e76beffeab98",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "HOTH4.json",
+   "9b7e7a58-c51f-4f11-b9ce-2f8cfa6102e0",
+   "1554bbfb-e43e-452e-8457-e76beffeab98",
+   "terminal",
+   "Control System 2"
+  ],
+  [
+   "HOTH4.json",
+   "b21dcd93-f3fc-440d-882b-a24504a82bd6",
+   "1554bbfb-e43e-452e-8457-e76beffeab98",
+   "dp",
+   "DP Trando 1"
+  ],
+  [
+   "HOTH4.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "1554bbfb-e43e-452e-8457-e76beffeab98",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "HOTH4.json",
+   "ce936a0b-67aa-4c53-a817-a215bbda5949",
+   "1554bbfb-e43e-452e-8457-e76beffeab98",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "HOTH4.json",
+   "e504c575-b6ab-45fe-a33a-e1d0800b99c6",
+   "1554bbfb-e43e-452e-8457-e76beffeab98",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "HOTH4.json",
+   "e8b1a8e1-a8ab-4801-9409-914ad04a7afa",
+   "1554bbfb-e43e-452e-8457-e76beffeab98",
+   "dp",
+   "DP Trando 2"
+  ],
+  [
+   "HOTH4.json",
+   "f15d54d3-008a-41aa-bc09-3c191d959f56",
+   "1554bbfb-e43e-452e-8457-e76beffeab98",
+   "terminal",
+   "Control System 1"
+  ],
+  [
+   "HOTH5.json",
+   "03628b2d-296b-444f-9f85-19d054cf86a4",
+   "029d45b9-fbe5-4457-9656-d672abdf2d94",
+   "dp",
+   "DP STrooper 2"
+  ],
+  [
+   "HOTH5.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "029d45b9-fbe5-4457-9656-d672abdf2d94",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "HOTH5.json",
+   "6f36e823-2af2-4734-847f-13051fd53890",
+   "029d45b9-fbe5-4457-9656-d672abdf2d94",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "HOTH5.json",
+   "72ce6208-f542-4d9e-a055-99686b76c54d",
+   "029d45b9-fbe5-4457-9656-d672abdf2d94",
+   "dp",
+   "DP STrooper 1"
+  ],
+  [
+   "HOTH5.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "029d45b9-fbe5-4457-9656-d672abdf2d94",
+   "dp",
+   "DP EProbe Droid"
+  ],
+  [
+   "HOTH5.json",
+   "8bcbc000-4445-41d8-b48b-d5d4309b5156",
+   "029d45b9-fbe5-4457-9656-d672abdf2d94",
+   "dp",
+   "DP STrooper 3"
+  ],
+  [
+   "HOTH5.json",
+   "97a9c8a8-9c68-454c-9f55-7d9780a0313f",
+   "029d45b9-fbe5-4457-9656-d672abdf2d94",
+   "door",
+   "Door Facility 1"
+  ],
+  [
+   "HOTH5.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "029d45b9-fbe5-4457-9656-d672abdf2d94",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "JABBA1.json",
+   "07ee956f-03a9-4983-b40d-5a5e4e7f98d0",
+   "d5e67129-fa1f-45f9-8c74-a8f5a3d4c67a",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "JABBA1.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "8c1869d4-376b-4b06-a4e2-7e1f62cf43de",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "JABBA1.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "d5e67129-fa1f-45f9-8c74-a8f5a3d4c67a",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "JABBA1.json",
+   "71135f94-d1eb-499d-ac4f-2846ea555a74",
+   "d5e67129-fa1f-45f9-8c74-a8f5a3d4c67a",
+   "terminal",
+   "Terminal 1"
+  ],
+  [
+   "JABBA1.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "d5e67129-fa1f-45f9-8c74-a8f5a3d4c67a",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "JABBA1.json",
+   "dc7e3711-07f6-476e-a54b-222850cac0c5",
+   "d5e67129-fa1f-45f9-8c74-a8f5a3d4c67a",
+   "dp",
+   "DP ETrooper 3"
+  ],
+  [
+   "JABBA10.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "19e31741-810d-4260-98ea-c45326105967",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "JABBA10.json",
+   "74c964bd-c3d8-4ac2-98d9-a7bc85322304",
+   "19e31741-810d-4260-98ea-c45326105967",
+   "dp",
+   "DP Jet 2"
+  ],
+  [
+   "JABBA10.json",
+   "a763d0ed-fee2-4434-9eb0-208e0bb94c23",
+   "19e31741-810d-4260-98ea-c45326105967",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "JABBA12.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "d5e317dd-8644-4683-b21b-874e74f8884c",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "JABBA12.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "d5e317dd-8644-4683-b21b-874e74f8884c",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "JABBA12.json",
+   "c5dc9b01-d02c-42b7-a2f6-2de5d191fcf8",
+   "d5e317dd-8644-4683-b21b-874e74f8884c",
+   "dp",
+   "DP Weequay 2"
+  ],
+  [
+   "JABBA14.json",
+   "1001dba9-0521-46cd-8654-5658e8b6aeb9",
+   "7641b1e1-7722-4e1e-b75f-1d9e28058a84",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "JABBA14.json",
+   "1b41f11d-aa42-4d12-bd6e-e4abd745b2c6",
+   "7641b1e1-7722-4e1e-b75f-1d9e28058a84",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "JABBA14.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "7641b1e1-7722-4e1e-b75f-1d9e28058a84",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "JABBA14.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "7641b1e1-7722-4e1e-b75f-1d9e28058a84",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "JABBA14.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "7641b1e1-7722-4e1e-b75f-1d9e28058a84",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "JABBA14.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "7641b1e1-7722-4e1e-b75f-1d9e28058a84",
+   "dp",
+   "DP Jet 1"
+  ],
+  [
+   "JABBA14.json",
+   "ba3c71f1-ccf2-46d1-b307-d7ec8e5c4589",
+   "7641b1e1-7722-4e1e-b75f-1d9e28058a84",
+   "door",
+   "Door 2"
+  ],
+  [
+   "JABBA14.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "7641b1e1-7722-4e1e-b75f-1d9e28058a84",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "JABBA14.json",
+   "d8e79ee8-ac12-4300-98cf-794bac5e6e6f",
+   "7641b1e1-7722-4e1e-b75f-1d9e28058a84",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "JABBA14.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "7641b1e1-7722-4e1e-b75f-1d9e28058a84",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "JABBA14.json",
+   "dfd2c638-17c5-40fc-81c4-e11ecb333eed",
+   "7641b1e1-7722-4e1e-b75f-1d9e28058a84",
+   "dp",
+   "DP Probe Droid 1"
+  ],
+  [
+   "JABBA14.json",
+   "e597082a-9094-4f61-bf02-602ac0784a58",
+   "7641b1e1-7722-4e1e-b75f-1d9e28058a84",
+   "door",
+   "Door 3"
+  ],
+  [
+   "JABBA14.json",
+   "e9b9be3c-2304-4994-92db-e0f0c9196095",
+   "7641b1e1-7722-4e1e-b75f-1d9e28058a84",
+   "dp",
+   "DP Jet 2"
+  ],
+  [
+   "JABBA14.json",
+   "ec7ef151-9e69-44e5-bc8f-381fdb2df61d",
+   "7641b1e1-7722-4e1e-b75f-1d9e28058a84",
+   "door",
+   "Door 1"
+  ],
+  [
+   "JABBA15.json",
+   "14d6773b-d66c-4f15-a60c-8c0d0e11870f",
+   "6ccd3ba0-a532-45f0-a249-95e76ad1bd6c",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "JABBA15.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "6ccd3ba0-a532-45f0-a249-95e76ad1bd6c",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "JABBA15.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "6ccd3ba0-a532-45f0-a249-95e76ad1bd6c",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "JABBA15.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "6ccd3ba0-a532-45f0-a249-95e76ad1bd6c",
+   "dp",
+   "DP Weequay 1"
+  ],
+  [
+   "JABBA15.json",
+   "8a8a1e30-7856-4868-a1e9-b78e8d600725",
+   "6ccd3ba0-a532-45f0-a249-95e76ad1bd6c",
+   "door",
+   "Cellar Door"
+  ],
+  [
+   "JABBA15.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "6ccd3ba0-a532-45f0-a249-95e76ad1bd6c",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "JABBA15.json",
+   "c8c5d59c-82f0-474c-8843-4f53a7baaa2f",
+   "6ccd3ba0-a532-45f0-a249-95e76ad1bd6c",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "JABBA15.json",
+   "e377fe16-560e-48ae-b801-32d6686e7b70",
+   "6ccd3ba0-a532-45f0-a249-95e76ad1bd6c",
+   "dp",
+   "DP Gammo 2"
+  ],
+  [
+   "JABBA15.json",
+   "f0feb92d-b245-4fc5-808e-dd3036260422",
+   "6ccd3ba0-a532-45f0-a249-95e76ad1bd6c",
+   "dp",
+   "DP Weequay 2"
+  ],
+  [
+   "JABBA15.json",
+   "f5ed353a-48c8-46c6-b748-64d763e6d96e",
+   "6ccd3ba0-a532-45f0-a249-95e76ad1bd6c",
+   "dp",
+   "DP Gammo 1"
+  ],
+  [
+   "JABBA2.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "ed0f9d6f-62f3-4e6e-bb77-ae954ef236de",
+   "dp",
+   "DP Probe Droid 1"
+  ],
+  [
+   "JABBA2.json",
+   "8946446a-119d-46b9-b85f-b92743b07691",
+   "ed0f9d6f-62f3-4e6e-bb77-ae954ef236de",
+   "dp",
+   "DP Jet 1"
+  ],
+  [
+   "JABBA2.json",
+   "9699fa4b-2cc0-4ce9-87ac-b42d5cea3acc",
+   "ed0f9d6f-62f3-4e6e-bb77-ae954ef236de",
+   "dp",
+   "DP EJet 1"
+  ],
+  [
+   "JABBA2.json",
+   "afc3851a-0ef2-493f-802f-7894e3dcf0e2",
+   "ed0f9d6f-62f3-4e6e-bb77-ae954ef236de",
+   "dp",
+   "DP EProbe Droid"
+  ],
+  [
+   "JABBA2.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "ed0f9d6f-62f3-4e6e-bb77-ae954ef236de",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "JABBA2.json",
+   "d1acb296-6ee3-4d10-ac69-3cbb9bcd0dcd",
+   "ed0f9d6f-62f3-4e6e-bb77-ae954ef236de",
+   "dp",
+   "DP Probe Droid 2"
+  ],
+  [
+   "JABBA2.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "ed0f9d6f-62f3-4e6e-bb77-ae954ef236de",
+   "crate",
+   "Crate1-1"
+  ],
+  [
+   "JABBA2.json",
+   "f4d6ba86-d468-4e18-8ad0-89c04c54716a",
+   "ed0f9d6f-62f3-4e6e-bb77-ae954ef236de",
+   "dp",
+   "DP Jet 2"
+  ],
+  [
+   "JABBA3.json",
+   "00817eda-ef8a-4b65-9eda-35ae5e180b9e",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "dp",
+   "DP Jet 1"
+  ],
+  [
+   "JABBA3.json",
+   "07275aee-a976-43a2-8587-c3754a92f8cc",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "dp",
+   "DP Gammo Ally 1"
+  ],
+  [
+   "JABBA3.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "JABBA3.json",
+   "33486181-94d6-4ec0-a906-6edec91d23a3",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "door",
+   "Outpost Door"
+  ],
+  [
+   "JABBA3.json",
+   "336e654e-ff17-4eb0-92d2-9b0b3364d01c",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "dp",
+   "DP EJet 1"
+  ],
+  [
+   "JABBA3.json",
+   "34950301-6c75-4476-91fc-0e2ee3b8dc1e",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "dp",
+   "DP ETrooper 1"
+  ],
+  [
+   "JABBA3.json",
+   "3e429cf7-998a-400e-8866-1dcac38ff45f",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "terminal",
+   "Terminal 3"
+  ],
+  [
+   "JABBA3.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "JABBA3.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "JABBA3.json",
+   "6353cf0f-ea9e-432e-91de-abebbe1c0e82",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "dp",
+   "DP ETrooper 3"
+  ],
+  [
+   "JABBA3.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "JABBA3.json",
+   "684488d2-4b17-4c82-8e4a-71d8724b4812",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "terminal",
+   "Terminal 2"
+  ],
+  [
+   "JABBA3.json",
+   "6c1afcca-f6f8-4037-88ff-4f5f98d9f3ec",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "dp",
+   "DP EJet 2"
+  ],
+  [
+   "JABBA3.json",
+   "6c43e8e8-4152-4202-978e-b38381815c7b",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "dp",
+   "DP Entrance"
+  ],
+  [
+   "JABBA3.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "JABBA3.json",
+   "935ba478-3eb3-44b4-bc4d-5c8c8194d55a",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "dp",
+   "DP ETrooper 2"
+  ],
+  [
+   "JABBA3.json",
+   "b29342ed-d92c-4520-b935-0d73342d344d",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "dp",
+   "DP Jet 2"
+  ],
+  [
+   "JABBA3.json",
+   "bd427ab1-01e0-480a-9969-28c7577f6019",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "dp",
+   "DP Gammo Ally 2"
+  ],
+  [
+   "JABBA3.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "JABBA3.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "3351a3e0-9e4f-4b47-a3bc-fc6b172e07a6",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "JABBA4.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "JABBA4.json",
+   "259f458b-872a-4fda-b100-b8778b86ab5d",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "door",
+   "Door 3"
+  ],
+  [
+   "JABBA4.json",
+   "262971f6-4869-4d63-a243-7f99c26c4aad",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "door",
+   "Door 1"
+  ],
+  [
+   "JABBA4.json",
+   "268eedfc-506a-4a4b-9780-99abadf5b15a",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP Yellow"
+  ],
+  [
+   "JABBA4.json",
+   "30485536-8ff2-4bb2-b06e-4c61eb72211e",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP EJet 1"
+  ],
+  [
+   "JABBA4.json",
+   "45b8ecfa-460f-4249-9455-338f3f496f19",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP Trando 1"
+  ],
+  [
+   "JABBA4.json",
+   "678c5ab6-2469-42be-9a5a-a00392156d32",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP Imp 3-3"
+  ],
+  [
+   "JABBA4.json",
+   "67c64b9f-a7c8-4b83-9543-fe303072d486",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP Trando 2"
+  ],
+  [
+   "JABBA4.json",
+   "6e54f824-09b2-44e3-9052-b918d3ed997a",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP Merc 3-1"
+  ],
+  [
+   "JABBA4.json",
+   "72b3aed9-9ff7-4d28-9dee-01c28508781b",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP Imp 2-3"
+  ],
+  [
+   "JABBA4.json",
+   "78ca65a1-8a3c-41d2-8dfb-b7eb42719f66",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP Merc 1-1"
+  ],
+  [
+   "JABBA4.json",
+   "8261eb7f-6f61-4d4f-b777-95ed7038d85b",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP Merc 1-3"
+  ],
+  [
+   "JABBA4.json",
+   "906b6d42-19ba-4127-9a73-9908d6122bd2",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP Merc 2-1"
+  ],
+  [
+   "JABBA4.json",
+   "916b8e57-fe8b-4461-8665-da30bbc6e750",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP Weequay 2"
+  ],
+  [
+   "JABBA4.json",
+   "92543e1c-12f6-4c53-9768-8bc760a5ff06",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP Merc 1-2"
+  ],
+  [
+   "JABBA4.json",
+   "9a9ad990-3ad1-4a7a-a08d-9fb208aa0d51",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP Merc 3-2"
+  ],
+  [
+   "JABBA4.json",
+   "acc0fdb7-9716-438e-93ab-153146e53392",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP Merc 2-2"
+  ],
+  [
+   "JABBA4.json",
+   "b2c8c4d8-8a34-4661-b4c6-59f08888e043",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP EGammo 1"
+  ],
+  [
+   "JABBA4.json",
+   "c30a755b-1c5d-4a9b-9e78-180e267ce174",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP EGammo 2"
+  ],
+  [
+   "JABBA4.json",
+   "d8e1e64b-40bc-45f7-8ec0-2f7a0ed27a96",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP Merc 2-3"
+  ],
+  [
+   "JABBA4.json",
+   "db38c071-c68a-4949-a611-6ff152aa6a47",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP Imp 1-3"
+  ],
+  [
+   "JABBA4.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "JABBA4.json",
+   "edc3fc97-68ee-4259-a789-662c259ca985",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "door",
+   "Door 2"
+  ],
+  [
+   "JABBA4.json",
+   "f737e497-0d29-4d56-ba1a-42324bd42cbd",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP Weequay 1"
+  ],
+  [
+   "JABBA4.json",
+   "fb5252e1-eccf-44e4-8eea-7ca522799218",
+   "b86a9c17-9682-4429-a30d-4f68a8baf2cf",
+   "dp",
+   "DP Merc 3-3"
+  ],
+  [
+   "JABBA6.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "a0c514b0-33c0-47ad-8c3b-30f518096f0c",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "JABBA6.json",
+   "3cb4be6e-caea-4e62-8224-09b5c1aa9cba",
+   "a0c514b0-33c0-47ad-8c3b-30f518096f0c",
+   "crate",
+   "Crate4"
+  ],
+  [
+   "JABBA6.json",
+   "3f498bdd-0dae-498f-92bd-066858d03b78",
+   "a0c514b0-33c0-47ad-8c3b-30f518096f0c",
+   "door",
+   "Door 1"
+  ],
+  [
+   "JABBA6.json",
+   "4064b403-8896-4c9c-9861-5179a0fecc04",
+   "a0c514b0-33c0-47ad-8c3b-30f518096f0c",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "JABBA6.json",
+   "52e38bfc-93ba-43dc-b104-c7fac65a75c8",
+   "a0c514b0-33c0-47ad-8c3b-30f518096f0c",
+   "dp",
+   "DP Yellow 1"
+  ],
+  [
+   "JABBA6.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "a0c514b0-33c0-47ad-8c3b-30f518096f0c",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "JABBA6.json",
+   "5d2ff9b2-0c4d-4778-a660-e4512fcce9fd",
+   "a0c514b0-33c0-47ad-8c3b-30f518096f0c",
+   "dp",
+   "DP Entrance"
+  ],
+  [
+   "JABBA6.json",
+   "6cae347e-e9e4-4390-bdbb-aeff42ac27fa",
+   "a0c514b0-33c0-47ad-8c3b-30f518096f0c",
+   "dp",
+   "DP ETrooper 2"
+  ],
+  [
+   "JABBA6.json",
+   "815de7fc-8055-4420-9fc0-e45399ffde5a",
+   "a0c514b0-33c0-47ad-8c3b-30f518096f0c",
+   "dp",
+   "DP ETrooper 3"
+  ],
+  [
+   "JABBA6.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "a0c514b0-33c0-47ad-8c3b-30f518096f0c",
+   "dp",
+   "DP ETrooper 1"
+  ],
+  [
+   "JABBA6.json",
+   "9054c033-652e-49db-9b5a-e605e356eaaa",
+   "a0c514b0-33c0-47ad-8c3b-30f518096f0c",
+   "door",
+   "Door 2"
+  ],
+  [
+   "JABBA6.json",
+   "980a8051-5a35-4441-80ae-4b1b7f61cf58",
+   "a0c514b0-33c0-47ad-8c3b-30f518096f0c",
+   "dp",
+   "DP Yellow 2"
+  ],
+  [
+   "JABBA6.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "a0c514b0-33c0-47ad-8c3b-30f518096f0c",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "JABBA6.json",
+   "daa389f5-4f18-4dd3-9fc1-f6f566096db2",
+   "a0c514b0-33c0-47ad-8c3b-30f518096f0c",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "JABBA6.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "a0c514b0-33c0-47ad-8c3b-30f518096f0c",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "JABBA6.json",
+   "f93732ff-41e3-4a09-be1e-4142cf85c3ac",
+   "a0c514b0-33c0-47ad-8c3b-30f518096f0c",
+   "dp",
+   "DP Jet 2"
+  ],
+  [
+   "JABBA6.json",
+   "fb377ced-5bc1-4c0c-abe5-c3ed42b5ec26",
+   "a0c514b0-33c0-47ad-8c3b-30f518096f0c",
+   "dp",
+   "DP Jet 1"
+  ],
+  [
+   "JABBA7.json",
+   "2e35c1c1-e257-4195-ae0a-0b94cbd3e374",
+   "f0fc41a5-867d-44d4-b05e-73b8b065baff",
+   "dp",
+   "DP Green 4"
+  ],
+  [
+   "JABBA7.json",
+   "3bebd7e3-11e0-4035-9fb3-0e5daa334c78",
+   "982be714-30d5-42cd-92f8-0ae4fe83987b",
+   "dp",
+   "DP Jet 1"
+  ],
+  [
+   "JABBA7.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "982be714-30d5-42cd-92f8-0ae4fe83987b",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "JABBA7.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "982be714-30d5-42cd-92f8-0ae4fe83987b",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "JABBA7.json",
+   "c4cf6773-0fcb-4596-abc5-6674f1432e2b",
+   "982be714-30d5-42cd-92f8-0ae4fe83987b",
+   "dp",
+   "DP Jet 2"
+  ],
+  [
+   "JABBA7.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "982be714-30d5-42cd-92f8-0ae4fe83987b",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "JABBA7.json",
+   "d98ee410-f979-40a1-9e46-40585b8e20ea",
+   "f0fc41a5-867d-44d4-b05e-73b8b065baff",
+   "dp",
+   "DP Green 6"
+  ],
+  [
+   "JABBA7.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "982be714-30d5-42cd-92f8-0ae4fe83987b",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "JABBA7.json",
+   "fc38e954-2de3-4b02-ae48-2ce13e4725ae",
+   "982be714-30d5-42cd-92f8-0ae4fe83987b",
+   "dp",
+   "DP Green 5"
+  ],
+  [
+   "JABBA8.json",
+   "1eae37f6-3dc7-41c9-aae4-8db3f5b3b46e",
+   "4b7fa932-692b-4905-8368-c3497bd0113c",
+   "dp",
+   "DP Entrance"
+  ],
+  [
+   "JABBA8.json",
+   "2f5c763a-8f9e-43c7-a6c9-3f7f48da84d2",
+   "4b7fa932-692b-4905-8368-c3497bd0113c",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "JABBA8.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "4b7fa932-692b-4905-8368-c3497bd0113c",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "JABBA8.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "4b7fa932-692b-4905-8368-c3497bd0113c",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "JABBA8.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "4b7fa932-692b-4905-8368-c3497bd0113c",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "JABBA8.json",
+   "96e5d0f0-921c-4437-8eec-4f3f71fad5b5",
+   "4b7fa932-692b-4905-8368-c3497bd0113c",
+   "dp",
+   "DP Jet 2"
+  ],
+  [
+   "JABBA8.json",
+   "9bd89962-64cd-4572-bbeb-6d8898f0bc5d",
+   "4b7fa932-692b-4905-8368-c3497bd0113c",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "JABBA8.json",
+   "b2fd8be5-00d2-48f2-bc66-14461e17cd15",
+   "4b7fa932-692b-4905-8368-c3497bd0113c",
+   "dp",
+   "DP Probe Droid 1"
+  ],
+  [
+   "JABBA8.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "4b7fa932-692b-4905-8368-c3497bd0113c",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "JABBA8.json",
+   "cd6140be-d674-4005-b571-ba5a7ceaad0e",
+   "4b7fa932-692b-4905-8368-c3497bd0113c",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "JABBA8.json",
+   "ea141d1a-5a2f-4a69-a1b3-546d97e9c877",
+   "4b7fa932-692b-4905-8368-c3497bd0113c",
+   "door",
+   "Outpost Door"
+  ],
+  [
+   "JABBA8.json",
+   "f671a3f4-bbb2-4728-9bbe-20a0c77c18a4",
+   "4b7fa932-692b-4905-8368-c3497bd0113c",
+   "dp",
+   "DP Jet 1"
+  ],
+  [
+   "JABBA9.json",
+   "3205562a-1a6f-4157-9151-98827910b5a5",
+   "9e5bb49f-612c-4f4c-9f6e-8884a697ce9b",
+   "dp",
+   "DP Gammo 1"
+  ],
+  [
+   "JABBA9.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "9e5bb49f-612c-4f4c-9f6e-8884a697ce9b",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "JABBA9.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "9e5bb49f-612c-4f4c-9f6e-8884a697ce9b",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "JABBA9.json",
+   "5ff06d38-cba6-41fb-931a-c9aa039dc28f",
+   "9e5bb49f-612c-4f4c-9f6e-8884a697ce9b",
+   "dp",
+   "DP Gammo 2"
+  ],
+  [
+   "JABBA9.json",
+   "9a454802-d612-436b-b517-361624f8b013",
+   "9e5bb49f-612c-4f4c-9f6e-8884a697ce9b",
+   "dp",
+   "DP EWeequay 2"
+  ],
+  [
+   "JABBA9.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "9e5bb49f-612c-4f4c-9f6e-8884a697ce9b",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "JABBA9.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "9e5bb49f-612c-4f4c-9f6e-8884a697ce9b",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "JABBA9.json",
+   "e24bdc47-8a61-469d-8ff0-8b5686abf160",
+   "9e5bb49f-612c-4f4c-9f6e-8884a697ce9b",
+   "dp",
+   "DP Blue 2"
+  ],
+  [
+   "JABBA9.json",
+   "f0822e99-3b95-40a7-954b-61fb5b14a5d6",
+   "9e5bb49f-612c-4f4c-9f6e-8884a697ce9b",
+   "dp",
+   "DP Blue 1"
+  ],
+  [
+   "LOTHAL1.json",
+   "023eb255-f92b-4d04-b9e1-c3fd8594bb96",
+   "b6121d27-1647-4c44-b702-413320d98dee",
+   "dp",
+   "DP Yellow 2"
+  ],
+  [
+   "LOTHAL1.json",
+   "43de767d-41cc-4c6a-87bc-4c6ae20bb83a",
+   "b6121d27-1647-4c44-b702-413320d98dee",
+   "dp",
+   "DP Loth 2"
+  ],
+  [
+   "LOTHAL1.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "b6121d27-1647-4c44-b702-413320d98dee",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "LOTHAL1.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "b6121d27-1647-4c44-b702-413320d98dee",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "LOTHAL1.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "b6121d27-1647-4c44-b702-413320d98dee",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "LOTHAL1.json",
+   "97874263-64e3-4d2e-a6de-e70812d70ca2",
+   "b6121d27-1647-4c44-b702-413320d98dee",
+   "dp",
+   "DP Yellow 1"
+  ],
+  [
+   "LOTHAL1.json",
+   "a92e178c-0773-4db0-bef7-1fc6211f0544",
+   "b6121d27-1647-4c44-b702-413320d98dee",
+   "dp",
+   "DP Loth 1"
+  ],
+  [
+   "LOTHAL1.json",
+   "c0582188-b644-417a-84d6-ce48cec37d5d",
+   "b6121d27-1647-4c44-b702-413320d98dee",
+   "dp",
+   "DP DTrooper"
+  ],
+  [
+   "LOTHAL1.json",
+   "c6afcb04-34c4-4bdc-86a5-a579dd780c2c",
+   "b6121d27-1647-4c44-b702-413320d98dee",
+   "dp",
+   "DP Blue"
+  ],
+  [
+   "LOTHAL1.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "b6121d27-1647-4c44-b702-413320d98dee",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "LOTHAL1.json",
+   "c8076ba2-7821-4a91-a270-17f63c43b8a1",
+   "b6121d27-1647-4c44-b702-413320d98dee",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "LOTHAL1.json",
+   "d1bc238a-30f2-4090-b981-7a772daee38b",
+   "b6121d27-1647-4c44-b702-413320d98dee",
+   "dp",
+   "DP Extraction Point"
+  ],
+  [
+   "LOTHAL1.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "b6121d27-1647-4c44-b702-413320d98dee",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "LOTHAL1.json",
+   "e4a239be-46e9-4900-8bde-7b22addd6076",
+   "b6121d27-1647-4c44-b702-413320d98dee",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "LOTHAL1.json",
+   "f042d66b-ebf2-4988-85e7-df9ac4b13939",
+   "b6121d27-1647-4c44-b702-413320d98dee",
+   "dp",
+   "DP Loth 3"
+  ],
+  [
+   "LOTHAL1.json",
+   "f4ffe43c-5aa5-42c6-9e0e-49ae207f02e9",
+   "b6121d27-1647-4c44-b702-413320d98dee",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "LOTHAL2.json",
+   "20a61fb1-028d-4f81-9636-b5cfedf6aec6",
+   "da5c7f0f-a2af-4e8c-b29c-845dd85ceb99",
+   "dp",
+   "DP Loth 2"
+  ],
+  [
+   "LOTHAL2.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "da5c7f0f-a2af-4e8c-b29c-845dd85ceb99",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "LOTHAL2.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "da5c7f0f-a2af-4e8c-b29c-845dd85ceb99",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "LOTHAL2.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "da5c7f0f-a2af-4e8c-b29c-845dd85ceb99",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "LOTHAL2.json",
+   "6b9c99bd-76dc-41b3-8550-fe6b3ff179c4",
+   "da5c7f0f-a2af-4e8c-b29c-845dd85ceb99",
+   "dp",
+   "DP Nexu"
+  ],
+  [
+   "LOTHAL2.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "da5c7f0f-a2af-4e8c-b29c-845dd85ceb99",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "LOTHAL2.json",
+   "97717a60-2e42-467d-a90b-e67162d5b1aa",
+   "da5c7f0f-a2af-4e8c-b29c-845dd85ceb99",
+   "door",
+   "Door 1"
+  ],
+  [
+   "LOTHAL2.json",
+   "c69d36df-6b10-4832-8d65-79909c85303c",
+   "da5c7f0f-a2af-4e8c-b29c-845dd85ceb99",
+   "dp",
+   "DP Loth 1"
+  ],
+  [
+   "LOTHAL2.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "da5c7f0f-a2af-4e8c-b29c-845dd85ceb99",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "LOTHAL2.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "da5c7f0f-a2af-4e8c-b29c-845dd85ceb99",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "LOTHAL3.json",
+   "4dddaf4b-2215-4f83-b54a-81e0c1c87391",
+   "ee98eb8b-d34e-4035-9759-d9f9987ef0ad",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "LOTHAL3.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "ee98eb8b-d34e-4035-9759-d9f9987ef0ad",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "LOTHAL3.json",
+   "5bff55b7-2377-4065-9c7c-d8e1b3fda047",
+   "ee98eb8b-d34e-4035-9759-d9f9987ef0ad",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "LOTHAL3.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "ee98eb8b-d34e-4035-9759-d9f9987ef0ad",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "LOTHAL3.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "ee98eb8b-d34e-4035-9759-d9f9987ef0ad",
+   "dp",
+   "DP EOfficer"
+  ],
+  [
+   "LOTHAL3.json",
+   "84bcacb3-5fbc-43ef-bb8b-6a65f0c60db9",
+   "ee98eb8b-d34e-4035-9759-d9f9987ef0ad",
+   "dp",
+   "DP DTrooper"
+  ],
+  [
+   "LOTHAL3.json",
+   "ae313529-faa2-4f8b-a6b8-62244fafe932",
+   "ee98eb8b-d34e-4035-9759-d9f9987ef0ad",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "LOTHAL3.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "ee98eb8b-d34e-4035-9759-d9f9987ef0ad",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "LOTHAL5.json",
+   "13e2844a-de7d-4b18-ab81-83033b8d01c7",
+   "e14cf154-0b6e-4c16-9a7b-468a706a18d3",
+   "dp",
+   "DP Yellow 2"
+  ],
+  [
+   "LOTHAL5.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "e14cf154-0b6e-4c16-9a7b-468a706a18d3",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "LOTHAL5.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "e14cf154-0b6e-4c16-9a7b-468a706a18d3",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "LOTHAL5.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "e14cf154-0b6e-4c16-9a7b-468a706a18d3",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "LOTHAL5.json",
+   "7357ce0b-b055-40fc-af3f-0d2da49d0913",
+   "e14cf154-0b6e-4c16-9a7b-468a706a18d3",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "LOTHAL5.json",
+   "7a768ba2-6d75-4811-a15b-1f7fa644fbf6",
+   "e14cf154-0b6e-4c16-9a7b-468a706a18d3",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "LOTHAL5.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "e14cf154-0b6e-4c16-9a7b-468a706a18d3",
+   "dp",
+   "DP EProbe Droid"
+  ],
+  [
+   "LOTHAL5.json",
+   "9e2b5f92-173d-4407-abff-c929797c1728",
+   "e14cf154-0b6e-4c16-9a7b-468a706a18d3",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "LOTHAL5.json",
+   "a0767ee8-730e-4342-9f71-8597aa1c12b5",
+   "e14cf154-0b6e-4c16-9a7b-468a706a18d3",
+   "door",
+   "Door 1"
+  ],
+  [
+   "LOTHAL5.json",
+   "ad72fd77-9da6-4426-8e81-35779402dab3",
+   "e14cf154-0b6e-4c16-9a7b-468a706a18d3",
+   "dp",
+   "DP Yellow 1"
+  ],
+  [
+   "LOTHAL5.json",
+   "bdccea37-8778-4ba6-af29-122920e59956",
+   "e14cf154-0b6e-4c16-9a7b-468a706a18d3",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "LOTHAL5.json",
+   "c29dedd3-5a24-4fcb-852f-44f32ae69e29",
+   "e14cf154-0b6e-4c16-9a7b-468a706a18d3",
+   "terminal",
+   "Terminal Blue"
+  ],
+  [
+   "LOTHAL5.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "e14cf154-0b6e-4c16-9a7b-468a706a18d3",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "LOTHAL5.json",
+   "e105f1c2-89e3-4f69-85a6-e14979fec98b",
+   "e14cf154-0b6e-4c16-9a7b-468a706a18d3",
+   "terminal",
+   "Terminal Red"
+  ],
+  [
+   "LOTHAL5.json",
+   "eada085f-6ce6-4f91-8ad3-af98a86cca5e",
+   "e14cf154-0b6e-4c16-9a7b-468a706a18d3",
+   "terminal",
+   "Terminal Green"
+  ],
+  [
+   "LOTHAL6.json",
+   "25174d45-de3d-4e95-be58-6f5b997f6c1f",
+   "a2938e68-eada-4742-9b8e-dfd8e1cab24f",
+   "door",
+   "Door Datavault"
+  ],
+  [
+   "LOTHAL6.json",
+   "371bcb6a-8f39-4f80-b5a3-0814751d7772",
+   "a2938e68-eada-4742-9b8e-dfd8e1cab24f",
+   "dp",
+   "DP Probe Droid 1"
+  ],
+  [
+   "LOTHAL6.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "a2938e68-eada-4742-9b8e-dfd8e1cab24f",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "LOTHAL6.json",
+   "4a3390db-97da-432e-9984-b4cc270c6060",
+   "a2938e68-eada-4742-9b8e-dfd8e1cab24f",
+   "dp",
+   "DP Loth 2"
+  ],
+  [
+   "LOTHAL6.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "a2938e68-eada-4742-9b8e-dfd8e1cab24f",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "LOTHAL6.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "a2938e68-eada-4742-9b8e-dfd8e1cab24f",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "LOTHAL6.json",
+   "8f75e484-24d0-48c8-b261-18d968e36395",
+   "a2938e68-eada-4742-9b8e-dfd8e1cab24f",
+   "dp",
+   "DP Loth 1"
+  ],
+  [
+   "LOTHAL6.json",
+   "98d27b1b-3f93-438e-a432-c8105e03b3d7",
+   "a2938e68-eada-4742-9b8e-dfd8e1cab24f",
+   "dp",
+   "DP Probe Droid 2"
+  ],
+  [
+   "OTHER12.json",
+   "16eea46c-920b-465c-9c0e-8a909e9fa2d3",
+   "50864bfe-7151-41e9-b3d4-7a16943a786c",
+   "dp",
+   "DP ETrooper 3"
+  ],
+  [
+   "OTHER12.json",
+   "3c03bcf4-8aad-4a4f-b26f-08f0e9ff9461",
+   "50864bfe-7151-41e9-b3d4-7a16943a786c",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "OTHER12.json",
+   "430eea6b-51a6-4031-82bb-6405e286c819",
+   "50864bfe-7151-41e9-b3d4-7a16943a786c",
+   "terminal",
+   "Terminal 3"
+  ],
+  [
+   "OTHER12.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "50864bfe-7151-41e9-b3d4-7a16943a786c",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "OTHER12.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "50864bfe-7151-41e9-b3d4-7a16943a786c",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "OTHER12.json",
+   "7e29bd88-b523-4f8e-81a7-d7ed278c9f19",
+   "50864bfe-7151-41e9-b3d4-7a16943a786c",
+   "terminal",
+   "Terminal 2"
+  ],
+  [
+   "OTHER12.json",
+   "7ff9192f-e1b2-48ae-aa72-9f1592af714e",
+   "50864bfe-7151-41e9-b3d4-7a16943a786c",
+   "dp",
+   "DP ETrooper 2"
+  ],
+  [
+   "OTHER12.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "50864bfe-7151-41e9-b3d4-7a16943a786c",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "OTHER12.json",
+   "913777f1-abbf-49db-8548-f30c51bc4d55",
+   "50864bfe-7151-41e9-b3d4-7a16943a786c",
+   "terminal",
+   "Terminal 1"
+  ],
+  [
+   "OTHER12.json",
+   "acee1566-c39d-41ba-8978-0ff66f47f18b",
+   "50864bfe-7151-41e9-b3d4-7a16943a786c",
+   "door",
+   "Exterior Door 2"
+  ],
+  [
+   "OTHER12.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "50864bfe-7151-41e9-b3d4-7a16943a786c",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER12.json",
+   "cfc8410c-ce72-4f78-b56f-d5453b03299e",
+   "77a42f52-2a79-497e-a2a3-fd23da43b116",
+   "dp",
+   "DP Entrance"
+  ],
+  [
+   "OTHER12.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "50864bfe-7151-41e9-b3d4-7a16943a786c",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "OTHER12.json",
+   "e3e212b5-5e30-41f9-bd95-178a90491eb8",
+   "50864bfe-7151-41e9-b3d4-7a16943a786c",
+   "dp",
+   "DP ETrooper 1"
+  ],
+  [
+   "OTHER12.json",
+   "e8b71ea3-bb7a-4f7b-bb05-bb4ebbfa004c",
+   "50864bfe-7151-41e9-b3d4-7a16943a786c",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "OTHER12.json",
+   "efd9eddf-cde6-4053-8d53-7f29e49cc445",
+   "50864bfe-7151-41e9-b3d4-7a16943a786c",
+   "door",
+   "Exterior Door 1"
+  ],
+  [
+   "OTHER12.json",
+   "fcdff76d-4ddd-44ee-abba-ec51792f024a",
+   "50864bfe-7151-41e9-b3d4-7a16943a786c",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "OTHER14.json",
+   "546eb0a4-8668-4bec-96b9-386e0df2b8c2",
+   "c0ffcf92-d11b-404f-8ffc-7e5b56a3c515",
+   "dp",
+   "DP Royal 2"
+  ],
+  [
+   "OTHER14.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "c0ffcf92-d11b-404f-8ffc-7e5b56a3c515",
+   "dp",
+   "DP Officer 1"
+  ],
+  [
+   "OTHER14.json",
+   "8af14e3b-06f2-4b68-811e-c467cda6ec01",
+   "c0ffcf92-d11b-404f-8ffc-7e5b56a3c515",
+   "door",
+   "Corridor Door"
+  ],
+  [
+   "OTHER14.json",
+   "b6b3860b-5364-4606-b91a-7979d6d6b311",
+   "c0ffcf92-d11b-404f-8ffc-7e5b56a3c515",
+   "dp",
+   "DP Officer 2"
+  ],
+  [
+   "OTHER14.json",
+   "c2e947ab-3659-4f2b-bee3-1f27ba9bcf30",
+   "c0ffcf92-d11b-404f-8ffc-7e5b56a3c515",
+   "dp",
+   "DP Royal 1"
+  ],
+  [
+   "OTHER14.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "c0ffcf92-d11b-404f-8ffc-7e5b56a3c515",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER15.json",
+   "3e3e0315-baa3-4e95-9eb1-4ba841105ec8",
+   "1d63639b-c9e0-46f0-bdb7-d722a73248b1",
+   "dp",
+   "DP Death Trooper"
+  ],
+  [
+   "OTHER15.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "1d63639b-c9e0-46f0-bdb7-d722a73248b1",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "OTHER15.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "1d63639b-c9e0-46f0-bdb7-d722a73248b1",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "OTHER15.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "1d63639b-c9e0-46f0-bdb7-d722a73248b1",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "OTHER15.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "1d63639b-c9e0-46f0-bdb7-d722a73248b1",
+   "dp",
+   "DP Officer 1"
+  ],
+  [
+   "OTHER15.json",
+   "a3dd3dd2-8b20-40f4-bd1f-e584af9dda50",
+   "1d63639b-c9e0-46f0-bdb7-d722a73248b1",
+   "dp",
+   "DP Officer 2"
+  ],
+  [
+   "OTHER15.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "1d63639b-c9e0-46f0-bdb7-d722a73248b1",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER15.json",
+   "d0baa93d-5323-4a5f-9e86-7f2e249e61aa",
+   "1d63639b-c9e0-46f0-bdb7-d722a73248b1",
+   "door",
+   "Cantina Door"
+  ],
+  [
+   "OTHER15.json",
+   "d806f278-88b0-4df3-9574-609b6454c073",
+   "1d63639b-c9e0-46f0-bdb7-d722a73248b1",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "OTHER15.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "1d63639b-c9e0-46f0-bdb7-d722a73248b1",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "OTHER17.json",
+   "0b708290-82f6-43ee-a73e-22b42e31814b",
+   "1ba677cb-7e0b-486a-81db-831fe1969cd3",
+   "dp",
+   "DP Blue 1"
+  ],
+  [
+   "OTHER17.json",
+   "48575284-d25f-4e97-aa10-2cdfd723a75b",
+   "1ba677cb-7e0b-486a-81db-831fe1969cd3",
+   "dp",
+   "DP SnTrooper 3"
+  ],
+  [
+   "OTHER17.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "1ba677cb-7e0b-486a-81db-831fe1969cd3",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "OTHER17.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "1ba677cb-7e0b-486a-81db-831fe1969cd3",
+   "dp",
+   "DP Wampa"
+  ],
+  [
+   "OTHER17.json",
+   "c2a7830c-1468-482d-9475-f7f936f1a1d3",
+   "1ba677cb-7e0b-486a-81db-831fe1969cd3",
+   "dp",
+   "DP SnTrooper 1"
+  ],
+  [
+   "OTHER17.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "1ba677cb-7e0b-486a-81db-831fe1969cd3",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER17.json",
+   "c9935703-2c73-45ca-8955-c82f14eb0b60",
+   "1ba677cb-7e0b-486a-81db-831fe1969cd3",
+   "dp",
+   "DP SnTrooper 2"
+  ],
+  [
+   "OTHER19.json",
+   "71d61604-f1af-48be-88b0-fb4166625066",
+   "2f508323-7b35-4ac0-b5df-366dd2555ce4",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "OTHER19.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "2f508323-7b35-4ac0-b5df-366dd2555ce4",
+   "dp",
+   "DP Sentry 1"
+  ],
+  [
+   "OTHER19.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "2f508323-7b35-4ac0-b5df-366dd2555ce4",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER19.json",
+   "dbea885e-df8d-41bf-95a6-81da780638b9",
+   "2f508323-7b35-4ac0-b5df-366dd2555ce4",
+   "door",
+   "Door 1"
+  ],
+  [
+   "OTHER19.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "2f508323-7b35-4ac0-b5df-366dd2555ce4",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "OTHER19.json",
+   "e93dc0ea-bac6-4878-b8eb-0d111ba97ccb",
+   "2f508323-7b35-4ac0-b5df-366dd2555ce4",
+   "dp",
+   "DP Sentry 2"
+  ],
+  [
+   "OTHER20.json",
+   "0730bc80-af49-4384-b3db-d2cde4cd8d31",
+   "99884254-204a-43d3-9490-ad7a826c3334",
+   "dp",
+   "DP Red"
+  ],
+  [
+   "OTHER20.json",
+   "2c0433c1-b32e-4d59-bb51-d5da382064c9",
+   "99884254-204a-43d3-9490-ad7a826c3334",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "OTHER20.json",
+   "3233e87f-eb6e-42c1-b0f5-4f918a307e44",
+   "99884254-204a-43d3-9490-ad7a826c3334",
+   "door",
+   "Door 1"
+  ],
+  [
+   "OTHER20.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "99884254-204a-43d3-9490-ad7a826c3334",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "OTHER20.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "99884254-204a-43d3-9490-ad7a826c3334",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "OTHER20.json",
+   "6e2b7678-bf5e-4e30-aefe-337449fa5ef9",
+   "99884254-204a-43d3-9490-ad7a826c3334",
+   "dp",
+   "DP ETrooper 2"
+  ],
+  [
+   "OTHER20.json",
+   "71e029e2-a25c-44ac-b1ba-dd74288f1d6e",
+   "99884254-204a-43d3-9490-ad7a826c3334",
+   "dp",
+   "DP ETrooper 3"
+  ],
+  [
+   "OTHER20.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "99884254-204a-43d3-9490-ad7a826c3334",
+   "dp",
+   "DP EOfficer"
+  ],
+  [
+   "OTHER20.json",
+   "c444fda2-47a1-4a7d-a35a-1b9e2725b6b0",
+   "99884254-204a-43d3-9490-ad7a826c3334",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "OTHER20.json",
+   "c77508be-6212-4c7e-9093-f7ac9e3f77f3",
+   "99884254-204a-43d3-9490-ad7a826c3334",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "OTHER20.json",
+   "c7f0593b-341f-4800-8cd5-3f953782f3f6",
+   "99884254-204a-43d3-9490-ad7a826c3334",
+   "dp",
+   "DP ETrooper 1"
+  ],
+  [
+   "OTHER20.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "99884254-204a-43d3-9490-ad7a826c3334",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER20.json",
+   "f2db40c4-ecf1-4276-9e2c-93494baba335",
+   "99884254-204a-43d3-9490-ad7a826c3334",
+   "door",
+   "Door 2"
+  ],
+  [
+   "OTHER20.json",
+   "f552d367-89ff-4094-a8a1-677c6e3259b1",
+   "99884254-204a-43d3-9490-ad7a826c3334",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "OTHER21.json",
+   "1ec3fb88-afd8-4858-b9a9-f61400d3db2a",
+   "5346990d-57c8-498b-947f-5cf5e095266e",
+   "dp",
+   "DP ETrooper 2"
+  ],
+  [
+   "OTHER21.json",
+   "6e7c7730-6862-471d-a866-fb42e991759e",
+   "5346990d-57c8-498b-947f-5cf5e095266e",
+   "dp",
+   "DP Yellow"
+  ],
+  [
+   "OTHER21.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "70f7683c-aad7-47a3-9bf5-d6b8a9e39a20",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER22.json",
+   "30ff398c-0a03-431b-b200-7d66dcf7e5f2",
+   "4e8b6ecd-997f-40ca-9730-3dff67d1e102",
+   "dp",
+   "DP Officer 1"
+  ],
+  [
+   "OTHER22.json",
+   "316ea274-2250-47c9-895a-63bd7f7912dd",
+   "4e8b6ecd-997f-40ca-9730-3dff67d1e102",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "OTHER22.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "4e8b6ecd-997f-40ca-9730-3dff67d1e102",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "OTHER22.json",
+   "554fc60e-455f-4ad0-a7d2-3227ec29e036",
+   "4e8b6ecd-997f-40ca-9730-3dff67d1e102",
+   "terminal",
+   "Terminal 1"
+  ],
+  [
+   "OTHER22.json",
+   "586a3854-62e3-47cc-bf97-298aef0c1107",
+   "4e8b6ecd-997f-40ca-9730-3dff67d1e102",
+   "door",
+   "Door 2"
+  ],
+  [
+   "OTHER22.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "4e8b6ecd-997f-40ca-9730-3dff67d1e102",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "OTHER22.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "4e8b6ecd-997f-40ca-9730-3dff67d1e102",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "OTHER22.json",
+   "7e5f2d1f-5272-44b4-a193-c31065a9c6bc",
+   "4e8b6ecd-997f-40ca-9730-3dff67d1e102",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "OTHER22.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "4e8b6ecd-997f-40ca-9730-3dff67d1e102",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "OTHER22.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "4e8b6ecd-997f-40ca-9730-3dff67d1e102",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER22.json",
+   "d4214d5e-5a2d-4454-b311-5c24f46a7d46",
+   "4e8b6ecd-997f-40ca-9730-3dff67d1e102",
+   "terminal",
+   "Terminal 2"
+  ],
+  [
+   "OTHER22.json",
+   "e8f732a4-2294-4dcb-ac7a-a930665d87da",
+   "4e8b6ecd-997f-40ca-9730-3dff67d1e102",
+   "door",
+   "Door 1"
+  ],
+  [
+   "OTHER22.json",
+   "f3e2b10a-9963-48c8-bea1-3b4ad3a387f4",
+   "4e8b6ecd-997f-40ca-9730-3dff67d1e102",
+   "dp",
+   "DP Officer 2"
+  ],
+  [
+   "OTHER26.json",
+   "5810a641-7b06-4308-b992-61db34b4506a",
+   "cbf10b7d-4b3e-4ab5-90a7-f9ee5b612324",
+   "dp",
+   "DP Weequay 2"
+  ],
+  [
+   "OTHER26.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "cbf10b7d-4b3e-4ab5-90a7-f9ee5b612324",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "OTHER26.json",
+   "6b9d154a-2290-49bd-9b04-d7dc67df25ad",
+   "cbf10b7d-4b3e-4ab5-90a7-f9ee5b612324",
+   "door",
+   "Door 1"
+  ],
+  [
+   "OTHER26.json",
+   "6f1b1dfd-43b2-4291-b72f-c67c166a4062",
+   "cbf10b7d-4b3e-4ab5-90a7-f9ee5b612324",
+   "dp",
+   "DP Gammo 2"
+  ],
+  [
+   "OTHER26.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "cbf10b7d-4b3e-4ab5-90a7-f9ee5b612324",
+   "dp",
+   "DP Gammo 1"
+  ],
+  [
+   "OTHER26.json",
+   "a6778d39-a27f-423d-846b-3107ae4b26af",
+   "cbf10b7d-4b3e-4ab5-90a7-f9ee5b612324",
+   "dp",
+   "DP Weequay 1"
+  ],
+  [
+   "OTHER26.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "cbf10b7d-4b3e-4ab5-90a7-f9ee5b612324",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER26.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "cbf10b7d-4b3e-4ab5-90a7-f9ee5b612324",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "OTHER26.json",
+   "e860c1bf-09ed-437e-ac3d-626a804dfc08",
+   "cbf10b7d-4b3e-4ab5-90a7-f9ee5b612324",
+   "dp",
+   "DP Red 2"
+  ],
+  [
+   "OTHER26.json",
+   "f5cb4852-1ab0-4b20-a1fe-b8ce2e83d6ed",
+   "cbf10b7d-4b3e-4ab5-90a7-f9ee5b612324",
+   "door",
+   "Door 2"
+  ],
+  [
+   "OTHER26.json",
+   "fe0c8fd5-a5a2-4cb7-a189-5742bcda79ba",
+   "cbf10b7d-4b3e-4ab5-90a7-f9ee5b612324",
+   "dp",
+   "DP Red 1"
+  ],
+  [
+   "OTHER27.json",
+   "0c43b12e-eb1e-4e48-bd93-ee103634438b",
+   "7698c676-118d-4e17-bdf6-c64365320235",
+   "door",
+   "Operations Room Door"
+  ],
+  [
+   "OTHER27.json",
+   "292f89ee-1808-4c93-86ca-408179b970d3",
+   "7698c676-118d-4e17-bdf6-c64365320235",
+   "dp",
+   "DP Trooper 1-2"
+  ],
+  [
+   "OTHER27.json",
+   "3933752a-900b-4c43-b9ae-e1d35033d0a6",
+   "7698c676-118d-4e17-bdf6-c64365320235",
+   "dp",
+   "DP Trooper 1-1"
+  ],
+  [
+   "OTHER27.json",
+   "526449d2-bf18-4ea6-8ae8-3914599f65b5",
+   "7698c676-118d-4e17-bdf6-c64365320235",
+   "dp",
+   "DP Trooper 1-3"
+  ],
+  [
+   "OTHER27.json",
+   "7b7d9243-0a16-478b-8b98-7edcc922bc44",
+   "7698c676-118d-4e17-bdf6-c64365320235",
+   "door",
+   "Storage Room Door"
+  ],
+  [
+   "OTHER27.json",
+   "85d701d6-f30e-47d4-8d2a-26dd764e2bab",
+   "7698c676-118d-4e17-bdf6-c64365320235",
+   "dp",
+   "DP Trooper 2-2"
+  ],
+  [
+   "OTHER27.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "7698c676-118d-4e17-bdf6-c64365320235",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER27.json",
+   "d54b4978-6ba7-4fc0-a840-f6ea69d3d234",
+   "7698c676-118d-4e17-bdf6-c64365320235",
+   "dp",
+   "DP Trooper 2-1"
+  ],
+  [
+   "OTHER27.json",
+   "dbd42583-9778-493f-ba41-80ea73d9caad",
+   "7698c676-118d-4e17-bdf6-c64365320235",
+   "door",
+   "Facility Door"
+  ],
+  [
+   "OTHER28.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "65158c8a-8908-41f6-aa23-d3509c4e5c8e",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "OTHER28.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "65158c8a-8908-41f6-aa23-d3509c4e5c8e",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "OTHER28.json",
+   "72624ac2-31f0-4b26-9736-106f6bf81752",
+   "65158c8a-8908-41f6-aa23-d3509c4e5c8e",
+   "door",
+   "Door 1"
+  ],
+  [
+   "OTHER28.json",
+   "7370f142-92fc-4c70-9f4c-dc6fb41df9cc",
+   "65158c8a-8908-41f6-aa23-d3509c4e5c8e",
+   "dp",
+   "DP Wing 1"
+  ],
+  [
+   "OTHER28.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "65158c8a-8908-41f6-aa23-d3509c4e5c8e",
+   "dp",
+   "DP Ugnaught 1"
+  ],
+  [
+   "OTHER28.json",
+   "857ed19d-8d77-4e66-ae49-6c3da9c615d1",
+   "65158c8a-8908-41f6-aa23-d3509c4e5c8e",
+   "terminal",
+   "Terminal Dock"
+  ],
+  [
+   "OTHER28.json",
+   "8d5e4e37-71a2-4c0f-ab58-f3481133725d",
+   "65158c8a-8908-41f6-aa23-d3509c4e5c8e",
+   "dp",
+   "DP Ugnaught 2"
+  ],
+  [
+   "OTHER28.json",
+   "8e62c07a-7efb-4429-9fb9-b610283764bc",
+   "65158c8a-8908-41f6-aa23-d3509c4e5c8e",
+   "dp",
+   "DP Wing 2"
+  ],
+  [
+   "OTHER28.json",
+   "a328e1cd-7a60-4141-8917-087fbfbf3fb0",
+   "65158c8a-8908-41f6-aa23-d3509c4e5c8e",
+   "dp",
+   "DP Lando"
+  ],
+  [
+   "OTHER28.json",
+   "a655b281-7fbe-40fd-b039-09c780ab64c9",
+   "65158c8a-8908-41f6-aa23-d3509c4e5c8e",
+   "dp",
+   "DP Wing 3"
+  ],
+  [
+   "OTHER28.json",
+   "b3f45cbf-01b1-48a4-9a58-f9bb0ede8c84",
+   "65158c8a-8908-41f6-aa23-d3509c4e5c8e",
+   "dp",
+   "DP EUgnaught"
+  ],
+  [
+   "OTHER28.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "65158c8a-8908-41f6-aa23-d3509c4e5c8e",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER29.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "be32ee37-76a8-4ffe-b452-3abd8883e7fe",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "OTHER29.json",
+   "3ffadc24-c4be-4448-98c9-09c45be89340",
+   "be32ee37-76a8-4ffe-b452-3abd8883e7fe",
+   "terminal",
+   "Terminal Green 1"
+  ],
+  [
+   "OTHER29.json",
+   "41d3b513-e1f3-4ac7-bc2c-e13233eebd61",
+   "be32ee37-76a8-4ffe-b452-3abd8883e7fe",
+   "door",
+   "Atrium Door"
+  ],
+  [
+   "OTHER29.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "be32ee37-76a8-4ffe-b452-3abd8883e7fe",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "OTHER29.json",
+   "6fda0cee-bf73-439b-b85e-a81f59c6c44a",
+   "be32ee37-76a8-4ffe-b452-3abd8883e7fe",
+   "dp",
+   "DP Probe Droid 1"
+  ],
+  [
+   "OTHER29.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "be32ee37-76a8-4ffe-b452-3abd8883e7fe",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "OTHER29.json",
+   "aba9002b-1f40-4019-98dd-fec326d8f9ec",
+   "be32ee37-76a8-4ffe-b452-3abd8883e7fe",
+   "dp",
+   "DP Trando 2"
+  ],
+  [
+   "OTHER29.json",
+   "b94b0a22-6047-43cd-a8e1-03b1110ada13",
+   "be32ee37-76a8-4ffe-b452-3abd8883e7fe",
+   "dp",
+   "DP Probe Droid 2"
+  ],
+  [
+   "OTHER29.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "be32ee37-76a8-4ffe-b452-3abd8883e7fe",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER29.json",
+   "d3b4e84e-d76d-42d9-b3a1-bbc4576177b4",
+   "be32ee37-76a8-4ffe-b452-3abd8883e7fe",
+   "terminal",
+   "Terminal Red 1"
+  ],
+  [
+   "OTHER29.json",
+   "e2bc0730-51db-432d-8e3a-21a51114dfb9",
+   "be32ee37-76a8-4ffe-b452-3abd8883e7fe",
+   "dp",
+   "DP Entrance"
+  ],
+  [
+   "OTHER29.json",
+   "e60085d2-a7f0-4472-804d-57d56095a0c4",
+   "be32ee37-76a8-4ffe-b452-3abd8883e7fe",
+   "terminal",
+   "Terminal Green 2"
+  ],
+  [
+   "OTHER29.json",
+   "f757529c-baed-478a-b51e-ddbc34f940bb",
+   "be32ee37-76a8-4ffe-b452-3abd8883e7fe",
+   "dp",
+   "DP Trando 1"
+  ],
+  [
+   "OTHER29.json",
+   "fb8da90c-0ed4-4477-9fdb-47f0924ec832",
+   "be32ee37-76a8-4ffe-b452-3abd8883e7fe",
+   "terminal",
+   "Terminal Red 2"
+  ],
+  [
+   "OTHER3.json",
+   "02e4db11-f537-48ef-9c1c-a3bdb724ba56",
+   "eba49339-e045-4808-977e-83a868b1e534",
+   "dp",
+   "DP ETrooper 2"
+  ],
+  [
+   "OTHER3.json",
+   "0f987763-d2c3-426d-8063-1d0b76f117cc",
+   "eba49339-e045-4808-977e-83a868b1e534",
+   "door",
+   "Door 1"
+  ],
+  [
+   "OTHER3.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "eba49339-e045-4808-977e-83a868b1e534",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "OTHER3.json",
+   "5ad5746d-1ca4-4d49-82bc-0e9f2106d01d",
+   "eba49339-e045-4808-977e-83a868b1e534",
+   "dp",
+   "DP Yellow"
+  ],
+  [
+   "OTHER3.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "eba49339-e045-4808-977e-83a868b1e534",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "OTHER3.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "eba49339-e045-4808-977e-83a868b1e534",
+   "dp",
+   "DP ETrooper 1"
+  ],
+  [
+   "OTHER3.json",
+   "b4a68436-c521-476d-b474-7c48a4508cc3",
+   "eba49339-e045-4808-977e-83a868b1e534",
+   "dp",
+   "DP ETrooper 3"
+  ],
+  [
+   "OTHER3.json",
+   "c401ef27-631d-42cd-9320-eebd2e2fb5f0",
+   "eba49339-e045-4808-977e-83a868b1e534",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "OTHER3.json",
+   "ecc8e69f-ac93-48bf-b8d9-f52c1e4cc210",
+   "eba49339-e045-4808-977e-83a868b1e534",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "OTHER30.json",
+   "2a71e630-5045-44d1-8c87-edd885aa8c93",
+   "115cd3e4-8878-4a40-babf-5b9cd69d0f63",
+   "door",
+   "Door 1"
+  ],
+  [
+   "OTHER30.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "115cd3e4-8878-4a40-babf-5b9cd69d0f63",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "OTHER32.json",
+   "2e35c1c1-e257-4195-ae0a-0b94cbd3e374",
+   "929560f8-7904-4b4e-83c5-678d6ca0cf9c",
+   "dp",
+   "DP Green 4"
+  ],
+  [
+   "OTHER32.json",
+   "3f2d4f13-2db1-4eac-9704-fcf24c38f10c",
+   "0dc11047-c7f5-490f-96e3-c811dcd7edcd",
+   "dp",
+   "DP Red 1"
+  ],
+  [
+   "OTHER32.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "929560f8-7904-4b4e-83c5-678d6ca0cf9c",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "OTHER32.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "4b7bc8d1-1261-452e-8fb8-1bf463bbfc9c",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER32.json",
+   "f0299476-6ddb-4ef3-98b9-4245686c464b",
+   "929560f8-7904-4b4e-83c5-678d6ca0cf9c",
+   "dp",
+   "DP Red 3"
+  ],
+  [
+   "OTHER33.json",
+   "099762e6-b82e-4121-9795-01a7f60b956d",
+   "ce907624-d1ae-4f0b-b1d1-e74230b15444",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "OTHER33.json",
+   "61878f23-9d4b-4f1f-b033-9911fd6224cf",
+   "ce907624-d1ae-4f0b-b1d1-e74230b15444",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "OTHER33.json",
+   "65397aa9-0760-4192-9b34-dfce09d1fe1f",
+   "ce907624-d1ae-4f0b-b1d1-e74230b15444",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "OTHER33.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "ce907624-d1ae-4f0b-b1d1-e74230b15444",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "OTHER33.json",
+   "aa7a5eeb-7470-494f-9136-6eea3d499f40",
+   "ce907624-d1ae-4f0b-b1d1-e74230b15444",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "OTHER33.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "ce907624-d1ae-4f0b-b1d1-e74230b15444",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER33.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "ce907624-d1ae-4f0b-b1d1-e74230b15444",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "OTHER33.json",
+   "fbd99f81-939f-4dc8-a924-08e31def9588",
+   "ce907624-d1ae-4f0b-b1d1-e74230b15444",
+   "door",
+   "Hallway Door"
+  ],
+  [
+   "OTHER34.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "fad0f2b5-a3ba-4396-a63e-5a82a22f3f35",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "OTHER34.json",
+   "adb2de06-243c-49f3-a4f7-a276806007bc",
+   "213d20de-54d2-4f63-84b3-39a670162c74",
+   "dp",
+   "DP Echo 1"
+  ],
+  [
+   "OTHER35.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "fddb08fb-b1d0-4042-a544-ae70202d7441",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "OTHER35.json",
+   "4d881508-4a99-4af5-bf01-64a2aade1158",
+   "fddb08fb-b1d0-4042-a544-ae70202d7441",
+   "door",
+   "Door 3"
+  ],
+  [
+   "OTHER35.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "fddb08fb-b1d0-4042-a544-ae70202d7441",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "OTHER35.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "fddb08fb-b1d0-4042-a544-ae70202d7441",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "OTHER35.json",
+   "913a05bc-a3d8-44c0-abab-778c0ef408d0",
+   "fddb08fb-b1d0-4042-a544-ae70202d7441",
+   "door",
+   "Door 1"
+  ],
+  [
+   "OTHER35.json",
+   "9b3be61f-3036-461f-9b54-283288e9dd1e",
+   "fddb08fb-b1d0-4042-a544-ae70202d7441",
+   "door",
+   "Door 2"
+  ],
+  [
+   "OTHER35.json",
+   "9de3ea15-8963-42aa-a867-5b5c7132018a",
+   "fddb08fb-b1d0-4042-a544-ae70202d7441",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "OTHER35.json",
+   "ac660855-4909-4e84-8157-ad5bb20bf776",
+   "fddb08fb-b1d0-4042-a544-ae70202d7441",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "OTHER35.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "fddb08fb-b1d0-4042-a544-ae70202d7441",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER35.json",
+   "d0fc8550-2b34-43da-b3a3-424811718b08",
+   "fddb08fb-b1d0-4042-a544-ae70202d7441",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "OTHER35.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "fddb08fb-b1d0-4042-a544-ae70202d7441",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "OTHER36.json",
+   "52390b98-cd49-4664-ac51-3e126f2f4dfa",
+   "99fe0755-5d36-4ea2-a41c-db62cdb21854",
+   "door",
+   "Door North"
+  ],
+  [
+   "OTHER36.json",
+   "afb28435-a254-4899-a492-81834d6501a2",
+   "99fe0755-5d36-4ea2-a41c-db62cdb21854",
+   "dp",
+   "DP EOfficer"
+  ],
+  [
+   "OTHER36.json",
+   "b2aebba1-9fd2-473d-bda3-8c5e2ea4c3a2",
+   "99fe0755-5d36-4ea2-a41c-db62cdb21854",
+   "dp",
+   "DP E-Web"
+  ],
+  [
+   "OTHER36.json",
+   "b7a7cc5b-a9a5-4bb0-ba8c-b8a8f5ba0495",
+   "99fe0755-5d36-4ea2-a41c-db62cdb21854",
+   "dp",
+   "DP Jet 2"
+  ],
+  [
+   "OTHER36.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "99fe0755-5d36-4ea2-a41c-db62cdb21854",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER36.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "99fe0755-5d36-4ea2-a41c-db62cdb21854",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "OTHER36.json",
+   "fcccf1b2-bcc9-4218-ae8e-90c420e2abfa",
+   "99fe0755-5d36-4ea2-a41c-db62cdb21854",
+   "door",
+   "Door South"
+  ],
+  [
+   "OTHER37.json",
+   "2a158b11-3bcf-4026-b599-f47759227c01",
+   "5784ea76-288e-48c1-9c06-498e166fb78f",
+   "door",
+   "Door 1"
+  ],
+  [
+   "OTHER37.json",
+   "494a6400-e85b-46c5-81db-50f522958bef",
+   "5784ea76-288e-48c1-9c06-498e166fb78f",
+   "door",
+   "Door 2"
+  ],
+  [
+   "OTHER37.json",
+   "617a328e-b32e-4740-9979-f76d0672a385",
+   "5784ea76-288e-48c1-9c06-498e166fb78f",
+   "dp",
+   "DP Door"
+  ],
+  [
+   "OTHER37.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "5784ea76-288e-48c1-9c06-498e166fb78f",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "OTHER37.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "5784ea76-288e-48c1-9c06-498e166fb78f",
+   "dp",
+   "DP DTrooper 1"
+  ],
+  [
+   "OTHER37.json",
+   "9fb82f6f-4b68-458f-86b1-c8ab8f9598d4",
+   "5784ea76-288e-48c1-9c06-498e166fb78f",
+   "dp",
+   "DP DTrooper 2"
+  ],
+  [
+   "OTHER37.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "5784ea76-288e-48c1-9c06-498e166fb78f",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER37.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "5784ea76-288e-48c1-9c06-498e166fb78f",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "OTHER37.json",
+   "f40b0f2b-0630-4e3e-b552-da7f9f284595",
+   "5784ea76-288e-48c1-9c06-498e166fb78f",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "OTHER38.json",
+   "34066778-c32c-4ef2-816b-a59a768a4bd1",
+   "15e762d2-6850-45e1-8939-7a85eb2b1dce",
+   "dp",
+   "DP Jet 1"
+  ],
+  [
+   "OTHER38.json",
+   "3e33d0f4-cc54-4544-b8bc-630876de4b94",
+   "15e762d2-6850-45e1-8939-7a85eb2b1dce",
+   "terminal",
+   "Terminal 1"
+  ],
+  [
+   "OTHER38.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "15e762d2-6850-45e1-8939-7a85eb2b1dce",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "OTHER38.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "15e762d2-6850-45e1-8939-7a85eb2b1dce",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "OTHER38.json",
+   "61500267-fb2d-4ca7-9679-535ab394dc37",
+   "15e762d2-6850-45e1-8939-7a85eb2b1dce",
+   "dp",
+   "DP Probe Droid 2"
+  ],
+  [
+   "OTHER38.json",
+   "72961af9-c9d8-4a05-a386-b611b72bd465",
+   "15e762d2-6850-45e1-8939-7a85eb2b1dce",
+   "door",
+   "Door South"
+  ],
+  [
+   "OTHER38.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "15e762d2-6850-45e1-8939-7a85eb2b1dce",
+   "dp",
+   "DP Probe Droid 1"
+  ],
+  [
+   "OTHER38.json",
+   "a287fa5c-c2fa-467d-951d-93204fb007e4",
+   "15e762d2-6850-45e1-8939-7a85eb2b1dce",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "OTHER38.json",
+   "c40f7cb8-2a9e-4ca8-8cde-44cd7703ad8f",
+   "15e762d2-6850-45e1-8939-7a85eb2b1dce",
+   "dp",
+   "DP Jet 2"
+  ],
+  [
+   "OTHER38.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "15e762d2-6850-45e1-8939-7a85eb2b1dce",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER38.json",
+   "f9e3510a-c6cd-43d1-9177-a61a779e5313",
+   "15e762d2-6850-45e1-8939-7a85eb2b1dce",
+   "door",
+   "Door North"
+  ],
+  [
+   "OTHER39.json",
+   "0a6ea6c7-bc32-4abf-b7ff-d7a450dc916b",
+   "27d24780-d547-4237-86e0-9e040ff3bd3a",
+   "door",
+   "Door 1"
+  ],
+  [
+   "OTHER39.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "27d24780-d547-4237-86e0-9e040ff3bd3a",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "OTHER39.json",
+   "7e9021ad-ba7b-4a72-9f6a-58e1113bc9fc",
+   "27d24780-d547-4237-86e0-9e040ff3bd3a",
+   "dp",
+   "DP Trando 2"
+  ],
+  [
+   "OTHER39.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "27d24780-d547-4237-86e0-9e040ff3bd3a",
+   "dp",
+   "DP Trando 1"
+  ],
+  [
+   "OTHER39.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "27d24780-d547-4237-86e0-9e040ff3bd3a",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER4.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "b6ea2a8c-ed3b-41cf-8244-f253f4fa9008",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "OTHER4.json",
+   "636dc4cf-212e-482f-bd39-8eb5c3aaad0f",
+   "b6ea2a8c-ed3b-41cf-8244-f253f4fa9008",
+   "door",
+   "Hall Door"
+  ],
+  [
+   "OTHER4.json",
+   "67cb1d4a-2bf4-4994-a766-8e7bee6cfc14",
+   "b6ea2a8c-ed3b-41cf-8244-f253f4fa9008",
+   "dp",
+   "DP EHired 1"
+  ],
+  [
+   "OTHER4.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "b6ea2a8c-ed3b-41cf-8244-f253f4fa9008",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "OTHER4.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "b6ea2a8c-ed3b-41cf-8244-f253f4fa9008",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER40.json",
+   "56fe6313-fe43-483b-afa4-3281085e66e2",
+   "b43ae3c6-e014-4300-b1e9-4156b5122dd1",
+   "terminal",
+   "Terminal Blue 1"
+  ],
+  [
+   "OTHER40.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "b43ae3c6-e014-4300-b1e9-4156b5122dd1",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "OTHER40.json",
+   "6f675479-908c-4e75-8422-7418d2dce023",
+   "b43ae3c6-e014-4300-b1e9-4156b5122dd1",
+   "dp",
+   "DP Officer 2"
+  ],
+  [
+   "OTHER40.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "b43ae3c6-e014-4300-b1e9-4156b5122dd1",
+   "dp",
+   "DP EProbe Droid"
+  ],
+  [
+   "OTHER40.json",
+   "8257ce90-3ccc-4a5e-bcf9-83c41689d487",
+   "3d9b8f98-933f-4642-a0cb-ec8d806982fe",
+   "terminal",
+   "Terminal Blue 2"
+  ],
+  [
+   "OTHER40.json",
+   "924286a9-bb61-4478-86d8-55bf1a36509f",
+   "b43ae3c6-e014-4300-b1e9-4156b5122dd1",
+   "door",
+   "Storage Door"
+  ],
+  [
+   "OTHER40.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "b43ae3c6-e014-4300-b1e9-4156b5122dd1",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER5.json",
+   "59aec7e4-6c85-4d6a-9d26-2bb3ab5ed8df",
+   "806fdf07-d809-47a3-9edc-482b163eadb8",
+   "dp",
+   "DP Red 2"
+  ],
+  [
+   "OTHER5.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "806fdf07-d809-47a3-9edc-482b163eadb8",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "OTHER5.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "806fdf07-d809-47a3-9edc-482b163eadb8",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "OTHER5.json",
+   "888dfce9-24f3-4bcd-bedf-03df26ed70f3",
+   "806fdf07-d809-47a3-9edc-482b163eadb8",
+   "door",
+   "Door 1"
+  ],
+  [
+   "OTHER5.json",
+   "bb6fc133-ed27-442f-b462-84c58bcdd804",
+   "806fdf07-d809-47a3-9edc-482b163eadb8",
+   "dp",
+   "DP Yellow"
+  ],
+  [
+   "OTHER5.json",
+   "bd2cc5d9-c284-4937-93ff-4b7a89ac3ea6",
+   "806fdf07-d809-47a3-9edc-482b163eadb8",
+   "door",
+   "Door 2"
+  ],
+  [
+   "OTHER5.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "806fdf07-d809-47a3-9edc-482b163eadb8",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER5.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "806fdf07-d809-47a3-9edc-482b163eadb8",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "OTHER6.json",
+   "1b9149af-6885-49b3-bd77-26677de03056",
+   "49959c35-ae23-4af2-a2be-29ca2baf173b",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "OTHER6.json",
+   "4521d3ca-b362-432a-8544-ed1183bd7dc9",
+   "49959c35-ae23-4af2-a2be-29ca2baf173b",
+   "dp",
+   "DP Blue 2"
+  ],
+  [
+   "OTHER6.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "49959c35-ae23-4af2-a2be-29ca2baf173b",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "OTHER6.json",
+   "4d5f5224-7abe-42df-a972-6de6af792459",
+   "49959c35-ae23-4af2-a2be-29ca2baf173b",
+   "dp",
+   "DP ETrooper 3"
+  ],
+  [
+   "OTHER6.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "49959c35-ae23-4af2-a2be-29ca2baf173b",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "OTHER6.json",
+   "5d1d3119-28c8-48cb-8163-7ce8dca78255",
+   "49959c35-ae23-4af2-a2be-29ca2baf173b",
+   "dp",
+   "DP Blue 1"
+  ],
+  [
+   "OTHER6.json",
+   "64001735-4563-4857-90ff-18f69acd7e97",
+   "49959c35-ae23-4af2-a2be-29ca2baf173b",
+   "dp",
+   "DP ETrooper 2"
+  ],
+  [
+   "OTHER6.json",
+   "7801b54b-9939-4d0e-8741-f44375d46bba",
+   "49959c35-ae23-4af2-a2be-29ca2baf173b",
+   "dp",
+   "DP ETrooper 1"
+  ],
+  [
+   "OTHER6.json",
+   "78f03dea-5dc2-4458-999b-f9d436231fa3",
+   "49959c35-ae23-4af2-a2be-29ca2baf173b",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "OTHER6.json",
+   "7af798ad-a3e5-4699-af28-0d46afc252d0",
+   "49959c35-ae23-4af2-a2be-29ca2baf173b",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "OTHER6.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "49959c35-ae23-4af2-a2be-29ca2baf173b",
+   "dp",
+   "DP Nexu"
+  ],
+  [
+   "OTHER6.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "49959c35-ae23-4af2-a2be-29ca2baf173b",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER6.json",
+   "ceaa0750-18f5-43bd-93dc-297a98558383",
+   "49959c35-ae23-4af2-a2be-29ca2baf173b",
+   "door",
+   "Door 1"
+  ],
+  [
+   "OTHER6.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "49959c35-ae23-4af2-a2be-29ca2baf173b",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "OTHER7.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "c57eed67-ef59-40b3-b06e-ee6e7c3ab10f",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "OTHER7.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "c57eed67-ef59-40b3-b06e-ee6e7c3ab10f",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "OTHER7.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "c57eed67-ef59-40b3-b06e-ee6e7c3ab10f",
+   "dp",
+   "DP Blue"
+  ],
+  [
+   "OTHER7.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "c57eed67-ef59-40b3-b06e-ee6e7c3ab10f",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "OTHER7.json",
+   "83adccb3-a1ad-41d4-b0cd-28e7a636ba09",
+   "c57eed67-ef59-40b3-b06e-ee6e7c3ab10f",
+   "dp",
+   "DP ETrooper 2"
+  ],
+  [
+   "OTHER7.json",
+   "bb7ccc13-0f29-4419-9804-2ec3f2aae10d",
+   "c57eed67-ef59-40b3-b06e-ee6e7c3ab10f",
+   "dp",
+   "DP ETrooper 1"
+  ],
+  [
+   "OTHER7.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "c57eed67-ef59-40b3-b06e-ee6e7c3ab10f",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER7.json",
+   "cab5b327-16a3-4365-8611-d24ae0444dcb",
+   "c57eed67-ef59-40b3-b06e-ee6e7c3ab10f",
+   "door",
+   "Door 1"
+  ],
+  [
+   "OTHER7.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "c57eed67-ef59-40b3-b06e-ee6e7c3ab10f",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "OTHER7.json",
+   "e069973a-ba66-406d-8243-b7abfaa908a0",
+   "c57eed67-ef59-40b3-b06e-ee6e7c3ab10f",
+   "terminal",
+   "Beacon"
+  ],
+  [
+   "OTHER7.json",
+   "e6787b20-873b-4ce3-89d1-210e0bdc6e16",
+   "c57eed67-ef59-40b3-b06e-ee6e7c3ab10f",
+   "dp",
+   "DP ETrooper 3"
+  ],
+  [
+   "OTHER7.json",
+   "f0568b84-7c6b-4148-af9b-c133287fd32c",
+   "c57eed67-ef59-40b3-b06e-ee6e7c3ab10f",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "OTHER8.json",
+   "0ca09bd1-c501-44f7-9351-a12f30d9ac06",
+   "d30f7765-3828-47f1-bd32-3a9f9c804067",
+   "door",
+   "Door 1"
+  ],
+  [
+   "OTHER8.json",
+   "24fc19c4-7fc1-40d0-b901-cb5bb9253702",
+   "d30f7765-3828-47f1-bd32-3a9f9c804067",
+   "door",
+   "Door 2"
+  ],
+  [
+   "OTHER8.json",
+   "4f34e58f-76ba-444f-b23f-f42ce1628793",
+   "d30f7765-3828-47f1-bd32-3a9f9c804067",
+   "dp",
+   "DP Trooper 1-2"
+  ],
+  [
+   "OTHER8.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "d30f7765-3828-47f1-bd32-3a9f9c804067",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "OTHER8.json",
+   "5fccbf79-bbdb-497d-aa18-120d04064d5c",
+   "d30f7765-3828-47f1-bd32-3a9f9c804067",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "OTHER8.json",
+   "7936e6c8-cbd1-4b63-b3a4-653ebb35ad72",
+   "d30f7765-3828-47f1-bd32-3a9f9c804067",
+   "dp",
+   "DP Trooper 2-1"
+  ],
+  [
+   "OTHER8.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "d30f7765-3828-47f1-bd32-3a9f9c804067",
+   "dp",
+   "DP Trooper 1-1"
+  ],
+  [
+   "OTHER8.json",
+   "bcd3fd34-844b-4592-a634-5b5e4a15d7ea",
+   "d30f7765-3828-47f1-bd32-3a9f9c804067",
+   "dp",
+   "DP Trooper 2-3"
+  ],
+  [
+   "OTHER8.json",
+   "bf5af81f-79bc-4492-9737-84b890405cf9",
+   "d30f7765-3828-47f1-bd32-3a9f9c804067",
+   "dp",
+   "DP Trooper 2-2"
+  ],
+  [
+   "OTHER8.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "d30f7765-3828-47f1-bd32-3a9f9c804067",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "OTHER8.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "d30f7765-3828-47f1-bd32-3a9f9c804067",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "OTHER8.json",
+   "f3201603-f747-4331-9e2b-95265f8b047a",
+   "d30f7765-3828-47f1-bd32-3a9f9c804067",
+   "dp",
+   "DP Trooper 1-3"
+  ],
+  [
+   "TWIN1.json",
+   "0623b2ab-5bd4-411e-93a3-709ae0669b42",
+   "8b367d6e-8ec4-42f2-97e5-76f17f71362a",
+   "dp",
+   "DP ETusken 2"
+  ],
+  [
+   "TWIN1.json",
+   "17e3c444-37c0-455d-a752-80613721db11",
+   "8b367d6e-8ec4-42f2-97e5-76f17f71362a",
+   "dp",
+   "DP Yellow"
+  ],
+  [
+   "TWIN1.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "8b367d6e-8ec4-42f2-97e5-76f17f71362a",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "TWIN1.json",
+   "41d13a0e-35f6-4a44-a5f7-80eaf347c89b",
+   "8b367d6e-8ec4-42f2-97e5-76f17f71362a",
+   "dp",
+   "DP Tusken 1"
+  ],
+  [
+   "TWIN1.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "8b367d6e-8ec4-42f2-97e5-76f17f71362a",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "TWIN1.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "8b367d6e-8ec4-42f2-97e5-76f17f71362a",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "TWIN1.json",
+   "78ddaab1-3664-4f2b-b0a2-f23332f9c12f",
+   "8b367d6e-8ec4-42f2-97e5-76f17f71362a",
+   "door",
+   "Door 1"
+  ],
+  [
+   "TWIN1.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "8b367d6e-8ec4-42f2-97e5-76f17f71362a",
+   "dp",
+   "DP HTrooper 1"
+  ],
+  [
+   "TWIN1.json",
+   "88ae215d-c925-4758-a66f-a7f5ac77cc76",
+   "8b367d6e-8ec4-42f2-97e5-76f17f71362a",
+   "dp",
+   "DP 3PO"
+  ],
+  [
+   "TWIN1.json",
+   "92bd617d-f424-4259-9959-860ee748d91d",
+   "8b367d6e-8ec4-42f2-97e5-76f17f71362a",
+   "dp",
+   "DP HTrooper 2"
+  ],
+  [
+   "TWIN1.json",
+   "a68aaf34-7548-4f9c-b87b-eb91a95e637b",
+   "8b367d6e-8ec4-42f2-97e5-76f17f71362a",
+   "dp",
+   "DP R2-D2"
+  ],
+  [
+   "TWIN1.json",
+   "b68a7e88-6ddb-478b-b62c-9d9d41ad51e0",
+   "8b367d6e-8ec4-42f2-97e5-76f17f71362a",
+   "dp",
+   "DP Tusken 2"
+  ],
+  [
+   "TWIN1.json",
+   "c64deca0-e973-44f4-b85c-8dec42caf319",
+   "8b367d6e-8ec4-42f2-97e5-76f17f71362a",
+   "dp",
+   "DP ETusken 1"
+  ],
+  [
+   "TWIN1.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "8b367d6e-8ec4-42f2-97e5-76f17f71362a",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "TWIN1.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "8b367d6e-8ec4-42f2-97e5-76f17f71362a",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "TWIN1.json",
+   "f1e88402-ee51-4558-a1c2-d98ce94f2ac8",
+   "8b367d6e-8ec4-42f2-97e5-76f17f71362a",
+   "dp",
+   "DP Probe Droid 1"
+  ],
+  [
+   "TWIN1.json",
+   "f2501918-e1f9-4f32-89aa-0036b110941f",
+   "8b367d6e-8ec4-42f2-97e5-76f17f71362a",
+   "dp",
+   "DP Red"
+  ],
+  [
+   "TWIN2.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "TWIN2.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "TWIN2.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "TWIN2.json",
+   "aa5d419f-23ae-451b-ba65-1db7f371192d",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "TWIN2.json",
+   "c7673988-3689-4fff-9345-3fbfc9197fe2",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "dp",
+   "DP Red"
+  ],
+  [
+   "TWIN2.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "TWIN2.json",
+   "d83ec4cc-84b9-4f78-a19c-4c5157aacc50",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "TWIN2.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "TWIN2.json",
+   "e3550211-965c-411b-b8c1-fbfc54a0ffbe",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "dp",
+   "DP Trooper 3"
+  ],
+  [
+   "TWIN2.json",
+   "ea581f5d-dc53-40ad-a598-80d42bbd0370",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "dp",
+   "DP HTrooper 2"
+  ],
+  [
+   "TWIN2.json",
+   "f2bf5a7e-49b5-4971-a85e-1491b46abd98",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "door",
+   "Docking Bay Door"
+  ],
+  [
+   "TWIN2.json",
+   "f323a387-aeed-4c66-9bdb-f0e9f1399d0d",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "dp",
+   "DP HTrooper 1"
+  ],
+  [
+   "TWIN2.json",
+   "fa70937f-08bc-439b-91f2-924c13e6d12a",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "door",
+   "Safe Door"
+  ],
+  [
+   "TWIN3.json",
+   "15dd3abc-81aa-4e23-81cf-479ad635a694",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "dp",
+   "DP 3PO"
+  ],
+  [
+   "TWIN3.json",
+   "1e60bee2-7e72-4f71-8c0e-45b5a2d0baf8",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "crate",
+   "Crate3"
+  ],
+  [
+   "TWIN3.json",
+   "39f41620-a2a5-466d-880d-72106755535a",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "dp",
+   "DP Blue"
+  ],
+  [
+   "TWIN3.json",
+   "3b9915b6-2c0d-4758-b947-657528b05118",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "door",
+   "Compound Door 2"
+  ],
+  [
+   "TWIN3.json",
+   "461e69e0-7c26-42a1-ad2a-a5e71b4f7707",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "crate",
+   "Crate2"
+  ],
+  [
+   "TWIN3.json",
+   "56c18894-a7e1-4e2a-abc1-30870536d795",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "terminal",
+   "Terminal 2"
+  ],
+  [
+   "TWIN3.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "TWIN3.json",
+   "72569831-f206-4ad1-a8c1-119915386f2b",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "dp",
+   "DP HTrooper 1"
+  ],
+  [
+   "TWIN3.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "TWIN3.json",
+   "c5117e9b-38a1-4f6a-a7df-efcb201acfdd",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "door",
+   "Compound Door 1"
+  ],
+  [
+   "TWIN3.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "TWIN3.json",
+   "f011267c-f1cc-4de5-8953-ce83c6c2b78f",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "TWIN3.json",
+   "f62ba409-d378-4d30-9bcc-139a73ccb076",
+   "97b8f546-f516-412d-98f6-3a63b90eb32a",
+   "dp",
+   "DP EWeb"
+  ],
+  [
+   "TWIN4.json",
+   "0f269c05-f810-4ed7-80f4-9359f0da0c4d",
+   "9bbb89cc-1804-4b4f-ab5f-f2cb68d57533",
+   "door",
+   "Junk Shop Door 2"
+  ],
+  [
+   "TWIN4.json",
+   "40aad4da-59a3-487e-af3a-7bb921d7f2a0",
+   "9bbb89cc-1804-4b4f-ab5f-f2cb68d57533",
+   "door",
+   "Junk Shop Door 1"
+  ],
+  [
+   "TWIN5.json",
+   "05247326-52e0-4317-94d3-0461d53c46dd",
+   "f5c01c8b-6887-4734-842d-dde693caa58a",
+   "dp",
+   "DP Officer"
+  ],
+  [
+   "TWIN5.json",
+   "26db3570-c014-40d4-8538-848857bb80cd",
+   "f5c01c8b-6887-4734-842d-dde693caa58a",
+   "dp",
+   "DP Entrance"
+  ],
+  [
+   "TWIN5.json",
+   "2e35c1c1-e257-4195-ae0a-0b94cbd3e374",
+   "f5c01c8b-6887-4734-842d-dde693caa58a",
+   "dp",
+   "DP Green 4"
+  ],
+  [
+   "TWIN5.json",
+   "4165f0fd-4530-473d-88ac-f861a0bee4a0",
+   "f5c01c8b-6887-4734-842d-dde693caa58a",
+   "door",
+   "Bridge Door 2"
+  ],
+  [
+   "TWIN5.json",
+   "563c9200-70f7-455f-833e-037b6805229f",
+   "f5c01c8b-6887-4734-842d-dde693caa58a",
+   "dp",
+   "DP EHTrooper 1"
+  ],
+  [
+   "TWIN5.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "f5c01c8b-6887-4734-842d-dde693caa58a",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "TWIN5.json",
+   "64b4dbf2-4e39-4ce7-a5fe-94eed25c16d2",
+   "f5c01c8b-6887-4734-842d-dde693caa58a",
+   "dp",
+   "DP Green 3"
+  ],
+  [
+   "TWIN5.json",
+   "6dab0c48-22dd-48a8-be4d-5c3242e3bbff",
+   "f5c01c8b-6887-4734-842d-dde693caa58a",
+   "door",
+   "Bridge Door 1"
+  ],
+  [
+   "TWIN5.json",
+   "81ead058-7663-414c-aed5-13a096cc71f9",
+   "f5c01c8b-6887-4734-842d-dde693caa58a",
+   "dp",
+   "DP Probe Droid"
+  ],
+  [
+   "TWIN5.json",
+   "a5e819d7-914b-4d7f-83ca-e226ed21b987",
+   "f5c01c8b-6887-4734-842d-dde693caa58a",
+   "dp",
+   "DP EHTrooper 2"
+  ],
+  [
+   "TWIN5.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "f5c01c8b-6887-4734-842d-dde693caa58a",
+   "crate",
+   "Crate1"
+  ],
+  [
+   "TWIN5.json",
+   "fb96923a-22d2-43d3-b3c1-2632fcaaf6c3",
+   "f5c01c8b-6887-4734-842d-dde693caa58a",
+   "terminal",
+   "Green Terminal"
+  ],
+  [
+   "TWIN6.json",
+   "05247326-52e0-4317-94d3-0461d53c46dd",
+   "4a474607-d9d9-4568-a0ec-2d013df48929",
+   "dp",
+   "DP EOfficer"
+  ],
+  [
+   "TWIN6.json",
+   "0af36048-c2a4-4220-83fd-3325b035c4c0",
+   "4a474607-d9d9-4568-a0ec-2d013df48929",
+   "terminal",
+   "Weapons Console"
+  ],
+  [
+   "TWIN6.json",
+   "138a666c-5fbf-4db1-a23a-50b4acfcb521",
+   "4a474607-d9d9-4568-a0ec-2d013df48929",
+   "door",
+   "War Room Door"
+  ],
+  [
+   "TWIN6.json",
+   "5bdffef2-c7c7-4e16-ab66-dca82b0481fd",
+   "4a474607-d9d9-4568-a0ec-2d013df48929",
+   "dp",
+   "DP Green 2"
+  ],
+  [
+   "TWIN6.json",
+   "5e140aa4-6795-4831-8e55-90f92aaef447",
+   "4a474607-d9d9-4568-a0ec-2d013df48929",
+   "dp",
+   "DP Trooper 2"
+  ],
+  [
+   "TWIN6.json",
+   "601f3989-f1b5-4395-8760-6dc9a82c6bd0",
+   "4a474607-d9d9-4568-a0ec-2d013df48929",
+   "dp",
+   "DP Trooper 2 (Duplicate)"
+  ],
+  [
+   "TWIN6.json",
+   "87c1fda2-b76b-429e-847a-39006a1caafe",
+   "4a474607-d9d9-4568-a0ec-2d013df48929",
+   "terminal",
+   "Hyperdrive Control"
+  ],
+  [
+   "TWIN6.json",
+   "9f0e555a-6c67-4720-bc88-178d6e7f6f04",
+   "4a474607-d9d9-4568-a0ec-2d013df48929",
+   "door",
+   "Surveillance Center Door"
+  ],
+  [
+   "TWIN6.json",
+   "a5e819d7-914b-4d7f-83ca-e226ed21b987",
+   "4a474607-d9d9-4568-a0ec-2d013df48929",
+   "dp",
+   "DP Trooper 1"
+  ],
+  [
+   "TWIN6.json",
+   "c8062d94-a52f-4458-b2cf-3c7b515747e5",
+   "4a474607-d9d9-4568-a0ec-2d013df48929",
+   "dp",
+   "DP Green 1"
+  ],
+  [
+   "TWIN6.json",
+   "dcf1e03e-e328-4f79-8427-e0a0bfc64f82",
+   "4a474607-d9d9-4568-a0ec-2d013df48929",
+   "crate",
+   "Crate1"
+  ]
+ ]
+}

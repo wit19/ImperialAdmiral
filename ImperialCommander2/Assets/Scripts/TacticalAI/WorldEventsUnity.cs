@@ -304,9 +304,11 @@ namespace TacticalAI
                 List<string[]> edges = null;
                 if (table != null && !string.IsNullOrEmpty(missionId))
                 {
-                    var owners = Tac.SectionTrust.DoorOwnersOf(table, missionId);
+                    var owners = Tac.SectionTrust.DoorOwnersOf(table, missionId,
+                        SectionRehomeLive.Map());
                     if (owners != null && owners.Count > 0) opts.DoorOwners = owners;
-                    edges = Tac.SectionTrust.MissionDoorEdges(table, missionId);
+                    edges = Tac.SectionTrust.MissionDoorEdges(table, missionId,
+                        SectionRehomeLive.Map());
                     if (edges != null && edges.Count == 0) edges = null;
                 }
                 var space = Tac.SectionSpace.Project(Feed.Events, null, BuildDeploySeeds(), edges, opts);
@@ -358,7 +360,8 @@ namespace TacticalAI
                 if (_critSectionsCache != null && _critSectionsKey == key)
                     return _critSectionsCache;
                 var l = Tac.SectionTrust.MissionCriticalSections(
-                    TacticalAIAssets.MissionCriticalRoot, MissionIdFromKey(key));
+                    TacticalAIAssets.MissionCriticalRoot, MissionIdFromKey(key),
+                    SectionRehomeLive.Map());
                 _critSectionsCache = l;
                 _critSectionsKey = key;
                 return l;
@@ -382,7 +385,8 @@ namespace TacticalAI
                     Guid own;
                     try { own = me.mapSectionOwner; } catch { continue; }
                     if (own == Guid.Empty) continue;
-                    var s = own.ToString();
+                    // F1: bucket-authored DPs read their mined section.
+                    var s = SectionRehomeLive.Resolve(me.GUID.ToString(), own.ToString());
                     if (!dpSections.Contains(s)) dpSections.Add(s);
                 }
                 if (dpSections.Count == 0) return seeds;   // nothing readable: unseeded
@@ -404,7 +408,8 @@ namespace TacticalAI
                     try
                     {
                         if (me.mapSectionOwner != Guid.Empty)
-                            secOf[me.GUID.ToString()] = me.mapSectionOwner.ToString();
+                            secOf[me.GUID.ToString()] = SectionRehomeLive.Resolve(
+                                me.GUID.ToString(), me.mapSectionOwner.ToString());
                     }
                     catch { }
                 }
@@ -855,7 +860,7 @@ namespace TacticalAI
                                 var dpe = em.GetEntity(gid);
                                 if (dpe != null)
                                 {
-                                    var own = dpe.mapSectionOwner.ToString();
+                                    var own = SectionRehomeLive.Resolve(dpe.GUID.ToString(), dpe.mapSectionOwner.ToString());
                                     if (own != "00000000-0000-0000-0000-000000000000")
                                         spawnPayload["section"] = own;
                                 }
@@ -1058,7 +1063,9 @@ namespace TacticalAI
             // Data-existence law: the section anchor rides ONLY when the
             // entity's OWN mapSectionOwner is set - a fact of the data
             // model (swap-corrected live object), never an estimate.
-            try { if (e.mapSectionOwner != Guid.Empty) p["section"] = e.mapSectionOwner.ToString(); }
+            try { if (e.mapSectionOwner != Guid.Empty)
+                    p["section"] = SectionRehomeLive.Resolve(
+                        e.GUID.ToString(), e.mapSectionOwner.ToString()); }
             catch { }
             if (resync) p["resync"] = true;
             return p;
@@ -1308,7 +1315,8 @@ namespace TacticalAI
                     p["name"] = name;
                     p["entity"] = en.GUID.ToString();
                     if (src.mapSectionOwner != Guid.Empty)
-                        p["section"] = src.mapSectionOwner.ToString();
+                        p["section"] = SectionRehomeLive.Resolve(
+                            src.GUID.ToString(), src.mapSectionOwner.ToString());
                     if (src.entityPosition != null)
                         p["position"] = Num(src.entityPosition.X) + ";" + Num(src.entityPosition.Y);
                     p["health"] = health;
@@ -1705,7 +1713,7 @@ namespace TacticalAI
                             {
                                 if (en.mapSectionOwner != Guid.Empty)
                                 {
-                                    var g = en.mapSectionOwner.ToString();
+                                    var g = SectionRehomeLive.Resolve(en.GUID.ToString(), en.mapSectionOwner.ToString());
                                     if (!zones.Contains(g)) zones.Add(g);
                                 }
                                 break;
@@ -1941,7 +1949,7 @@ namespace TacticalAI
                             if (em == null || !Guid.TryParse(g, out gid)) continue;
                             var fe = em.GetEntity(gid);
                             if (fe == null) continue;             // data-exists
-                            var own = fe.mapSectionOwner.ToString();
+                            var own = SectionRehomeLive.Resolve(fe.GUID.ToString(), fe.mapSectionOwner.ToString());
                             if (own == "00000000-0000-0000-0000-000000000000") continue;
                             Append("HeroDeployed", round, new Dictionary<string, object>
                             {
@@ -2060,7 +2068,7 @@ namespace TacticalAI
                         var dpe = em.GetEntity(gid);
                         if (dpe != null)
                         {
-                            var own = dpe.mapSectionOwner.ToString();
+                            var own = SectionRehomeLive.Resolve(dpe.GUID.ToString(), dpe.mapSectionOwner.ToString());
                             if (own != "00000000-0000-0000-0000-000000000000")
                                 resyncSpawn["section"] = own;
                         }

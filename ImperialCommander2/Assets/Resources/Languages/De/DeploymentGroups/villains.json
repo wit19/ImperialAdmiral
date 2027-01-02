@@ -208,11 +208,11 @@
 		"abilities": [
 			{
 				"name": "Überlegene Feuerkraft",
-				"text": "Benachbarte befreundete DROIDEN und FAHRZEUGE können die Energiefähigkeiten von General Sorin einsetzen."
+				"text": "Benachbarte befreundete DROIDEN und FAHRZEUGE können deine Energiefähigkeiten nutzen."
 			},
 			{
 				"name": "{A} Bombardement",
-				"text": "Wähle eine benachbarte befreundete Figur. Diese Figur darf unterbrechen, um einen Angriff durchzuführen. Der Angriff erhält Detonation 1 {H}."
+				"text": "Wähle eine benachbarte befreundete Figur. Die gewählte Figur darf die Aktivierung unterbrechen, um einen Angriff durchzuführen. Der Angriff erhält Explosion 1 {H}."
 			}]
 	},
 	{

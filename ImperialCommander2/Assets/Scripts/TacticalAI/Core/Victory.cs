@@ -39,8 +39,17 @@ namespace TacticalAI.Core
         /// fairness canon). Mirror of sim/victory.py killable().
         public static bool Killable(Figure attacker, Figure target)
         {
+            // P109 (T. ruling 02.01., F4a zu Ende gedacht): the yardstick is
+            // the card's REAL printed attack value - Dice.AttackValue, the
+            // same surge- and keyword-aware number the ranking rail has
+            // ridden since P108. The old dice-sum mirror of
+            // sim/victory.py killable() stays pinned untouched in
+            // PrintedDamageEvExact (the sim family's historical law); the
+            // gate itself now asks what the printed attack can actually
+            // do, pips included. Second engine: tools/p108_rank_ev_verify.py;
+            // decision pins: law.p109_* in the victory section.
             return IsWounded(target)
-                && PrintedDamageEvExact(attacker) >= target.Card.Health;
+                && Dice.AttackValue(attacker.Card) >= target.Card.Health;
         }
 
         static readonly Regex KwFlatRe = new Regex(@"\+(\d+)\s*\{H\}");

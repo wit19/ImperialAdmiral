@@ -4441,3 +4441,54 @@ WIKI-Satz: "printed damage" ist jetzt definiert als echter gedruckter
 Angriffswert inkl. Surge und Keyword-Zugaben. Harness 48237 ALL PASS
 (48225 + 12), Gates rc=0, Vollkompil APP 300/TESTS 10 rc=0, taboo 12/12;
 beide Stamp-Zeilen v1.0.12-dev.12.
+
+## P109 dev.13 - Toetbarkeit und Boesewicht-Optionen auf demselben Mass (F4a-Halbzeit, 02.02.)
+
+T.-Rueckfrage zur Konzeptkarte (02.01./02.02.): "Was ist in P66 nun noch
+fuer die Ewigkeit... Und: der interne Bedrohungswert, der das kann, soll
+verwendet werden." Auf die Restfrage, welche Verbraucher ausserhalb der
+Rangschaetzung noch die surgefreie Wuerfelsumme lesen, antwortete T.:
+"Ja, beide umstellen." Das sind genau zwei Stellen, beide jetzt auf
+Dice.AttackValue (seit P108 eine Trichter-Funktion ueber die vorhandene
+BuildAttackStats-Rechnung - kein Zweitrechenwerk):
+
+* Victory.Killable (M9-F6 Erledibarkeits-Tor, traenkt die Eliminate-
+  Prioritaet und die sim-geerannten Sieges-Flows): altes Mass war der
+  sim/victory.py-Wuerfelsummen-Mirror; der bleibt als
+  PrintedDamageEvExact- Familie fuer die sim-Geschichte ungeaendert
+  gepinnt, das TOR selbst fragt jetzt, was der gedruckte Angriff wirklich
+  kann (Surge-Pips und Keyword-Zugaben mitgezahlt). Die Pool-Aufer ohne
+  Kartenkontext (OverlordFocus BasisDice, Bridge-Colorpfad) bleiben bei
+  der Wuerfelsumme - in einer Wuerfellane liegen nun einmal nur Wuerfel
+  (data-exists law, disclosed).
+* VillainOptions.Angriffswert (PickForPosition und PickLive): die
+  gedruckten Faehigkeitsoptionen zeigen sich nur streng ueber dem
+  Angriffswert; mit dem echten Wert kann der Angriff eine Option
+  verbergen, die die Wuerfelsumme durchliess.
+
+Kanon: 12 disclosed Flips in villain_options.json. Elf davon bewegen nur
+den attack_value-Account (Vader 14/3->335/54, Kayn 3->34/9, GI 4->175/36,
+Palpatine 10/3->47/12, Blaise 8/3->65/18, Terro 17/6->83/18 je Fall), die
+Wahl bleibt - die Reach-Ueberlegenheits-Klausel und die Utility-Lane sind
+vom Mass unanhaengig und unveraendert. EIN echter Entscheidungsflip:
+live_sorin_s4 - Bombardment (kuratiert Value 2, OrderLike, strenges Tor)
+sitzt 3/2 < 2 <= 41/18: vorher sichtbar, jetzt verdeckt, weil Sorins
+gedruckte '{B}: +1 {H}'-Zeile seinen Angriff ueber die Faehigkeit hebt.
+Pure Tor-Arithmetik, Zweit-Engine-Zeile sorin_bombardment_gate_flip.
+Alt-Kern gegen neue Tabellen: genau diese 12 rot, alle anderen Dateien
+gruen - disclosed, sonst nichts.
+
+Drei neue Gesetz-Pins im victory-Runner (law.p109_*): der Kreuzzug
+(Surge-Karte G+Y+'{B}: +2 {H}' = 11/3 ueberschreitet die 3er-Leiste,
+Dengars gedruckte Lane), der Status-Zwilling (gesunder Held bleibt
+unerreichbar - die Wundstatus-Klausel ist unberuehrt) und der Surge-freie
+Zwilling (identische Wuerfel OEHNE gedruckte Zeile bleiben unter der
+Leiste - die Surge-Zeile allein ist der Beweger). Diese drei Pins
+fingen uebrigends einen Prozessfehler: der erste Umschalt-Skript lief
+nach einem cd-Fehler nie an, der Build war gruen, weil er den alten Code
+baute - die Pins schlugen Rot, bevor die Kanon-Zahlen die Luege
+erzaehlen konnten. Zweit-Engine tools/p108_rank_ev_verify.py wuchs auf
+rows=20 fails=0 (alle sechs Boesewicht-Angriffswerte exakt ueber die
+Lanes der villains.json-Zeilen, Torflip, Killable-Kreuz). Harness 48240
+ALL PASS (48237 + 3 Pins), Gates rc=0, Vollkompil APP 300/TESTS 10 rc=0,
+taboo 12/12; beide Stamp-Zeilen v1.0.12-dev.13.

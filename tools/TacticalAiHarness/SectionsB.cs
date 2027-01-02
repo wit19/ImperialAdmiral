@@ -158,6 +158,45 @@ namespace TacticalAiHarness
                         });
                 Check("victory[" + i + "].woundall", e["woundall"], wr);
             }
+
+            // P109 law (T. ruling 02.01., F4a zu Ende gedacht): the killable
+            // gate rides the card's REAL printed attack value (Dice.
+            // AttackValue - surge and keyword included), not the dice sum.
+            // The surge card prints the same dice and surge lane Dengar's
+            // printed card carries (G+Y, "{B}: +2 {H}"): dice sum 2 < the
+            // bar-3 hero -> the OLD law never kills; AttackValue 11/3 >= 3
+            // -> wounded bar-3 IS killable. Three pins, one per clause:
+            // the cross, the healthy twin (status law untouched), and the
+            // surge-free twin (identical dice without the printed lane
+            // must stay below the bar - the surge line is the ONLY mover).
+            var srgRec = Json.AsDict(Json.Parse(
+                "{\"id\":\"DGSRG\",\"name\":\"Surge Gunner\",\"miniSize\":\"Small1x1\"," +
+                "\"speed\":4,\"health\":3,\"attackType\":\"Melee\"," +
+                "\"attacks\":[\"Green\",\"Yellow\"],\"keywords\":[],\"defense\":[\"Black\"]," +
+                "\"surges\":[\"{B}: +2 {H}\"]}"));
+            var twinRec = Json.AsDict(Json.Parse(
+                "{\"id\":\"DGTWN\",\"name\":\"Dice Twin\",\"miniSize\":\"Small1x1\"," +
+                "\"speed\":4,\"health\":3,\"attackType\":\"Melee\"," +
+                "\"attacks\":[\"Green\",\"Yellow\"],\"keywords\":[],\"defense\":[\"Black\"]," +
+                "\"surges\":[]}"));
+            var heroRec = Json.AsDict(Json.Parse(
+                "{\"id\":\"HERO3\",\"name\":\"Bar Three\",\"miniSize\":\"Small1x1\"," +
+                "\"speed\":5,\"health\":3,\"attackType\":\"Melee\"," +
+                "\"attacks\":[],\"keywords\":[],\"defense\":[]}"));
+            DeploymentCard srgCard; DeploymentCard twinCard; DeploymentCard heroCard;
+            srgCard = DeploymentCard.FromRecord(srgRec);
+            twinCard = DeploymentCard.FromRecord(twinRec);
+            heroCard = DeploymentCard.FromRecord(heroRec);
+            var gunner = new Figure { Id = "SRG", Card = srgCard, Team = "imperial" };
+            var twin = new Figure { Id = "TWN", Card = twinCard, Team = "imperial" };
+            var woundedHero = new Figure { Id = "H3W", Card = heroCard, Team = "rebel", Wounded = true };
+            var healthyHero = new Figure { Id = "H3H", Card = heroCard, Team = "rebel", Wounded = false };
+            Check("law.p109_killable_rides_printed_attack", true,
+                  VictoryHelpers.Killable(gunner, woundedHero));
+            Check("law.p109_status_law_untouched", false,
+                  VictoryHelpers.Killable(gunner, healthyHero));
+            Check("law.p109_surge_lane_is_the_mover", false,
+                  VictoryHelpers.Killable(twin, woundedHero));
         }
 
         // posture_value/target_value items: Fraction -> "p/q", else raw value.

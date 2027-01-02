@@ -765,7 +765,7 @@
    "expect": {
     "active": true,
     "pick": {
-     "attack_value": "14/3",
+     "attack_value": "335/54",
      "distance": -1,
      "los": "unknown",
      "mode": "live",
@@ -805,7 +805,7 @@
    "expect": {
     "active": true,
     "pick": {
-     "attack_value": "3",
+     "attack_value": "34/9",
      "distance": -1,
      "los": "unknown",
      "mode": "live",
@@ -823,21 +823,11 @@
    "expect": {
     "active": true,
     "pick": {
-     "attack_value": "3/2",
+     "attack_value": "41/18",
      "distance": -1,
      "los": "unknown",
      "mode": "live",
-     "option": {
-      "ability_index": 1,
-      "balance_needed": 0,
-      "card": "DG078",
-      "class": "order_like",
-      "dice": null,
-      "key": "dg078_bombardment",
-      "needs_los": false,
-      "reach": 1,
-      "value": "2"
-     }
+     "option": null
     }
    }
   },
@@ -851,7 +841,7 @@
    "expect": {
     "active": true,
     "pick": {
-     "attack_value": "4",
+     "attack_value": "175/36",
      "distance": -1,
      "los": "unknown",
      "mode": "live",
@@ -882,7 +872,7 @@
    "expect": {
     "active": true,
     "pick": {
-     "attack_value": "10/3",
+     "attack_value": "47/12",
      "distance": -1,
      "los": "unknown",
      "mode": "live",
@@ -927,7 +917,7 @@
    "expect": {
     "active": true,
     "pick": {
-     "attack_value": "8/3",
+     "attack_value": "65/18",
      "distance": -1,
      "los": "unknown",
      "mode": "live",
@@ -955,7 +945,7 @@
    "expect": {
     "active": true,
     "pick": {
-     "attack_value": "8/3",
+     "attack_value": "65/18",
      "distance": -1,
      "los": "unknown",
      "mode": "live",
@@ -973,7 +963,7 @@
    "expect": {
     "active": true,
     "pick": {
-     "attack_value": "8/3",
+     "attack_value": "65/18",
      "distance": -1,
      "los": "unknown",
      "mode": "live",
@@ -1019,7 +1009,7 @@
    "expect": {
     "active": true,
     "pick": {
-     "attack_value": "17/6",
+     "attack_value": "83/18",
      "distance": -1,
      "los": "unknown",
      "mode": "live",
@@ -1101,7 +1091,7 @@
    "expect": {
     "active": true,
     "pick": {
-     "attack_value": "14/3",
+     "attack_value": "335/54",
      "distance": 1,
      "los": true,
      "mode": "position",
@@ -1285,7 +1275,7 @@
    "expect": {
     "active": true,
     "pick": {
-     "attack_value": "8/3",
+     "attack_value": "65/18",
      "distance": 2,
      "los": true,
      "mode": "position",
@@ -1337,7 +1327,7 @@
    "expect": {
     "active": true,
     "pick": {
-     "attack_value": "17/6",
+     "attack_value": "83/18",
      "distance": 2,
      "los": true,
      "mode": "position",

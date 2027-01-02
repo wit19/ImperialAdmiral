@@ -111,5 +111,30 @@ pin('wampa_gate_cross', FACT * 4 < field_b and FACT * wmp >= field_b)
 pin('plain_card_bit_identical',
     attack_value(['Blue', 'Green'], [], None) == printed_ev(['Blue', 'Green']))
 
-print('rows=10 fails=' + str(fails))
+# --- P109: the option/killable yardstick on the shipped villain cards
+def cv(cid, n=1):
+    c = cat_by_id[cid]
+    return attack_value([str(a) for a in c['attacks']], c.get('keywords'),
+                        c.get('surges'), n)
+
+vopts = {c['id']: c for c in json.load(io.open(
+    FIX + 'villain_options.json', encoding='utf-8-sig'))['cards']['cards']}
+cat_by_id = dict(cat); cat_by_id.update(vopts)
+pin('vader_surge_attack', cv('DG072') == F(335, 54))
+pin('kayn_surge_attack', cv('DG075') == F(34, 9))
+pin('sorin_surge_attack', cv('DG078') == F(41, 18))
+pin('gi_surge_attack', cv('DG087') == F(175, 36))
+pin('palpatine_surge_attack', cv('DG083') == F(47, 12))
+pin('blaise_surge_attack', cv('DG079') == F(65, 18))
+pin('terro_surge_attack', cv('DG082') == F(83, 18))
+# the one real decision flip (live_sorin_s4): the printed option value 2
+# sat ABOVE the old dice-sum attack (shown) and BELOW the surge-aware
+# attack (hidden). Pure yardstick arithmetic - the strict OrderLike gate,
+# Value 2 from the curated table, 3/2 < 2 <= 41/18.
+pin('sorin_bombardment_gate_flip', F(3, 2) < F(2) and F(2) <= F(41, 18))
+# P109 killable law: the surge card crosses the bar-3 hero; the dice-sum
+# twin and the healthy status twin stay below it (law.p109_* pins).
+pin('killable_cross', F(2) < 3 and F(11, 3) >= 3)
+
+print('rows=20 fails=' + str(fails))
 sys.exit(1 if fails else 0)

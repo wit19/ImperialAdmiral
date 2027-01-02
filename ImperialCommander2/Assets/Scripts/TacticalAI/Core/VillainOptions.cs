@@ -415,7 +415,9 @@ namespace TacticalAI.Core
                                         Distance = -1, HasLos = null, Option = null };
             int dist = FocusResolver.CountSpaces(world.Board, fig.Cells(), target.Cells());
             bool los = world.Los.StaticLos(fig.Cells(), target.Cells());
-            var attack = AttackLegal(card, dist, los) ? Dice.PrintedEv(card) : Rational.Zero;
+            // P109 (T. 02.01.): the option yardstick is the real printed
+            // attack value (surge + keywords), not the surge-free dice sum.
+            var attack = AttackLegal(card, dist, los) ? Dice.AttackValue(card) : Rational.Zero;
             return Evaluate(card, attack, "position", dist, los, ledgerBalance);
         }
 
@@ -424,7 +426,8 @@ namespace TacticalAI.Core
         /// reach-surplus clause. Caller gates with ActiveFor first.
         public static OptionPick PickLive(DeploymentCard card, int? ledgerBalance)
         {
-            return Evaluate(card, Dice.PrintedEv(card), "live", null, null, ledgerBalance);
+            // P109 (T. 02.01.): same yardstick as PickForPosition.
+            return Evaluate(card, Dice.AttackValue(card), "live", null, null, ledgerBalance);
         }
     }
 }

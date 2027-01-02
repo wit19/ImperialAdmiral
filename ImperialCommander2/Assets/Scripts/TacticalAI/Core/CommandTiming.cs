@@ -33,7 +33,7 @@ namespace TacticalAI.Core
     //      figure - the ordered stormtrooper attacks with ITS dice, not
     //      with the whole group's pool - so the ranking key is the card's
     //      PRINTED PER-FIGURE attack EV (P55: unweighed - wounds never
-    //      shrink the payload), never the group sum (WithEv.PrintedEvTotal
+    //      shrink the payload), never the group sum (WithEv.RankEvTotal
     //      would overrate crowds).
     //    engaged (a hero carries a FRESH same-round fact anchor inside the
     //      receiver's zone) -> the supporter acts AFTER the receiver:
@@ -132,7 +132,7 @@ namespace TacticalAI.Core
         }
 
         /// Tiered receiver pick - see FigurePayloadKey for the SINGLE-
-        /// FIGURE yardstick (never the PrintedEvTotal group sum) and the
+        /// FIGURE yardstick (never the RankEvTotal group sum) and the
         /// law header for the ENGAGED-FIRST tiers. Ties keep the LOWER
         /// Index (Python max keeps first).
         ///
@@ -195,7 +195,7 @@ namespace TacticalAI.Core
         /// the ordered stormtrooper attacks with ITS dice, not with the
         /// four-figure group's pool. So the receiver key is the PRINTED
         /// PER-FIGURE attack EV (Dice.PrintedEv of the card - WithEv's
-        /// PrintedEvTotal is the group sum and would overrate crowds),
+        /// RankEvTotal is the group sum and would overrate crowds),
         /// weighed by VitalityFrac (a running-on-fumes group is a bad bet
         /// for the ordered figure). Never multiply by NAlive here.
         static Rational FigurePayloadKey(GroupFacts r, DeploymentCard card)
@@ -205,7 +205,9 @@ namespace TacticalAI.Core
             // of the old "running-on-fumes" weigh - a buff spent on a group
             // that may not survive to act - is lawed separately: the P54
             // chain anchors the supporter BEHIND a Sterbefenster receiver.)
-            return Dice.PrintedEv(card);
+            // F4a (T. 02.01.): same ranking yardstick as WithEv - the
+            // per-FIGURE printed attack value, surge- and keyword-aware.
+            return Dice.AttackValue(card);
         }
 
         /// A hero with a FRESH (this-round) fact anchor inside the zone.

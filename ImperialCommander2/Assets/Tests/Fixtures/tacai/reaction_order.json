@@ -1780,12 +1780,12 @@
         "basis": {
           "miss": "",
           "order": [
-            "OFF",
-            "ATDP"
+            "ATDP",
+            "OFF"
           ]
         },
         "pick": "ATDP",
-        "why": "TACTICAL next r3 -> AT-DP |WS:4000(seq 4)|basis:1| ; vor Offizier |R1:2001(seq 6)|basis:0| — Verwundet und schlagstark: Sprung an die Spitze"
+        "why": "TACTICAL next r3 -> AT-DP |WS:4000(seq 4)|basis:0| ; vor Offizier |R1:2001(seq 6)|basis:1| — Verwundet und schlagstark: Sprung an die Spitze"
       }
     },
     {
@@ -1889,12 +1889,12 @@
         "basis": {
           "miss": "",
           "order": [
-            "OFF",
-            "ATDP"
+            "ATDP",
+            "OFF"
           ]
         },
         "pick": "OFF",
-        "why": "TACTICAL next r3 -> Offizier |R1:2001(seq 6)|basis:0| ; vor AT-DP |R1:2000(seq 4)|basis:1| — Reaktion auf Beschuss durch Diala Passil"
+        "why": "TACTICAL next r3 -> Offizier |R1:2001(seq 6)|basis:1| ; vor AT-DP |R1:2000(seq 4)|basis:0| — Reaktion auf Beschuss durch Diala Passil"
       }
     },
     {
@@ -2108,12 +2108,12 @@
         "basis": {
           "miss": "",
           "order": [
-            "OFF",
-            "ATDP"
+            "ATDP",
+            "OFF"
           ]
         },
         "pick": "ATDP",
-        "why": "TACTICAL next r3 -> AT-DP |WS:4000(seq 4)|basis:1| ; vor Offizier |WS:4001(seq 6)|basis:0| — Verwundet und schlagstark: Sprung an die Spitze"
+        "why": "TACTICAL next r3 -> AT-DP |WS:4000(seq 4)|basis:0| ; vor Offizier |WS:4001(seq 6)|basis:1| — Verwundet und schlagstark: Sprung an die Spitze"
       }
     },
     {
@@ -2586,6 +2586,183 @@
             "HD1"
           ],
           "miss": ""
+        }
+      }
+    },
+    {
+      "name": "p108_surge_liftet_verwundeten_sprung",
+      "_comment": "F4a (T. 02.01.): the same wounded-card jump gate, printed surge line included. The gunner's printed dice (G+Y) alone give EV 2 - 5/2 x 2 = 5 < 13/2, NO jump under the old surge-free yardstick; its printed surge line '{B}: +2 {H}' is exact EV 11/3 (pip law) and 5/2 x 11/3 = 55/6 >= 13/2 - it jumps. Field max is the healthy 3-figure Guard (13/6 x 3 = 13/2). This is the Dengar case of playtest 02.01. r9, pinned on printed data.",
+      "round": 3,
+      "skill": 4,
+      "seed": 4711,
+      "posture": "eliminate",
+      "counter": null,
+      "cards_add": {
+        "cards": [
+          {
+            "id": "DGSRG",
+            "name": "Surge Gunner",
+            "miniSize": "Small1x1",
+            "speed": 4,
+            "health": 2,
+            "attackType": "Melee",
+            "attacks": [
+              "Green",
+              "Yellow"
+            ],
+            "keywords": [],
+            "isElite": false,
+            "defense": [
+              "Black"
+            ],
+            "surges": [
+              "{B}: Recover 1 {H}",
+              "{B}: +2 {H}"
+            ],
+            "cost": 3,
+            "characterType": "Imperial"
+          }
+        ]
+      },
+      "events": [
+        {
+          "kind": "MissionStart",
+          "round": 1,
+          "payload": {
+            "objective": "Defeat the rebels.",
+            "priorityTarget": "Rebel",
+            "roundLimit": -1,
+            "mission": "p108",
+            "missionType": "Story"
+          }
+        },
+        {
+          "kind": "Spawn",
+          "round": 1,
+          "payload": {
+            "group": "SRG",
+            "size": 1,
+            "name": "Gunner"
+          }
+        },
+        {
+          "kind": "Spawn",
+          "round": 1,
+          "payload": {
+            "group": "HEAVY",
+            "size": 3,
+            "name": "Field"
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "SRG",
+          "card": "DGSRG",
+          "index": 0,
+          "name": "Gunner",
+          "pattern": "aggressive",
+          "n_alive": 1,
+          "vitality": "1/2"
+        },
+        {
+          "id": "HEAVY",
+          "card": "DG001",
+          "index": 1,
+          "name": "Field",
+          "pattern": "aggressive",
+          "n_alive": 3,
+          "vitality": "1"
+        }
+      ],
+      "pending": [
+        "HEAVY",
+        "SRG"
+      ],
+      "expect": {
+        "pick": "SRG",
+        "why": "TACTICAL next r3 -> Gunner |WS:4000|basis:1| ; vor Field |Basis:0|basis:0| — Verwundet und schlagstark: Sprung an die Spitze",
+        "basis": {
+          "miss": "",
+          "order": [
+            "HEAVY",
+            "SRG"
+          ]
+        }
+      }
+    },
+    {
+      "name": "p108_flachzugabe_ueberschreitet_grenze",
+      "_comment": "F4a keyword half pinned as an ISOLATED law (T. 02.01.: keywords are printed values too): the Wampa's printed keyword lane carries '+1 {H}' - a flat damage addition. Old yardstick: EV 4, gate 5/2 x 4 = 10 < 65/6 -> no jump. New: EV 5 (dice 4 + flat 1), 5/2 x 5 = 25/2 >= 65/6 -> jump. Field is five healthy Guards (13/6 x 5 = 65/6). Nothing but the keyword line moved this ruling.",
+      "round": 3,
+      "skill": 4,
+      "seed": 4711,
+      "posture": "eliminate",
+      "counter": null,
+      "events": [
+        {
+          "kind": "MissionStart",
+          "round": 1,
+          "payload": {
+            "objective": "Defeat the rebels.",
+            "priorityTarget": "Rebel",
+            "roundLimit": -1,
+            "mission": "p108",
+            "missionType": "Story"
+          }
+        },
+        {
+          "kind": "Spawn",
+          "round": 1,
+          "payload": {
+            "group": "WMP",
+            "size": 1,
+            "name": "Gunner"
+          }
+        },
+        {
+          "kind": "Spawn",
+          "round": 1,
+          "payload": {
+            "group": "FLD",
+            "size": 5,
+            "name": "Field"
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "WMP",
+          "card": "DG028",
+          "index": 0,
+          "name": "Wampa",
+          "pattern": "aggressive",
+          "n_alive": 1,
+          "vitality": "1/2"
+        },
+        {
+          "id": "FLD",
+          "card": "DG001",
+          "index": 1,
+          "name": "Field",
+          "pattern": "aggressive",
+          "n_alive": 5,
+          "vitality": "1"
+        }
+      ],
+      "pending": [
+        "FLD",
+        "WMP"
+      ],
+      "expect": {
+        "pick": "WMP",
+        "why": "TACTICAL next r3 -> Wampa |WS:4000|basis:1| ; vor Field |Basis:0|basis:0| — Verwundet und schlagstark: Sprung an die Spitze",
+        "basis": {
+          "miss": "",
+          "order": [
+            "FLD",
+            "WMP"
+          ]
         }
       }
     }

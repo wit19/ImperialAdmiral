@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+# p108_rank_ev_verify.py - SECOND ENGINE (word-for-word port) of the F4a
+# ranking yardstick (T. ruling 02.01.: "Surge und Keyword beachten - das
+# SIND gedruckte Werte", generally fixed). C# truth: Dice.AttackValue =
+# BuildAttackStats(attacks, keywords, ranged, surgeLines).AttackEv +
+# FlatDamage - i.e. printed dice + keyword bonus dice + keyword flat
+# addition + the EXACT expected surge spend over the printed pip
+# distribution (greedy one-damage-then-one-accuracy, language-neutral
+# lanes). Feeds OrderPlanner.WithEv (every ranking/gate consumer) and
+# CommandTiming.FigurePayloadKey. The scratch two-tree probe measured the
+# live flip (AT-DP basis eff 2.80 -> 3.87 against the fit-corrected 3.00);
+# this port pins the arithmetic, the fixture pins the decisions.
+import io, json, re, sys
+from fractions import Fraction as F
+from collections import defaultdict
+
+fails = 0
+
+
+def pin(name, ok):
+    global fails
+    print(('PASS ' if ok else 'FAIL ') + name)
+    fails += 0 if ok else 1
+
+
+FACES = {  # [dmg, surge, acc] - Dice.AttackDieFaces, Grey == Blue proxy
+ 'Red':    [(0,0,0),(2,0,0),(2,0,0),(2,1,0),(3,0,0),(3,0,0)],
+ 'Green':  [(1,1,2),(1,1,2),(2,0,1),(2,0,2),(2,0,2),(0,1,1)],
+ 'Blue':   [(2,0,2),(2,0,2),(1,1,3),(0,1,2),(0,0,4),(0,0,6)],
+ 'Yellow': [(2,0,0),(1,1,1),(1,2,1),(0,1,2),(0,1,1),(0,0,0)],
+ 'Grey':   [(2,0,2),(2,0,2),(1,1,3),(0,1,2),(0,0,4),(0,0,6)],
+}
+KW_DMG = re.compile(r'\+(\d+)\s*\{H\}')
+KW_DIE = re.compile(r'\+(\d+)\s*\{(G|R|B|Y)\}')
+SU_DMG = re.compile(r'\{B\}:.*?\+(\d+)\s*\{H\}')
+SHORT = {'G':'Green','R':'Red','B':'Blue','Y':'Yellow'}
+
+
+def printed_ev(colors):
+    """The OLD yardstick: raw dice-sum only."""
+    return sum((F(sum(f[0] for f in FACES[c]), 6) for c in colors), F(0))
+
+
+def attack_value(colors, keywords, surge_lines, n_alive=1):
+    """The NEW yardstick (Dice.AttackValue)."""
+    cols = list(colors)
+    flat = 0
+    for kw in keywords or []:
+        m = KW_DMG.search(kw)
+        if m: flat += int(m.group(1))
+        m = KW_DIE.search(kw)
+        if m: cols += [SHORT[m.group(2)]] * int(m.group(1))
+    dmg = sum((F(sum(f[0] for f in FACES[c]), 6) for c in cols), F(0))
+    sd = 0
+    for s in surge_lines or []:
+        m = SU_DMG.search(s)
+        if m: sd = max(sd, int(m.group(1)))
+    dist = {0: F(1)}
+    for c in cols:
+        per = defaultdict(F)
+        for f in FACES[c]: per[f[1]] += F(1, 6)
+        nxt = defaultdict(F)
+        for a, pa in dist.items():
+            for b, pb in per.items(): nxt[a+b] += pa*pb
+        dist = dict(nxt)
+    s_ev = sum((p for k, p in dist.items() if k >= 1), F(0)) * sd
+    return (dmg + flat + s_ev) * n_alive
+
+
+FIX = 'ImperialCommander2/Assets/Tests/Fixtures/tacai/'
+cat = {c['id']: c for c in json.load(io.open(FIX + 'units_core.json', encoding='utf-8-sig'))['cards']}
+
+
+def lane(x): return [str(a) for a in (x or [])]
+
+# --- the shipped cards that move (probe census: exactly 3 in units_core)
+dg46, dg28, dg45 = cat['DG046'], cat['DG028'], cat['DG045']
+pin('atdp_keyword_die',
+    attack_value(lane(dg46['attacks']), dg46['keywords'], dg46.get('surges')) == F(29, 6))
+pin('atdp_old_was_dice_sum', printed_ev(lane(dg46['attacks'])) == F(7, 2))
+pin('wampa_flat_keyword',
+    attack_value(lane(dg28['attacks']), dg28['keywords'], dg28.get('surges')) == F(5))
+pin('rancor_bonus_die',
+    attack_value(lane(dg45['attacks']), dg45['keywords'], dg45.get('surges')) == F(6))
+dg21 = cat['DG021']
+pin('tusken_unchanged',
+    attack_value(lane(dg21['attacks']), dg21['keywords'], dg21.get('surges'))
+    == printed_ev(lane(dg21['attacks'])) == F(10, 3))
+
+# --- the p54 basis flip, exact arithmetic (probe-verified both trees)
+FIT = {'support': F(9, 10), 'blocker': F(4, 5)}          # eliminate row
+old_atdp = printed_ev(lane(dg46['attacks'])) * FIT['blocker']
+new_atdp = F(29, 6) * FIT['blocker']
+off = F(10, 3) * FIT['support']
+pin('basis_flip_is_arithmetic', old_atdp < off and new_atdp > off and old_atdp == F(14, 5) and new_atdp == F(58, 15) and off == F(3))
+
+# --- new vector A: the printed surge line crosses the P59 gate
+srg_old = F(2)          # Green+Yellow dice sum
+srg_new = attack_value(['Green', 'Yellow'], [], ['{B}: Recover 1 {H}', '{B}: +2 {H}'])
+field_a = F(13, 6) * 3  # three healthy Stormtroopers = 13/2
+FACT = F(5, 2)          # WoundedStrikeFactor (F4b)
+pin('surge_card_new_ev_exact', srg_new == F(11, 3))
+pin('surge_jump_is_new_only', FACT * srg_old < field_a and FACT * srg_new >= field_a)
+
+# --- new vector B: ONLY the keyword flat addition crosses the gate
+wmp = attack_value(['Red', 'Red'], ['+1 {H}', 'Habitat: Snow'], None)
+field_b = F(13, 6) * 5
+pin('wampa_gate_cross', FACT * 4 < field_b and FACT * wmp >= field_b)
+
+# --- unknown-clock discipline: no keywords/surges => old value unchanged
+pin('plain_card_bit_identical',
+    attack_value(['Blue', 'Green'], [], None) == printed_ev(['Blue', 'Green']))
+
+print('rows=10 fails=' + str(fails))
+sys.exit(1 if fails else 0)

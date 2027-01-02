@@ -272,7 +272,7 @@ namespace TacticalAI.Core
                     SectionName = secName,
                     Round = wf.Round,
                     ThreatKnown = have,
-                    Threat = have ? OrderPlanner.WithEv(gf, card).PrintedEvTotal : Rational.Zero,
+                    Threat = have ? OrderPlanner.WithEv(gf, card).RankEvTotal : Rational.Zero,
                     Reason = secName != null
                         ? "Wachzone: " + wf.Hero + " im Bereich des Missionsobjekts in " + secName +
                           " (Runde " + wf.Round + ")"

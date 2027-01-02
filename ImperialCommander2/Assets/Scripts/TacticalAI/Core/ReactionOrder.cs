@@ -559,7 +559,7 @@ namespace TacticalAI.Core
                 if (c.Fact.CardId != null) catalog.TryGetValue(c.Fact.CardId, out card);
                 if (card == null) continue;
                 c.EvKnown = true;
-                c.Ev = OrderPlanner.WithEv(c.Fact, card).PrintedEvTotal;
+                c.Ev = OrderPlanner.WithEv(c.Fact, card).RankEvTotal;
                 if (c.Ev > p54FieldMaxEv) p54FieldMaxEv = c.Ev;
             }
             foreach (var c in cands)

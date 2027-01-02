@@ -45,6 +45,18 @@ public class DeploymentCard : IEquatable<DeploymentCard>
 	// null = no EN history (imported cards, pre-cache saves) -> consumers
 	// fall back to `traits`, which is the pre-fix behavior.
 	public string[] traitsEn;
+	// P108 F4a (T. 02.01.): the SHIPPED surges lane, cached by the FIRST
+	// SetCardTranslations pass before the localized overwrite erases it
+	// (the data truth: Languages/<lang>/DeploymentGroups/*.json carry
+	// surges EMPTY, so the wipe at DataStore.SetCardTranslations takes
+	// every printed surge line - DG071's "{B}: +2 {H}" - out of the live
+	// card). Machine-token consumers (the TacticalAI card catalog,
+	// ToRecord) read this lane; the display lane `surges` stays exactly
+	// what the game renders today. null = no EN history (imported cards,
+	// pre-cache saves) -> consumers fall back to `surges`, the pre-fix
+	// behavior. Same pattern as traitsEn (M14b-C1).
+	//[JsonIgnore]
+	public string[] surgesRaw;
 	//[JsonIgnore]
 	public string[] surges;
 	//[JsonIgnore]

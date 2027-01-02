@@ -215,7 +215,7 @@ using DeploymentCard = TacticalAI.Core.DeploymentCard;
             var ws = ContestGroups().Select(g => OrderPlanner.WithEv(g, catalog[g.CardId])).ToList();
             // LINQ OrderBy is stable (mirrors Python sorted / planner SortStable)
             return ws.OrderByDescending(w => OrderPlanner.Efficiency(w, posture, ring, "Z1"))
-                     .ThenByDescending(w => w.PrintedEvTotal)
+                     .ThenByDescending(w => w.RankEvTotal)
                      .ThenBy(w => w.Facts.Index)
                      .Select(w => w.Facts.GroupId).ToList();
         }

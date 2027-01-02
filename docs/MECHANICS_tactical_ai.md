@@ -4371,3 +4371,73 @@ Separation, Null-Uhr, HELD unveraendert, Supersede, r9-Schmerz-Replay mit
 r8-drin/r7-draussen-Eligibility). Harness 48225 ALL PASS (48215 zahlgleich
 + 10), alle Gates rc=0, Vollkompil APP 300/TESTS 10 rc=0, taboo 12/12;
 beide Stamp-Zeilen v1.0.12-dev.11.
+
+## P108 dev.12 - Rangier-Skala aus dem echten gedruckten Angriff (F4a, 02.01.)
+
+T.-Ruling (02.01., GO zum Recherche-Hop): "Ja Surge und Keyword beachten.
+Das SIND DOCH AUCH GEDRUCKTE WERTE!!!! Generell und allgemein fixen."
+Die Rang-/Gate-/Basis-Skala wechselt von Dice.PrintedEv (reine
+Wuerfelsumme, surge-frei, keyword-frei) auf Dice.AttackValue: den RAW-Wert
+derselben BuildAttackStats-Rechnung, die die Angriffs-Oekonomie schon immer
+kennt - gedruckte Wuerfel + Keyword-Zusatzwuerfel (+1 {G}) + Keyword-
+Flachzugabe (+1 {H}) + der EXAKT erwartete Surge-Verbrauch ueber die
+gedruckte Pip-Verteilung (greedy: erst ein Schaden-, dann ein Ziel-
+faehigkeit). Bewusst RAW ohne Paarung/Block/Distanz - PrintedEv war auch
+raw; geaendert hat sich nur, WAS ein Angriff Zaehlt, nicht welche Ebene
+ihn liest. Text-Faehigkeiten (Verachtung-Freiwuerfel, Bergungs-Ausruestung)
+bleiben draussen - ihre Gewichtungstabelle ist die regelte Folgekarte.
+
+Umschaltung an der einen Trichter-Stelle, damit es wirklich "generell"
+ist: OrderPlanner.WithEv fuellt die neue Skala in RankEvTotal (vormals
+PrintedEvTotal - ehrlicher Name, Compiler-gepruefter Rein-Namen-Flip, an
+allen Konsumenten inkl. OverlordFairnessTests), und CommandTiming.
+FigurePayloadKey (Befehsladung pro Figur) zieht mit. Damit reiten
+fieldMax, Prioritaets-Eff, Tie-Break, Sterbefenster (P54), P59-Sprungtor,
+Wachzone-Drohung und Kettenpflicht-Payload alle auf einer Skala.
+NICHT umgeschaltet (disclosed, Angriffsoekonomie-Seite, wie im Konzept
+vorgesehen): VillainOptions.Angriffswert und Victory.PrintedDamageEv -
+deren Goldvektoren bleiben zahlgleich und pinnen die alte Haelfte.
+
+Gleich mit gefixt (toter-Daten-Falle, Klasse ignored-lane): Die Live-
+Karten hatten ueberhaupt keine Surge-Zeilen mehr - DataStore.
+SetCardTranslations ueberschreibt die surges-Lane WERTFREI mit dem
+Sprachoverlay, und die Sprachoverlay-Lane ist in ALLEN 11 Sprachen leer
+(gemessen: 0 nicht-leere surges-Karten in En und De; die rohe CardData
+traegt sie sehr wohl, 19/20 Schurken-Karten). Ohne Gegenmassnahme waere
+das neue Gesetz live dekorativ geblieben. Muster treu kopiert: surgesRaw
+cacht die rohe EN-Lane vor dem Ueberschreiben (??= wie traitsEn M14b-C1,
+Restore-Passes ueberschreiben den Cache nie zurueck); ToRecord liest erst
+die rohe Lane, die Anzeige-Lane `surges` bleibt bit-identisch (kein
+Popup-Rendert sich anders). Null-Law: Karten ohne Uebersetzungsdurchlauf
+fallen auf `surges` zurueck.
+
+Kanon: Census VOR dem Umbau - in units_core bewegen sich exakt drei Karten
+(DG028 Wampa Flachzugabe 4->5, DG045 Rancor +1-G-Wuerfel 14/3->6, DG046
+AT-DP +1-G-Wuerfel 7/2->29/6), alle anderen bit-identisch. Getroffene
+Kanon-Zeilen: genau die 6 p54-Zeilen der DG046/DG021-Konstellation
+(dying_lift, healthy_twin, both_dying: why + basis). Gegenbeweis beider
+Baeume mit scratch-Probe auf exakt diesen Fakten: alt AT-DP-Eff 2.80 <
+Offizier 3.00 (Kanon wie bisher), neu 58/15 = 3.87 > 3.00 - der Flip ist
+pure Arithmetik des gedruckten Keyword-Wuerfels, kein Nebenbefund. Alt-
+Engine gegen die neuen Fixtures: reaction_order rot, alle anderen Dateien
+gruen - disclosed, sonst nichts. Die
+expects record-erkoren + pro Fall
+handgeprueft.
+
+Zwei neue Vektoren pinnen das Gesetz an den beiden Getrieben:
+p108_surge_liftet_verwundeten_sprung (gedruckte Surge-Zeile "{B}: +2 {H}"
+hebt den verletzten Schuetzen von EV 2 auf exakt 11/3 - 5/2x2 = 5 < 13/2
+kein Sprung nach altem Mass, 5/2x11/3 = 55/6 >= 13/2 Sprung; das ist
+Dengars r9-Fall, gepinnt an gedruckten Daten, nicht an Dengar-Namen) und
+p108_flachzugabe_ueberschreitet_grenze (nur das Keyword "+1 {H}" schiebt
+den Wampa von 4 auf 5 und ueber die Tor-Linie 65/6; sonst rien). Runner-
+Seam dafuer: optionales cards_add im Fall-Dokument (Muster
+keyword_rules.json), registriert NUR in die Fall-Katalog-Kopie -
+units_core bleibt unangetastet, die Alt-Engine-Counter-Proof-Regel (runner
+ignoret den neuen Key) ist erfuellt. Zweit-Engine tools/p108_rank_ev_verify.py
+rows=10 fails=0 (alle drei Census-Karten exakt, Flip-Arithmetik, beide
+Tor-Kreuzungen beide Seiten, unveraenderte Karte bit-identisch).
+WIKI-Satz: "printed damage" ist jetzt definiert als echter gedruckter
+Angriffswert inkl. Surge und Keyword-Zugaben. Harness 48237 ALL PASS
+(48225 + 12), Gates rc=0, Vollkompil APP 300/TESTS 10 rc=0, taboo 12/12;
+beide Stamp-Zeilen v1.0.12-dev.12.

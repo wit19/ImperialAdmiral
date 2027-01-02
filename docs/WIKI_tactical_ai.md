@@ -1375,7 +1375,10 @@ Three guard rails keep the jump honest, because not every wounded figure
 deserves the front. A group at full vitality has no reason to abandon its
 post. Strength is required: a light squad whose printed damage stays below
 the field's top half does not interrupt a watchful guard for a scratch -
-"they have to be strong wounded groups". And officers never jump: their
+"they have to be strong wounded groups" (and "printed damage" here is the
+card's real printed attack value - surge faces the card can spend and
+keyword additions like "+1 damage" or "+1 die" all count, January 2,
+because they are printed on the card too). And officers never jump: their
 printed support role keeps them out of this law entirely - the weakest group
 on the board has no perishable damage worth the front of the queue. A dying
 supporter still rises inside its own class under the November law; the leap

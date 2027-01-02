@@ -6889,9 +6889,15 @@ namespace TacticalAI
             // Durchschlagen 1" must feed SurgeAcc - replace just the
             // accuracy phrase, keep the rest of the line (SurgeDmg's
             // "+N {H}" half is language-neutral, measured).
-            var surgeLane = new List<string>(cd.surges ?? new string[0]);
-            if (cd.surges != null)
-                foreach (var s in cd.surges)
+            // P108 F4a: read the SHIPPED surges lane (surgesRaw, cached
+            // before the language wipe) - the localized lane is empty in
+            // every shipped overlay, so the printed surge lines only
+            // reach the catalog through the raw capture. Fall back to
+            // `surges` for cards that never went through translation.
+            var surgeSrc = cd.surgesRaw ?? cd.surges;
+            var surgeLane = new List<string>(surgeSrc ?? new string[0]);
+            if (surgeSrc != null)
+                foreach (var s in surgeSrc)
                 {
                     if (s == null || s.IndexOf("Accuracy", StringComparison.OrdinalIgnoreCase) >= 0) continue;
                     if (!AccPhraseRx.IsMatch(s)) continue;

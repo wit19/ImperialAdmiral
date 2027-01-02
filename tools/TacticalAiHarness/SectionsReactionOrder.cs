@@ -36,6 +36,19 @@ namespace TacticalAiHarness
                 string counter = c.ContainsKey("counter") && !(c["counter"] is null)
                     ? Json.AsStr(c["counter"]) : null;
 
+                // P108 F4a: optional per-case cards_add rows (same doc shape
+                // as keyword_rules.json's "cards") register ONLY into this
+                // case's catalog copy - the shared units_core catalog stays
+                // byte-identical for every other vector (the "units_core
+                // stays untouched" convention, honored, not broken).
+                var caseCatalog = catalog;
+                if (c.ContainsKey("cards_add"))
+                {
+                    caseCatalog = new Dictionary<string, DeploymentCard>(catalog, StringComparer.Ordinal);
+                    foreach (var kv in DeploymentCard.LoadCatalog(Json.AsDict(c["cards_add"])))
+                        caseCatalog[kv.Key] = kv.Value;
+                }
+
                 // THE REAL feed path: Append validates kind + payload fail-loud.
                 var feed = new WorldEventFeed("vector|" + name);
                 AppendFeedEvents(feed, c["events"]);
@@ -71,7 +84,7 @@ namespace TacticalAiHarness
                             }
                         var viewW = WorldEventVector.Project(feed.Events, "vector|" + name, feed.Hash());
                         var selW = factsNow.Where(f => pend.Contains(f.GroupId)).ToList();
-                        var pickW = ReactionOrder.SelectNext(round, pend, selW, catalog,
+                        var pickW = ReactionOrder.SelectNext(round, pend, selW, caseCatalog,
                             posture, skill, seed, viewW, counter, out lastWhy);
                         if (!pend.Contains(pickW))
                         { Fail(name + ".walk.step" + step, "pick outside pending: " + pickW); break; }
@@ -97,7 +110,7 @@ namespace TacticalAiHarness
                     var got = new Dictionary<string, object>
                     {
                         { "pick", picks.Count > 0 ? picks[0] : "" },
-                        { "basis", BasisDict(round, facts, catalog, posture, skill, seed, counter) },
+                        { "basis", BasisDict(round, facts, caseCatalog, posture, skill, seed, counter) },
                         { "walk", picks },
                     };
                     if (Record)
@@ -125,13 +138,13 @@ namespace TacticalAiHarness
                 var view = WorldEventVector.Project(feed.Events, "vector|" + name, feed.Hash());
                 var prof = SkillProfile.For("S" + skill);
                 string why1, why2;
-                var pick1 = ReactionOrder.SelectNext(round, pending, facts, catalog,
+                var pick1 = ReactionOrder.SelectNext(round, pending, facts, caseCatalog,
                     posture, skill, seed, view, counter, out why1);
                 // Determinism law (concept 2.4): same pending set, same seed,
                 // same event stream -> identical pick AND identical account
                 // line. Checked on EVERY case (the project view rebuilds
                 // bit-identical, so does the pick).
-                var pick2 = ReactionOrder.SelectNext(round, pending, facts, catalog,
+                var pick2 = ReactionOrder.SelectNext(round, pending, facts, caseCatalog,
                     posture, skill, seed,
                     WorldEventVector.Project(feed.Events, "vector|" + name, feed.Hash()),
                     counter, out why2);
@@ -143,7 +156,7 @@ namespace TacticalAiHarness
                 {
                     { "pick", pick1 },
                     { "why", why1 },
-                    { "basis", BasisDict(round, facts, catalog, posture, skill, seed, counter) },
+                    { "basis", BasisDict(round, facts, caseCatalog, posture, skill, seed, counter) },
                 };
 
                 // pattern_stability: the basis is the EnsureRound PlanRound

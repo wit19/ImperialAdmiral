@@ -241,12 +241,12 @@ namespace TacticalAI.Core
     public sealed class GroupFactsWithEv
     {
         public readonly GroupFacts Facts;
-        public readonly Rational PrintedEvTotal;
+        public readonly Rational RankEvTotal;
 
         public GroupFactsWithEv(GroupFacts facts, Rational printedEvTotal)
         {
             Facts = facts;
-            PrintedEvTotal = printedEvTotal;
+            RankEvTotal = printedEvTotal;
         }
     }
 
@@ -298,9 +298,16 @@ namespace TacticalAI.Core
         public static GroupFactsWithEv WithEv(GroupFacts facts, DeploymentCard card,
                                              Rational attackEvBonus = default)
         {
-            var ev = Dice.PrintedEv(card);
-            // M12d: the printed-strength hook adds to the SAME printed-EV
-            // yardstick the ORD decks calibrate with (no new scale).
+            // F4a (T. ruling 02.01.): the ranking yardstick is the card's
+            // REAL printed attack value (Dice.AttackValue - printed dice +
+            // keyword additions + expected surge spend), NOT the surge-free
+            // dice total. Same scale family as before (raw per-figure EV x
+            // NAlive); every consumer below (fieldMax, priority eff, tie-
+            // break, Sterbefenster, P59 jump gate, Wachzone threat) rides
+            // this one funnel - one yardstick, one switch, no drift.
+            var ev = Dice.AttackValue(card);
+            // M12d: the printed-strength hook adds to the SAME yardstick
+            // the ORD decks calibrate with (no new scale).
             if (attackEvBonus.Num != 0) ev += attackEvBonus;
             return new GroupFactsWithEv(facts, ev * facts.NAlive);
         }
@@ -350,7 +357,7 @@ namespace TacticalAI.Core
         {
             var max = Rational.Zero;
             foreach (var w in ws)
-                if (w.PrintedEvTotal > max) max = w.PrintedEvTotal;
+                if (w.RankEvTotal > max) max = w.RankEvTotal;
             return max;
         }
 
@@ -379,7 +386,7 @@ namespace TacticalAI.Core
             // (1/2 + 1/2 x VitalityFrac, 3.3.3 Nr.2b) delayed a group's own
             // turn while its dice pool stayed whole - the "watch the heavy
             // die waiting" law it imitated does not exist in the rules.
-            var eff = w.PrintedEvTotal * fit;
+            var eff = w.RankEvTotal * fit;
             if (ringZones != null && ringZones.Count > 0 &&
                 f.Zone != null && ringZones.Contains(f.Zone))
             {
@@ -408,7 +415,7 @@ namespace TacticalAI.Core
             // tempo law: heavies first when they are not waiting on a blocker;
             // swarms follow the heavy shots (they clear doors/positions)
             if (f.IsHeavy)
-                eff = eff + (w.PrintedEvTotal + Rational.One) * new Rational(2, 5);
+                eff = eff + (w.RankEvTotal + Rational.One) * new Rational(2, 5);
             if (f.IsSwarm)
                 eff = eff - eff * new Rational(1, 8);
             return eff;
@@ -543,7 +550,7 @@ namespace TacticalAI.Core
                 {
                     int c = CompareDescending(effs[a.Facts.GroupId], effs[b.Facts.GroupId]);
                     if (c != 0) return c;
-                    c = CompareDescending(a.PrintedEvTotal, b.PrintedEvTotal);
+                    c = CompareDescending(a.RankEvTotal, b.RankEvTotal);
                     if (c != 0) return c;
                     return a.Facts.Index.CompareTo(b.Facts.Index);
                 });
@@ -817,7 +824,7 @@ namespace TacticalAI.Core
             var maxEv = FieldMaxEv(order);
             GroupFactsWithEv dyingReceiver = null;
             foreach (var r in receivers)
-                if (DyingWindow(r.Facts, r.PrintedEvTotal, maxEv)) { dyingReceiver = r; break; }
+                if (DyingWindow(r.Facts, r.RankEvTotal, maxEv)) { dyingReceiver = r; break; }
             foreach (var w in Filter(order, x => x.Facts.Pattern == "support" &&
                                                  !x.Facts.MovementBuffOnly))
             {
@@ -856,7 +863,7 @@ namespace TacticalAI.Core
                     // P54 on the named-receiver branch: the Befehlszeitpunkt
                     // decision says "before", but the named receiver is the
                     // one dying -> the window outranks the timing wish.
-                    if (DyingWindow(rec.Facts, rec.PrintedEvTotal, maxEv))
+                    if (DyingWindow(rec.Facts, rec.RankEvTotal, maxEv))
                     {
                         if (IdentityIndexOf(order, w) < IdentityIndexOf(order, rec))
                             MoveAfter(order, w, rec, tags, why,
@@ -968,7 +975,7 @@ namespace TacticalAI.Core
                     // scale firepower - here they only order WHO GOES FIRST).
                     int c = x.Facts.VitalityFrac.CompareTo(y.Facts.VitalityFrac);
                     if (c != 0) return c;
-                    c = CompareDescending(x.PrintedEvTotal, y.PrintedEvTotal);
+                    c = CompareDescending(x.RankEvTotal, y.RankEvTotal);
                     if (c != 0) return c;
                     return x.Facts.Index.CompareTo(y.Facts.Index);
                 });
@@ -990,7 +997,7 @@ namespace TacticalAI.Core
                 {
                     SortStable(l, (x, y) =>
                     {
-                        int c = CompareDescending(x.PrintedEvTotal, y.PrintedEvTotal);
+                        int c = CompareDescending(x.RankEvTotal, y.RankEvTotal);
                         if (c != 0) return c;
                         return x.Facts.Index.CompareTo(y.Facts.Index);
                     });

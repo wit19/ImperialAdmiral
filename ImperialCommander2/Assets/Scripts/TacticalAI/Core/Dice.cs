@@ -235,6 +235,24 @@ namespace TacticalAI.Core
             return dist;
         }
 
+        /// F4a (T. ruling 02.01., CONCEPT_wachzone_sections_dengar F4'):
+        /// the RANKING yardstick - the card's real printed attack value.
+        /// Surge- and keyword-aware, built by the SAME BuildAttackStats
+        /// the attack economy uses: printed dice, keyword bonus dice,
+        /// keyword flat damage, and the exact expected surge spend over
+        /// the printed pip distribution. Deliberately RAW (no pairing,
+        /// no blocks, no distance) - PrintedEv was raw too; what changed
+        /// is WHAT an attack counts, not which layer reads it. Text-level
+        /// abilities (free surge grants, recovery gear) stay out of this
+        /// number (their weighting table is the ruled follow-up card).
+        public static Rational AttackValue(DeploymentCard card)
+        {
+            var s = BuildAttackStats(card.Attacks, card.Keywords,
+                string.Equals(card.AttackType, "Ranged", StringComparison.Ordinal),
+                card.SurgeLines);
+            return s.AttackEv + s.FlatDamage;
+        }
+
         public static Rational PrintedEv(DeploymentCard card)
         {
             // Port of order_plan.printed_ev: exact expected damage of the

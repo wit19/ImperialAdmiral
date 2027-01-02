@@ -417,7 +417,10 @@ namespace TacticalAI.Core
             bool los = world.Los.StaticLos(fig.Cells(), target.Cells());
             // P109 (T. 02.01.): the option yardstick is the real printed
             // attack value (surge + keywords), not the surge-free dice sum.
-            var attack = AttackLegal(card, dist, los) ? Dice.AttackValue(card) : Rational.Zero;
+            // P110: the activation's real attack output (IG-88 prints Assault -
+            // both attacks land before the popup's next choice).
+            var attack = AttackLegal(card, dist, los)
+                ? Dice.ActivationAttackValue(card) : Rational.Zero;
             return Evaluate(card, attack, "position", dist, los, ledgerBalance);
         }
 
@@ -427,7 +430,7 @@ namespace TacticalAI.Core
         public static OptionPick PickLive(DeploymentCard card, int? ledgerBalance)
         {
             // P109 (T. 02.01.): same yardstick as PickForPosition.
-            return Evaluate(card, Dice.AttackValue(card), "live", null, null, ledgerBalance);
+            return Evaluate(card, Dice.ActivationAttackValue(card), "live", null, null, ledgerBalance);
         }
     }
 }

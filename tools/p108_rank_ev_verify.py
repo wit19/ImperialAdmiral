@@ -136,5 +136,35 @@ pin('sorin_bombardment_gate_flip', F(3, 2) < F(2) and F(2) <= F(41, 18))
 # twin and the healthy status twin stay below it (law.p109_* pins).
 pin('killable_cross', F(2) < 3 and F(11, 3) >= 3)
 
-print('rows=20 fails=' + str(fails))
+# --- P110: activation output (printed Assault doubles the figure) ---
+def av(cid, n=1):
+    c = cat_by_id[cid]
+    kw = list(c.get('keywords') or [])
+    a = attack_value([str(x) for x in c['attacks']], kw, c.get('surges'), n)
+    mult = 2 if any('ssault' in str(k) for k in kw) else 1
+    return mult * a
+
+pin('atdp_activation_doubles', av('DG046') == 2 * attack_value(
+    [str(x) for x in cat_by_id['DG046']['attacks']],
+    cat_by_id['DG046'].get('keywords'), cat_by_id['DG046'].get('surges'), 1)
+    and av('DG046') == F(29, 3))
+# exact engine truth (C# Dice and this port agree): AV 233/54, activation
+# 2 x = 233/27. '+3 Accuracy' buys accuracy not damage; the surge lane's
+# damage line is '{B}: +1 {H}' (Recover is not damage).
+pin('eweb_activation_with_printed_lanes', av('DG007') == F(233, 27))
+# non-assault twin: the OFFICER lane never doubles
+pin('officer_not_doubled', av('DG021') == attack_value(
+    [str(x) for x in cat_by_id['DG021']['attacks']],
+    cat_by_id['DG021'].get('keywords'), cat_by_id['DG021'].get('surges'), 1))
+# the ONE canon flip (p54_both_dying_seq_canon): the WS gate is
+# 5/2*ev >= fieldMax. Old fieldMax 29/6 let the officer's ev through;
+# the doubled AT-DP (29/3) is out of reach and the officer keeps its R1
+# retaliation push. Exact rational arithmetic both ways:
+eoff = av('DG021')
+pin('ws_gate_old_field_let_officer_pass', F(5, 2) * eoff >= F(29, 6))
+pin('ws_gate_new_field_drops_officer', not (F(5, 2) * eoff >= F(29, 3)))
+# AT-DP itself keeps WS: 5/2 * 29/3 >= 29/3 (own field max, always passes)
+pin('atdp_keeps_ws', F(5, 2) * F(29, 3) >= F(29, 3))
+
+print('rows=26 fails=' + str(fails))
 sys.exit(1 if fails else 0)

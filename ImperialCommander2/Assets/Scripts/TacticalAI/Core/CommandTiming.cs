@@ -207,7 +207,8 @@ namespace TacticalAI.Core
             // chain anchors the supporter BEHIND a Sterbefenster receiver.)
             // F4a (T. 02.01.): same ranking yardstick as WithEv - the
             // per-FIGURE printed attack value, surge- and keyword-aware.
-            return Dice.AttackValue(card);
+            // P110: payload threat is per activation too (Assault x2).
+            return Dice.ActivationAttackValue(card);
         }
 
         /// A hero with a FRESH (this-round) fact anchor inside the zone.

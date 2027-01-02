@@ -4492,3 +4492,52 @@ rows=20 fails=0 (alle sechs Boesewicht-Angriffswerte exakt ueber die
 Lanes der villains.json-Zeilen, Torflip, Killable-Kreuz). Harness 48240
 ALL PASS (48237 + 3 Pins), Gates rc=0, Vollkompil APP 300/TESTS 10 rc=0,
 taboo 12/12; beide Stamp-Zeilen v1.0.12-dev.13.
+
+## P110 dev.14 - Aktivierungs-Ausgabe: Assault-Figuren zaehlen doppelt (T.-Frage 02.02.)
+
+T. fragte nach dem P109-Report, ob die Schadensseite der
+Aktivierungsreihenfolge den E-Web kennt - Figuren, die pro Aktivierung
+MEHRFACH angreifen, machen natuerlich mehr Schaden als Einstreich-Einheiten.
+Der Befund: ja, und die App wusste es langst besser als ihre Rechnung. Die
+Assault-Zeile ("can perform multiple attack actions each activation",
+unbedingt) drucken ueber alle ausgelieferten Sprach-Assets genau vier Karten
+(02.11 programmatisch verifiziert, brustriemen-kodiert im Bridge-Keyword):
+DG007/DG008 (E-Web, Elite), DG046 (AT-DP), DG071 (IG-88). Der
+Aktivierungsplan-Kopf der App verspricht ihnen selbst 2 Angriffsaktionen
+(plan.Assault ? 2 : 1) - nur die EV-Rechnung tat so, als kaeme pro
+Aktivierung ein Angriff. Das ist derselbe gedruckte-Werte-Fehler, den T.
+02.01. generell untersagt hat.
+
+Gesetz: Dice.AttacksPerActivation = 2 fuer gedrucktes Assault, sonst 1;
+Dice.ActivationAttackValue = Angriffe x AttackValue (Erwartungswerte sind
+pro Angriff additiv, die Rechnung bleibt exakt: zwei Angriffe, jeder mit
+vollem Wuerfelpool und eigenen Surges). Alle Aktivierungs-Verbraucher lesen
+jetzt die Aktivierungs-Stufe: WithEv/Rang-ENV, Payload-Bedrohung
+(FigurePayloadKey), Toetbarkeits-Tor (ein verwundeter Held kassiert beide
+Angriffe, bevor die Aktivierung endet), Boesewicht-Optionen-Angriffswert
+(IG-88-Popup). Das angreifsweise Duell-Mass (ExpectedDamage pro Paar)
+bleibt unangetastet - es beschreibt EINEN Angriff.
+AttackValue selbst bleibt die Pro-Angriff-Einheit; der Multiplikator sitzt
+in der Trichter-Schicht darueber, nicht in der Wuerfelrechnung.
+
+Fixture-Spiegel (data-exists): units_core DG007 bekam die wirklich
+gedruckten Surge-Zeilen ('{B}: Recover 2 {H}' ist kein Schaden, '{B}: +1
+{H}' schon) und das Assault-Keyword; DG046 das Assault-Keyword. Hinweis an
+eine spaetere Daten-Karte: die units_core-DG046-Lane treibt in den
+Keywords sonst noch von der Auslieferung ab (Reach/+3 Accuracy) - bewusst
+NICHT stillschweigend nachgezogen, weil andere Gesetze an den Fixture-Lanes
+gepinnt sind.
+
+Kanon: EIN Flip, keine Schwaermung. p54_both_dying_seq_canon: der Offizier
+verliert seinen WS-Push (Tor 5/2 x EV >= Feldmaximum; das Feldmaximum ist
+jetzt der verdoppelte AT-DP 29/3, sein EV reicht gegen das neue Feldmaximum nicht mehr hin) und behaelt seinen R1-Vergeltungs-Push. Gewinner und Reihenfolge
+bleiben identisch, die Begruendung ist ehrlicher geworden: der Offizier ist
+gegenueber dem verdoppelten AT-DP nicht mehr "schlagstark". Alt-Kern gegen
+neue Tabellen: genau diese eine Zeile rot, Rest gruen. Zweit-Engine
+rows=26 fails=0 - darin zwei Lehrstuecke: die E-Web-Aktivierung 233/27 ist
+die GEGENMESSENE Engine-Wahrheit (beide Engines einigen sich auf 233/54 pro
+Angriff; das Kopf-Nachrechnen mit alter Pip-Tabelle lag daneben - pinnt,
+wer misst), und der WS-Tor-Flip ist als exakte Bruchrechnung beidseitig
+gepinnt (5/2 x EV >= 29/6 alt ja, >= 29/3 neu nein). Harness 48240 ALL
+PASS, Gates rc=0, Vollkompil APP 300/TESTS 10 rc=0, taboo 12/12; beide
+Stamp-Zeilen v1.0.12-dev.14.

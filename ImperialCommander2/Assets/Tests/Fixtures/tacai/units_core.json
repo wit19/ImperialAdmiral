@@ -45,9 +45,14 @@
     "Yellow"
    ],
    "keywords": [
-    "+3 Accuracy"
+    "+3 Accuracy",
+    "Assault"
    ],
-   "isElite": false
+   "isElite": false,
+   "surges": [
+    "{B}: Recover 2 {H}",
+    "{B}: +1 {H}"
+   ]
   },
   {
    "id": "DG009",
@@ -209,7 +214,8 @@
    "keywords": [
     "Massive",
     "+1 {G}",
-    "+3 Accuracy"
+    "+3 Accuracy",
+    "Assault"
    ],
    "isElite": true
   },

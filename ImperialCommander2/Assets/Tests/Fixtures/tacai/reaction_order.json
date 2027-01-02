@@ -1,2770 +1,2770 @@
 {
-  "_comment": "R-C ReactionOrder golden vectors (concept eventreaktionen v1.2 par.2.2, T. decision 04.11.: per-click re-score of the REMAINING figures, IMMER, no switch). Expect blocks were cast once with --record and reviewed case by case (reaction_order_record.json is the raw record twin); the hand-pinned LAWS live at the bottom of SectionsReactionOrder.cs (class dominance, skill gates S1/S2/S3, unknown block + priority==1, fail-loud, finisher_last stays in the BASIS while the overlay overrules it, no-feed pure basis, R3 needs window AND round, multi-push shows the top class). ALT->NEU Begruendung: before R-C the pick was the first still-present slot of the cached round plan (order frozen at round start); these vectors pin the NEW law - events of the current round re-order the pick while the per-round dice (pattern roll, seeded missers via the round seed formula) stay bit-identical to the EnsureRound plan. T. 25.12 (CONCEPT_panel_klartext_v2 §1): rc_tie_break.basis re-pinned D,C,B,E,A -> D,B,C,E,A - the deploy_before_intercept law is DELETED (fresh C keeps its efficiency rank behind hunter B); pick and walk unchanged, only the PlanRound basis row moved. 47956 checks, this one diff, everything else bit-identical. ",
-  "cases": [
+ "_comment": "R-C ReactionOrder golden vectors (concept eventreaktionen v1.2 par.2.2, T. decision 04.11.: per-click re-score of the REMAINING figures, IMMER, no switch). Expect blocks were cast once with --record and reviewed case by case (reaction_order_record.json is the raw record twin); the hand-pinned LAWS live at the bottom of SectionsReactionOrder.cs (class dominance, skill gates S1/S2/S3, unknown block + priority==1, fail-loud, finisher_last stays in the BASIS while the overlay overrules it, no-feed pure basis, R3 needs window AND round, multi-push shows the top class). ALT->NEU Begruendung: before R-C the pick was the first still-present slot of the cached round plan (order frozen at round start); these vectors pin the NEW law - events of the current round re-order the pick while the per-round dice (pattern roll, seeded missers via the round seed formula) stay bit-identical to the EnsureRound plan. T. 25.12 (CONCEPT_panel_klartext_v2 §1): rc_tie_break.basis re-pinned D,C,B,E,A -> D,B,C,E,A - the deploy_before_intercept law is DELETED (fresh C keeps its efficiency rank behind hunter B); pick and walk unchanged, only the PlanRound basis row moved. 47956 checks, this one diff, everything else bit-identical. ",
+ "cases": [
+  {
+   "name": "rc_palpatine_case",
+   "comment": "T. playtest case 1: the mission names Palpatine, rebels engage HIM in an open hero window this round, he is the S4 finisher parked LAST by finisher_last - the R2 overlay overrules the pick immediately, while the recorded basis still shows him last (finisher_last stays PlanRound law). Storm units are blocker/support pattern so he is the ONLY R2 qualifier (guards around him would share the obligation and precede him on the shared event seq by basis - pinned separately in rc_tie_break).",
+   "round": 3,
+   "skill": 4,
+   "seed": 4711,
+   "posture": "eliminate",
+   "counter": "woundAll",
+   "events": [
     {
-      "name": "rc_palpatine_case",
-      "comment": "T. playtest case 1: the mission names Palpatine, rebels engage HIM in an open hero window this round, he is the S4 finisher parked LAST by finisher_last - the R2 overlay overrules the pick immediately, while the recorded basis still shows him last (finisher_last stays PlanRound law). Storm units are blocker/support pattern so he is the ONLY R2 qualifier (guards around him would share the obligation and precede him on the shared event seq by basis - pinned separately in rc_tie_break).",
-      "round": 3,
-      "skill": 4,
-      "seed": 4711,
-      "posture": "eliminate",
-      "counter": "woundAll",
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Kill Palpatine.",
-            "priorityTarget": "Rebel",
-            "roundLimit": -1,
-            "mission": "rc_palpatine",
-            "missionType": "Story"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "PALP",
-            "size": 1,
-            "name": "Palpatine"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "STORM1",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "STORM2",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "MEDIC",
-            "size": 1,
-            "name": "Officer"
-          }
-        },
-        {
-          "kind": "HeroActivationStart",
-          "round": 3,
-          "payload": {
-            "hero": "Lokaku"
-          }
-        },
-        {
-          "kind": "GroupDamage",
-          "round": 3,
-          "payload": {
-            "group": "PALP",
-            "figure": 0,
-            "wheel": 1,
-            "health": 5
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 3,
-          "payload": {
-            "hero": "Lokaku"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "PALP",
-          "card": "DG021",
-          "index": 0,
-          "name": "Palpatine",
-          "pattern": "aggressive",
-          "n_alive": 1,
-          "vitality": "4/5"
-        },
-        {
-          "id": "STORM1",
-          "card": "DG001",
-          "index": 1,
-          "name": "Stormtrooper",
-          "pattern": "blocker",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "STORM2",
-          "card": "DG001",
-          "index": 2,
-          "name": "Stormtrooper",
-          "pattern": "support",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "MEDIC",
-          "card": "DG009",
-          "index": 3,
-          "name": "Officer",
-          "pattern": "support",
-          "n_alive": 2,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "PALP",
-        "STORM1",
-        "STORM2",
-        "MEDIC"
-      ],
-      "expect": {
-        "pick": "PALP",
-        "why": "TACTICAL next r3 -> Palpatine |WS:4000(seq 7)|basis:3| ; vor Officer |Basis:0|basis:0| — Verwundet und schlagstark: Sprung an die Spitze",
-        "basis": {
-          "order": [
-            "MEDIC",
-            "STORM2",
-            "STORM1",
-            "PALP"
-          ],
-          "miss": ""
-        }
-      }
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Kill Palpatine.",
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "rc_palpatine",
+      "missionType": "Story"
+     }
     },
     {
-      "name": "rc_retaliation_case",
-      "comment": "R1 Vergeltung (S2): die Stormtrooper-Gruppe wird in Hans offenem Fenster beschossen; die stärkste Gruppe der Basis (Biker hunter) muss sich hinter der Vergeltung einordnen. Der Letztschuss-Held steht öffentlich im why.",
-      "round": 3,
-      "skill": 2,
-      "seed": 4711,
-      "posture": "eliminate",
-      "counter": null,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Eliminate the rebels.",
-            "priorityTarget": "Rebel",
-            "roundLimit": -1,
-            "mission": "rc_retaliation",
-            "missionType": "Story"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "BIKER",
-            "size": 2,
-            "name": "Biker"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "STORM",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "OFFICER",
-            "size": 1,
-            "name": "Officer"
-          }
-        },
-        {
-          "kind": "HeroActivationStart",
-          "round": 3,
-          "payload": {
-            "hero": "Han"
-          }
-        },
-        {
-          "kind": "GroupDamage",
-          "round": 3,
-          "payload": {
-            "group": "STORM",
-            "figure": 0,
-            "wheel": 2,
-            "health": 3
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 3,
-          "payload": {
-            "hero": "Han"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "BIKER",
-          "card": "DG021",
-          "index": 0,
-          "name": "Biker",
-          "pattern": "hunter",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "STORM",
-          "card": "DG001",
-          "index": 1,
-          "name": "Stormtrooper",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "vitality": "1/3"
-        },
-        {
-          "id": "OFFICER",
-          "card": "DG009",
-          "index": 2,
-          "name": "Officer",
-          "pattern": "support",
-          "n_alive": 1,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "BIKER",
-        "STORM",
-        "OFFICER"
-      ],
-      "expect": {
-        "pick": "STORM",
-        "why": "TACTICAL next r3 -> Stormtrooper |WS:4000(seq 6)|basis:1| ; vor Biker |Basis:0|basis:0| — Verwundet und schlagstark: Sprung an die Spitze",
-        "basis": {
-          "order": [
-            "BIKER",
-            "STORM",
-            "OFFICER"
-          ],
-          "miss": ""
-        }
-      }
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "PALP",
+      "size": 1,
+      "name": "Palpatine"
+     }
     },
     {
-      "name": "rc_intruder_case",
-      "comment": "R3 Eindringling (S2): Der Spawn fiel in Lukes offenes Fenster DIESER Runde (R-B Marker) - die frische Ankunft ist dran, nicht die eingesessene Staerke. Spawn ohne Fenster bzw. Fenster-Spawn einer FRUEHEREN Runde bleiben un-getriggert (Law 7, hand-pinned).",
-      "round": 2,
-      "skill": 2,
-      "seed": 4711,
-      "posture": "stall",
-      "counter": null,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Reach the terminal.",
-            "priorityTarget": "Rebel",
-            "roundLimit": -1,
-            "mission": "rc_intruder",
-            "missionType": "Story"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "VET",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "HeroActivationStart",
-          "round": 2,
-          "payload": {
-            "hero": "Luke"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 2,
-          "payload": {
-            "group": "REINF",
-            "size": 1,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 2,
-          "payload": {
-            "hero": "Luke"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "VET",
-          "card": "DG021",
-          "index": 0,
-          "name": "Stormtrooper",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "REINF",
-          "card": "DG001",
-          "index": 1,
-          "name": "Stormtrooper",
-          "pattern": "aggressive",
-          "n_alive": 1,
-          "vitality": "1",
-          "arrived_round": 2
-        }
-      ],
-      "pending": [
-        "VET",
-        "REINF"
-      ],
-      "expect": {
-        "pick": "REINF",
-        "why": "TACTICAL next r2 -> Stormtrooper |R3:1000|basis:1| ; vor Stormtrooper |Basis:0|basis:0| — Neue Ankunft in dieser Runde",
-        "basis": {
-          "order": [
-            "VET",
-            "REINF"
-          ],
-          "miss": ""
-        }
-      }
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "STORM1",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
     },
     {
-      "name": "rc_skill_gate_s1",
-      "comment": "Skill-Gate exakt (T. 04.11. #3): S1 liest NUR die Punkte-Basis - ehrliches Handicap. Vektor identisch zu s2/s3 (Objekt-Interaktion im Fenster + spaeterer Schuss): kein einziger Schub, der Basis-Kopf ist dran.",
-      "round": 2,
-      "skill": 1,
-      "seed": 4711,
-      "posture": "eliminate",
-      "counter": null,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Reach the terminal.",
-            "priorityTarget": "Rebel",
-            "roundLimit": -1,
-            "mission": "rc_gate",
-            "missionType": "Story"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "GUARD",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "SHOT",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "OTHER",
-            "size": 1,
-            "name": "Officer"
-          }
-        },
-        {
-          "kind": "HeroActivationStart",
-          "round": 2,
-          "payload": {
-            "hero": "Lokaku"
-          }
-        },
-        {
-          "kind": "ObjectiveChange",
-          "round": 2,
-          "payload": {
-            "objective": "Secure the canteen."
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 2,
-          "payload": {
-            "hero": "Lokaku"
-          }
-        },
-        {
-          "kind": "HeroActivationStart",
-          "round": 2,
-          "payload": {
-            "hero": "Han"
-          }
-        },
-        {
-          "kind": "GroupDamage",
-          "round": 2,
-          "payload": {
-            "group": "SHOT",
-            "figure": 0,
-            "wheel": 1,
-            "health": 3
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 2,
-          "payload": {
-            "hero": "Han"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "GUARD",
-          "card": "DG001",
-          "index": 0,
-          "name": "Stormtrooper",
-          "pattern": "guard",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "SHOT",
-          "card": "DG021",
-          "index": 1,
-          "name": "Stormtrooper",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "OTHER",
-          "card": "DG009",
-          "index": 2,
-          "name": "Officer",
-          "pattern": "support",
-          "n_alive": 1,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "GUARD",
-        "SHOT",
-        "OTHER"
-      ],
-      "expect": {
-        "pick": "GUARD",
-        "why": "TACTICAL next r2 -> Stormtrooper |Basis:0|basis:0| ; vor Stormtrooper |Basis:0|basis:1| — Geplante Reihenfolge",
-        "basis": {
-          "order": [
-            "GUARD",
-            "SHOT",
-            "OTHER"
-          ],
-          "miss": ""
-        }
-      }
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "STORM2",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
     },
     {
-      "name": "rc_skill_gate_s2",
-      "comment": "S2 = R1+R3, R2 bleibt AUS: die beschossene Gruppe fuehrt (Vergeltung), die Wach-Ankergruppe mit Objekt-Interaktion bekommt keinen Schutzpunkt (erst ab S3).",
-      "round": 2,
-      "skill": 2,
-      "seed": 4711,
-      "posture": "eliminate",
-      "counter": null,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Reach the terminal.",
-            "priorityTarget": "Rebel",
-            "roundLimit": -1,
-            "mission": "rc_gate",
-            "missionType": "Story"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "GUARD",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "SHOT",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "OTHER",
-            "size": 1,
-            "name": "Officer"
-          }
-        },
-        {
-          "kind": "HeroActivationStart",
-          "round": 2,
-          "payload": {
-            "hero": "Lokaku"
-          }
-        },
-        {
-          "kind": "ObjectiveChange",
-          "round": 2,
-          "payload": {
-            "objective": "Secure the canteen."
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 2,
-          "payload": {
-            "hero": "Lokaku"
-          }
-        },
-        {
-          "kind": "HeroActivationStart",
-          "round": 2,
-          "payload": {
-            "hero": "Han"
-          }
-        },
-        {
-          "kind": "GroupDamage",
-          "round": 2,
-          "payload": {
-            "group": "SHOT",
-            "figure": 0,
-            "wheel": 1,
-            "health": 3
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 2,
-          "payload": {
-            "hero": "Han"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "GUARD",
-          "card": "DG001",
-          "index": 0,
-          "name": "Stormtrooper",
-          "pattern": "guard",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "SHOT",
-          "card": "DG021",
-          "index": 1,
-          "name": "Stormtrooper",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "OTHER",
-          "card": "DG009",
-          "index": 2,
-          "name": "Officer",
-          "pattern": "support",
-          "n_alive": 1,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "GUARD",
-        "SHOT",
-        "OTHER"
-      ],
-      "expect": {
-        "pick": "SHOT",
-        "why": "TACTICAL next r2 -> Stormtrooper |R1:2000(seq 9)|basis:0| ; vor Stormtrooper |Basis:0|basis:1| — Reaktion auf Beschuss durch Han",
-        "basis": {
-          "order": [
-            "SHOT",
-            "GUARD",
-            "OTHER"
-          ],
-          "miss": ""
-        }
-      }
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "MEDIC",
+      "size": 1,
+      "name": "Officer"
+     }
     },
     {
-      "name": "rc_skill_gate_s3",
-      "comment": "S3+ = alle Schuebe: Schutzpflicht hebt die Wache ueber die frische Vergeltung (Klasse > Ereignis-Seq, T. #4).",
-      "round": 2,
-      "skill": 3,
-      "seed": 4711,
-      "posture": "eliminate",
-      "counter": null,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Reach the terminal.",
-            "priorityTarget": "Rebel",
-            "roundLimit": -1,
-            "mission": "rc_gate",
-            "missionType": "Story"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "GUARD",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "SHOT",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "OTHER",
-            "size": 1,
-            "name": "Officer"
-          }
-        },
-        {
-          "kind": "HeroActivationStart",
-          "round": 2,
-          "payload": {
-            "hero": "Lokaku"
-          }
-        },
-        {
-          "kind": "ObjectiveChange",
-          "round": 2,
-          "payload": {
-            "objective": "Secure the canteen."
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 2,
-          "payload": {
-            "hero": "Lokaku"
-          }
-        },
-        {
-          "kind": "HeroActivationStart",
-          "round": 2,
-          "payload": {
-            "hero": "Han"
-          }
-        },
-        {
-          "kind": "GroupDamage",
-          "round": 2,
-          "payload": {
-            "group": "SHOT",
-            "figure": 0,
-            "wheel": 1,
-            "health": 3
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 2,
-          "payload": {
-            "hero": "Han"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "GUARD",
-          "card": "DG001",
-          "index": 0,
-          "name": "Stormtrooper",
-          "pattern": "guard",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "SHOT",
-          "card": "DG021",
-          "index": 1,
-          "name": "Stormtrooper",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "OTHER",
-          "card": "DG009",
-          "index": 2,
-          "name": "Officer",
-          "pattern": "support",
-          "n_alive": 1,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "GUARD",
-        "SHOT",
-        "OTHER"
-      ],
-      "expect": {
-        "pick": "GUARD",
-        "why": "TACTICAL next r2 -> Stormtrooper |R2:3000(seq 6)|basis:2| ; vor Stormtrooper |R1:2001(seq 9)|basis:1| — Missionsziel-Interaktion durch Lokaku",
-        "basis": {
-          "order": [
-            "OTHER",
-            "SHOT",
-            "GUARD"
-          ],
-          "miss": ""
-        }
-      }
+     "kind": "HeroActivationStart",
+     "round": 3,
+     "payload": {
+      "hero": "Lokaku"
+     }
     },
     {
-      "name": "rc_determinism_case",
-      "comment": "Zwei Aufrufe auf identischem Pending-Set + identischem Event-Stream liefern identische Wahl UND identische Konto-Zeile (concept 2.4). Der Double-Call laeuft in JEDEM Fall; dieser Fall ist das benannte Golden dafuer.",
-      "round": 2,
-      "skill": 2,
-      "seed": 4242,
-      "posture": "eliminate",
-      "counter": null,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Reach the terminal.",
-            "priorityTarget": "Rebel",
-            "roundLimit": -1,
-            "mission": "rc_gate",
-            "missionType": "Story"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "GUARD",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "SHOT",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "OTHER",
-            "size": 1,
-            "name": "Officer"
-          }
-        },
-        {
-          "kind": "HeroActivationStart",
-          "round": 2,
-          "payload": {
-            "hero": "Lokaku"
-          }
-        },
-        {
-          "kind": "ObjectiveChange",
-          "round": 2,
-          "payload": {
-            "objective": "Secure the canteen."
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 2,
-          "payload": {
-            "hero": "Lokaku"
-          }
-        },
-        {
-          "kind": "HeroActivationStart",
-          "round": 2,
-          "payload": {
-            "hero": "Han"
-          }
-        },
-        {
-          "kind": "GroupDamage",
-          "round": 2,
-          "payload": {
-            "group": "SHOT",
-            "figure": 0,
-            "wheel": 1,
-            "health": 3
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 2,
-          "payload": {
-            "hero": "Han"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "GUARD",
-          "card": "DG001",
-          "index": 0,
-          "name": "Stormtrooper",
-          "pattern": "guard",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "SHOT",
-          "card": "DG021",
-          "index": 1,
-          "name": "Stormtrooper",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "OTHER",
-          "card": "DG009",
-          "index": 2,
-          "name": "Officer",
-          "pattern": "support",
-          "n_alive": 1,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "GUARD",
-        "SHOT",
-        "OTHER"
-      ],
-      "expect": {
-        "pick": "SHOT",
-        "why": "TACTICAL next r2 -> Stormtrooper |R1:2000(seq 9)|basis:0| ; vor Stormtrooper |Basis:0|basis:1| — Reaktion auf Beschuss durch Han",
-        "basis": {
-          "order": [
-            "SHOT",
-            "GUARD",
-            "OTHER"
-          ],
-          "miss": ""
-        }
-      }
+     "kind": "GroupDamage",
+     "round": 3,
+     "payload": {
+      "group": "PALP",
+      "figure": 0,
+      "wheel": 1,
+      "health": 5
+     }
     },
     {
-      "name": "rc_pattern_stability",
-      "comment": "M13u-Vertrag: die Basis-Wuerfel (S3/S4 seeded missers) reproduzieren exakt die Wuerfe der Rundenformel sessionSeed ^ round*GOLDEN - Basis ist der EnsureRound-Plan Wort fuer Wort (AsDict-Vergleich gegen direkten PlanRound-Aufruf im Harness-Code).",
-      "round": 4,
-      "skill": 4,
-      "seed": 20260,
-      "posture": "eliminate",
-      "counter": "woundAll",
-      "pattern_stability": 1,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Eliminate the rebels.",
-            "priorityTarget": "Rebel",
-            "roundLimit": -1,
-            "mission": "rc_stability",
-            "missionType": "Story"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "S1",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "S2",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "S3",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "B1",
-            "size": 1,
-            "name": "Biker"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "T1",
-            "size": 1,
-            "name": "Stormtrooper"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "S1",
-          "card": "DG001",
-          "index": 0,
-          "name": "Stormtrooper",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "S2",
-          "card": "DG001",
-          "index": 1,
-          "name": "Stormtrooper",
-          "pattern": "guard",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "S3",
-          "card": "DG001",
-          "index": 2,
-          "name": "Stormtrooper",
-          "pattern": "hunter",
-          "n_alive": 2,
-          "vitality": "3/4"
-        },
-        {
-          "id": "B1",
-          "card": "DG021",
-          "index": 3,
-          "name": "Biker",
-          "pattern": "aggressive",
-          "n_alive": 1,
-          "vitality": "1"
-        },
-        {
-          "id": "T1",
-          "card": "DG009",
-          "index": 4,
-          "name": "TIE",
-          "pattern": "support",
-          "n_alive": 2,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "S1",
-        "S2",
-        "S3",
-        "B1",
-        "T1"
-      ],
-      "expect": {
-        "pick": "S3",
-        "why": "TACTICAL next r4 -> Stormtrooper |WS:4000|basis:2| ; vor TIE |Basis:0|basis:0| — Verwundet und schlagstark: Sprung an die Spitze",
-        "basis": {
-          "order": [
-            "T1",
-            "S1",
-            "S3",
-            "B1",
-            "S2"
-          ],
-          "miss": ""
-        }
-      }
-    },
-    {
-      "name": "rc_permutation_walk",
-      "comment": "Permutations-Invariante als Ablauf (concept 2.4): die Klick-Sequenz ueber den Event-Vektor besucht GENAU die Pending-Menge - kein Duplikat, kein Ueberspringer; REINF ist noch NICHT im Pending: es laeuft erst mit seinem Spawn-Event auf (groups_add, App-Treue: erst Board, dann Kandidat) und wird im naechsten Klick dank R3-Schub (Fenster) plus Deploy-Slot vorgezogen; so zeigt der Walk Schub UND Permutation (Multiset ueber Initiale PLUS Mid-Round-Ankoemmlinge). Multiset- und Duplikats-Gesetze prueft der Harness-Code in JEDEM walk-Fall, der expect-Block pinnt die konkrete Reihenfolge. Alt->Neu: vor R-C war die Sequenz starr der Rundenplan-Cache; jetzt wird nach jedem Klick neu bewertet.",
-      "round": 2,
-      "skill": 3,
-      "seed": 777,
-      "posture": "eliminate",
-      "counter": null,
-      "walk": 1,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Eliminate the rebels.",
-            "priorityTarget": "Rebel",
-            "roundLimit": -1,
-            "mission": "rc_walk",
-            "missionType": "Story"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "A1",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "A2",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "H1",
-            "size": 2,
-            "name": "Biker"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "G1",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "A1",
-          "card": "DG001",
-          "index": 0,
-          "name": "Stormtrooper",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "A2",
-          "card": "DG001",
-          "index": 1,
-          "name": "Stormtrooper",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "H1",
-          "card": "DG021",
-          "index": 2,
-          "name": "Biker",
-          "pattern": "hunter",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "G1",
-          "card": "DG001",
-          "index": 3,
-          "name": "Stormtrooper",
-          "pattern": "guard",
-          "n_alive": 2,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "A1",
-        "A2",
-        "H1",
-        "G1"
-      ],
-      "mid_events": [
-        {
-          "after_step": 1,
-          "events": [
-            {
-              "kind": "HeroActivationStart",
-              "round": 2,
-              "payload": {
-                "hero": "Luke"
-              }
-            },
-            {
-              "kind": "Spawn",
-              "round": 2,
-              "payload": {
-                "group": "REINF",
-                "size": 1,
-                "name": "Stormtrooper"
-              }
-            },
-            {
-              "kind": "HeroActivated",
-              "round": 2,
-              "payload": {
-                "hero": "Luke"
-              }
-            }
-          ],
-          "groups_add": [
-            {
-              "id": "REINF",
-              "card": "DG001",
-              "index": 4,
-              "name": "Stormtrooper",
-              "pattern": "blocker",
-              "n_alive": 1,
-              "vitality": "1",
-              "arrived_round": 2
-            }
-          ]
-        },
-        {
-          "after_step": 2,
-          "events": [
-            {
-              "kind": "HeroActivationStart",
-              "round": 2,
-              "payload": {
-                "hero": "Han"
-              }
-            },
-            {
-              "kind": "GroupDamage",
-              "round": 2,
-              "payload": {
-                "group": "A2",
-                "figure": 0,
-                "wheel": 1,
-                "health": 3
-              }
-            },
-            {
-              "kind": "HeroActivated",
-              "round": 2,
-              "payload": {
-                "hero": "Han"
-              }
-            }
-          ]
-        }
-      ],
-      "expect": {
-        "pick": "H1",
-        "basis": {
-          "order": [
-            "H1",
-            "A1",
-            "A2",
-            "G1"
-          ],
-          "miss": ""
-        },
-        "walk": [
-          "H1",
-          "REINF",
-          "A2",
-          "A1",
-          "G1"
-        ]
-      }
-    },
-    {
-      "name": "rc_tie_break",
-      "comment": "Kollision exakt: Klasse absteigend (R2 vor allem), innerhalb Klasse Ereignis-Seq absteigend (R1 vom spaeteren seq vor R1 vom frueheren), dann PlanRound-Position (die zwei seq-losen R3-Gruppen C,D nach Basis); dahinter der Unbekannt-Block: Fan-Importe hinter allen Bekannten, priority==1 (U2) springt innerhalb des Blocks nach vorn. walk=1 pinnt die volle Reihenfolge.",
-      "round": 2,
-      "skill": 4,
-      "seed": 4711,
-      "posture": "eliminate",
-      "counter": null,
-      "walk": 1,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Reach the terminal.",
-            "priorityTarget": "Rebel",
-            "roundLimit": -1,
-            "mission": "rc_tie",
-            "missionType": "Story"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "E",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "A",
-            "size": 2,
-            "name": "Biker"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "B",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "HeroActivationStart",
-          "round": 2,
-          "payload": {
-            "hero": "Lokaku"
-          }
-        },
-        {
-          "kind": "ObjectiveChange",
-          "round": 2,
-          "payload": {
-            "objective": "Secure the canteen."
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 2,
-          "payload": {
-            "hero": "Lokaku"
-          }
-        },
-        {
-          "kind": "HeroActivationStart",
-          "round": 2,
-          "payload": {
-            "hero": "Leia"
-          }
-        },
-        {
-          "kind": "GroupDamage",
-          "round": 2,
-          "payload": {
-            "group": "B",
-            "figure": 0,
-            "wheel": 1,
-            "health": 3
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 2,
-          "payload": {
-            "hero": "Leia"
-          }
-        },
-        {
-          "kind": "HeroActivationStart",
-          "round": 2,
-          "payload": {
-            "hero": "Han"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 2,
-          "payload": {
-            "group": "C",
-            "size": 1,
-            "name": "Biker"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 2,
-          "payload": {
-            "group": "D",
-            "size": 1,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 2,
-          "payload": {
-            "hero": "Han"
-          }
-        },
-        {
-          "kind": "HeroActivationStart",
-          "round": 2,
-          "payload": {
-            "hero": "Chewbacca"
-          }
-        },
-        {
-          "kind": "GroupDamage",
-          "round": 2,
-          "payload": {
-            "group": "A",
-            "figure": 0,
-            "wheel": 1,
-            "health": 5
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 2,
-          "payload": {
-            "hero": "Chewbacca"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "E",
-          "card": "DG001",
-          "index": 0,
-          "name": "Stormtrooper",
-          "pattern": "guard",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "A",
-          "card": "DG021",
-          "index": 1,
-          "name": "Biker",
-          "pattern": "hunter",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "B",
-          "card": "DG001",
-          "index": 2,
-          "name": "Stormtrooper",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "C",
-          "card": "DG021",
-          "index": 3,
-          "name": "Biker",
-          "pattern": "aggressive",
-          "n_alive": 1,
-          "vitality": "1",
-          "arrived_round": 2
-        },
-        {
-          "id": "D",
-          "card": "DG001",
-          "index": 4,
-          "name": "Stormtrooper",
-          "pattern": "blocker",
-          "n_alive": 1,
-          "vitality": "1",
-          "arrived_round": 2
-        },
-        {
-          "id": "U2",
-          "card": "CUSTOM_FAN_ELITE",
-          "index": 5,
-          "name": "Fan Import One",
-          "pattern": "aggressive",
-          "n_alive": 1,
-          "vitality": "1",
-          "priority_one": 1
-        },
-        {
-          "id": "U1",
-          "card": "CUSTOM_FAN_BASE",
-          "index": 6,
-          "name": "Fan Import Two",
-          "pattern": "aggressive",
-          "n_alive": 1,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "E",
-        "A",
-        "B",
-        "C",
-        "D",
-        "U2",
-        "U1"
-      ],
-      "expect": {
-        "pick": "E",
-        "basis": {
-          "order": [
-            "D",
-            "A",
-            "B",
-            "C",
-            "E"
-          ],
-          "miss": ""
-        },
-        "walk": [
-          "E",
-          "A",
-          "B",
-          "D",
-          "C",
-          "U2",
-          "U1"
-        ]
-      }
-    },
-    {
-      "name": "p25_closer_r1_fires",
-      "expect_react_s2": "Jyn Odan",
-      "comment": "Player-25-B consumption pin on the REAL vector path: the closer-attributed windowless shot (GroupDamage r3 + HeroActivated Jyn Odan r3, no HeroActivationStart anywhere) feeds the R1 Vergeltung push - ALPHA activates with the reaktion basis key (S2 rung, ReactionHeroFor gate). BRAVO (never shot) stays on plain basis. expect via --record, reviewed: the WHY line names Jyn Odan as the shooter.",
-      "round": 3,
-      "skill": 2,
-      "seed": 4711,
-      "posture": "eliminate",
-      "counter": null,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Defeat the rebels.",
-            "priorityTarget": "Rebel",
-            "roundLimit": -1,
-            "mission": "p25b",
-            "missionType": "Story"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "ALPHA",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "BRAVO",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "GroupDamage",
-          "round": 3,
-          "payload": {
-            "group": "ALPHA",
-            "figure": 0,
-            "wheel": 1,
-            "health": 4
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 3,
-          "payload": {
-            "hero": "Jyn Odan"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "ALPHA",
-          "card": "DG001",
-          "index": 0,
-          "name": "Stormtrooper",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "BRAVO",
-          "card": "DG001",
-          "index": 1,
-          "name": "Stormtrooper",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "ALPHA",
-        "BRAVO"
-      ],
-      "expect": {
-        "basis": {
-          "miss": "",
-          "order": [
-            "ALPHA",
-            "BRAVO"
-          ]
-        },
-        "pick": "ALPHA",
-        "why": "TACTICAL next r3 -> Stormtrooper |R1:2000(seq 4)|basis:0| ; vor Stormtrooper |Basis:0|basis:1| — Reaktion auf Beschuss durch Jyn Odan"
-      }
-    },
-    {
-      "name": "p25_late_hit_no_r1",
-      "expect_react_s2": "",
-      "comment": "Player-25-B TISCH-DISZIPLIN on the consumer side: the hit lands after the LAST activation of the round and RoundEnd follows - no closer in the round, LastShotHero stays empty, ALPHA carries NO reaktion basis. Both groups pick on plain basis.",
-      "round": 3,
-      "skill": 2,
-      "seed": 4711,
-      "posture": "eliminate",
-      "counter": null,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Defeat the rebels.",
-            "priorityTarget": "Rebel",
-            "roundLimit": -1,
-            "mission": "p25b",
-            "missionType": "Story"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "ALPHA",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "BRAVO",
-            "size": 2,
-            "name": "Stormtrooper"
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 3,
-          "payload": {
-            "hero": "Jyn Odan"
-          }
-        },
-        {
-          "kind": "GroupDamage",
-          "round": 3,
-          "payload": {
-            "group": "ALPHA",
-            "figure": 0,
-            "wheel": 1,
-            "health": 4
-          }
-        },
-        {
-          "kind": "RoundEnd",
-          "round": 3,
-          "payload": {}
-        }
-      ],
-      "groups": [
-        {
-          "id": "ALPHA",
-          "card": "DG001",
-          "index": 0,
-          "name": "Stormtrooper",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "BRAVO",
-          "card": "DG001",
-          "index": 1,
-          "name": "Stormtrooper",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "ALPHA",
-        "BRAVO"
-      ],
-      "expect": {
-        "basis": {
-          "miss": "",
-          "order": [
-            "ALPHA",
-            "BRAVO"
-          ]
-        },
-        "pick": "ALPHA",
-        "why": "TACTICAL next r3 -> Stormtrooper |Basis:0|basis:0| ; vor Stormtrooper |Basis:0|basis:1| — Geplante Reihenfolge"
-      }
-    },
-    {
-      "name": "p54_dying_lift",
-      "comment": "Player-42.log r3 JABBA16 reproduced on the CLOSER channel (T. 28.11.): Diala shoots the AT-DP first (older seq, vitality 3/16 of its printed 16), then the healthy officer (newer seq). Pre-P54 the pure recency line picked the officer - the playtest complaint. P54 Sterbefenster: the AT-DP is dying AND field-top on printed EV (7/2), so it wins the R1 class despite the OLDER seq; the why-line shows the forensic tell - winner |R1:2000| beats runner-up |R1:2001|.",
-      "round": 3,
-      "skill": 4,
-      "seed": 4711,
-      "posture": "eliminate",
-      "counter": null,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Defeat the rebels.",
-            "priorityTarget": "Rebel",
-            "roundLimit": -1,
-            "mission": "p54",
-            "missionType": "Story"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "ATDP",
-            "size": 1,
-            "name": "AT-DP"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "OFF",
-            "size": 1,
-            "name": "Offizier"
-          }
-        },
-        {
-          "kind": "GroupDamage",
-          "round": 3,
-          "payload": {
-            "group": "ATDP",
-            "figure": 0,
-            "wheel": 6,
-            "health": 16
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 3,
-          "payload": {
-            "hero": "Diala Passil"
-          }
-        },
-        {
-          "kind": "GroupDamage",
-          "round": 3,
-          "payload": {
-            "group": "OFF",
-            "figure": 0,
-            "wheel": 1,
-            "health": 4
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 3,
-          "payload": {
-            "hero": "Diala Passil"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "ATDP",
-          "card": "DG046",
-          "index": 0,
-          "name": "AT-DP",
-          "pattern": "blocker",
-          "n_alive": 1,
-          "vitality": "3/16"
-        },
-        {
-          "id": "OFF",
-          "card": "DG021",
-          "index": 1,
-          "name": "Offizier",
-          "pattern": "support",
-          "n_alive": 1,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "OFF",
-        "ATDP"
-      ],
-      "expect": {
-        "basis": {
-          "miss": "",
-          "order": [
-            "ATDP",
-            "OFF"
-          ]
-        },
-        "pick": "ATDP",
-        "why": "TACTICAL next r3 -> AT-DP |WS:4000(seq 4)|basis:0| ; vor Offizier |R1:2001(seq 6)|basis:1| — Verwundet und schlagstark: Sprung an die Spitze"
-      }
-    },
-    {
-      "name": "p54_healthy_twin",
-      "comment": "Twin of p54_dying_lift with the AT-DP at FULL vitality: the lift must be inert and the canon recency law stands - the officer (shot last, ordinal 2001) wins. The ONLY difference between the two cases is the dying group's own wounds.",
-      "round": 3,
-      "skill": 4,
-      "seed": 4711,
-      "posture": "eliminate",
-      "counter": null,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Defeat the rebels.",
-            "priorityTarget": "Rebel",
-            "roundLimit": -1,
-            "mission": "p54t",
-            "missionType": "Story"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "ATDP",
-            "size": 1,
-            "name": "AT-DP"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "OFF",
-            "size": 1,
-            "name": "Offizier"
-          }
-        },
-        {
-          "kind": "GroupDamage",
-          "round": 3,
-          "payload": {
-            "group": "ATDP",
-            "figure": 0,
-            "wheel": 6,
-            "health": 16
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 3,
-          "payload": {
-            "hero": "Diala Passil"
-          }
-        },
-        {
-          "kind": "GroupDamage",
-          "round": 3,
-          "payload": {
-            "group": "OFF",
-            "figure": 0,
-            "wheel": 1,
-            "health": 4
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 3,
-          "payload": {
-            "hero": "Diala Passil"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "ATDP",
-          "card": "DG046",
-          "index": 0,
-          "name": "AT-DP",
-          "pattern": "blocker",
-          "n_alive": 1,
-          "vitality": "1"
-        },
-        {
-          "id": "OFF",
-          "card": "DG021",
-          "index": 1,
-          "name": "Offizier",
-          "pattern": "support",
-          "n_alive": 1,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "OFF",
-        "ATDP"
-      ],
-      "expect": {
-        "basis": {
-          "miss": "",
-          "order": [
-            "ATDP",
-            "OFF"
-          ]
-        },
-        "pick": "OFF",
-        "why": "TACTICAL next r3 -> Offizier |R1:2001(seq 6)|basis:1| ; vor AT-DP |R1:2000(seq 4)|basis:0| — Reaktion auf Beschuss durch Diala Passil"
-      }
-    },
-    {
-      "name": "p54_low_ev_liftet_bei_zwoe_nfunftel",
-      "_law_change": "F4b (T. ruling 02.01., WoundedStrikeFactor 2.0 -> 5/2): this board FLIPS by design - Sturmtruppen (W, 1/4 health, 13/6 printed) is now schlagstark against the AT-ST field (29/6): 5/2 x 13/6 = 65/12 >= 58/12 -> WS jump, pick W. The old 2x reading failed (26/6 < 29/6) and pinned S here. Hand-verified against the C# print of 02.01.",
-      "comment": "Field-top clause pin (T. 28.11.): the stormtrooper (printed EV 13/6) is wounded at 1/4 but 2 x 13/6 = 13/3 < the AT-ST's 29/6 - NOT field-top, so the lift stays off and the healthy AT-ST wins on the newer seq (recency canon). A vitality-only misimplementation would lift the stormtrooper here; the law speaks of Schadens-EV in combination with wounds, never wounds alone.",
-      "round": 3,
-      "skill": 4,
-      "seed": 4711,
-      "posture": "eliminate",
-      "counter": null,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Defeat the rebels.",
-            "priorityTarget": "Rebel",
-            "roundLimit": -1,
-            "mission": "p54l",
-            "missionType": "Story"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "W",
-            "size": 1,
-            "name": "Sturmtruppen"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "S",
-            "size": 1,
-            "name": "AT-ST"
-          }
-        },
-        {
-          "kind": "GroupDamage",
-          "round": 3,
-          "payload": {
-            "group": "W",
-            "figure": 0,
-            "wheel": 1,
-            "health": 3
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 3,
-          "payload": {
-            "hero": "Diala Passil"
-          }
-        },
-        {
-          "kind": "GroupDamage",
-          "round": 3,
-          "payload": {
-            "group": "S",
-            "figure": 0,
-            "wheel": 1,
-            "health": 15
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 3,
-          "payload": {
-            "hero": "Diala Passil"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "W",
-          "card": "DG001",
-          "index": 0,
-          "name": "Sturmtruppen",
-          "pattern": "blocker",
-          "n_alive": 1,
-          "vitality": "1/4"
-        },
-        {
-          "id": "S",
-          "card": "DG014",
-          "index": 1,
-          "name": "AT-ST",
-          "pattern": "aggressive",
-          "n_alive": 1,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "W",
-        "S"
-      ],
-      "expect": {
-        "basis": {
-          "miss": "",
-          "order": [
-            "W",
-            "S"
-          ]
-        },
-        "pick": "W",
-        "why": "TACTICAL next r3 -> Sturmtruppen |WS:4000(seq 4)|basis:0| ; vor AT-ST |R1:2001(seq 6)|basis:1| — Verwundet und schlagstark: Sprung an die Spitze"
-      }
-    },
-    {
-      "name": "p54_both_dying_seq_canon",
-      "comment": "Total-order guard (T. 28.11.): BOTH R1 candidates are dying (DG021 x1 = 10/3 doubled = 20/3 >= field max 7/2), so the shared key falls through and the untouched seq-descending law picks the officer (shot last). The lift never invents a new tiebreak - it only separates dying from healthy.",
-      "round": 3,
-      "skill": 4,
-      "seed": 4711,
-      "posture": "eliminate",
-      "counter": null,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Defeat the rebels.",
-            "priorityTarget": "Rebel",
-            "roundLimit": -1,
-            "mission": "p54b",
-            "missionType": "Story"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "ATDP",
-            "size": 1,
-            "name": "AT-DP"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "OFF",
-            "size": 1,
-            "name": "Offizier"
-          }
-        },
-        {
-          "kind": "GroupDamage",
-          "round": 3,
-          "payload": {
-            "group": "ATDP",
-            "figure": 0,
-            "wheel": 6,
-            "health": 16
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 3,
-          "payload": {
-            "hero": "Diala Passil"
-          }
-        },
-        {
-          "kind": "GroupDamage",
-          "round": 3,
-          "payload": {
-            "group": "OFF",
-            "figure": 0,
-            "wheel": 1,
-            "health": 4
-          }
-        },
-        {
-          "kind": "HeroActivated",
-          "round": 3,
-          "payload": {
-            "hero": "Diala Passil"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "ATDP",
-          "card": "DG046",
-          "index": 0,
-          "name": "AT-DP",
-          "pattern": "blocker",
-          "n_alive": 1,
-          "vitality": "3/16"
-        },
-        {
-          "id": "OFF",
-          "card": "DG021",
-          "index": 1,
-          "name": "Offizier",
-          "pattern": "support",
-          "n_alive": 1,
-          "vitality": "1/4"
-        }
-      ],
-      "pending": [
-        "OFF",
-        "ATDP"
-      ],
-      "expect": {
-        "basis": {
-          "miss": "",
-          "order": [
-            "ATDP",
-            "OFF"
-          ]
-        },
-        "pick": "ATDP",
-        "why": "TACTICAL next r3 -> AT-DP |WS:4000(seq 4)|basis:0| ; vor Offizier |WS:4001(seq 6)|basis:1| — Verwundet und schlagstark: Sprung an die Spitze"
-      }
-    },
-    {
-      "name": "p78_chain_head",
-      "comment": "P78 Grundfall (playtest LOTHAL5 r3, ruling T. 19.12): DG056-Halter auf Basis, ein Kettenziel noch pending - der Halter steigt an die SPITZE der Basis-Klasse und die Why-Zeile nennt den Grund und die Zahl. Kein Event noetig: das Gesetz keyt auf den Facts, nicht auf dem Feed.",
-      "round": 2,
-      "skill": 3,
-      "seed": 1113,
-      "posture": "eliminate",
-      "counter": null,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Eliminate the rebels.",
-            "priorityTarget": "",
-            "roundLimit": -1,
-            "mission": "p78_chain",
-            "missionType": "Story"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "DT1",
-          "card": "DG056",
-          "index": 0,
-          "name": "Todestruppler",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "comms_holder": 1,
-          "chain_target": 1,
-          "vitality": "1"
-        },
-        {
-          "id": "HD1",
-          "card": "DG001",
-          "index": 1,
-          "name": "Anfuehrer",
-          "pattern": "aggressive",
-          "n_alive": 1,
-          "chain_target": 1,
-          "vitality": "1"
-        },
-        {
-          "id": "ST1",
-          "card": "DG013",
-          "index": 2,
-          "name": "Vorposten",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "DT1",
-        "HD1",
-        "ST1"
-      ],
-      "order": [
-        "DT1",
-        "HD1",
-        "ST1"
-      ],
-      "expect": {
-        "pick": "DT1",
-        "why": "TACTICAL next r2 -> Todestruppler |Basis:0|basis:1| ; vor Anfuehrer |Basis:0|basis:0| — Kette: 1 Kettenziel noch aktivierbar",
-        "basis": {
-          "order": [
-            "HD1",
-            "DT1"
-          ],
-          "miss": "Aussetzer (Stufe S3): Rang 1/2 vertauscht"
-        }
-      }
-    },
-    {
-      "name": "p78_dying_before_chain",
-      "comment": "P78 Grenze 1 (ruling T. 19.12: the dying window outranks the chain economy): ein sterbender Feld-Halter (vitality 1/4, EV oben - Supporter, der nie auf Klasse 4 springt) laeuft in derselben Klasse VOR jedem gesunden Halter, auch wenn der mehr offene Kettenziele hat. Der comparator-Key sitzt bewusst hinter der Sterbefenster-Zeile.",
-      "round": 3,
-      "skill": 3,
-      "seed": 977,
-      "posture": "eliminate",
-      "counter": null,
-      "walk": 1,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Eliminate the rebels.",
-            "priorityTarget": "",
-            "roundLimit": -1,
-            "mission": "p78_chain",
-            "missionType": "Story"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "DY1",
-          "card": "DG056",
-          "index": 0,
-          "name": "Todestruppler",
-          "pattern": "aggressive",
-          "n_alive": 1,
-          "comms_holder": 1,
-          "chain_target": 1,
-          "supporter": 1,
-          "vitality": "1/4"
-        },
-        {
-          "id": "DT2",
-          "card": "DG056",
-          "index": 1,
-          "name": "Todestruppler (Elite)",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "comms_holder": 1,
-          "chain_target": 1,
-          "vitality": "1"
-        },
-        {
-          "id": "HD1",
-          "card": "DG001",
-          "index": 2,
-          "name": "Anfuehrer",
-          "pattern": "aggressive",
-          "n_alive": 1,
-          "chain_target": 1,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "DY1",
-        "DT2",
-        "HD1"
-      ],
-      "order": [
-        "DY1",
-        "DT2",
-        "HD1"
-      ],
-      "expect": {
-        "pick": "DY1",
-        "basis": {
-          "order": [
-            "DT2",
-            "HD1",
-            "DY1"
-          ],
-          "miss": "Aussetzer (Stufe S3): Rang 2/3 vertauscht"
-        },
-        "walk": [
-          "DY1",
-          "DT2",
-          "HD1"
-        ]
-      }
-    },
-    {
-      "name": "p78_class_line_kept",
-      "comment": "P78 Grenze 2 (the standing class ladder is untouched law, ruling T. 19.12): die Kette ueberquert NIEMALS eine Klassengrenze. X1 (verwundet + EV oben) springt auf Klasse 4 (P59) und fuehrt; der gesunde Halter DT2 foehrt danach erst die Basis-Klasse - die Kette hebt ihn nie ueber eine Reaktionsklasse.",
-      "round": 3,
-      "skill": 3,
-      "seed": 978,
-      "posture": "eliminate",
-      "counter": null,
-      "walk": 1,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Eliminate the rebels.",
-            "priorityTarget": "",
-            "roundLimit": -1,
-            "mission": "p78_chain",
-            "missionType": "Story"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "X1",
-          "card": "DG056",
-          "index": 0,
-          "name": "Todestruppler",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "comms_holder": 1,
-          "chain_target": 1,
-          "vitality": "1/2"
-        },
-        {
-          "id": "DT2",
-          "card": "DG056",
-          "index": 1,
-          "name": "Todestruppler (Elite)",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "comms_holder": 1,
-          "chain_target": 1,
-          "vitality": "1"
-        },
-        {
-          "id": "HD1",
-          "card": "DG001",
-          "index": 2,
-          "name": "Anfuehrer",
-          "pattern": "aggressive",
-          "n_alive": 1,
-          "chain_target": 1,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "X1",
-        "DT2",
-        "HD1"
-      ],
-      "order": [
-        "X1",
-        "DT2",
-        "HD1"
-      ],
-      "expect": {
-        "pick": "X1",
-        "basis": {
-          "order": [
-            "DT2",
-            "X1",
-            "HD1"
-          ],
-          "miss": "Aussetzer (Stufe S3): Rang 1/2 vertauscht"
-        },
-        "walk": [
-          "X1",
-          "DT2",
-          "HD1"
-        ]
-      }
-    },
-    {
-      "name": "p78_no_target_inert",
-      "comment": "P78 Null-Law 1: Halter OHNE legales pendinges Kettenziel (kein chain_target-Feld) steigt NICHT - reine Basis-Reihenfolge wie vor P78. Kein Zaehler, kein Zustand: Exhaustion der Ziele loescht den Schub von selbst.",
-      "round": 3,
-      "skill": 3,
-      "seed": 1113,
-      "posture": "eliminate",
-      "counter": null,
-      "walk": 1,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Eliminate the rebels.",
-            "priorityTarget": "",
-            "roundLimit": -1,
-            "mission": "p78_chain",
-            "missionType": "Story"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "DT1",
-          "card": "DG056",
-          "index": 0,
-          "name": "Todestruppler",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "comms_holder": 1,
-          "chain_target": 1,
-          "vitality": "1"
-        },
-        {
-          "id": "ST1",
-          "card": "DG013",
-          "index": 1,
-          "name": "Vorposten",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "vitality": "1"
-        },
-        {
-          "id": "PL1",
-          "card": "DG021",
-          "index": 2,
-          "name": "Plaine",
-          "pattern": "aggressive",
-          "n_alive": 1,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "DT1",
-        "ST1",
-        "PL1"
-      ],
-      "order": [
-        "DT1",
-        "PL1",
-        "ST1"
-      ],
-      "expect": {
-        "pick": "DT1",
-        "basis": {
-          "order": [
-            "DT1",
-            "PL1"
-          ],
-          "miss": ""
-        },
-        "walk": [
-          "DT1",
-          "PL1",
-          "ST1"
-        ]
-      }
-    },
-    {
-      "name": "p78_s1_inert",
-      "comment": "P78 Null-Law 2 (ehrliches S1-Handicap wie P59): auf Stufe 1 steigt der Halter nicht - die Kette ist Spielstaerke, kein Zwang fuer Einsteiger-Bretter. Gleiche Gruppen wie p78_chain_head.",
-      "round": 3,
-      "skill": 1,
-      "seed": 1113,
-      "posture": "eliminate",
-      "counter": null,
-      "walk": 1,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Eliminate the rebels.",
-            "priorityTarget": "",
-            "roundLimit": -1,
-            "mission": "p78_chain",
-            "missionType": "Story"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "DT1",
-          "card": "DG056",
-          "index": 0,
-          "name": "Todestruppler",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "comms_holder": 1,
-          "chain_target": 1,
-          "vitality": "1"
-        },
-        {
-          "id": "HD1",
-          "card": "DG001",
-          "index": 1,
-          "name": "Anfuehrer",
-          "pattern": "aggressive",
-          "n_alive": 1,
-          "chain_target": 1,
-          "vitality": "1"
-        },
-        {
-          "id": "ST1",
-          "card": "DG013",
-          "index": 2,
-          "name": "Vorposten",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "DT1",
-        "HD1",
-        "ST1"
-      ],
-      "order": [
-        "DT1",
-        "HD1",
-        "ST1"
-      ],
-      "expect": {
-        "pick": "DT1",
-        "basis": {
-          "order": [
-            "DT1",
-            "HD1"
-          ],
-          "miss": ""
-        },
-        "walk": [
-          "DT1",
-          "HD1",
-          "ST1"
-        ]
-      }
-    },
-    {
-      "name": "p78_target_exhausted",
-      "round": 3,
-      "skill": 3,
-      "seed": 1059,
-      "posture": "eliminate",
-      "counter": null,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Eliminate the rebels.",
-            "priorityTarget": "",
-            "roundLimit": -1,
-            "mission": "p78_chain",
-            "missionType": "Story"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "DT1",
-          "card": "DG056",
-          "index": 0,
-          "name": "Todestruppler",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "comms_holder": 1,
-          "chain_target": 1,
-          "vitality": "1"
-        },
-        {
-          "id": "HD1",
-          "card": "DG001",
-          "index": 1,
-          "name": "Anfuehrer",
-          "pattern": "aggressive",
-          "n_alive": 1,
-          "chain_target": 1,
-          "vitality": "1"
-        },
-        {
-          "id": "ST1",
-          "card": "DG013",
-          "index": 2,
-          "name": "Vorposten",
-          "pattern": "aggressive",
-          "n_alive": 2,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "DT1",
-        "ST1"
-      ],
-      "order": [
-        "DT1",
-        "ST1"
-      ],
-      "expect": {
-        "pick": "DT1",
-        "why": "TACTICAL next r3 -> Todestruppler |Basis:0|basis:0| ; vor Vorposten |Basis:0|basis:1| — Geplante Reihenfolge",
-        "basis": {
-          "order": [
-            "DT1",
-            "HD1"
-          ],
-          "miss": ""
-        }
-      }
-    },
-    {
-      "name": "p108_surge_liftet_verwundeten_sprung",
-      "_comment": "F4a (T. 02.01.): the same wounded-card jump gate, printed surge line included. The gunner's printed dice (G+Y) alone give EV 2 - 5/2 x 2 = 5 < 13/2, NO jump under the old surge-free yardstick; its printed surge line '{B}: +2 {H}' is exact EV 11/3 (pip law) and 5/2 x 11/3 = 55/6 >= 13/2 - it jumps. Field max is the healthy 3-figure Guard (13/6 x 3 = 13/2). This is the Dengar case of playtest 02.01. r9, pinned on printed data.",
-      "round": 3,
-      "skill": 4,
-      "seed": 4711,
-      "posture": "eliminate",
-      "counter": null,
-      "cards_add": {
-        "cards": [
-          {
-            "id": "DGSRG",
-            "name": "Surge Gunner",
-            "miniSize": "Small1x1",
-            "speed": 4,
-            "health": 2,
-            "attackType": "Melee",
-            "attacks": [
-              "Green",
-              "Yellow"
-            ],
-            "keywords": [],
-            "isElite": false,
-            "defense": [
-              "Black"
-            ],
-            "surges": [
-              "{B}: Recover 1 {H}",
-              "{B}: +2 {H}"
-            ],
-            "cost": 3,
-            "characterType": "Imperial"
-          }
-        ]
-      },
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Defeat the rebels.",
-            "priorityTarget": "Rebel",
-            "roundLimit": -1,
-            "mission": "p108",
-            "missionType": "Story"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "SRG",
-            "size": 1,
-            "name": "Gunner"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "HEAVY",
-            "size": 3,
-            "name": "Field"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "SRG",
-          "card": "DGSRG",
-          "index": 0,
-          "name": "Gunner",
-          "pattern": "aggressive",
-          "n_alive": 1,
-          "vitality": "1/2"
-        },
-        {
-          "id": "HEAVY",
-          "card": "DG001",
-          "index": 1,
-          "name": "Field",
-          "pattern": "aggressive",
-          "n_alive": 3,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "HEAVY",
-        "SRG"
-      ],
-      "expect": {
-        "pick": "SRG",
-        "why": "TACTICAL next r3 -> Gunner |WS:4000|basis:1| ; vor Field |Basis:0|basis:0| — Verwundet und schlagstark: Sprung an die Spitze",
-        "basis": {
-          "miss": "",
-          "order": [
-            "HEAVY",
-            "SRG"
-          ]
-        }
-      }
-    },
-    {
-      "name": "p108_flachzugabe_ueberschreitet_grenze",
-      "_comment": "F4a keyword half pinned as an ISOLATED law (T. 02.01.: keywords are printed values too): the Wampa's printed keyword lane carries '+1 {H}' - a flat damage addition. Old yardstick: EV 4, gate 5/2 x 4 = 10 < 65/6 -> no jump. New: EV 5 (dice 4 + flat 1), 5/2 x 5 = 25/2 >= 65/6 -> jump. Field is five healthy Guards (13/6 x 5 = 65/6). Nothing but the keyword line moved this ruling.",
-      "round": 3,
-      "skill": 4,
-      "seed": 4711,
-      "posture": "eliminate",
-      "counter": null,
-      "events": [
-        {
-          "kind": "MissionStart",
-          "round": 1,
-          "payload": {
-            "objective": "Defeat the rebels.",
-            "priorityTarget": "Rebel",
-            "roundLimit": -1,
-            "mission": "p108",
-            "missionType": "Story"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "WMP",
-            "size": 1,
-            "name": "Gunner"
-          }
-        },
-        {
-          "kind": "Spawn",
-          "round": 1,
-          "payload": {
-            "group": "FLD",
-            "size": 5,
-            "name": "Field"
-          }
-        }
-      ],
-      "groups": [
-        {
-          "id": "WMP",
-          "card": "DG028",
-          "index": 0,
-          "name": "Wampa",
-          "pattern": "aggressive",
-          "n_alive": 1,
-          "vitality": "1/2"
-        },
-        {
-          "id": "FLD",
-          "card": "DG001",
-          "index": 1,
-          "name": "Field",
-          "pattern": "aggressive",
-          "n_alive": 5,
-          "vitality": "1"
-        }
-      ],
-      "pending": [
-        "FLD",
-        "WMP"
-      ],
-      "expect": {
-        "pick": "WMP",
-        "why": "TACTICAL next r3 -> Wampa |WS:4000|basis:1| ; vor Field |Basis:0|basis:0| — Verwundet und schlagstark: Sprung an die Spitze",
-        "basis": {
-          "miss": "",
-          "order": [
-            "FLD",
-            "WMP"
-          ]
-        }
-      }
+     "kind": "HeroActivated",
+     "round": 3,
+     "payload": {
+      "hero": "Lokaku"
+     }
     }
-  ]
+   ],
+   "groups": [
+    {
+     "id": "PALP",
+     "card": "DG021",
+     "index": 0,
+     "name": "Palpatine",
+     "pattern": "aggressive",
+     "n_alive": 1,
+     "vitality": "4/5"
+    },
+    {
+     "id": "STORM1",
+     "card": "DG001",
+     "index": 1,
+     "name": "Stormtrooper",
+     "pattern": "blocker",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "STORM2",
+     "card": "DG001",
+     "index": 2,
+     "name": "Stormtrooper",
+     "pattern": "support",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "MEDIC",
+     "card": "DG009",
+     "index": 3,
+     "name": "Officer",
+     "pattern": "support",
+     "n_alive": 2,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "PALP",
+    "STORM1",
+    "STORM2",
+    "MEDIC"
+   ],
+   "expect": {
+    "pick": "PALP",
+    "why": "TACTICAL next r3 -> Palpatine |WS:4000(seq 7)|basis:3| ; vor Officer |Basis:0|basis:0| — Verwundet und schlagstark: Sprung an die Spitze",
+    "basis": {
+     "order": [
+      "MEDIC",
+      "STORM2",
+      "STORM1",
+      "PALP"
+     ],
+     "miss": ""
+    }
+   }
+  },
+  {
+   "name": "rc_retaliation_case",
+   "comment": "R1 Vergeltung (S2): die Stormtrooper-Gruppe wird in Hans offenem Fenster beschossen; die stärkste Gruppe der Basis (Biker hunter) muss sich hinter der Vergeltung einordnen. Der Letztschuss-Held steht öffentlich im why.",
+   "round": 3,
+   "skill": 2,
+   "seed": 4711,
+   "posture": "eliminate",
+   "counter": null,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Eliminate the rebels.",
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "rc_retaliation",
+      "missionType": "Story"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "BIKER",
+      "size": 2,
+      "name": "Biker"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "STORM",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "OFFICER",
+      "size": 1,
+      "name": "Officer"
+     }
+    },
+    {
+     "kind": "HeroActivationStart",
+     "round": 3,
+     "payload": {
+      "hero": "Han"
+     }
+    },
+    {
+     "kind": "GroupDamage",
+     "round": 3,
+     "payload": {
+      "group": "STORM",
+      "figure": 0,
+      "wheel": 2,
+      "health": 3
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 3,
+     "payload": {
+      "hero": "Han"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "BIKER",
+     "card": "DG021",
+     "index": 0,
+     "name": "Biker",
+     "pattern": "hunter",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "STORM",
+     "card": "DG001",
+     "index": 1,
+     "name": "Stormtrooper",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "vitality": "1/3"
+    },
+    {
+     "id": "OFFICER",
+     "card": "DG009",
+     "index": 2,
+     "name": "Officer",
+     "pattern": "support",
+     "n_alive": 1,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "BIKER",
+    "STORM",
+    "OFFICER"
+   ],
+   "expect": {
+    "pick": "STORM",
+    "why": "TACTICAL next r3 -> Stormtrooper |WS:4000(seq 6)|basis:1| ; vor Biker |Basis:0|basis:0| — Verwundet und schlagstark: Sprung an die Spitze",
+    "basis": {
+     "order": [
+      "BIKER",
+      "STORM",
+      "OFFICER"
+     ],
+     "miss": ""
+    }
+   }
+  },
+  {
+   "name": "rc_intruder_case",
+   "comment": "R3 Eindringling (S2): Der Spawn fiel in Lukes offenes Fenster DIESER Runde (R-B Marker) - die frische Ankunft ist dran, nicht die eingesessene Staerke. Spawn ohne Fenster bzw. Fenster-Spawn einer FRUEHEREN Runde bleiben un-getriggert (Law 7, hand-pinned).",
+   "round": 2,
+   "skill": 2,
+   "seed": 4711,
+   "posture": "stall",
+   "counter": null,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Reach the terminal.",
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "rc_intruder",
+      "missionType": "Story"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "VET",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "HeroActivationStart",
+     "round": 2,
+     "payload": {
+      "hero": "Luke"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 2,
+     "payload": {
+      "group": "REINF",
+      "size": 1,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 2,
+     "payload": {
+      "hero": "Luke"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "VET",
+     "card": "DG021",
+     "index": 0,
+     "name": "Stormtrooper",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "REINF",
+     "card": "DG001",
+     "index": 1,
+     "name": "Stormtrooper",
+     "pattern": "aggressive",
+     "n_alive": 1,
+     "vitality": "1",
+     "arrived_round": 2
+    }
+   ],
+   "pending": [
+    "VET",
+    "REINF"
+   ],
+   "expect": {
+    "pick": "REINF",
+    "why": "TACTICAL next r2 -> Stormtrooper |R3:1000|basis:1| ; vor Stormtrooper |Basis:0|basis:0| — Neue Ankunft in dieser Runde",
+    "basis": {
+     "order": [
+      "VET",
+      "REINF"
+     ],
+     "miss": ""
+    }
+   }
+  },
+  {
+   "name": "rc_skill_gate_s1",
+   "comment": "Skill-Gate exakt (T. 04.11. #3): S1 liest NUR die Punkte-Basis - ehrliches Handicap. Vektor identisch zu s2/s3 (Objekt-Interaktion im Fenster + spaeterer Schuss): kein einziger Schub, der Basis-Kopf ist dran.",
+   "round": 2,
+   "skill": 1,
+   "seed": 4711,
+   "posture": "eliminate",
+   "counter": null,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Reach the terminal.",
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "rc_gate",
+      "missionType": "Story"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "GUARD",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "SHOT",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "OTHER",
+      "size": 1,
+      "name": "Officer"
+     }
+    },
+    {
+     "kind": "HeroActivationStart",
+     "round": 2,
+     "payload": {
+      "hero": "Lokaku"
+     }
+    },
+    {
+     "kind": "ObjectiveChange",
+     "round": 2,
+     "payload": {
+      "objective": "Secure the canteen."
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 2,
+     "payload": {
+      "hero": "Lokaku"
+     }
+    },
+    {
+     "kind": "HeroActivationStart",
+     "round": 2,
+     "payload": {
+      "hero": "Han"
+     }
+    },
+    {
+     "kind": "GroupDamage",
+     "round": 2,
+     "payload": {
+      "group": "SHOT",
+      "figure": 0,
+      "wheel": 1,
+      "health": 3
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 2,
+     "payload": {
+      "hero": "Han"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "GUARD",
+     "card": "DG001",
+     "index": 0,
+     "name": "Stormtrooper",
+     "pattern": "guard",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "SHOT",
+     "card": "DG021",
+     "index": 1,
+     "name": "Stormtrooper",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "OTHER",
+     "card": "DG009",
+     "index": 2,
+     "name": "Officer",
+     "pattern": "support",
+     "n_alive": 1,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "GUARD",
+    "SHOT",
+    "OTHER"
+   ],
+   "expect": {
+    "pick": "GUARD",
+    "why": "TACTICAL next r2 -> Stormtrooper |Basis:0|basis:0| ; vor Stormtrooper |Basis:0|basis:1| — Geplante Reihenfolge",
+    "basis": {
+     "order": [
+      "GUARD",
+      "SHOT",
+      "OTHER"
+     ],
+     "miss": ""
+    }
+   }
+  },
+  {
+   "name": "rc_skill_gate_s2",
+   "comment": "S2 = R1+R3, R2 bleibt AUS: die beschossene Gruppe fuehrt (Vergeltung), die Wach-Ankergruppe mit Objekt-Interaktion bekommt keinen Schutzpunkt (erst ab S3).",
+   "round": 2,
+   "skill": 2,
+   "seed": 4711,
+   "posture": "eliminate",
+   "counter": null,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Reach the terminal.",
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "rc_gate",
+      "missionType": "Story"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "GUARD",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "SHOT",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "OTHER",
+      "size": 1,
+      "name": "Officer"
+     }
+    },
+    {
+     "kind": "HeroActivationStart",
+     "round": 2,
+     "payload": {
+      "hero": "Lokaku"
+     }
+    },
+    {
+     "kind": "ObjectiveChange",
+     "round": 2,
+     "payload": {
+      "objective": "Secure the canteen."
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 2,
+     "payload": {
+      "hero": "Lokaku"
+     }
+    },
+    {
+     "kind": "HeroActivationStart",
+     "round": 2,
+     "payload": {
+      "hero": "Han"
+     }
+    },
+    {
+     "kind": "GroupDamage",
+     "round": 2,
+     "payload": {
+      "group": "SHOT",
+      "figure": 0,
+      "wheel": 1,
+      "health": 3
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 2,
+     "payload": {
+      "hero": "Han"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "GUARD",
+     "card": "DG001",
+     "index": 0,
+     "name": "Stormtrooper",
+     "pattern": "guard",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "SHOT",
+     "card": "DG021",
+     "index": 1,
+     "name": "Stormtrooper",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "OTHER",
+     "card": "DG009",
+     "index": 2,
+     "name": "Officer",
+     "pattern": "support",
+     "n_alive": 1,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "GUARD",
+    "SHOT",
+    "OTHER"
+   ],
+   "expect": {
+    "pick": "SHOT",
+    "why": "TACTICAL next r2 -> Stormtrooper |R1:2000(seq 9)|basis:0| ; vor Stormtrooper |Basis:0|basis:1| — Reaktion auf Beschuss durch Han",
+    "basis": {
+     "order": [
+      "SHOT",
+      "GUARD",
+      "OTHER"
+     ],
+     "miss": ""
+    }
+   }
+  },
+  {
+   "name": "rc_skill_gate_s3",
+   "comment": "S3+ = alle Schuebe: Schutzpflicht hebt die Wache ueber die frische Vergeltung (Klasse > Ereignis-Seq, T. #4).",
+   "round": 2,
+   "skill": 3,
+   "seed": 4711,
+   "posture": "eliminate",
+   "counter": null,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Reach the terminal.",
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "rc_gate",
+      "missionType": "Story"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "GUARD",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "SHOT",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "OTHER",
+      "size": 1,
+      "name": "Officer"
+     }
+    },
+    {
+     "kind": "HeroActivationStart",
+     "round": 2,
+     "payload": {
+      "hero": "Lokaku"
+     }
+    },
+    {
+     "kind": "ObjectiveChange",
+     "round": 2,
+     "payload": {
+      "objective": "Secure the canteen."
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 2,
+     "payload": {
+      "hero": "Lokaku"
+     }
+    },
+    {
+     "kind": "HeroActivationStart",
+     "round": 2,
+     "payload": {
+      "hero": "Han"
+     }
+    },
+    {
+     "kind": "GroupDamage",
+     "round": 2,
+     "payload": {
+      "group": "SHOT",
+      "figure": 0,
+      "wheel": 1,
+      "health": 3
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 2,
+     "payload": {
+      "hero": "Han"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "GUARD",
+     "card": "DG001",
+     "index": 0,
+     "name": "Stormtrooper",
+     "pattern": "guard",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "SHOT",
+     "card": "DG021",
+     "index": 1,
+     "name": "Stormtrooper",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "OTHER",
+     "card": "DG009",
+     "index": 2,
+     "name": "Officer",
+     "pattern": "support",
+     "n_alive": 1,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "GUARD",
+    "SHOT",
+    "OTHER"
+   ],
+   "expect": {
+    "pick": "GUARD",
+    "why": "TACTICAL next r2 -> Stormtrooper |R2:3000(seq 6)|basis:2| ; vor Stormtrooper |R1:2001(seq 9)|basis:1| — Missionsziel-Interaktion durch Lokaku",
+    "basis": {
+     "order": [
+      "OTHER",
+      "SHOT",
+      "GUARD"
+     ],
+     "miss": ""
+    }
+   }
+  },
+  {
+   "name": "rc_determinism_case",
+   "comment": "Zwei Aufrufe auf identischem Pending-Set + identischem Event-Stream liefern identische Wahl UND identische Konto-Zeile (concept 2.4). Der Double-Call laeuft in JEDEM Fall; dieser Fall ist das benannte Golden dafuer.",
+   "round": 2,
+   "skill": 2,
+   "seed": 4242,
+   "posture": "eliminate",
+   "counter": null,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Reach the terminal.",
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "rc_gate",
+      "missionType": "Story"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "GUARD",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "SHOT",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "OTHER",
+      "size": 1,
+      "name": "Officer"
+     }
+    },
+    {
+     "kind": "HeroActivationStart",
+     "round": 2,
+     "payload": {
+      "hero": "Lokaku"
+     }
+    },
+    {
+     "kind": "ObjectiveChange",
+     "round": 2,
+     "payload": {
+      "objective": "Secure the canteen."
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 2,
+     "payload": {
+      "hero": "Lokaku"
+     }
+    },
+    {
+     "kind": "HeroActivationStart",
+     "round": 2,
+     "payload": {
+      "hero": "Han"
+     }
+    },
+    {
+     "kind": "GroupDamage",
+     "round": 2,
+     "payload": {
+      "group": "SHOT",
+      "figure": 0,
+      "wheel": 1,
+      "health": 3
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 2,
+     "payload": {
+      "hero": "Han"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "GUARD",
+     "card": "DG001",
+     "index": 0,
+     "name": "Stormtrooper",
+     "pattern": "guard",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "SHOT",
+     "card": "DG021",
+     "index": 1,
+     "name": "Stormtrooper",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "OTHER",
+     "card": "DG009",
+     "index": 2,
+     "name": "Officer",
+     "pattern": "support",
+     "n_alive": 1,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "GUARD",
+    "SHOT",
+    "OTHER"
+   ],
+   "expect": {
+    "pick": "SHOT",
+    "why": "TACTICAL next r2 -> Stormtrooper |R1:2000(seq 9)|basis:0| ; vor Stormtrooper |Basis:0|basis:1| — Reaktion auf Beschuss durch Han",
+    "basis": {
+     "order": [
+      "SHOT",
+      "GUARD",
+      "OTHER"
+     ],
+     "miss": ""
+    }
+   }
+  },
+  {
+   "name": "rc_pattern_stability",
+   "comment": "M13u-Vertrag: die Basis-Wuerfel (S3/S4 seeded missers) reproduzieren exakt die Wuerfe der Rundenformel sessionSeed ^ round*GOLDEN - Basis ist der EnsureRound-Plan Wort fuer Wort (AsDict-Vergleich gegen direkten PlanRound-Aufruf im Harness-Code).",
+   "round": 4,
+   "skill": 4,
+   "seed": 20260,
+   "posture": "eliminate",
+   "counter": "woundAll",
+   "pattern_stability": 1,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Eliminate the rebels.",
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "rc_stability",
+      "missionType": "Story"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "S1",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "S2",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "S3",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "B1",
+      "size": 1,
+      "name": "Biker"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "T1",
+      "size": 1,
+      "name": "Stormtrooper"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "S1",
+     "card": "DG001",
+     "index": 0,
+     "name": "Stormtrooper",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "S2",
+     "card": "DG001",
+     "index": 1,
+     "name": "Stormtrooper",
+     "pattern": "guard",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "S3",
+     "card": "DG001",
+     "index": 2,
+     "name": "Stormtrooper",
+     "pattern": "hunter",
+     "n_alive": 2,
+     "vitality": "3/4"
+    },
+    {
+     "id": "B1",
+     "card": "DG021",
+     "index": 3,
+     "name": "Biker",
+     "pattern": "aggressive",
+     "n_alive": 1,
+     "vitality": "1"
+    },
+    {
+     "id": "T1",
+     "card": "DG009",
+     "index": 4,
+     "name": "TIE",
+     "pattern": "support",
+     "n_alive": 2,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "S1",
+    "S2",
+    "S3",
+    "B1",
+    "T1"
+   ],
+   "expect": {
+    "pick": "S3",
+    "why": "TACTICAL next r4 -> Stormtrooper |WS:4000|basis:2| ; vor TIE |Basis:0|basis:0| — Verwundet und schlagstark: Sprung an die Spitze",
+    "basis": {
+     "order": [
+      "T1",
+      "S1",
+      "S3",
+      "B1",
+      "S2"
+     ],
+     "miss": ""
+    }
+   }
+  },
+  {
+   "name": "rc_permutation_walk",
+   "comment": "Permutations-Invariante als Ablauf (concept 2.4): die Klick-Sequenz ueber den Event-Vektor besucht GENAU die Pending-Menge - kein Duplikat, kein Ueberspringer; REINF ist noch NICHT im Pending: es laeuft erst mit seinem Spawn-Event auf (groups_add, App-Treue: erst Board, dann Kandidat) und wird im naechsten Klick dank R3-Schub (Fenster) plus Deploy-Slot vorgezogen; so zeigt der Walk Schub UND Permutation (Multiset ueber Initiale PLUS Mid-Round-Ankoemmlinge). Multiset- und Duplikats-Gesetze prueft der Harness-Code in JEDEM walk-Fall, der expect-Block pinnt die konkrete Reihenfolge. Alt->Neu: vor R-C war die Sequenz starr der Rundenplan-Cache; jetzt wird nach jedem Klick neu bewertet.",
+   "round": 2,
+   "skill": 3,
+   "seed": 777,
+   "posture": "eliminate",
+   "counter": null,
+   "walk": 1,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Eliminate the rebels.",
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "rc_walk",
+      "missionType": "Story"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "A1",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "A2",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "H1",
+      "size": 2,
+      "name": "Biker"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "G1",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "A1",
+     "card": "DG001",
+     "index": 0,
+     "name": "Stormtrooper",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "A2",
+     "card": "DG001",
+     "index": 1,
+     "name": "Stormtrooper",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "H1",
+     "card": "DG021",
+     "index": 2,
+     "name": "Biker",
+     "pattern": "hunter",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "G1",
+     "card": "DG001",
+     "index": 3,
+     "name": "Stormtrooper",
+     "pattern": "guard",
+     "n_alive": 2,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "A1",
+    "A2",
+    "H1",
+    "G1"
+   ],
+   "mid_events": [
+    {
+     "after_step": 1,
+     "events": [
+      {
+       "kind": "HeroActivationStart",
+       "round": 2,
+       "payload": {
+        "hero": "Luke"
+       }
+      },
+      {
+       "kind": "Spawn",
+       "round": 2,
+       "payload": {
+        "group": "REINF",
+        "size": 1,
+        "name": "Stormtrooper"
+       }
+      },
+      {
+       "kind": "HeroActivated",
+       "round": 2,
+       "payload": {
+        "hero": "Luke"
+       }
+      }
+     ],
+     "groups_add": [
+      {
+       "id": "REINF",
+       "card": "DG001",
+       "index": 4,
+       "name": "Stormtrooper",
+       "pattern": "blocker",
+       "n_alive": 1,
+       "vitality": "1",
+       "arrived_round": 2
+      }
+     ]
+    },
+    {
+     "after_step": 2,
+     "events": [
+      {
+       "kind": "HeroActivationStart",
+       "round": 2,
+       "payload": {
+        "hero": "Han"
+       }
+      },
+      {
+       "kind": "GroupDamage",
+       "round": 2,
+       "payload": {
+        "group": "A2",
+        "figure": 0,
+        "wheel": 1,
+        "health": 3
+       }
+      },
+      {
+       "kind": "HeroActivated",
+       "round": 2,
+       "payload": {
+        "hero": "Han"
+       }
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "pick": "H1",
+    "basis": {
+     "order": [
+      "H1",
+      "A1",
+      "A2",
+      "G1"
+     ],
+     "miss": ""
+    },
+    "walk": [
+     "H1",
+     "REINF",
+     "A2",
+     "A1",
+     "G1"
+    ]
+   }
+  },
+  {
+   "name": "rc_tie_break",
+   "comment": "Kollision exakt: Klasse absteigend (R2 vor allem), innerhalb Klasse Ereignis-Seq absteigend (R1 vom spaeteren seq vor R1 vom frueheren), dann PlanRound-Position (die zwei seq-losen R3-Gruppen C,D nach Basis); dahinter der Unbekannt-Block: Fan-Importe hinter allen Bekannten, priority==1 (U2) springt innerhalb des Blocks nach vorn. walk=1 pinnt die volle Reihenfolge.",
+   "round": 2,
+   "skill": 4,
+   "seed": 4711,
+   "posture": "eliminate",
+   "counter": null,
+   "walk": 1,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Reach the terminal.",
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "rc_tie",
+      "missionType": "Story"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "E",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "A",
+      "size": 2,
+      "name": "Biker"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "B",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "HeroActivationStart",
+     "round": 2,
+     "payload": {
+      "hero": "Lokaku"
+     }
+    },
+    {
+     "kind": "ObjectiveChange",
+     "round": 2,
+     "payload": {
+      "objective": "Secure the canteen."
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 2,
+     "payload": {
+      "hero": "Lokaku"
+     }
+    },
+    {
+     "kind": "HeroActivationStart",
+     "round": 2,
+     "payload": {
+      "hero": "Leia"
+     }
+    },
+    {
+     "kind": "GroupDamage",
+     "round": 2,
+     "payload": {
+      "group": "B",
+      "figure": 0,
+      "wheel": 1,
+      "health": 3
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 2,
+     "payload": {
+      "hero": "Leia"
+     }
+    },
+    {
+     "kind": "HeroActivationStart",
+     "round": 2,
+     "payload": {
+      "hero": "Han"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 2,
+     "payload": {
+      "group": "C",
+      "size": 1,
+      "name": "Biker"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 2,
+     "payload": {
+      "group": "D",
+      "size": 1,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 2,
+     "payload": {
+      "hero": "Han"
+     }
+    },
+    {
+     "kind": "HeroActivationStart",
+     "round": 2,
+     "payload": {
+      "hero": "Chewbacca"
+     }
+    },
+    {
+     "kind": "GroupDamage",
+     "round": 2,
+     "payload": {
+      "group": "A",
+      "figure": 0,
+      "wheel": 1,
+      "health": 5
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 2,
+     "payload": {
+      "hero": "Chewbacca"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "E",
+     "card": "DG001",
+     "index": 0,
+     "name": "Stormtrooper",
+     "pattern": "guard",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "A",
+     "card": "DG021",
+     "index": 1,
+     "name": "Biker",
+     "pattern": "hunter",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "B",
+     "card": "DG001",
+     "index": 2,
+     "name": "Stormtrooper",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "C",
+     "card": "DG021",
+     "index": 3,
+     "name": "Biker",
+     "pattern": "aggressive",
+     "n_alive": 1,
+     "vitality": "1",
+     "arrived_round": 2
+    },
+    {
+     "id": "D",
+     "card": "DG001",
+     "index": 4,
+     "name": "Stormtrooper",
+     "pattern": "blocker",
+     "n_alive": 1,
+     "vitality": "1",
+     "arrived_round": 2
+    },
+    {
+     "id": "U2",
+     "card": "CUSTOM_FAN_ELITE",
+     "index": 5,
+     "name": "Fan Import One",
+     "pattern": "aggressive",
+     "n_alive": 1,
+     "vitality": "1",
+     "priority_one": 1
+    },
+    {
+     "id": "U1",
+     "card": "CUSTOM_FAN_BASE",
+     "index": 6,
+     "name": "Fan Import Two",
+     "pattern": "aggressive",
+     "n_alive": 1,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "E",
+    "A",
+    "B",
+    "C",
+    "D",
+    "U2",
+    "U1"
+   ],
+   "expect": {
+    "pick": "E",
+    "basis": {
+     "order": [
+      "D",
+      "A",
+      "B",
+      "C",
+      "E"
+     ],
+     "miss": ""
+    },
+    "walk": [
+     "E",
+     "A",
+     "B",
+     "D",
+     "C",
+     "U2",
+     "U1"
+    ]
+   }
+  },
+  {
+   "name": "p25_closer_r1_fires",
+   "expect_react_s2": "Jyn Odan",
+   "comment": "Player-25-B consumption pin on the REAL vector path: the closer-attributed windowless shot (GroupDamage r3 + HeroActivated Jyn Odan r3, no HeroActivationStart anywhere) feeds the R1 Vergeltung push - ALPHA activates with the reaktion basis key (S2 rung, ReactionHeroFor gate). BRAVO (never shot) stays on plain basis. expect via --record, reviewed: the WHY line names Jyn Odan as the shooter.",
+   "round": 3,
+   "skill": 2,
+   "seed": 4711,
+   "posture": "eliminate",
+   "counter": null,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Defeat the rebels.",
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "p25b",
+      "missionType": "Story"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "ALPHA",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "BRAVO",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "GroupDamage",
+     "round": 3,
+     "payload": {
+      "group": "ALPHA",
+      "figure": 0,
+      "wheel": 1,
+      "health": 4
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 3,
+     "payload": {
+      "hero": "Jyn Odan"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "ALPHA",
+     "card": "DG001",
+     "index": 0,
+     "name": "Stormtrooper",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "BRAVO",
+     "card": "DG001",
+     "index": 1,
+     "name": "Stormtrooper",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "ALPHA",
+    "BRAVO"
+   ],
+   "expect": {
+    "basis": {
+     "miss": "",
+     "order": [
+      "ALPHA",
+      "BRAVO"
+     ]
+    },
+    "pick": "ALPHA",
+    "why": "TACTICAL next r3 -> Stormtrooper |R1:2000(seq 4)|basis:0| ; vor Stormtrooper |Basis:0|basis:1| — Reaktion auf Beschuss durch Jyn Odan"
+   }
+  },
+  {
+   "name": "p25_late_hit_no_r1",
+   "expect_react_s2": "",
+   "comment": "Player-25-B TISCH-DISZIPLIN on the consumer side: the hit lands after the LAST activation of the round and RoundEnd follows - no closer in the round, LastShotHero stays empty, ALPHA carries NO reaktion basis. Both groups pick on plain basis.",
+   "round": 3,
+   "skill": 2,
+   "seed": 4711,
+   "posture": "eliminate",
+   "counter": null,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Defeat the rebels.",
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "p25b",
+      "missionType": "Story"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "ALPHA",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "BRAVO",
+      "size": 2,
+      "name": "Stormtrooper"
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 3,
+     "payload": {
+      "hero": "Jyn Odan"
+     }
+    },
+    {
+     "kind": "GroupDamage",
+     "round": 3,
+     "payload": {
+      "group": "ALPHA",
+      "figure": 0,
+      "wheel": 1,
+      "health": 4
+     }
+    },
+    {
+     "kind": "RoundEnd",
+     "round": 3,
+     "payload": {}
+    }
+   ],
+   "groups": [
+    {
+     "id": "ALPHA",
+     "card": "DG001",
+     "index": 0,
+     "name": "Stormtrooper",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "BRAVO",
+     "card": "DG001",
+     "index": 1,
+     "name": "Stormtrooper",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "ALPHA",
+    "BRAVO"
+   ],
+   "expect": {
+    "basis": {
+     "miss": "",
+     "order": [
+      "ALPHA",
+      "BRAVO"
+     ]
+    },
+    "pick": "ALPHA",
+    "why": "TACTICAL next r3 -> Stormtrooper |Basis:0|basis:0| ; vor Stormtrooper |Basis:0|basis:1| — Geplante Reihenfolge"
+   }
+  },
+  {
+   "name": "p54_dying_lift",
+   "comment": "Player-42.log r3 JABBA16 reproduced on the CLOSER channel (T. 28.11.): Diala shoots the AT-DP first (older seq, vitality 3/16 of its printed 16), then the healthy officer (newer seq). Pre-P54 the pure recency line picked the officer - the playtest complaint. P54 Sterbefenster: the AT-DP is dying AND field-top on printed EV (7/2), so it wins the R1 class despite the OLDER seq; the why-line shows the forensic tell - winner |R1:2000| beats runner-up |R1:2001|.",
+   "round": 3,
+   "skill": 4,
+   "seed": 4711,
+   "posture": "eliminate",
+   "counter": null,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Defeat the rebels.",
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "p54",
+      "missionType": "Story"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "ATDP",
+      "size": 1,
+      "name": "AT-DP"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "OFF",
+      "size": 1,
+      "name": "Offizier"
+     }
+    },
+    {
+     "kind": "GroupDamage",
+     "round": 3,
+     "payload": {
+      "group": "ATDP",
+      "figure": 0,
+      "wheel": 6,
+      "health": 16
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 3,
+     "payload": {
+      "hero": "Diala Passil"
+     }
+    },
+    {
+     "kind": "GroupDamage",
+     "round": 3,
+     "payload": {
+      "group": "OFF",
+      "figure": 0,
+      "wheel": 1,
+      "health": 4
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 3,
+     "payload": {
+      "hero": "Diala Passil"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "ATDP",
+     "card": "DG046",
+     "index": 0,
+     "name": "AT-DP",
+     "pattern": "blocker",
+     "n_alive": 1,
+     "vitality": "3/16"
+    },
+    {
+     "id": "OFF",
+     "card": "DG021",
+     "index": 1,
+     "name": "Offizier",
+     "pattern": "support",
+     "n_alive": 1,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "OFF",
+    "ATDP"
+   ],
+   "expect": {
+    "basis": {
+     "miss": "",
+     "order": [
+      "ATDP",
+      "OFF"
+     ]
+    },
+    "pick": "ATDP",
+    "why": "TACTICAL next r3 -> AT-DP |WS:4000(seq 4)|basis:0| ; vor Offizier |R1:2001(seq 6)|basis:1| — Verwundet und schlagstark: Sprung an die Spitze"
+   }
+  },
+  {
+   "name": "p54_healthy_twin",
+   "comment": "Twin of p54_dying_lift with the AT-DP at FULL vitality: the lift must be inert and the canon recency law stands - the officer (shot last, ordinal 2001) wins. The ONLY difference between the two cases is the dying group's own wounds.",
+   "round": 3,
+   "skill": 4,
+   "seed": 4711,
+   "posture": "eliminate",
+   "counter": null,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Defeat the rebels.",
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "p54t",
+      "missionType": "Story"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "ATDP",
+      "size": 1,
+      "name": "AT-DP"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "OFF",
+      "size": 1,
+      "name": "Offizier"
+     }
+    },
+    {
+     "kind": "GroupDamage",
+     "round": 3,
+     "payload": {
+      "group": "ATDP",
+      "figure": 0,
+      "wheel": 6,
+      "health": 16
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 3,
+     "payload": {
+      "hero": "Diala Passil"
+     }
+    },
+    {
+     "kind": "GroupDamage",
+     "round": 3,
+     "payload": {
+      "group": "OFF",
+      "figure": 0,
+      "wheel": 1,
+      "health": 4
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 3,
+     "payload": {
+      "hero": "Diala Passil"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "ATDP",
+     "card": "DG046",
+     "index": 0,
+     "name": "AT-DP",
+     "pattern": "blocker",
+     "n_alive": 1,
+     "vitality": "1"
+    },
+    {
+     "id": "OFF",
+     "card": "DG021",
+     "index": 1,
+     "name": "Offizier",
+     "pattern": "support",
+     "n_alive": 1,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "OFF",
+    "ATDP"
+   ],
+   "expect": {
+    "basis": {
+     "miss": "",
+     "order": [
+      "ATDP",
+      "OFF"
+     ]
+    },
+    "pick": "OFF",
+    "why": "TACTICAL next r3 -> Offizier |R1:2001(seq 6)|basis:1| ; vor AT-DP |R1:2000(seq 4)|basis:0| — Reaktion auf Beschuss durch Diala Passil"
+   }
+  },
+  {
+   "name": "p54_low_ev_liftet_bei_zwoe_nfunftel",
+   "_law_change": "F4b (T. ruling 02.01., WoundedStrikeFactor 2.0 -> 5/2): this board FLIPS by design - Sturmtruppen (W, 1/4 health, 13/6 printed) is now schlagstark against the AT-ST field (29/6): 5/2 x 13/6 = 65/12 >= 58/12 -> WS jump, pick W. The old 2x reading failed (26/6 < 29/6) and pinned S here. Hand-verified against the C# print of 02.01.",
+   "comment": "Field-top clause pin (T. 28.11.): the stormtrooper (printed EV 13/6) is wounded at 1/4 but 2 x 13/6 = 13/3 < the AT-ST's 29/6 - NOT field-top, so the lift stays off and the healthy AT-ST wins on the newer seq (recency canon). A vitality-only misimplementation would lift the stormtrooper here; the law speaks of Schadens-EV in combination with wounds, never wounds alone.",
+   "round": 3,
+   "skill": 4,
+   "seed": 4711,
+   "posture": "eliminate",
+   "counter": null,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Defeat the rebels.",
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "p54l",
+      "missionType": "Story"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "W",
+      "size": 1,
+      "name": "Sturmtruppen"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "S",
+      "size": 1,
+      "name": "AT-ST"
+     }
+    },
+    {
+     "kind": "GroupDamage",
+     "round": 3,
+     "payload": {
+      "group": "W",
+      "figure": 0,
+      "wheel": 1,
+      "health": 3
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 3,
+     "payload": {
+      "hero": "Diala Passil"
+     }
+    },
+    {
+     "kind": "GroupDamage",
+     "round": 3,
+     "payload": {
+      "group": "S",
+      "figure": 0,
+      "wheel": 1,
+      "health": 15
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 3,
+     "payload": {
+      "hero": "Diala Passil"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "W",
+     "card": "DG001",
+     "index": 0,
+     "name": "Sturmtruppen",
+     "pattern": "blocker",
+     "n_alive": 1,
+     "vitality": "1/4"
+    },
+    {
+     "id": "S",
+     "card": "DG014",
+     "index": 1,
+     "name": "AT-ST",
+     "pattern": "aggressive",
+     "n_alive": 1,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "W",
+    "S"
+   ],
+   "expect": {
+    "basis": {
+     "miss": "",
+     "order": [
+      "W",
+      "S"
+     ]
+    },
+    "pick": "W",
+    "why": "TACTICAL next r3 -> Sturmtruppen |WS:4000(seq 4)|basis:0| ; vor AT-ST |R1:2001(seq 6)|basis:1| — Verwundet und schlagstark: Sprung an die Spitze"
+   }
+  },
+  {
+   "name": "p54_both_dying_seq_canon",
+   "comment": "Total-order guard (T. 28.11.): BOTH R1 candidates are dying (DG021 x1 = 10/3 doubled = 20/3 >= field max 7/2), so the shared key falls through and the untouched seq-descending law picks the officer (shot last). The lift never invents a new tiebreak - it only separates dying from healthy.",
+   "round": 3,
+   "skill": 4,
+   "seed": 4711,
+   "posture": "eliminate",
+   "counter": null,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Defeat the rebels.",
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "p54b",
+      "missionType": "Story"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "ATDP",
+      "size": 1,
+      "name": "AT-DP"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "OFF",
+      "size": 1,
+      "name": "Offizier"
+     }
+    },
+    {
+     "kind": "GroupDamage",
+     "round": 3,
+     "payload": {
+      "group": "ATDP",
+      "figure": 0,
+      "wheel": 6,
+      "health": 16
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 3,
+     "payload": {
+      "hero": "Diala Passil"
+     }
+    },
+    {
+     "kind": "GroupDamage",
+     "round": 3,
+     "payload": {
+      "group": "OFF",
+      "figure": 0,
+      "wheel": 1,
+      "health": 4
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 3,
+     "payload": {
+      "hero": "Diala Passil"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "ATDP",
+     "card": "DG046",
+     "index": 0,
+     "name": "AT-DP",
+     "pattern": "blocker",
+     "n_alive": 1,
+     "vitality": "3/16"
+    },
+    {
+     "id": "OFF",
+     "card": "DG021",
+     "index": 1,
+     "name": "Offizier",
+     "pattern": "support",
+     "n_alive": 1,
+     "vitality": "1/4"
+    }
+   ],
+   "pending": [
+    "OFF",
+    "ATDP"
+   ],
+   "expect": {
+    "basis": {
+     "miss": "",
+     "order": [
+      "ATDP",
+      "OFF"
+     ]
+    },
+    "pick": "ATDP",
+    "why": "TACTICAL next r3 -> AT-DP |WS:4000(seq 4)|basis:0| ; vor Offizier |R1:2001(seq 6)|basis:1| — Verwundet und schlagstark: Sprung an die Spitze"
+   }
+  },
+  {
+   "name": "p78_chain_head",
+   "comment": "P78 Grundfall (playtest LOTHAL5 r3, ruling T. 19.12): DG056-Halter auf Basis, ein Kettenziel noch pending - der Halter steigt an die SPITZE der Basis-Klasse und die Why-Zeile nennt den Grund und die Zahl. Kein Event noetig: das Gesetz keyt auf den Facts, nicht auf dem Feed.",
+   "round": 2,
+   "skill": 3,
+   "seed": 1113,
+   "posture": "eliminate",
+   "counter": null,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Eliminate the rebels.",
+      "priorityTarget": "",
+      "roundLimit": -1,
+      "mission": "p78_chain",
+      "missionType": "Story"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "DT1",
+     "card": "DG056",
+     "index": 0,
+     "name": "Todestruppler",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "comms_holder": 1,
+     "chain_target": 1,
+     "vitality": "1"
+    },
+    {
+     "id": "HD1",
+     "card": "DG001",
+     "index": 1,
+     "name": "Anfuehrer",
+     "pattern": "aggressive",
+     "n_alive": 1,
+     "chain_target": 1,
+     "vitality": "1"
+    },
+    {
+     "id": "ST1",
+     "card": "DG013",
+     "index": 2,
+     "name": "Vorposten",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "DT1",
+    "HD1",
+    "ST1"
+   ],
+   "order": [
+    "DT1",
+    "HD1",
+    "ST1"
+   ],
+   "expect": {
+    "pick": "DT1",
+    "why": "TACTICAL next r2 -> Todestruppler |Basis:0|basis:1| ; vor Anfuehrer |Basis:0|basis:0| — Kette: 1 Kettenziel noch aktivierbar",
+    "basis": {
+     "order": [
+      "HD1",
+      "DT1"
+     ],
+     "miss": "Aussetzer (Stufe S3): Rang 1/2 vertauscht"
+    }
+   }
+  },
+  {
+   "name": "p78_dying_before_chain",
+   "comment": "P78 Grenze 1 (ruling T. 19.12: the dying window outranks the chain economy): ein sterbender Feld-Halter (vitality 1/4, EV oben - Supporter, der nie auf Klasse 4 springt) laeuft in derselben Klasse VOR jedem gesunden Halter, auch wenn der mehr offene Kettenziele hat. Der comparator-Key sitzt bewusst hinter der Sterbefenster-Zeile.",
+   "round": 3,
+   "skill": 3,
+   "seed": 977,
+   "posture": "eliminate",
+   "counter": null,
+   "walk": 1,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Eliminate the rebels.",
+      "priorityTarget": "",
+      "roundLimit": -1,
+      "mission": "p78_chain",
+      "missionType": "Story"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "DY1",
+     "card": "DG056",
+     "index": 0,
+     "name": "Todestruppler",
+     "pattern": "aggressive",
+     "n_alive": 1,
+     "comms_holder": 1,
+     "chain_target": 1,
+     "supporter": 1,
+     "vitality": "1/4"
+    },
+    {
+     "id": "DT2",
+     "card": "DG056",
+     "index": 1,
+     "name": "Todestruppler (Elite)",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "comms_holder": 1,
+     "chain_target": 1,
+     "vitality": "1"
+    },
+    {
+     "id": "HD1",
+     "card": "DG001",
+     "index": 2,
+     "name": "Anfuehrer",
+     "pattern": "aggressive",
+     "n_alive": 1,
+     "chain_target": 1,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "DY1",
+    "DT2",
+    "HD1"
+   ],
+   "order": [
+    "DY1",
+    "DT2",
+    "HD1"
+   ],
+   "expect": {
+    "pick": "DY1",
+    "basis": {
+     "order": [
+      "DT2",
+      "HD1",
+      "DY1"
+     ],
+     "miss": "Aussetzer (Stufe S3): Rang 2/3 vertauscht"
+    },
+    "walk": [
+     "DY1",
+     "DT2",
+     "HD1"
+    ]
+   }
+  },
+  {
+   "name": "p78_class_line_kept",
+   "comment": "P78 Grenze 2 (the standing class ladder is untouched law, ruling T. 19.12): die Kette ueberquert NIEMALS eine Klassengrenze. X1 (verwundet + EV oben) springt auf Klasse 4 (P59) und fuehrt; der gesunde Halter DT2 foehrt danach erst die Basis-Klasse - die Kette hebt ihn nie ueber eine Reaktionsklasse.",
+   "round": 3,
+   "skill": 3,
+   "seed": 978,
+   "posture": "eliminate",
+   "counter": null,
+   "walk": 1,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Eliminate the rebels.",
+      "priorityTarget": "",
+      "roundLimit": -1,
+      "mission": "p78_chain",
+      "missionType": "Story"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "X1",
+     "card": "DG056",
+     "index": 0,
+     "name": "Todestruppler",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "comms_holder": 1,
+     "chain_target": 1,
+     "vitality": "1/2"
+    },
+    {
+     "id": "DT2",
+     "card": "DG056",
+     "index": 1,
+     "name": "Todestruppler (Elite)",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "comms_holder": 1,
+     "chain_target": 1,
+     "vitality": "1"
+    },
+    {
+     "id": "HD1",
+     "card": "DG001",
+     "index": 2,
+     "name": "Anfuehrer",
+     "pattern": "aggressive",
+     "n_alive": 1,
+     "chain_target": 1,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "X1",
+    "DT2",
+    "HD1"
+   ],
+   "order": [
+    "X1",
+    "DT2",
+    "HD1"
+   ],
+   "expect": {
+    "pick": "X1",
+    "basis": {
+     "order": [
+      "DT2",
+      "X1",
+      "HD1"
+     ],
+     "miss": "Aussetzer (Stufe S3): Rang 1/2 vertauscht"
+    },
+    "walk": [
+     "X1",
+     "DT2",
+     "HD1"
+    ]
+   }
+  },
+  {
+   "name": "p78_no_target_inert",
+   "comment": "P78 Null-Law 1: Halter OHNE legales pendinges Kettenziel (kein chain_target-Feld) steigt NICHT - reine Basis-Reihenfolge wie vor P78. Kein Zaehler, kein Zustand: Exhaustion der Ziele loescht den Schub von selbst.",
+   "round": 3,
+   "skill": 3,
+   "seed": 1113,
+   "posture": "eliminate",
+   "counter": null,
+   "walk": 1,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Eliminate the rebels.",
+      "priorityTarget": "",
+      "roundLimit": -1,
+      "mission": "p78_chain",
+      "missionType": "Story"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "DT1",
+     "card": "DG056",
+     "index": 0,
+     "name": "Todestruppler",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "comms_holder": 1,
+     "chain_target": 1,
+     "vitality": "1"
+    },
+    {
+     "id": "ST1",
+     "card": "DG013",
+     "index": 1,
+     "name": "Vorposten",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "vitality": "1"
+    },
+    {
+     "id": "PL1",
+     "card": "DG021",
+     "index": 2,
+     "name": "Plaine",
+     "pattern": "aggressive",
+     "n_alive": 1,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "DT1",
+    "ST1",
+    "PL1"
+   ],
+   "order": [
+    "DT1",
+    "PL1",
+    "ST1"
+   ],
+   "expect": {
+    "pick": "DT1",
+    "basis": {
+     "order": [
+      "DT1",
+      "PL1"
+     ],
+     "miss": ""
+    },
+    "walk": [
+     "DT1",
+     "PL1",
+     "ST1"
+    ]
+   }
+  },
+  {
+   "name": "p78_s1_inert",
+   "comment": "P78 Null-Law 2 (ehrliches S1-Handicap wie P59): auf Stufe 1 steigt der Halter nicht - die Kette ist Spielstaerke, kein Zwang fuer Einsteiger-Bretter. Gleiche Gruppen wie p78_chain_head.",
+   "round": 3,
+   "skill": 1,
+   "seed": 1113,
+   "posture": "eliminate",
+   "counter": null,
+   "walk": 1,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Eliminate the rebels.",
+      "priorityTarget": "",
+      "roundLimit": -1,
+      "mission": "p78_chain",
+      "missionType": "Story"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "DT1",
+     "card": "DG056",
+     "index": 0,
+     "name": "Todestruppler",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "comms_holder": 1,
+     "chain_target": 1,
+     "vitality": "1"
+    },
+    {
+     "id": "HD1",
+     "card": "DG001",
+     "index": 1,
+     "name": "Anfuehrer",
+     "pattern": "aggressive",
+     "n_alive": 1,
+     "chain_target": 1,
+     "vitality": "1"
+    },
+    {
+     "id": "ST1",
+     "card": "DG013",
+     "index": 2,
+     "name": "Vorposten",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "DT1",
+    "HD1",
+    "ST1"
+   ],
+   "order": [
+    "DT1",
+    "HD1",
+    "ST1"
+   ],
+   "expect": {
+    "pick": "DT1",
+    "basis": {
+     "order": [
+      "DT1",
+      "HD1"
+     ],
+     "miss": ""
+    },
+    "walk": [
+     "DT1",
+     "HD1",
+     "ST1"
+    ]
+   }
+  },
+  {
+   "name": "p78_target_exhausted",
+   "round": 3,
+   "skill": 3,
+   "seed": 1059,
+   "posture": "eliminate",
+   "counter": null,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Eliminate the rebels.",
+      "priorityTarget": "",
+      "roundLimit": -1,
+      "mission": "p78_chain",
+      "missionType": "Story"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "DT1",
+     "card": "DG056",
+     "index": 0,
+     "name": "Todestruppler",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "comms_holder": 1,
+     "chain_target": 1,
+     "vitality": "1"
+    },
+    {
+     "id": "HD1",
+     "card": "DG001",
+     "index": 1,
+     "name": "Anfuehrer",
+     "pattern": "aggressive",
+     "n_alive": 1,
+     "chain_target": 1,
+     "vitality": "1"
+    },
+    {
+     "id": "ST1",
+     "card": "DG013",
+     "index": 2,
+     "name": "Vorposten",
+     "pattern": "aggressive",
+     "n_alive": 2,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "DT1",
+    "ST1"
+   ],
+   "order": [
+    "DT1",
+    "ST1"
+   ],
+   "expect": {
+    "pick": "DT1",
+    "why": "TACTICAL next r3 -> Todestruppler |Basis:0|basis:0| ; vor Vorposten |Basis:0|basis:1| — Geplante Reihenfolge",
+    "basis": {
+     "order": [
+      "DT1",
+      "HD1"
+     ],
+     "miss": ""
+    }
+   }
+  },
+  {
+   "name": "p108_surge_liftet_verwundeten_sprung",
+   "_comment": "F4a (T. 02.01.): the same wounded-card jump gate, printed surge line included. The gunner's printed dice (G+Y) alone give EV 2 - 5/2 x 2 = 5 < 13/2, NO jump under the old surge-free yardstick; its printed surge line '{B}: +2 {H}' is exact EV 11/3 (pip law) and 5/2 x 11/3 = 55/6 >= 13/2 - it jumps. Field max is the healthy 3-figure Guard (13/6 x 3 = 13/2). This is the Dengar case of playtest 02.01. r9, pinned on printed data.",
+   "round": 3,
+   "skill": 4,
+   "seed": 4711,
+   "posture": "eliminate",
+   "counter": null,
+   "cards_add": {
+    "cards": [
+     {
+      "id": "DGSRG",
+      "name": "Surge Gunner",
+      "miniSize": "Small1x1",
+      "speed": 4,
+      "health": 2,
+      "attackType": "Melee",
+      "attacks": [
+       "Green",
+       "Yellow"
+      ],
+      "keywords": [],
+      "isElite": false,
+      "defense": [
+       "Black"
+      ],
+      "surges": [
+       "{B}: Recover 1 {H}",
+       "{B}: +2 {H}"
+      ],
+      "cost": 3,
+      "characterType": "Imperial"
+     }
+    ]
+   },
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Defeat the rebels.",
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "p108",
+      "missionType": "Story"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "SRG",
+      "size": 1,
+      "name": "Gunner"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "HEAVY",
+      "size": 3,
+      "name": "Field"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "SRG",
+     "card": "DGSRG",
+     "index": 0,
+     "name": "Gunner",
+     "pattern": "aggressive",
+     "n_alive": 1,
+     "vitality": "1/2"
+    },
+    {
+     "id": "HEAVY",
+     "card": "DG001",
+     "index": 1,
+     "name": "Field",
+     "pattern": "aggressive",
+     "n_alive": 3,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "HEAVY",
+    "SRG"
+   ],
+   "expect": {
+    "pick": "SRG",
+    "why": "TACTICAL next r3 -> Gunner |WS:4000|basis:1| ; vor Field |Basis:0|basis:0| — Verwundet und schlagstark: Sprung an die Spitze",
+    "basis": {
+     "miss": "",
+     "order": [
+      "HEAVY",
+      "SRG"
+     ]
+    }
+   }
+  },
+  {
+   "name": "p108_flachzugabe_ueberschreitet_grenze",
+   "_comment": "F4a keyword half pinned as an ISOLATED law (T. 02.01.: keywords are printed values too): the Wampa's printed keyword lane carries '+1 {H}' - a flat damage addition. Old yardstick: EV 4, gate 5/2 x 4 = 10 < 65/6 -> no jump. New: EV 5 (dice 4 + flat 1), 5/2 x 5 = 25/2 >= 65/6 -> jump. Field is five healthy Guards (13/6 x 5 = 65/6). Nothing but the keyword line moved this ruling.",
+   "round": 3,
+   "skill": 4,
+   "seed": 4711,
+   "posture": "eliminate",
+   "counter": null,
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Defeat the rebels.",
+      "priorityTarget": "Rebel",
+      "roundLimit": -1,
+      "mission": "p108",
+      "missionType": "Story"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "WMP",
+      "size": 1,
+      "name": "Gunner"
+     }
+    },
+    {
+     "kind": "Spawn",
+     "round": 1,
+     "payload": {
+      "group": "FLD",
+      "size": 5,
+      "name": "Field"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "id": "WMP",
+     "card": "DG028",
+     "index": 0,
+     "name": "Wampa",
+     "pattern": "aggressive",
+     "n_alive": 1,
+     "vitality": "1/2"
+    },
+    {
+     "id": "FLD",
+     "card": "DG001",
+     "index": 1,
+     "name": "Field",
+     "pattern": "aggressive",
+     "n_alive": 5,
+     "vitality": "1"
+    }
+   ],
+   "pending": [
+    "FLD",
+    "WMP"
+   ],
+   "expect": {
+    "pick": "WMP",
+    "why": "TACTICAL next r3 -> Wampa |WS:4000|basis:1| ; vor Field |Basis:0|basis:0| — Verwundet und schlagstark: Sprung an die Spitze",
+    "basis": {
+     "miss": "",
+     "order": [
+      "FLD",
+      "WMP"
+     ]
+    }
+   }
+  }
+ ]
 }

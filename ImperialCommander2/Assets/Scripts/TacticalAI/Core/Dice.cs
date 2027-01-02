@@ -253,6 +253,33 @@ namespace TacticalAI.Core
             return s.AttackEv + s.FlatDamage;
         }
 
+        /// <summary>Attacks one figure performs PER ACTIVATION - the layer
+        /// above AttackValue's per-attack unit (P110, T. ruling 02.02.:
+        /// printed facts decide). The printed Assault ability ("can perform
+        /// multiple attack actions each activation", unconditional) is the
+        /// only shipped multiplicator: exactly DG007/DG008/DG046/DG071
+        /// carry it across ALL shipped language assets (verified 02.11
+        /// programmatically, belt-coded in the bridge) and the app's own
+        /// activation-plan header already promises 2 attacks for them
+        /// (plan.Assault ? 2 : 1). Two attacks, each with the FULL dice
+        /// pool and its own surges; expectation is additive per attack, so
+        /// attacks x AttackValue is the EXACT expected activation output at
+        /// the raw layer.</summary>
+        public static int AttacksPerActivation(DeploymentCard card)
+        {
+            return card.HasAssault ? 2 : 1;
+        }
+
+        /// Activation-level yardstick: what one figure brings per
+        /// activation (attacks x per-attack AttackValue). Every
+        /// activation-level consumer (ranking EV, payload threat,
+        /// killable gate, villain-option attack value) reads THIS;
+        /// per-attack math (duel ExpectedDamage) keeps AttackValue.
+        public static Rational ActivationAttackValue(DeploymentCard card)
+        {
+            return new Rational(AttacksPerActivation(card)) * AttackValue(card);
+        }
+
         public static Rational PrintedEv(DeploymentCard card)
         {
             // Port of order_plan.printed_ev: exact expected damage of the

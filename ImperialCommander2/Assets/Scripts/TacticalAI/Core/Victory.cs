@@ -48,8 +48,11 @@ namespace TacticalAI.Core
             // gate itself now asks what the printed attack can actually
             // do, pips included. Second engine: tools/p108_rank_ev_verify.py;
             // decision pins: law.p109_* in the victory section.
+            // P110: gate rides the ACTIVATION output (Assault figures
+            // deliver both attacks before the activation ends - a wounded
+            // hero faces the full doubled damage in one turn).
             return IsWounded(target)
-                && Dice.AttackValue(attacker.Card) >= target.Card.Health;
+                && Dice.ActivationAttackValue(attacker.Card) >= target.Card.Health;
         }
 
         static readonly Regex KwFlatRe = new Regex(@"\+(\d+)\s*\{H\}");

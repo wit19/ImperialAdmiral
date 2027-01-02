@@ -305,7 +305,10 @@ namespace TacticalAI.Core
             // NAlive); every consumer below (fieldMax, priority eff, tie-
             // break, Sterbefenster, P59 jump gate, Wachzone threat) rides
             // this one funnel - one yardstick, one switch, no drift.
-            var ev = Dice.AttackValue(card);
+            // P110: activation output, not single-attack output - an
+            // Assault figure (E-Web lane) attacks TWICE per activation and
+            // ranks by what the activation really delivers.
+            var ev = Dice.ActivationAttackValue(card);
             // M12d: the printed-strength hook adds to the SAME yardstick
             // the ORD decks calibrate with (no new scale).
             if (attackEvBonus.Num != 0) ev += attackEvBonus;

@@ -4285,3 +4285,47 @@ Handpin, record-konform]); Zweit-Engine tools/p105_dyn_position_verify.py
 fails=0 (Zeilen-Law, Rehome-Zwilling, bucket-Reinheit, HOTH3-Mehrdeutigkeits-
 Pin); Vollkompil APP 300/TESTS 10 rc=0, taboo 12/12; beide Stamp-Zeilen
 v1.0.12-dev.9.
+
+## P106 dev.10 - Verwundet-Faktor zwei und ein halbes (F4b, 02.01.)
+
+T.-Ruling (D2): beide Original-Optionen a/c verworfen; die Richtung ist die
+Messlatte selbst. Der Faktor im Verwundet-Tor sitzt auf der EIGENEN Seite
+(Faktor x eigene EV >= Feldmaximum), 2.0 -> 5/2 senkt daher die Latte:
+Qualifikation statt "halbes Feldmaximum" jetzt "zwei Fuenftel davon". Die
+Rang-EV-Umstellung (surge-/keyword-aware, F4a) bleibt ein eigener
+Recherche-Hop und kommt als Entscheidungszurueckkarte - dieser Hop liefert
+nur den Faktor, wie regelt.
+
+Umsetzung: OrderPlanner.WoundedStrikeFactor = 5/2 ist die einzige benannte
+Konstante der Messlatte. Das P54 Sterbefenster misst gegen sie (und ueber
+seine Aufrufstellen - Todesurteil-Empfaenger, Todesurteil-Rangliste - der
+P68-Ueberbau), das P59-Sprungtor in ReactionOrder liest dieselbe Zahl: drei
+Schreibungen derselben Law, keine Drift moeglich.
+
+Disclosed Flips (Gesetz-Aenderungs-Disziplin: Flip-Tabelle VOR dem Umbau
+gemessen, genau zwei Zeulen): reaction_order.json
+p54_low_ev_no_lift -> p54_low_ev_liftet_bei_zwoe_nfunftel (Sturmtruppen
+1/4 Leben, 13/6 aufgedruckt, gegen das AT-ST-Paar 29/6: 5/2 x 13/6 = 65/12
+>= 58/12 -> WS-Sprung, pick W; Handpin, wortgleich zum C#-Druck) und der
+Hand-Law-Pin law.p59_weak_wound_no_jump ->
+law.p59_weak_wound_jumps_at_two_fifths (Gruppengesamt 13/3 gegen 29/3:
+65/6 >= 29/3). Gegengewicht neu dazugenagelt (LAW 10c-2): gegen das
+AT-ST-Trio (29/2) bleibt 65/6 < 29/2 - stumm; die Wunde allein hebt weiter
+nichts, supporters springen nie (10b unangetastet). Dengar auf dem r9-Feld
+bleibt unter BEIDEN Lesungen eingefroren (2 x 2 = 4 < 6,5 und
+2,5 x 2 = 5 < 6,5): der Faktor war nie sein Hebel, sein Hebel ist F4a -
+exakt die Messung, die T. verlangt hatte. death_sentence.json und
+attack_cascade.json zahlgleich, kein Bleed der Messlatte.
+
+Zweit-Engine tools/p106_wounded_factor_verify.py rows=6 fails=0: die
+aufgedruckten EVs werden hier aus den ausgelieferten Kartendateien mit den
+exakten Wuerfelflaechen von Dice.AttackDieFaces hergeleitet (DG001/DG023
+13/6, DG014 29/6, DG077 2, DG078 3/2) - die Messwerte des Konzepts, jetzt
+abgeleitet statt gemessen; festgenagelt: Flip-Richtung, Dengar-Frost,
+"r9 niemand neu", Schwelle 1/2 -> 2/5, Monotonie (der eigene Faktor kann
+nur Springer HINZUFUEGEN, nie streichen) und der Grenzbereich der Latte.
+
+Beweis: Harness 48215 Checks ALL PASS (48214 zahlgleich + 1 neuer
+Grenzpin; beide Flip-Zeilen handgeprueft uebergeben), alle Gates rc=0,
+Vollkompil APP 300/TESTS 10 rc=0, taboo 12/12; beide Stamp-Zeilen
+v1.0.12-dev.10.

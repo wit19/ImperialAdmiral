@@ -406,9 +406,13 @@ namespace TacticalAiHarness
             Check("law.p59_supporter_never_jumps", "GUARD", pickW2);
             Check("law.p59_supporter_no_ws_row", false, wW2.Contains("|WS:"));
 
-            // LAW 10c - a wound alone lifts nothing: the wounded DG001 guard
-            // (13/6 printed, below the field's top half next to the healthy
-            // DG014) stays in the old order - no WS row anywhere.
+            // LAW 10c (F4b, T. ruling 02.01.) - the SAME board under the
+            // 5/2 factor FLIPS by design: the wounded DG001 guard (13/6
+            // printed, 13/3 with two figures) now carries two-fifths of the
+            // healthy DG014 pair (29/3): 5/2 x 13/3 = 65/6 >= 29/3 -> WS row.
+            // This is the p54_low_ev_no_lift vector's twin flip, disclosed
+            // with the ruling. The wound ALONE still lifts nothing - a
+            // weak striker facing a stronger field stays silent (10c-2).
             var gW3 = new List<GroupFacts>
             {
                 new GroupFacts("GUARD", 0, "DG001", "Guard", "guard", 2, new Rational(1, 2)),
@@ -418,7 +422,23 @@ namespace TacticalAiHarness
             string wW3;
             ReactionOrder.SelectNext(2, new List<string> { "GUARD", "FRESH" }, gW3, cat,
                                      "eliminate", 4, 42UL, vW, null, out wW3);
-            Check("law.p59_weak_wound_no_jump", false, wW3.Contains("|WS:"));
+            Check("law.p59_weak_wound_jumps_at_two_fifths", true, wW3.Contains("|WS:"));
+
+            // LAW 10c-2 (F4b) - the new boundary from BELOW: DG001 x2 (13/3)
+            // against a three-figure walker field (29/6 x 3 = 29/2):
+            // 5/2 x 13/3 = 65/6 < 29/2 -> no WS row. "schlagstark" still
+            // means strength AGAINST the field, now at two-fifths of the
+            // field's strongest group instead of half of it.
+            var gW3b = new List<GroupFacts>
+            {
+                new GroupFacts("GUARD", 0, "DG001", "Guard", "guard", 2, new Rational(1, 2)),
+                new GroupFacts("TRIO", 1, "DG014", "Walker trio", "aggressive",
+                               3, Rational.One),
+            };
+            string wW3b;
+            ReactionOrder.SelectNext(2, new List<string> { "GUARD", "TRIO" }, gW3b, cat,
+                                     "eliminate", 4, 42UL, vW, null, out wW3b);
+            Check("law.p59_weak_wound_still_silent_vs_strong_field", false, wW3b.Contains("|WS:"));
 
             // LAW 10d - inside class 4 the MOST wounded strikes first
             // (equal printed EV: the wound depth orders, seed-free).

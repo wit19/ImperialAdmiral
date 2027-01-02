@@ -328,11 +328,22 @@ namespace TacticalAI.Core
         // damage) never lift: the law speaks of Schadens-EV only.
         public static readonly Rational DyingVitalityMax = new Rational(1, 4);
 
+        // F4b (T. ruling 02.01., CONCEPT_wachzone_sections_dengar D2): the
+        // wounded-strike factor sits on the OWN side of the yardstick
+        // (factor x ownEv >= fieldMax), so 2.0 -> 5/2 LOWERS the bar:
+        // qualification moves from "own group EV >= half the field's
+        // strongest" to ">= two-fifths of it". ONE named constant, all
+        // spellings of the same law share it (P54 DyingWindow here, the P59
+        // jump gate and the P68 verdict overlay through these call sites) -
+        // no drift between three spellings of one law. Effect direction
+        // disclosed: this factor ALONE jumps MORE, not fewer.
+        public static readonly Rational WoundedStrikeFactor = new Rational(5, 2);
+
         public static bool DyingWindow(GroupFacts f, Rational ev, Rational fieldMaxEv)
         {
             if (f == null || fieldMaxEv <= Rational.Zero) return false;
             if (f.VitalityFrac > DyingVitalityMax) return false;
-            return ev + ev >= fieldMaxEv;
+            return WoundedStrikeFactor * ev >= fieldMaxEv;
         }
 
         public static Rational FieldMaxEv(IEnumerable<GroupFactsWithEv> ws)

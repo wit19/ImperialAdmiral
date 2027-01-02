@@ -1898,7 +1898,8 @@
       }
     },
     {
-      "name": "p54_low_ev_no_lift",
+      "name": "p54_low_ev_liftet_bei_zwoe_nfunftel",
+      "_law_change": "F4b (T. ruling 02.01., WoundedStrikeFactor 2.0 -> 5/2): this board FLIPS by design - Sturmtruppen (W, 1/4 health, 13/6 printed) is now schlagstark against the AT-ST field (29/6): 5/2 x 13/6 = 65/12 >= 58/12 -> WS jump, pick W. The old 2x reading failed (26/6 < 29/6) and pinned S here. Hand-verified against the C# print of 02.01.",
       "comment": "Field-top clause pin (T. 28.11.): the stormtrooper (printed EV 13/6) is wounded at 1/4 but 2 x 13/6 = 13/3 < the AT-ST's 29/6 - NOT field-top, so the lift stays off and the healthy AT-ST wins on the newer seq (recency canon). A vitality-only misimplementation would lift the stormtrooper here; the law speaks of Schadens-EV in combination with wounds, never wounds alone.",
       "round": 3,
       "skill": 4,
@@ -2002,8 +2003,8 @@
             "S"
           ]
         },
-        "pick": "S",
-        "why": "TACTICAL next r3 -> AT-ST |R1:2001(seq 6)|basis:1| ; vor Sturmtruppen |R1:2000(seq 4)|basis:0| — Reaktion auf Beschuss durch Diala Passil"
+        "pick": "W",
+        "why": "TACTICAL next r3 -> Sturmtruppen |WS:4000(seq 4)|basis:0| ; vor AT-ST |R1:2001(seq 6)|basis:1| — Verwundet und schlagstark: Sprung an die Spitze"
       }
     },
     {

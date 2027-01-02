@@ -603,8 +603,9 @@ namespace TacticalAI.Core
 
             // -- P59 Verwundeten-Sprung (T. 01.12., Player-44.log DG016) ------
             // Own wounds (vitality < full - the damage wheel is public own-
-            // card state) PLUS top-half printed damage EV (the SAME 2*ev >=
-            // field max gate as DyingWindow: "es müssen schon starke
+            // card state) PLUS top-two-fifths printed damage EV (the SAME
+            // WoundedStrikeFactor*ev >= field max gate as DyingWindow, F4b
+            // 5/2 since 02.01.: "es müssen schon starke
             // verwundete Gruppen sein") ride class 4 above every reaction
             // class - the wounded heavy hitter must act BEFORE it can be
             // hunted down in the queue. S2+ (a reaction push, like R1).
@@ -616,7 +617,7 @@ namespace TacticalAI.Core
                 foreach (var c in cands)
                     if (c.EvKnown && c.Fact != null && !c.Fact.Supporter
                         && c.Fact.VitalityFrac < Rational.One
-                        && c.Ev + c.Ev >= p54FieldMaxEv)
+                        && OrderPlanner.WoundedStrikeFactor * c.Ev >= p54FieldMaxEv)
                     {
                         c.Cls = ClassWoundedStrike;
                         c.Push = "WS";

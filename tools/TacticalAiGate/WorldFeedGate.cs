@@ -57,6 +57,51 @@ public static class WorldFeedGate
         Eq(a.Hash(), b.Hash(), "hash.key_order_invariant");
         Eq(a.Hash(), a.Hash(), "hash.stable_repeat");
 
+        // (c2) F2 ProbeAttempt (T. ruling 02.01., P84 amendment): the press
+        // of an objective-critical button arms the marker; the FIRST flip
+        // after it collects the credit. No window, no state flip - the
+        // failed attempt still counts. Without crit: silent. RoundEnd: the
+        // arming dies (history != causation). Window: immediate Vorrang.
+        var pa = new WorldEventFeed("pacase");
+        pa.Append("MissionStart", 1, new Dictionary<string, object>
+        { { "objective", "Secure the vault." }, { "priorityTarget", "REBEL" },
+          { "roundLimit", -1L }, { "mission", "pa1" } });
+        pa.Append("ProbeAttempt", 2, new Dictionary<string, object>
+        { { "entity", "t-9" }, { "section", "s-a" }, { "button", "untersuchen" }, { "crit", "1" } });
+        var paViewNoFlip = WorldEventVector.Project(pa.Events, "pacase", pa.Hash());
+        Eq("", paViewNoFlip.ObjectiveActor, "probe.no_flip_yet");   // pending, uncredited
+        pa.Append("HeroActivated", 2, new Dictionary<string, object> { { "hero", "Jyn Odan" } });
+        var paView = WorldEventVector.Project(pa.Events, "pacase", pa.Hash());
+        Eq("Jyn Odan", paView.ObjectiveActor, "probe.flip_collects");
+        var nc = new WorldEventFeed("nccase");
+        nc.Append("MissionStart", 1, new Dictionary<string, object>
+        { { "objective", "Secure the vault." }, { "priorityTarget", "REBEL" },
+          { "roundLimit", -1L }, { "mission", "pa2" } });
+        nc.Append("ProbeAttempt", 2, new Dictionary<string, object>
+        { { "entity", "t-9" }, { "section", "s-a" }, { "button", "untersuchen" } });
+        nc.Append("HeroActivated", 2, new Dictionary<string, object> { { "hero", "Jyn Odan" } });
+        Eq("", WorldEventVector.Project(nc.Events, "nccase", nc.Hash()).ObjectiveActor,
+           "probe.no_crit_stays_silent");
+        var re = new WorldEventFeed("recase");
+        re.Append("MissionStart", 1, new Dictionary<string, object>
+        { { "objective", "Secure the vault." }, { "priorityTarget", "REBEL" },
+          { "roundLimit", -1L }, { "mission", "pa3" } });
+        re.Append("ProbeAttempt", 2, new Dictionary<string, object>
+        { { "entity", "t-9" }, { "section", "s-a" }, { "button", "untersuchen" }, { "crit", "1" } });
+        re.Append("RoundEnd", 2, new Dictionary<string, object>());
+        re.Append("HeroActivated", 3, new Dictionary<string, object> { { "hero", "Jyn Odan" } });
+        Eq("", WorldEventVector.Project(re.Events, "recase", re.Hash()).ObjectiveActor,
+           "probe.roundend_burial");
+        var wn = new WorldEventFeed("wncase");
+        wn.Append("MissionStart", 1, new Dictionary<string, object>
+        { { "objective", "Secure the vault." }, { "priorityTarget", "REBEL" },
+          { "roundLimit", -1L }, { "mission", "pa4" } });
+        wn.Append("HeroActivationStart", 2, new Dictionary<string, object> { { "hero", "Jyn Odan" } });
+        wn.Append("ProbeAttempt", 2, new Dictionary<string, object>
+        { { "entity", "t-9" }, { "section", "s-a" }, { "button", "untersuchen" }, { "crit", "1" } });
+        Eq("Jyn Odan", WorldEventVector.Project(wn.Events, "wncase", wn.Hash()).ObjectiveActor,
+           "probe.window_vorrang");
+
         // (d) posture
         Eq("eliminate", WorldEventVector.DerivePosture("Destroy the rebel cell", "Hero", -1), "posture.destroy");
         // P93 (T. 28.12.): a protect verb in the REBEL task list is the

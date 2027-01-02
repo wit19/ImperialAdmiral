@@ -97,7 +97,10 @@ namespace Saga
 				return;
 			acceptInput2 = false;
 
-			DataStore.sagaSessionData.missionLogger.LogEvent( MissionLogType.PlayerSelection, questionPrompt.buttonList[index].buttonText );
+			// F2 (T. ruling 02.01.): the machine field carries the WIRED
+			// event GUID - the feed maps it back to the entity whose printed
+			// button was pressed (Versuchs-Fakt, display unchanged).
+			DataStore.sagaSessionData.missionLogger.LogEvent( MissionLogType.PlayerSelection, questionPrompt.buttonList[index].buttonText, machine: questionPrompt.buttonList[index].eventGUID.ToString() );
 
 			// P41: runtime choosers (bonus-activation assignment) hang their
 			// handling on this hook - the authored mission flow leaves it

@@ -380,8 +380,11 @@ and take a cell only when strictly stronger. The operand is a mean over
 distances — never a sum over weapons.
 - **Plus exactly +1** for the *objective actor*: the hero credited by public
   events with working the *current* mission objective — the hero who finished
-  the activation in which the objective moved, or who struck the troops the
-  objective names. The credit is phase-scoped: when the objective changes,
+  the activation in which the objective moved, who struck the troops the
+  objective names, or who attempted an objective-critical entity: pressing a
+  mission console's button counts even when nothing opened ("he tried it",
+  January 2 — the attempt is credited by the same first-flip law, and an
+  attempt is also a real presence fact for the surveillance rails). The credit is phase-scoped: when the objective changes,
   strike credits from the old objective are forgotten (a hero who fought the
   *previous* objective's troops does not stay marked under the new one).
 - **Mission posture decides the formula.** When the Imperium is ordered to

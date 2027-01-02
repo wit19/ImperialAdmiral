@@ -224,6 +224,33 @@ namespace TacticalAI.Core
             return l;
         }
 
+        /// Entity GUIDs (lower-cased, OrdinalIgnoreCase) of the mission's
+        /// objective-critical entities - the IDENTITY twin of
+        /// MissionCriticalSections (same row law: unswapped, Terminal/Token/
+        /// Crate, data-exists). F2's ProbeAttempt arm reads it.
+        public static HashSet<string> MissionCriticalEntities(object doc, string missionId)
+        {
+            var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var md = MissionRow(doc, missionId);
+            if (md == null) return set;
+            object entsRaw;
+            if (!md.TryGetValue("criticalEntities", out entsRaw)) return set;
+            var ents = entsRaw as List<object>;
+            if (ents == null) return set;
+            foreach (var e in ents)
+            {
+                var ed = e as Dictionary<string, object>;
+                if (ed == null) continue;
+                if (IsTrue(Json.Get(ed, "runtimeSwapped", null))) continue;
+                var type = Json.AsStr(Json.Get(ed, "entityType", "")) ?? "";
+                if (type != "Terminal" && type != "Token" && type != "Crate") continue;
+                var g = (Json.AsStr(Json.Get(ed, "entity", "")) ?? "").Trim();
+                if (g.Length == 0) continue;              // data-exists
+                set.Add(g);
+            }
+            return set;
+        }
+
         // Shared source of both products: entity GUID -> section, doors only,
         // unswapped, authored section non-empty (data-exists).
         static Dictionary<string, string> CriticalDoorSections(

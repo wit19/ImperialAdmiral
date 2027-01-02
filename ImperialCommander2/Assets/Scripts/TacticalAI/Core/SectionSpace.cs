@@ -535,6 +535,12 @@ namespace TacticalAI.Core
                     break;
                 }
 
+                case "ProbeAttempt":
+                    // F2 (T. ruling 02.01.): the press rides the SAME law as
+                    // the flip - window VORRANG, no-window buffer to the next
+                    // flip, Wachzone material and presence anchor included
+                    // (a probe is TRUE presence: the hero stood there and
+                    // pressed; ThreeC fires on it - disclosed, always truth).
                 case "EntityInteract":
                 {
                     var sec = S(e, "section");

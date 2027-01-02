@@ -4181,3 +4181,55 @@ section_rehome.json), SectionRehomeGate ALL PASS (Tabelle gegen echte
 Missionsdateien: Objekt existiert, ist noch bucket-authorisiert, Typ+Name
 stimmen, Home ist echte benannte Sektion derselben Mission; Census fest),
 Vollkompil APP 300/TESTS 10 rc=0; beide Stamp-Zeilen v1.0.12-dev.7.
+
+## P104 dev.8 - Versuchsfakt der Objekt-Betreuung (F2, 02.01.)
+
+T.-Ruling aus dem Doppel-Playtest 02.01. (findings_playtest_2027-01-02):
+Runde 8, Jynprobe am Terminal - das Primaerziel meldete niemanden als
+Missionsziel-Akteur, und dieselbe Behauptung ("hat am Missionsziel
+gearbeitet") ging an Helden, die nie dort standen. F1 (P103) stellte die
+Sektions-Wahrheit wieder her; die Akteur-Schiene blieb trotzdem stumm, denn
+als Arbeit galt bisher nur ein Zustand-Flip (EntityInteract: Klappe auf,
+Tuer offen, Terminal geschaltet). Ein fehlgeschlagener Versuch - Knopf
+gedrueckt, der Zustand flippte nicht - hinterliess ueberhaupt keine Zeile.
+
+Das neue Gesetz (WorldEventVector, Fall "ProbeAttempt"): der Tastendruck auf
+ein objekt-kritisches Entity ist ein Versuchs-Fakt ("er hat es versucht" ist
+Brett-Wahrheit, unabhaengig davon, was das Event daraus machte). Nur crit-
+Zeilen ruesten den Marker: das Adapter-Feld crit kommt aus der mined
+criticalEntities-Tabelle (Terminal/Token/Kiste, F1-Section mitgelesen).
+Bewaffnung wie beim strikePending-Zwilling: Fenster offen -> direkte
+Kreditierung mit VORRANG und obj:FACT-Anker (die Fenster-Lesung, die P84
+erlaubt hatte); kein Fenster -> der naechste Flip kassiert (Zuerst-Flip-
+Gesetz, T.-Regel "wie bisher" - der Druckende eigenes Token-flippt, seine
+Runden-End-Ursache). Ohne crit: der Fakt existiert im Stream und bewegt den
+Hash, ruehrt den Marker aber nie. RoundEnd begraebt die unbeloohnte
+Waffentung (Geschichte != Ursache, dieselbe Law wie strikePending),
+ObjectiveChange traegt sie mit der Phase ab (P43-Scope).
+
+Adapter (WorldEventsUnity): die ShowTextBox-Zeile traegt das machine-Feld der
+gedruckten Ereignis-Kennung; TryMapButtonEvent mappt die Kennung ueber die
+authored buttonActions aller Entities zurueck zum Entity (dieselbe
+Props-Kopie, aus der der Prompt das Event huelt - Rueckwaerts-Pfeil, keine
+zweite Wahrheit), Section ueber den einen F1-Resolver. Absagen, unmappede
+GUIDs und Resync-Zeilen ohne machine-Feld erzeugen keinen Versuch (Null-Law:
+Alt-Logs bit-genau, Glauber-Schiene bricht nie - jeder Weg faellt stumm).
+
+Disclosed Folge (T. vorgefuehrt, bewusst gewaehlt): SectionSpace behandelt
+ProbeAttempt wie EntityInteract (Fall-Through, Puffer-Gesetz inklusive) -
+ein Versuch ist eine ECHTE Praesenz-Beobachtung, der Held stand faktisch am
+Objekt und drueckte. Damit feuert die Eindringlings-Tatsache 3c am
+Versuchsort, wenn Sektions-Aktivierung und frische Landung in derselben
+Runde liefen (Pin sd_3c_probe_presence; vor F2 gab es fuer denselben
+Missionstext ueberhaupt keine Held-Fakt-Bein).
+
+Beweis: Harness 48202 Checks ALL PASS (48142 zahlgleich + 60: fuenf
+world_feed-Faelle [Flip-Kreditierung, Fenster-VORRANG, ohne-crit-stumm,
+RoundEnd-Begraebnis, Phasen-Abtrag] und zwei consumer-Faelle
+[Wachzone-Klon zum Flip-Zwilling: Entscheidung, Rang-Key und Anker
+zahlgleich; 3c-Praesenz], expects record-erkoren und Gesetz fuer Gesetz
+handverifiziert); WorldFeedGate fuenf neue Zeilen ALL PASS; Zweit-Engine
+tools/p103_probe_attempt_verify.py rows=8 fails=0 - der HOTH6-r8-Replay
+macht Jyns Terminal-Versuch jetzt zum Missionsziel-Akteur, das war der
+Playtest-Fehler selbst. Vollkompil APP 300/TESTS 10 rc=0, taboo 12/12;
+beide Stamp-Zeilen v1.0.12-dev.8.

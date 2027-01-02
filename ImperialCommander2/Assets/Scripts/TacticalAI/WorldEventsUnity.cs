@@ -753,6 +753,27 @@ namespace TacticalAI
                         // Selection format is label-span + value-span, same
                         // law as GroupActivation).
                         Append("PlayerSelection", r, P("name", name));
+                        // F2 (T. ruling 02.01.): when the line's machine
+                        // field names a WIRED event, the press was on an
+                        // entity's printed button -> the Versuchs-Fakt,
+                        // regardless of what the event made of it. NO hero
+                        // in the payload: the first-flip credit law supplies
+                        // the who (ruled "wie bisher"). Cancellations and
+                        // unmapped GUIDs stay silent (Null-Law).
+                        string paEntity, paSection;
+                        if (TryMapButtonEvent(it.machine, out paEntity, out paSection))
+                        {
+                            var paPayload = new Dictionary<string, object>
+                            {
+                                { "entity", paEntity },
+                                { "button", name },
+                            };
+                            if (paSection.Length > 0) paPayload["section"] = paSection;
+                            var critSet = MissionCriticalEntitySet();
+                            if (critSet != null && critSet.Contains(paEntity))
+                                paPayload["crit"] = "1";
+                            Append("ProbeAttempt", r, paPayload);
+                        }
                         break;
                 }
             }
@@ -2188,6 +2209,84 @@ namespace TacticalAI
 
         static Tac.WorldEvent Mk(int seq, string kind, int round, Dictionary<string, object> p)
             => new Tac.WorldEvent(kind, round, p) { Seq = seq };
+
+        // ---- F2 (T. ruling 02.01.): event GUID -> entity, the INVERSE of
+        // the FindEvent direction the payload builder already walks: the
+        // authored buttonActions of every entity carry the wired event GUID
+        // (MapEntityManager copies the SAME props into the prompt, so the
+        // press maps back to the entity whose button it was). Built once per
+        // mission file; a mission without readable buttonActions => empty
+        // map => no ProbeAttempt ever (Null-Law).
+        Dictionary<string, string> _eventToEntity;
+        string _eventToEntityKey;
+        bool TryMapButtonEvent(string eventGuid, out string entity, out string section)
+        {
+            entity = ""; section = "";
+            if (string.IsNullOrEmpty(eventGuid)) return false;
+            Guid eg;
+            if (!Guid.TryParse(eventGuid, out eg) || eg == Guid.Empty) return false;
+            var mission = DataStore.mission;
+            if (mission == null) return false;
+            var key = mission.fileName ?? "";
+            if (_eventToEntity == null || _eventToEntityKey != key)
+            {
+                var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                try
+                {
+                    if (mission.mapEntities != null)
+                        foreach (var me in mission.mapEntities)
+                        {
+                            if (me == null) continue;
+                            var ep = me.entityProperties;
+                            if (ep == null || ep.buttonActions == null) continue;
+                            foreach (var b in ep.buttonActions)
+                            {
+                                if (b == null || b.eventGUID == Guid.Empty) continue;
+                                map[b.eventGUID.ToString()] = me.GUID.ToString();
+                            }
+                        }
+                }
+                catch { map.Clear(); }          // belief rails never break
+                _eventToEntity = map;
+                _eventToEntityKey = key;
+            }
+            string found;
+            if (!_eventToEntity.TryGetValue(eventGuid, out found)) return false;
+            entity = found.ToLowerInvariant();
+            // the entity's OWN live section (data-exists), F1-resolved -
+            // the same reading every other payload anchor uses.
+            try
+            {
+                var em = UnityEngine.Object.FindObjectOfType<Saga.MapEntityManager>();
+                var gid = Guid.Parse(found);
+                var live = em != null ? em.GetEntity(gid) : null;
+                if (live != null && live.mapSectionOwner != Guid.Empty)
+                    section = SectionRehomeLive.Resolve(
+                        gid.ToString(), live.mapSectionOwner.ToString());
+            }
+            catch { }
+            return true;
+        }
+
+        // The objective-critical ENTITY set (mined table, unswapped,
+        // Terminal/Token/Crate). Missing table => null => no crit flag ever
+        // (Null-Law: attempts exist, nothing arms).
+        HashSet<string> _critEntitySet;
+        string _critEntityKey;
+        HashSet<string> MissionCriticalEntitySet()
+        {
+            try
+            {
+                var key = MissionIdFromKey(Feed.MissionKey);
+                if (string.IsNullOrEmpty(key)) return null;
+                if (_critEntitySet != null && _critEntityKey == key) return _critEntitySet;
+                _critEntitySet = Tac.SectionTrust.MissionCriticalEntities(
+                    TacticalAIAssets.MissionCriticalRoot, key);
+                _critEntityKey = key;
+                return _critEntitySet.Count > 0 ? _critEntitySet : null;
+            }
+            catch { return null; }
+        }
 
         static Dictionary<string, object> P(string k, object v)
             => new Dictionary<string, object> { { k, v } };

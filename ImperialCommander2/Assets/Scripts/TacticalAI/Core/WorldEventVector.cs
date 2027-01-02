@@ -549,6 +549,12 @@ namespace TacticalAI.Core
             // or the blocker that made it happen. Expires at RoundEnd: a
             // damage older than the round is history, not causation.
             bool strikePending = false;
+            // F2 (T. ruling 02.01.): the SECOND armer of the same flip law -
+            // a credited ProbeAttempt on an objective-critical entity arms
+            // the objective credit; the next flip collects it. RoundEnd
+            // buries it exactly like strikePending (history != causation),
+            // ObjectiveChange drops it with the phase (P43 scope).
+            bool objectiveActorPending = false;
             // Player-25-B (card t_4fd126ad, fixplan_Player-25_v2 B): the
             // CLOSER channel for shot attribution - ALL groups, no window
             // event required. group -> {hit seq, hit round}. The runtime
@@ -675,6 +681,7 @@ namespace TacticalAI.Core
                             h.StrikeRound = 0;
                         }
                         strikePending = false;
+                        objectiveActorPending = false;   // F2: same scope
                         break;
                     case "DoorOpen":
                     case "DoorClosed":
@@ -934,6 +941,35 @@ namespace TacticalAI.Core
                             h.Wounded = true;      // the App marks defeated heroes wounded too
                             break;
                         }
+                    case "ProbeAttempt":
+                        // F2 (T. ruling 02.01., P84 amendment): pressing an
+                        // entity's printed button is a Versuchs-Fakt no
+                        // matter what the event made of it ("er hat es
+                        // versucht" is table truth). Only attempts on
+                        // objective-critical entities (crit=1, the adapter
+                        // decides from the mined table) move the marker:
+                        // OPEN window -> immediate credit + obj: FACT anchor
+                        // (VORRANG, the reading P84 already allowed for
+                        // windows); NO window -> the flip law's closer
+                        // collects it (the presser's own token flips at his
+                        // turn END - ruled attribution, "wie bisher"). The
+                        // P84 anchor rule stays intact: a press is not a
+                        // turn-order guess.
+                        if (e.Str("crit") == "1")
+                        {
+                            if (heroWindow != null)
+                            {
+                                v.ObjectiveActor = heroWindow;
+                                v.ObjectiveActorRound = e.Round;
+                                var wa = Hero(v, heroWindow);
+                                wa.LastSeenZone = "obj:" + v.Objective;
+                                wa.LastSeenKind = FeedWorldView.HeroView.LedgerKindFact;
+                                wa.LastSeenSeq = e.Seq;
+                                wa.LastSeenRound = e.Round;
+                            }
+                            else objectiveActorPending = true;
+                        }
+                        break;
                     case "HeroActivated":
                         {
                             var h = Hero(v, e.Str("hero"));
@@ -972,6 +1008,21 @@ namespace TacticalAI.Core
                                 v.ObjectiveActor = e.Str("hero");
                                 v.ObjectiveActorRound = e.Round;
                                 strikePending = false;
+                            }
+                            // F2: the attempt-collecting twin of the strike
+                            // collection. The anchor rides as a FACT (the
+                            // hero's own press, not a guess); Strikes stay
+                            // damage-only (this channel never touches them).
+                            if (objectiveActorPending)
+                            {
+                                v.ObjectiveActor = e.Str("hero");
+                                v.ObjectiveActorRound = e.Round;
+                                var fa = Hero(v, e.Str("hero"));
+                                fa.LastSeenZone = "obj:" + v.Objective;
+                                fa.LastSeenKind = FeedWorldView.HeroView.LedgerKindFact;
+                                fa.LastSeenSeq = e.Seq;
+                                fa.LastSeenRound = e.Round;
+                                objectiveActorPending = false;
                             }
                             // Player-25-B closer channel resolves HERE: THIS
                             // hero's turn closed in the SAME round as the
@@ -1033,6 +1084,7 @@ namespace TacticalAI.Core
                         // damage from the finished round is history, not the
                         // next closer's causation.
                         strikePending = false;
+                        objectiveActorPending = false;   // F2: same law
                         // Player-25-B: same law for the closer channel - an
                         // unresolved windowless hit had no closer in its own
                         // round (Tisch-Disziplin: damage must be marked

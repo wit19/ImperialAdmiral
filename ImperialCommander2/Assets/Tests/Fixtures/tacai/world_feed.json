@@ -2020,7 +2020,7 @@
      "kind": "MissionStart",
      "round": 1,
      "payload": {
-      "objective": "Zerst\u00f6rt 5 Nachschubkisten",
+      "objective": "Zerstört 5 Nachschubkisten",
       "priorityTarget": "Rebel",
       "roundLimit": 6,
       "mission": "empire_side_de",
@@ -2030,9 +2030,9 @@
     }
    ],
    "expect": {
-    "canon": "mission=vector|m23_empire_de_zerstort\nround=1\nposture=eliminate\nobjective=Zerst\u00f6rt 5 Nachschubkisten\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=1\n",
+    "canon": "mission=vector|m23_empire_de_zerstort\nround=1\nposture=eliminate\nobjective=Zerstört 5 Nachschubkisten\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=1\n",
     "hash": "5022371b3f821234a67276b5d5714084717abaed9c2b405284457a5f082f3abc",
-    "objective": "Zerst\u00f6rt 5 Nachschubkisten",
+    "objective": "Zerstört 5 Nachschubkisten",
     "objective_actor": "",
     "posture": "eliminate",
     "round": 1,
@@ -2216,6 +2216,239 @@
     "posture": "eliminate",
     "round": 4,
     "seq": 2,
+    "threat": 0
+   }
+  },
+  {
+   "name": "p103_attempt_flip_kreditiert",
+   "_comment": "F2 (T. 02.01.): windowless objective-critical attempt -> the next HeroActivated flip earns the credit (first-flip law, ruled 'wie bisher'). This IS the failed-attempt case: the event flipped no entity state, no EntityInteract ever arrives - the press alone is the Versuchs-Fakt.",
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Secure the vault.",
+      "mission": "SD1",
+      "priorityTarget": "REBEL",
+      "roundLimit": 8
+     }
+    },
+    {
+     "kind": "ProbeAttempt",
+     "round": 2,
+     "payload": {
+      "entity": "t-9",
+      "section": "s-a",
+      "button": "untersuchen",
+      "crit": "1"
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 2,
+     "payload": {
+      "hero": "Jyn Odan"
+     }
+    }
+   ],
+   "expect": {
+    "canon": "mission=vector|p103_attempt_flip_kreditiert\nround=2\nposture=stall\nobjective=Secure the vault.\nobjective_actor=Jyn Odan\nthreat=0\nthreatseen=0\nseq=3\nH|Jyn Odan|Jyn Odan|0|0|1|2|0|0\nseen=Jyn Odan zone=obj:Secure the vault. kind=fact seq=3 round=2\n",
+    "hash": "d8aa550c76374f0efabe05ac56f71b870bd8b34359341d32379d7b37f2387617",
+    "objective": "Secure the vault.",
+    "objective_actor": "Jyn Odan",
+    "posture": "stall",
+    "round": 2,
+    "seq": 3,
+    "threat": 0
+   }
+  },
+  {
+   "name": "p103_attempt_fenster_vorrang",
+   "_comment": "F2: open window credits immediately (P84's window reading), the obj: FACT anchor rides. Vorrang over the flip path.",
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Secure the vault.",
+      "mission": "SD1",
+      "priorityTarget": "REBEL",
+      "roundLimit": 8
+     }
+    },
+    {
+     "kind": "HeroActivationStart",
+     "round": 2,
+     "payload": {
+      "hero": "Jyn Odan"
+     }
+    },
+    {
+     "kind": "ProbeAttempt",
+     "round": 2,
+     "payload": {
+      "entity": "t-9",
+      "section": "s-a",
+      "button": "untersuchen",
+      "crit": "1"
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 2,
+     "payload": {
+      "hero": "Jyn Odan"
+     }
+    }
+   ],
+   "expect": {
+    "canon": "mission=vector|p103_attempt_fenster_vorrang\nround=2\nposture=stall\nobjective=Secure the vault.\nobjective_actor=Jyn Odan\nthreat=0\nthreatseen=0\nseq=4\nH|Jyn Odan|Jyn Odan|0|0|1|2|0|0\nseen=Jyn Odan zone=obj:Secure the vault. kind=fact seq=3 round=2\n",
+    "hash": "52578a0c6d9409417b11ff71e49c30dd39903317549753dd916d5172493cf617",
+    "objective": "Secure the vault.",
+    "objective_actor": "Jyn Odan",
+    "posture": "stall",
+    "round": 2,
+    "seq": 4,
+    "threat": 0
+   }
+  },
+  {
+   "name": "p103_attempt_ohne_crit_stumm",
+   "_comment": "F2: button presses on NON-critical entities (no crit flag from the table) exist in the stream and move the hash, but objective_actor stays empty - the arming law reads only crit=1.",
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Secure the vault.",
+      "mission": "SD1",
+      "priorityTarget": "REBEL",
+      "roundLimit": 8
+     }
+    },
+    {
+     "kind": "ProbeAttempt",
+     "round": 2,
+     "payload": {
+      "entity": "t-9",
+      "section": "s-a",
+      "button": "untersuchen"
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 2,
+     "payload": {
+      "hero": "Jyn Odan"
+     }
+    }
+   ],
+   "expect": {
+    "canon": "mission=vector|p103_attempt_ohne_crit_stumm\nround=2\nposture=stall\nobjective=Secure the vault.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=3\nH|Jyn Odan|Jyn Odan|0|0|1|2|0|0\n",
+    "hash": "2ce3b9f10700c8f67501043666c1691e119670c6ab1b94c62f9c8bfe9fa56e45",
+    "objective": "Secure the vault.",
+    "objective_actor": "",
+    "posture": "stall",
+    "round": 2,
+    "seq": 3,
+    "threat": 0
+   }
+  },
+  {
+   "name": "p103_attempt_roundend_begraben",
+   "_comment": "F2: an arming that found no closer inside its round dies at RoundEnd - exactly the strikePending law. The next round's flip credits nobody.",
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Secure the vault.",
+      "mission": "SD1",
+      "priorityTarget": "REBEL",
+      "roundLimit": 8
+     }
+    },
+    {
+     "kind": "ProbeAttempt",
+     "round": 2,
+     "payload": {
+      "entity": "t-9",
+      "section": "s-a",
+      "button": "untersuchen",
+      "crit": "1"
+     }
+    },
+    {
+     "kind": "RoundEnd",
+     "round": 2,
+     "payload": {}
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 3,
+     "payload": {
+      "hero": "Jyn Odan"
+     }
+    }
+   ],
+   "expect": {
+    "canon": "mission=vector|p103_attempt_roundend_begraben\nround=3\nposture=stall\nobjective=Secure the vault.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=4\nH|Jyn Odan|Jyn Odan|0|0|1|3|0|0\n",
+    "hash": "452920ec426463262d7c9d124f8a3df721996adc7de79c99823c48031a3bd4dc",
+    "objective": "Secure the vault.",
+    "objective_actor": "",
+    "posture": "stall",
+    "round": 3,
+    "seq": 4,
+    "threat": 0
+   }
+  },
+  {
+   "name": "p103_attempt_phasen_drop",
+   "_comment": "F2: a restated objective ends the old phase's engagement credits - the attempt arming is dropped with the strikes, nobody is credited from the old phase.",
+   "events": [
+    {
+     "kind": "MissionStart",
+     "round": 1,
+     "payload": {
+      "objective": "Secure the vault.",
+      "mission": "SD1",
+      "priorityTarget": "REBEL",
+      "roundLimit": 8
+     }
+    },
+    {
+     "kind": "ProbeAttempt",
+     "round": 2,
+     "payload": {
+      "entity": "t-9",
+      "section": "s-a",
+      "button": "untersuchen",
+      "crit": "1"
+     }
+    },
+    {
+     "kind": "ObjectiveChange",
+     "round": 2,
+     "payload": {
+      "objective": "Escape to the transports."
+     }
+    },
+    {
+     "kind": "HeroActivated",
+     "round": 2,
+     "payload": {
+      "hero": "Jyn Odan"
+     }
+    }
+   ],
+   "expect": {
+    "canon": "mission=vector|p103_attempt_phasen_drop\nround=2\nposture=stall\nobjective=Escape to the transports.\nobjective_actor=\nthreat=0\nthreatseen=0\nseq=4\nH|Jyn Odan|Jyn Odan|0|0|1|2|0|0\n",
+    "hash": "e084c53b31c96f463a62b9f18dd34709856fe198ee2120dc3a97354ecc534abf",
+    "objective": "Escape to the transports.",
+    "objective_actor": "",
+    "posture": "stall",
+    "round": 2,
+    "seq": 4,
     "threat": 0
    }
   }

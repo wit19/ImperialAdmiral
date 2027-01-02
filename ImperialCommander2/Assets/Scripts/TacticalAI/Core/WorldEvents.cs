@@ -130,6 +130,13 @@ namespace TacticalAI.Core
             // clicked X right as the entity flag moved"). App-authored
             // button text is a legal anchor name (Loch-Gesetz: no coords).
             "PlayerSelection",
+            // F2 (T. ruling 02.01.): the PRESS of an entity's printed button
+            // is a fact regardless of the event's outcome ("he tried" is
+            // table truth). Identity fields only - NO hero in the payload:
+            // attribution rides the ruled first-flip credit law like every
+            // buffered event. "crit" = the entity is objective-critical per
+            // the mined table (the adapter decides; the arming law reads it).
+            "ProbeAttempt",
             // M14e (T. 07.11, CONCEPT_standort_ledger_v2): HeroDeployed
             // - a hero/ally entered the mission through its blue ENTRY
             // field. The entry field is PRINTED mission data (the mined
@@ -186,6 +193,10 @@ namespace TacticalAI.Core
             // Player-22 "critical" lesson two paragraphs below. New key =
             // register here AND ship a fixture case that carries it.
             "missionRules", "objectiveEnglish",
+            // F2 (ProbeAttempt, T. 02.01.): button = the pressed printed
+            // label, crit = objective-critical marker (1/absent). Register
+            // here AND ship the fixture case - the P95b lesson.
+            "button", "crit",
             // Player-19: the group's DISPLAY NAME on Spawn (the same name the
             // table reads on the deployment card - public). The designation
             // law needs it to catch name collisions (Ivan Talos / Verena
@@ -297,6 +308,9 @@ namespace TacticalAI.Core
             // only emits when the map carries the entity).
             { "HeroDeployed",     new[] { "hero", "dp" } },
             { "PlayerSelection",  new[] { "name" } },
+            // F2: entity identity required; section is data-existence sugar
+            // (unreadable owner = no section, the consumer law guards it).
+            { "ProbeAttempt",     new[] { "entity" } },
             { "RoundEnd",         new string[0] },
             { "RoundLimitChanged", new[] { "roundLimit" } },
             // P33-H4b: BOTH win tokens required on every VictoryConditions

@@ -8,13 +8,18 @@ namespace Saga
 		public int round;
 		public MissionLogType missionLogType;
 		public string message;
+		// F2 (T. ruling 02.01.): optional machine-readable payload for the
+		// TacticalAI feed (PromptBox writes the wired event GUID here). The
+		// DISPLAYED message stays exactly as it is - this field is never
+		// rendered; absent (null) = pre-F1 line, feed reads it as silent.
+		public string machine;
 	}
 
 	public class MissionLogger
 	{
 		public List<LogItem> logItems = new List<LogItem>();
 
-		public void LogEvent( MissionLogType ltype, string msg )
+		public void LogEvent( MissionLogType ltype, string msg, string machine = null )
 		{
 			//TextBox, InputBox, PromptBox, PlayerSelection, GroupActivation, GroupDeployment, GroupRemoved, GroupDefeated, DeploymentEvent
 
@@ -79,7 +84,8 @@ namespace Saga
 			{
 				round = DataStore.sagaSessionData.gameVars.round,
 				message = eventText,
-				missionLogType = ltype
+				missionLogType = ltype,
+				machine = machine
 			} );
 		}
 

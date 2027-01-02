@@ -1083,7 +1083,11 @@ What players feel, with the file behind each claim:
   toward the objective). Missions where the Imperium really guards, and
   missions whose directive says nothing about the object, behave exactly
   as before — the law is inert when nothing is derivable
-  (`WorldEventVector.WachzonePolarity`).
+  (`WorldEventVector.WachzonePolarity`). The guard push reads a
+  **two-round freshness window** (January 2): a fact moves the Wachzone
+  target in its own round and the round after, then it leaves this lane —
+  the fact itself stays in the section ledger and every other rail (the
+  intruder fact, the retaliation ledger) keeps honoring it at any age.
 - **Retaliation.** A unit that got shot at this round makes the suspected
   shooter its priority target: "moves against the suspected
   shooter" (`ordExplainVergeltung`). Every skill level. The attribution is

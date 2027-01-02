@@ -4329,3 +4329,45 @@ Beweis: Harness 48215 Checks ALL PASS (48214 zahlgleich + 1 neuer
 Grenzpin; beide Flip-Zeilen handgeprueft uebergeben), alle Gates rc=0,
 Vollkompil APP 300/TESTS 10 rc=0, taboo 12/12; beide Stamp-Zeilen
 v1.0.12-dev.10.
+
+## P107 dev.11 - Wachzone-Frische-Fenster (F5, 02.01.)
+
+T.-Ruling (D1): Die Wachzone-Zielewahl liest ein Zwei-Runden-Fenster. Eine
+Tatsache, die in Runde R entstanden ist, ist Wachzone-Material in R und in
+R+1 - danach verlaesst sie diesen Kanal. Das aendert die P66-Permanenz-
+Regel (03.12.) NUR fuer die Wachzone-Drueckspur: "erzeugte Information
+altert nie" gilt in voller Kraft weiter fuer das Raum-Ledger und jede
+andere Schiene - entity-/Positions-Wahrheit bleibt unangetastet, nur die
+Zielewahl der Wache filtert. Der Abspann des Doppel-Playtests (r8-Terminal-
+Rattenschwanz: rundenalte Beobachtungen hielten die Wachzone-Schiene
+beschaeftigt, lange nachdem das Brett laengst woanders stand) hoert damit
+auf, Kanon-Verhalten zu sein.
+
+Umsetzung (SectionConsumers.WachzoneDecisions, direkt vor dem HELD-Gesetz):
+wf.Round < space.Round - 1 => kein Kandidat. space.Round ist die eigene
+Projektionsuhr (Round = letzte projizierte Event-Runde); Uhr unbekannt
+(0) = kein Fenster (Null-Law: ohne Messung wird nicht gefiltert). HELD,
+Runden-/Held-Supersede und alle Konsumenten (ReactionOrder, Bridge-Dekoder,
+WachzoneHeroFor) bleiben Wort-fuer-Wort unangetastet - das Fenster sitzt
+vor der Kandidatenaufnahme, nicht in den Gesetzen dahinter.
+
+Disclosed Separation (Pin p107_watch_fakt_r1_in_r3_verjaehrt): derselbe
+Sachverhalt mit Uhr r3 - Wachzone-Feld leer (watch.GUARD=-,
+wachHeroFor.GUARD=-), die 3c-Eindringlings-Zeile druckt unveraendert
+(3cf.GUARD|s-a|LU|r1) und das Ledger behaelt hero/interact bei r1: die
+Trennung ist exakt die regelte - nur die Wachzone-Schiene liest das Fenster,
+Praesenz- und Vergeltungs-Wahrheit bleiben zeitlos. (Der Pin beweist auch:
+das Fenster, nicht HELD, hat getoetet - der Held steht glaubend weiter in
+s-a.) Anker-Runde bleibt die authentifizierte: im-Fenster-Fall druckt die
+Zeile |r1|, nicht die Uhr.
+
+Beweis: Probe VOR dem Umbau - null bestehende watchProbe-Vektoren tragen
+aeltere Tatsachen, Kanon bit-genau (48215 zahlgleich nach dem Guard); zwei
+neue Vektoren p107_watch_fenster_r2_fact_r1_drin (drin: Druck steht,
+Anker r1) und p107_watch_fakt_r1_in_r3_verjaehrt (draussen: leer, 3c lebt),
+expects record-erkoren und handgeprueft; Zweit-Engine
+tools/p107_watch_window_verify.py rows=12 fails=0 (Fenster beide Seiten,
+Separation, Null-Uhr, HELD unveraendert, Supersede, r9-Schmerz-Replay mit
+r8-drin/r7-draussen-Eligibility). Harness 48225 ALL PASS (48215 zahlgleich
++ 10), alle Gates rc=0, Vollkompil APP 300/TESTS 10 rc=0, taboo 12/12;
+beide Stamp-Zeilen v1.0.12-dev.11.

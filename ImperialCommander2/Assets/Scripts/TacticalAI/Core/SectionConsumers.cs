@@ -222,6 +222,17 @@ namespace TacticalAI.Core
             var facts = space.WachzoneFacts(criticalSections, ids);
             foreach (var wf in facts)
             {
+                // F5 (T. ruling 02.01., CONCEPT_wachzone_sections_dengar D1):
+                // the freshness window - a Wachzone fact feeds the Wachzone
+                // PUSH in its authored round and the round right after, not
+                // beyond. Older facts no longer move the Wachzone target.
+                // This AMENDS the P66 permanence ruling for this one lane:
+                // the fact itself stays in the space ledger (entity, section
+                // and round are untouched and every other rail keeps
+                // reading it); only the Wachzone target-selection filters.
+                // Unknown clock (Round 0, no projected events) = no window
+                // (Null-Law: no measurement, no filtering).
+                if (space.Round > 0 && wf.Round < space.Round - 1) continue;
                 // HELD law: the working hero's latest fact anchor must still
                 // be the object section (see the block comment).
                 if (!string.Equals(space.HeroInSection(wf.Hero), wf.Section, StringComparison.Ordinal))

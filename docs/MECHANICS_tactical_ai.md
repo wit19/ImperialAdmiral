@@ -4233,3 +4233,55 @@ tools/p103_probe_attempt_verify.py rows=8 fails=0 - der HOTH6-r8-Replay
 macht Jyns Terminal-Versuch jetzt zum Missionsziel-Akteur, das war der
 Playtest-Fehler selbst. Vollkompil APP 300/TESTS 10 rc=0, taboo 12/12;
 beide Stamp-Zeilen v1.0.12-dev.8.
+
+## P105 dev.9 - Position auf dem dynamischen Anker (F3, 02.01.)
+
+T.-Ruling aus dem Doppel-Playtest (HOTH3 r7, findings_playtest_2027-01-02
+Befund 6): drei gruene DPs in einer Sektion, der Anker war der dynamische
+Sektions-Anker ohne Position - alle drei Zeilen banden bei anchor=sec,
+zone/own/fresh gleich, decided=seed, der Offizier landete per Saatband auf
+dem vom Ziel am weitesten entfernten DP. Die Schiene vermisst kein Gesetz,
+sie vermisst Daten, die die Missionsdatei schon enthaelt.
+
+Das Gesetz der Stufe 2 (CompareScored: Sektions-interne Distanz bei tier 0,
+VOR zone/siegel/clustering/leash/diversitaet/seed; DecideScored-Label
+"dist") stand immer da - der Konzept-Reviewpunkt ist mit der Quelle
+abgehandelt: DeploymentAnchors.cs CompareScored/DecideScored, die
+Distanzstufe sitzt vor den Zonaatzen. Was fehlte, war die Position am Anker.
+
+F3 schliesst die Lueitung (TacticalAIBridge.AddDynamicSectionAnchors):
+traegt eine Sektion GENAU EIN lebendes objekt-kritisches Entity - gelesen
+ueber SectionTrust.MissionCriticalEntitySections, den Positions-Zwilling von
+MissionCriticalSections mit derselben Zeilen-Law (unswapped,
+Terminal/Token/Crate, data-exists, rehome-Zeile) -, bekommt der Anker die
+gedruckte Brettposition dieses Entity: dieselbe live-Lesart
+(MapEntityManager, P77-Einheitenlektion) wie die DP-Kandidaten, EntityGuid
+des Ankers wird das Entity (der Log-Zweisatz nennt jetzt das Objekt, kein
+"/dyn" mehr). Mehrdeutige Sektion, Entity von der Brettflaeche, kein
+Live-Read: alles bleibt section-only wie zuvor - fail-closed, nie eine
+Schaetzung, die Ganz-Sektion-Behauptung hat kein Positionsfakt. Kein neuer
+Leiter-Abschnitt, keine neue Law - nur Daten in eine Schiene, die schon
+danach fragt. Zusammen mit F1 (DPs und Anker in ihren echten benannten
+Sektionen) gewinnt im r7-Fall der naechste DP am Ziel durch Gesetz, nicht
+durch Seed.
+
+Disclosed (Zweit-Engine-Auswertung, Offline-Untergrenze): 81
+objekt-kritische Sektionen haben genau ein Entity - alle 81 mit gedruckter
+Position in der Missionsdatei (data-exists-Halten); 117 Sektionen sind
+statisch mehrdeutig (>= 2 Entity) und bleiben offline section-only. Der
+Liveness-Filter (nur was auf dem Brett steht) laeuft zur Laufzeit und kann
+zur Laufzeit aufloesen, was statisch mehrdeutig wirkt - HOTH3 Sektion 4
+haelt Green (abgeschlossen, von der Flaeche) und Blue (gedruckt 1070,950):
+Untergrenze, nie Obergrenze, ein Attach geschieht nie auf ein Entity, das
+die Live-Karte nicht traegt.
+
+Beweis: Harness 48214 Checks ALL PASS (48202 zahlgleich + 12:
+p105_r7_seedband_dyn_section_only [RC4-Pin: drei Zeilen banden bei
+anchor=sec, Seed-Kette waehlt dp-strooper-1, record-erkoren und
+handgeprueft - der Playtest-Vorwurf, festgenagelt] und
+p105_r7_position_gewinnt [derselbe Satz, Anker mit gedruckter Position
+(5,0): Distanzen 5/7/15, DP Green 3 gewinnt durch die Distanzstufe,
+Handpin, record-konform]); Zweit-Engine tools/p105_dyn_position_verify.py
+fails=0 (Zeilen-Law, Rehome-Zwilling, bucket-Reinheit, HOTH3-Mehrdeutigkeits-
+Pin); Vollkompil APP 300/TESTS 10 rc=0, taboo 12/12; beide Stamp-Zeilen
+v1.0.12-dev.9.

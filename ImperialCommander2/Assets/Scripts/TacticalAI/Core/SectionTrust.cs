@@ -224,6 +224,40 @@ namespace TacticalAI.Core
             return l;
         }
 
+        /// Entity GUID -> its (re-homed) home section (GUID keys
+        /// lower-cased, OrdinalIgnoreCase) - the POSITION twin of
+        /// MissionCriticalSections, the same row law: unswapped,
+        /// Terminal/Token/Crate, data-exists, rehome-resolved row. F3
+        /// (CONCEPT_wachzone_sections_dengar, T. 02.01.) feeds the dynamic
+        /// section anchor its printed position when EXACTLY ONE live row of
+        /// this map claims the section. Missing table/mission => empty map
+        /// (Null-Law: the anchor stays section-only, never a guess).
+        public static Dictionary<string, string> MissionCriticalEntitySections(
+            object doc, string missionId,
+            System.Collections.Generic.Dictionary<string, string> rehome = null)
+        {
+            var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            var md = MissionRow(doc, missionId);
+            if (md == null) return map;
+            object entsRaw;
+            if (!md.TryGetValue("criticalEntities", out entsRaw)) return map;
+            var ents = entsRaw as List<object>;
+            if (ents == null) return map;
+            foreach (var e in ents)
+            {
+                var ed = e as Dictionary<string, object>;
+                if (ed == null) continue;
+                if (IsTrue(Json.Get(ed, "runtimeSwapped", null))) continue;
+                var type = Json.AsStr(Json.Get(ed, "entityType", "")) ?? "";
+                if (type != "Terminal" && type != "Token" && type != "Crate") continue;
+                var g = (Json.AsStr(Json.Get(ed, "entity", "")) ?? "").Trim();
+                var sec = Json.AsStr(Json.Get(ed, "section", "")) ?? "";
+                if (g.Length == 0 || sec.Length == 0) continue;   // data-exists
+                map[g] = SectionRehome.ResolveRow(rehome, g, sec);
+            }
+            return map;
+        }
+
         /// Entity GUIDs (lower-cased, OrdinalIgnoreCase) of the mission's
         /// objective-critical entities - the IDENTITY twin of
         /// MissionCriticalSections (same row law: unswapped, Terminal/Token/

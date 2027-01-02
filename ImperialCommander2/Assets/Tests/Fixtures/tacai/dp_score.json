@@ -369,6 +369,111 @@
   ],
   "cmp": { "stage": "seed", "alt_not_winner": true }
  }
+},
+{
+ "name": "p105_r7_seedband_dyn_section_only",
+ "_why": "RC4 pin (HOTH3 r7 playtest 02.01.): the dynamic anchor carries NO position (pre-F3 data shape) - all three DPs in the claimed section tie at anchor=sec, no zone/own claims -> the legacy seed chain decides. This is the defect T. saw (officer at the seed-arbitrary DP); F3 fixes it with data, not with a new law.",
+ "seed": 991732,
+ "round": 7,
+ "sections": [
+  "SEC-S4"
+ ],
+ "edges": [],
+ "anchors": [
+  {
+   "guid": "SEC-S4",
+   "section": "SEC-S4",
+   "x": 0,
+   "y": 0,
+   "hasPosition": false
+  }
+ ],
+ "cands": [
+  {
+   "guid": "dp-green-3",
+   "name": "DP Green 3",
+   "section": "SEC-S4",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "guid": "dp-green-1",
+   "name": "DP Green 1",
+   "section": "SEC-S4",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "guid": "dp-strooper-1",
+   "name": "DP Strooper 1",
+   "section": "SEC-S4",
+   "x": 20,
+   "y": 0
+  }
+ ],
+ "expect": {
+  "_review": "winner from dp_score_record.json (recorded 02.01., reviewed by hand): all three rows tie at anchor=sec (no positional fact), zone/own absent, fresh equal -> the seed chain picks dp-strooper-1, the DP FARTHEST from the terminal anchor's section - the playtest complaint itself, pinned so a future law change can never silently alter it.",
+  "winner": "dp-strooper-1",
+  "anchor": "SEC-S4",
+  "dyn_anchor": true,
+  "rows": [
+   "DP Green 3|tier=0|anchor=sec|zone=-|own=0|fresh=1",
+   "DP Green 1|tier=0|anchor=sec|zone=-|own=0|fresh=1",
+   "DP Strooper 1|tier=0|anchor=sec|zone=-|own=0|fresh=1"
+  ]
+ }
+},
+{
+ "name": "p105_r7_position_gewinnt",
+ "_why": "F3 (T. ruling 02.01.): the same section, the same three DPs - now the dynamic anchor carries the printed position of the section's ONE live objective-critical entity (Terminal Blue at 5,0 - the F3 attach). The EXISTING distance stage (CompareScored stage 2, before zone/leash/fresh/seed) decides: DP Green 3 at real distance 5 wins by law, not by seed. dyn=false: the claim now names the entity.",
+ "seed": 991732,
+ "round": 7,
+ "sections": [
+  "SEC-S4"
+ ],
+ "edges": [],
+ "anchors": [
+  {
+   "guid": "term-blue",
+   "section": "SEC-S4",
+   "x": 5,
+   "y": 0
+  }
+ ],
+ "cands": [
+  {
+   "guid": "dp-green-3",
+   "name": "DP Green 3",
+   "section": "SEC-S4",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "guid": "dp-green-1",
+   "name": "DP Green 1",
+   "section": "SEC-S4",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "guid": "dp-strooper-1",
+   "name": "DP Strooper 1",
+   "section": "SEC-S4",
+   "x": 20,
+   "y": 0
+  }
+ ],
+ "expect": {
+  "_review": "hand-pilled: distances 5 / 7 / 15 to the terminal anchor, stage 2 decides inside the section - winner DP Green 3, decided by dist before seed would ever be reached.",
+  "winner": "dp-green-3",
+  "anchor": "term-blue",
+  "dyn_anchor": false,
+  "rows": [
+   "DP Green 3|tier=0|anchor=5|zone=-|own=0|fresh=1",
+   "DP Green 1|tier=0|anchor=7|zone=-|own=0|fresh=1",
+   "DP Strooper 1|tier=0|anchor=15|zone=-|own=0|fresh=1"
+  ]
+ }
 }
 ],
  "null_law": [

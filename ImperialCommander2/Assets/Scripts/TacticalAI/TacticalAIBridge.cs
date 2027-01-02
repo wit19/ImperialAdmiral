@@ -2991,6 +2991,10 @@ namespace TacticalAI
                 if (feed == null) return;
                 var tm = UnityEngine.Object.FindObjectOfType<Saga.TileManager>();
                 if (tm == null || !tm.tilesLoaded) return;   // not readable yet
+                // F3 (T. 02.01.): the live entity read for the position
+                // attachment below - null (odd scene) simply means no live
+                // read => every anchor stays section-only (fail-closed).
+                var emap = UnityEngine.Object.FindObjectOfType<Saga.MapEntityManager>();
                 var known = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 foreach (var a in anchors)
                     if (!string.IsNullOrEmpty(a.SectionGuid)) known.Add(a.SectionGuid);
@@ -3011,12 +3015,60 @@ namespace TacticalAI
                     if (!tm.IsMapSectionActive(sid)) continue;
                     if (known.Contains(sec)) continue;
                     known.Add(sec);
-                    anchors.Add(new Tac.DeployAnchor
+                    // F3 (T. ruling 02.01., RC4): the section claim gains a
+                    // position when the section carries EXACTLY ONE live
+                    // objective-critical entity (mined table, unswapped,
+                    // Terminal/Token/Crate, rehome-resolved row - the same
+                    // law MissionCriticalSections applies to the set). Its
+                    // printed board position rides the anchor (data-exists:
+                    // the app's live mapEntity read, the same units the DP
+                    // candidates carry - P77 unit lesson). The existing
+                    // CompareScored distance stage then decides inside the
+                    // section by REAL distance instead of dying at the seed
+                    // chain. Ambiguous section, dead/absent entity, no live
+                    // read => section-only as before (fail-closed, never an
+                    // estimate; the whole-section claim has no positional
+                    // fact to prefer).
+                    var dyn = new Tac.DeployAnchor
                     {
                         EntityGuid = sec,
                         SectionGuid = sec,
                         HasPosition = false,
-                    });
+                    };
+                    try
+                    {
+                        var mission = DataStore.mission;
+                        if (mission != null && emap != null
+                            && !string.IsNullOrEmpty(mission.fileName)
+                            && mission.mapEntities != null)
+                        {
+                            var crit = Tac.SectionTrust.MissionCriticalEntitySections(
+                                TacticalAIAssets.MissionCriticalRoot,
+                                mission.fileName, SectionRehomeLive.Map());
+                            Saga.IMapEntity found = null;
+                            bool unique = true;
+                            foreach (var me in mission.mapEntities)
+                            {
+                                if (me == null) continue;
+                                string csec;
+                                if (!crit.TryGetValue(me.GUID.ToString(), out csec)) continue;
+                                if (!string.Equals(csec, sec, StringComparison.OrdinalIgnoreCase)) continue;
+                                var live = emap.GetEntity(me.GUID);
+                                if (live == null) continue;    // only what stands on the board
+                                if (found != null) { unique = false; break; }
+                                found = live;
+                            }
+                            if (unique && found != null && found.entityPosition != null)
+                            {
+                                dyn.EntityGuid = found.GUID.ToString();
+                                dyn.X = found.entityPosition.X;
+                                dyn.Y = found.entityPosition.Y;
+                                dyn.HasPosition = true;
+                            }
+                        }
+                    }
+                    catch { /* Null-Law: the honest section-only claim stands */ }
+                    anchors.Add(dyn);
                 }
             }
             catch { /* Null-Law: no fact, no claim - legacy list stands */ }

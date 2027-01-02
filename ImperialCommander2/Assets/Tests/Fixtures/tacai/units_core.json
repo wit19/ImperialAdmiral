@@ -217,7 +217,11 @@
     "+3 Accuracy",
     "Assault"
    ],
-   "isElite": true
+   "isElite": true,
+   "surges": [
+    "{B}: +1 {H}",
+    "{B}: Pierce 2"
+   ]
   },
   {
    "id": "DG050",

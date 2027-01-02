@@ -68,6 +68,7 @@ def attack_value(colors, keywords, surge_lines, n_alive=1):
 
 
 FIX = 'ImperialCommander2/Assets/Tests/Fixtures/tacai/'
+RAW_ENEMIES = '/home/open/work/ia-ai/ImperialCommander2/ImperialCommander2/Assets/Resources/CardData/enemies.json'
 cat = {c['id']: c for c in json.load(io.open(FIX + 'units_core.json', encoding='utf-8-sig'))['cards']}
 
 
@@ -75,8 +76,10 @@ def lane(x): return [str(a) for a in (x or [])]
 
 # --- the shipped cards that move (probe census: exactly 3 in units_core)
 dg46, dg28, dg45 = cat['DG046'], cat['DG028'], cat['DG045']
+# P111: same lane, now with the shipped surge lines mirrored into the
+# fixture (was 29/6 without them) - 155/27 per attack, engine-measured.
 pin('atdp_keyword_die',
-    attack_value(lane(dg46['attacks']), dg46['keywords'], dg46.get('surges')) == F(29, 6))
+    attack_value(lane(dg46['attacks']), dg46['keywords'], dg46.get('surges')) == F(155, 27))
 pin('atdp_old_was_dice_sum', printed_ev(lane(dg46['attacks'])) == F(7, 2))
 pin('wampa_flat_keyword',
     attack_value(lane(dg28['attacks']), dg28['keywords'], dg28.get('surges')) == F(5))
@@ -147,7 +150,7 @@ def av(cid, n=1):
 pin('atdp_activation_doubles', av('DG046') == 2 * attack_value(
     [str(x) for x in cat_by_id['DG046']['attacks']],
     cat_by_id['DG046'].get('keywords'), cat_by_id['DG046'].get('surges'), 1)
-    and av('DG046') == F(29, 3))
+    and av('DG046') == F(310, 27))
 # exact engine truth (C# Dice and this port agree): AV 233/54, activation
 # 2 x = 233/27. '+3 Accuracy' buys accuracy not damage; the surge lane's
 # damage line is '{B}: +1 {H}' (Recover is not damage).
@@ -166,5 +169,28 @@ pin('ws_gate_new_field_drops_officer', not (F(5, 2) * eoff >= F(29, 3)))
 # AT-DP itself keeps WS: 5/2 * 29/3 >= 29/3 (own field max, always passes)
 pin('atdp_keeps_ws', F(5, 2) * F(29, 3) >= F(29, 3))
 
-print('rows=26 fails=' + str(fails))
+# --- P111: fixture-parity AT-DP (units_core mirrorships the shipped card)
+import re as _re
+_raw = io.open(RAW_ENEMIES, encoding='utf-8-sig').read()
+_i = _raw.find('"DG046"')
+_s = _raw.rfind('{', 0, _i)
+_e = _raw.find('}', _raw.find('"colorIndex"', _i))
+_blk = _raw[_s:_e + 1]
+def _lane(pat):
+    m = _re.search(r'"' + pat + r'":\s*\[(.*?)\]', _blk, _re.S)
+    if not m or not m.group(1).strip():
+        return []
+    return _re.findall(r'"([^"]+)"', m.group(1))
+_sh_kw, _sh_sg = _lane('keywords'), _lane('surges')
+_f = cat['DG046']
+pin('atdp_fixture_kw_parity',
+    [k for k in _f['keywords'] if k != 'Assault'] == _sh_kw)
+pin('atdp_fixture_surge_parity', _f['surges'] == _sh_sg)
+pin('atdp_surged_activation', av('DG046') == F(310, 27))
+# the p54 WS-gate consequence of the higher real value (disclosed as
+# zero canon drift: the officer was ALREADY out at 29/3, the raised
+# field max 310/27 changes no outcome - the pin documents why):
+pin('ws_gate_still_drops_officer', not (F(5, 2) * av('DG021') >= F(310, 27)))
+
+print('rows=30 fails=' + str(fails))
 sys.exit(1 if fails else 0)

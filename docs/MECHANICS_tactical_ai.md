@@ -4541,3 +4541,32 @@ wer misst), und der WS-Tor-Flip ist als exakte Bruchrechnung beidseitig
 gepinnt (5/2 x EV >= 29/6 alt ja, >= 29/3 neu nein). Harness 48240 ALL
 PASS, Gates rc=0, Vollkompil APP 300/TESTS 10 rc=0, taboo 12/12; beide
 Stamp-Zeilen v1.0.12-dev.14.
+
+## P111 dev.15 - Daten-Gleichheit: die AT-DP-Fixtur bekommt ihre Surge-Zeilen (T.-Go 02.02.)
+
+T. wollte zu der angemerkten Fixtur-Drift Genaueres sehen. Der direkte
+Vergleich (Lane fuer Lane, gemessen) zeigt: die units_core-DG046 (AT-DP,
+kaiserlicher Walker Huge2x3, 16 Leben) spiegelte Name, Groesse, Tempo,
+Leben, Wurfart, Angriffswuerfel und Keywords exakt - es fehlte nur die
+gedruckte Surge-Lane ('{B}: +1 {H}' und '{B}: Pierce 2'). Meine Meldung
+eines Keyword-Drifts (Reach/+3 Accuracy) war ein Messfehler meines eigenen
+Scanners, der beim Durchscannen der Kartei das Keywords-Feld der
+vorangehenden Karte gegriffen hatte - hiermit zurueckgenommen und
+dokumentiert, damit niemand der Geisterbahn hinterherlaeuft.
+
+Go auf die Reparaturkarte: Surge-Lane gespiegelt. Der AT-DP rangiert in
+den Testvektoren jetzt mit dem Wert, den das echte Spiel ihm ueber die
+Bruecke laengst gibt (155/27 pro Angriff, 310/27 pro Aktivierung - zuvor
+29/6/29/3, die Surge-Zeile fehlte ja). Kanon: NULLE Drift, beidseitig
+gemessen - neu wie alt gruen. Das ist ehrlich so zu lesen: die Lane fliesst
+in die Rechnung (Gegenprobe am Kern: AV springt 29/6 -> 155/27), aber
+keine einzige pinnede Zeile haengte an einem Ergebnis, das der hoehere
+AT-DP-Wert kippen koennte (er war in allen betroffenen Anordnungen
+laengst vorn, der Offizier blieb auch gegen das hoehere Feldmaximum
+draussen). Zweit-Engine rows=30 fails=0: neu sind zwei
+PARITAETS-Pins, die Fixtur-Lanes programmatisch gegen die ausgelieferte
+Kartenzeile pruefen (Keywords ohne das Gurtel-Keyword Assault, Surges
+woertlich) - die Drift-Klasse ist damit nicht mehr nur repariert, sondern
+gepinnt: wer kuenftig eine Fixtur-Lane von der Auslieferung abtreiben
+laesst, sieht rot. Harness 48240 ALL PASS, Gates rc=0, Vollkompil
+APP 300/TESTS 10 rc=0, taboo 12/12; beide Stamp-Zeilen v1.0.12-dev.15.
